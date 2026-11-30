@@ -320,6 +320,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
         operation_limit = publish_cfg["max_items"]
         publish_mode = publish_cfg["mode"]
         publish_select = publish_cfg["select"]
+        publish_focus = publish_cfg.get("focus", "all")
+        publish_block = publish_cfg.get("block", "append")
         prefetch_cfg = scheduler_policy["prefetch"]
         full_max_bytes = publish_cfg["full_max_bytes"]
         ops_first = publish_cfg["ops_first"]
@@ -330,7 +332,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                           m4_failure_only=arm_policy["m4_failure_only"], **lab_clock)
         reference_limit, operation_limit = 3, 20
         publish_mode, full_max_bytes, ops_first = "ref_only", 0, False
-        publish_select = "current_turn"
+        publish_select, publish_focus, publish_block = "current_turn", "all", "append"
         prefetch_cfg = {"enabled": False}
         failure_form = "verbatim"
     # Evaluation switch: compare every cache hit with the backend through an
@@ -584,7 +586,9 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                             runtime, scope, budget - ahead_bytes,
                             (turn_identities - ahead_identities) | set(fresh),
                             visible_versions, limit=operation_limit,
-                            full_max_bytes=full_max_bytes)
+                            full_max_bytes=full_max_bytes,
+                            question=(question[0]["content"]
+                                      if publish_focus == "question" else None))
                         if audit:
                             for key, value in fresh.items():
                                 audit.referenced(read_history[key]["name"],
@@ -647,6 +651,11 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                 if block != last_block:
                     # Design 4.3: a new block only when what is published changed.
                     last_block = block
+                    if publish_block == "replace":
+                        # The latest runtime message replaces the earlier ones:
+                        # take them out instead of leaving them to be re-read.
+                        messages[:] = [message for message in messages
+                                       if message.get("role") != "runtime"]
                     messages.append({"role": "runtime", "content": block})
                     row["publish_events"] += 1
                     row["publish_bytes"] += len(block.encode())

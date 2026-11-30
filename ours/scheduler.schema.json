@@ -583,7 +583,9 @@
         "context_dedup",
         "large_repeat_min_bytes",
         "failure_form",
-        "select"
+        "select",
+        "focus",
+        "block"
       ],
       "properties": {
         "read_results": {
@@ -653,6 +655,20 @@
             "replaces_call"
           ],
           "description": "Which read results are offered before a decision. current_turn: the reads made in this user turn (their results are already in the conversation). replaces_call: every valid read whose result the decision maker cannot see in this turn - compacted away, read by another agent, or read in an earlier turn - so that publishing it can stand in for a call."
+        },
+        "focus": {
+          "enum": [
+            "all",
+            "question"
+          ],
+          "description": "With select=replaces_call. all: every such read is offered. question: only reads the current user message is about - one of their argument values appears in it as a word of its own, or they take no arguments. An agent asking about something else is not handed results it has no use for."
+        },
+        "block": {
+          "enum": [
+            "append",
+            "replace"
+          ],
+          "description": "append: a new runtime message is added whenever what is published changes; earlier ones stay in the conversation. replace: the new message takes the place of the earlier ones, so a conversation holds one."
         }
       }
     },

@@ -7,7 +7,8 @@
     "fixed_rules": "能力对等的强基线：与默认预设拥有同样的服务器信息和恢复能力（契约、操作键、状态查询、自动重新登录），但只用固定的常规规则：慢变类按 60 秒过期、易变类不缓存、任何写操作让整个应用的读取失效、不向模型提供任何额外状态。用来把“能力带来的收益”和“调度策略带来的收益”分开。",
     "default": "按设计稿（MCP-Cache Design）对齐：不设容量上限和淘汰，不做闲置遗忘；决策前提供本轮仍有效读取的关键值；大结果去重关闭。容量、淘汰、遗忘、抽样校验、熔断等机制的代码保留，只在其他预设或显式覆盖时启用。",
     "read_ahead": "publish_replacements 加上预读：turn 开始时和写之后，Host 主动重读用户点名的或智能体上一轮读过的值。用请求数换模型调用轮数。不在设计稿内。",
-    "publish_replacements": "默认预设改用新的发布规则：不再发布本轮刚读过的值，只发布模型在本轮看不到、但 Host 仍持有有效结果的读（历史被压缩掉的、其他智能体读过的、前面 turn 读过的）。不在设计稿内。"
+    "publish_replacements": "默认预设改用新的发布规则：不再发布本轮刚读过的值，只发布模型在本轮看不到、但 Host 仍持有有效结果的读（历史被压缩掉的、其他智能体读过的、前面 turn 读过的）。不在设计稿内。",
+    "publish_focused": "在 publish_replacements 的基础上：只发布当前问题提到的读（参数值出现在用户这一轮的话里，或者读本身不带参数）；新的一段替换对话里旧的一段，而不是追加。不在设计稿内。"
   },
   "default": {
     "version": "scheduler-v0",
@@ -121,7 +122,9 @@
       "ops_first": false,
       "context_dedup": false,
       "large_repeat_min_bytes": 0,
-      "failure_form": "verbatim"
+      "failure_form": "verbatim",
+      "focus": "all",
+      "block": "append"
     },
     "prefetch": {
       "enabled": false,
@@ -392,6 +395,13 @@
     "publish_replacements": {
       "publish": {
         "select": "replaces_call"
+      }
+    },
+    "publish_focused": {
+      "publish": {
+        "select": "replaces_call",
+        "focus": "question",
+        "block": "replace"
       }
     }
   }

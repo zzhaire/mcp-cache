@@ -468,3 +468,31 @@ class ParallelAgents(unittest.TestCase):
         for group in task["parallel"]:
             self.assertEqual(group, list(range(group[0], group[-1] + 1)))
             self.assertEqual(len({task["agents"][index] for index in group}), len(group))
+
+
+class FocusedPublication(unittest.TestCase):
+    def test_a_read_is_about_a_question_that_names_one_of_its_arguments(self):
+        from ours.publication import about
+        self.assertTrue(about({"account": "checking"}, "Tell me: the checking balance."))
+        self.assertFalse(about({"account": "checking"}, "Tell me: the price of sku-lamp."))
+        self.assertFalse(about({"sku": "sku-lamp"}, "the price of sku-lamp-2"))
+        self.assertTrue(about({"song_id": 2}, "how often song 2 was played"))
+        self.assertFalse(about({"song_id": 2}, "how often song 12 was played"))
+        self.assertTrue(about({}, "which accounts are mine"))
+        self.assertTrue(about({"access_token": "abc", "card_id": "card9"}, "balance of card9"))
+
+    def test_only_reads_the_question_is_about_are_published(self):
+        from exp_core import runner
+        from exp_core.lab.harness import build_runtime
+        from ours.publication import collect_replacements
+        runtime = build_runtime(runner.resolve_policy("ours", {"scheduler": "publish_focused"}))
+        for account, balance in (("checking", 500), ("savings", 1200)):
+            runtime.call("bank_get_balance", {"account": account},
+                         lambda balance=balance: {"balance": balance}, readonly=True,
+                         operation_id=account, scope="s",
+                         meta={"app": "bank", "kind": "read", "fresh_class": "slow"})
+        every, _, _ = collect_replacements(runtime, "s", 8192, set(), {})
+        some, _, _ = collect_replacements(runtime, "s", 8192, set(), {},
+                                          question="Tell me: the savings balance.")
+        self.assertEqual(len(every), 2)
+        self.assertEqual([item["arguments"] for item in some], [{"account": "savings"}])

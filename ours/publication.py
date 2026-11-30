@@ -278,8 +278,21 @@ def collect_references(runtime, scope, budget_bytes, visible, limit=2, latest=No
     return items, used, identities
 
 
+def about(arguments, text):
+    """Whether ``text`` is about a read: one of the read's argument values
+    appears in it as a word of its own. A read without arguments is about
+    whatever its tool lists, so it always counts."""
+    values = [str(value) for value in arguments.values()
+              if isinstance(value, (str, int, float)) and not isinstance(value, bool)]
+    if not values:
+        return True
+    lowered = text.lower()
+    return any(re.search(rf"(?<![\w-]){re.escape(value.lower())}(?![\w-])", lowered)
+               for value in values)
+
+
 def collect_replacements(runtime, scope, budget_bytes, shown_this_turn, visible, limit=12,
-                         full_max_bytes=1024):
+                         full_max_bytes=1024, question=None):
     """Publish only what can stand in for a call.
 
     A read made in the current turn has just been handed to the model as a
@@ -293,6 +306,9 @@ def collect_replacements(runtime, scope, budget_bytes, shown_this_turn, visible,
       compacted, or another agent on this host made the read: the key values
       themselves are published.
 
+    With ``question`` (the current user message), only reads that message is
+    about are published (``about``).
+
     Newest reads first, capped by ``limit`` and ``budget_bytes``. Validity is
     the runtime's own (scope, authorization, data state, TTL): nothing is
     published that a repeated call would not be answered with from the cache.
@@ -305,6 +321,8 @@ def collect_replacements(runtime, scope, budget_bytes, shown_this_turn, visible,
             continue
         result_scope, name, arguments = json.loads(identity)
         if result_scope != scope:
+            continue
+        if question is not None and not about(arguments, question):
             continue
         # One short record per read; what the fields mean is said once, in the
         # sentence the runner puts in front of the list.
