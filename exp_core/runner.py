@@ -398,7 +398,6 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
         audit = (DeliveryAudit(shadow_call, info["contract"])
                  if lab and lab_options["audit"] else None)
         row["lab_options"] = lab_options if lab else None
-        turn_answers, lab_served = [], []
         turns = [[{"role": "user", "content": text}] for text in info["turns"]] if lab else \
             info["question"] if dataset == "bfcl" else [[{"role": "user", "content":
             info["instruction"] + ("\nSupervisor: " + json.dumps(info["supervisor"])
@@ -436,21 +435,43 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
         # what the host itself remembers (its caches) is the arm's business.
         compact = lab and info.get("context") == "answers_only"
         agents = info.get("agents") if lab else None
-        histories, last_blocks, speaker = {}, {}, None
-        for turn_index, question in enumerate(turns):
-            if compact or agents:
-                last_blocks[speaker] = last_block
-                speaker = agents[turn_index] if agents else None
-                messages = histories.setdefault(speaker, [])
-                # Nothing shown earlier counts as visible to this decision maker.
-                visible_identities.clear()
-                visible_versions.clear()
-                seen_results.clear()
-                seen_large.clear()
-                # An agent's own conversation still holds the last runtime block
-                # it was given: when nothing in it is current any more, that
-                # agent has to be told. A compacted history holds no block.
-                last_block = "" if compact else last_blocks.get(speaker, "")
+        # "parallel": groups of consecutive turns that different agents work on
+        # at the same time. In every round each of them decides on what the host
+        # knew when the round began, then their calls are carried out one after
+        # another (a call that repeats one made in the same round is answered
+        # from the cache, as a host that coalesces identical requests would).
+        parallel = [list(group) for group in (info.get("parallel") or [])] if lab else []
+        for group in parallel:
+            if (group != list(range(group[0], group[-1] + 1)) or not agents
+                    or len({agents[index] for index in group}) != len(group)):
+                raise ValueError("a parallel group is consecutive turns of different agents")
+        histories, last_blocks = {}, {}
+        shared = {"messages": messages, "last_block": last_block,
+                  "visible_identities": visible_identities,
+                  "visible_versions": visible_versions,
+                  "seen_results": seen_results, "seen_large": seen_large}
+        decoded, turn_answers = [None] * len(turns), [""] * len(turns)
+        lab_served = [[] for _ in turns]
+
+        def play(turn_index, question, world_turn):
+            """One user turn, as a generator: it pauses after the agent has
+            decided and again after its calls were carried out, so that turns
+            of a parallel group can be interleaved."""
+            nonlocal lab_step, lab_catalog_version, tools, grounding_corrections
+            own = bool(compact or agents)
+            speaker = agents[turn_index] if agents else None
+            # Nothing another decision maker was shown counts as visible to this
+            # one. An agent's own conversation still holds the last runtime
+            # block it was given: when nothing in it is current any more, that
+            # agent has to be told. A compacted history holds no block.
+            messages = histories.setdefault(speaker, []) if own else shared["messages"]
+            visible_identities = set() if own else shared["visible_identities"]
+            visible_versions = {} if own else shared["visible_versions"]
+            seen_results = set() if own else shared["seen_results"]
+            seen_large = {} if own else shared["seen_large"]
+            last_block = (("" if compact else last_blocks.get(speaker, "")) if own
+                          else shared["last_block"])
+            served_here = lab_served[turn_index]
             turn_start = len(messages)
             if compact and messages and messages[0] is not COMPACTED:
                 messages.insert(0, COMPACTED)
@@ -463,7 +484,6 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
             # Reads the host made ahead in this turn and the agent has not
             # asked for since; ``wrote`` marks a step that changed something.
             ahead_identities, wrote = set(), False
-            lab_served.append([])
             protocol_corrections = 0
             turn_answer = ""
             for step in range(max_steps):
@@ -472,7 +492,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                 if lab:
                     # World time follows the agent: events fire at turn starts.
                     lab_step += 1
-                    world = client.tool("lab_advance", {"step": lab_step, "turn": turn_index,
+                    world = client.tool("lab_advance", {"step": lab_step, "turn": world_turn,
                                                         **presented()}, control=True)
                     virtual["now"] = world["now"]
                     changed = world["catalog_version"] != lab_catalog_version
@@ -639,6 +659,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                 for key in ("input_tokens", "output_tokens", "cached_input_tokens", "reasoning_output_tokens"):
                     row[key] += usage.get(key, 0)
                 messages.append({"role": "assistant", "content": json.dumps(response)})
+                yield  # decided; the calls are carried out when this turn is resumed
                 calls = response["calls"]
                 step_called, literals = set(), []
                 for call in calls:
@@ -711,7 +732,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                                            "it reads has not changed: no new information")
                         row["repeat_notices"] = row.get("repeat_notices", 0) + 1
                     if lab:
-                        lab_served[-1].append(served_entry(name, arguments, result))
+                        served_here.append(served_entry(name, arguments, result))
                     if audit and name in {tool["name"] for tool in tools}:
                         audit.delivered(name, arguments, result, reached_server=(
                             client.metrics["mcp_requests"] > requests_before))
@@ -747,6 +768,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                     row["published_only_steps"] += 1
                 if literals:
                     turn_calls.append(literals)
+                yield  # calls carried out
                 if response["done"]:
                     correction, text = done_correction(
                         dataset, turn_index, original_turn_count, turn_calls,
@@ -766,13 +788,25 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                     continue
             else:
                 row["budget_exhausted"] = True
-            decoded.append(turn_calls)
-            turn_answers.append(turn_answer)
+            decoded[turn_index] = turn_calls
+            turn_answers[turn_index] = turn_answer
             if compact:
                 messages[turn_start:] = [*question, {"role": "assistant", "content": json.dumps(
                     {"calls": [], "done": True, "answer": turn_answer})}]
+            if own:
+                last_blocks[speaker] = last_block
+            else:
+                shared["last_block"] = last_block
+
+        finished, turn_index = object(), 0
+        while turn_index < len(turns):
+            group = next((g for g in parallel if g[0] == turn_index), [turn_index])
+            players = [play(index, turns[index], group[-1]) for index in group]
+            while players:
+                players = [player for player in players if next(player, finished) is not finished]
             if scheduler_policy:
                 runtime.end_turn()
+            turn_index = group[-1] + 1
         row["task_time_s"] = time.monotonic() - setup_end
         if lab:
             oracle = client.tool("lab_oracle", {"answers": turn_answers,

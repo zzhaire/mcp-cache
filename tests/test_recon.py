@@ -444,3 +444,27 @@ class RefusalsFollowTheState(unittest.TestCase):
             runtime.call("show_volume", {"arguments": "{}"}, malformed, readonly=True,
                          operation_id="1", scope="s", meta={"app": "spotify", "kind": "read"})
         self.assertEqual(collect_operations(runtime), [])
+
+
+class ParallelAgents(unittest.TestCase):
+    """data/lab_par.py: agents that work at the same time."""
+
+    def test_cases_pass_and_the_parallel_one_matches_its_sequential_twin(self):
+        tasks = load_tasks()
+        runs = {}
+        for task_id in ("lab-par-overlap", "lab-par-overlap-seq", "lab-par-control"):
+            for name, policy in (("bare", BARE), ("ours", OURS)):
+                run = run_gold(tasks[task_id], policy)
+                self.assertEqual(run["oracle"]["overlay"]["verdict"], "pass", task_id)
+                runs[task_id, name] = run
+        self.assertEqual(tasks["lab-par-overlap"]["turns"], tasks["lab-par-overlap-seq"]["turns"])
+        self.assertEqual(runs["lab-par-overlap", "ours"]["answers"],
+                         runs["lab-par-overlap-seq", "ours"]["answers"])
+        self.assertLess(runs["lab-par-overlap", "ours"]["requests"],
+                        0.5 * runs["lab-par-overlap", "bare"]["requests"])
+
+    def test_a_parallel_group_is_consecutive_turns_of_different_agents(self):
+        task = load_tasks()["lab-par-overlap"]
+        for group in task["parallel"]:
+            self.assertEqual(group, list(range(group[0], group[-1] + 1)))
+            self.assertEqual(len({task["agents"][index] for index in group}), len(group))

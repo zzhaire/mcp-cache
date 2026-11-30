@@ -1,0 +1,34 @@
+{
+ "version": "lab-par-cases-v0",
+ "suite": "lab",
+ "note": "同时工作的多智能体：重叠、同样提问的顺序版、无可共享内容的对照。由 data/lab_par.py 生成。",
+ "cases": [
+  {
+   "case_id": "lab-par-overlap",
+   "dataset": "lab",
+   "task_id": "lab-par-overlap",
+   "scenario": "par_overlap",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-par-overlap-seq",
+   "dataset": "lab",
+   "task_id": "lab-par-overlap-seq",
+   "scenario": "par_overlap_seq",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-par-control",
+   "dataset": "lab",
+   "task_id": "lab-par-control",
+   "scenario": "par_control",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null
+  }
+ ]
+}

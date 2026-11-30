@@ -41,7 +41,8 @@ def load_tasks(path=TASKS_PATH):
         # Public benchmarks rebuilt on this server layer (data/recon).
         for extra in sorted([*path.parent.glob("recon-*-tasks.json"),
                              *path.parent.glob("lab-long-tasks.json"),
-                             *path.parent.glob("lab-gain-tasks.json")]):
+                             *path.parent.glob("lab-gain-tasks.json"),
+                             *path.parent.glob("lab-par-tasks.json")]):
             tasks.update({task["id"]: task
                           for task in json.loads(extra.read_text(encoding="utf-8"))})
     return tasks
@@ -202,6 +203,9 @@ def run_gold(task, policy, shadow_verify=False, seed=0, listing="per_turn",
     answers, errors, logical_calls, step = [], [], 0, 0
     served = []
     catalog_version, logins = None, {}
+    # Turns of a parallel group share the world's turn (its last index); the
+    # reference solution plays them one after another.
+    world_turn = {index: group[-1] for group in task.get("parallel") or [] for index in group}
     for turn_index, turn in enumerate(task["gold"]):
         script = TurnScript(turn, truth, logins)
         first = True
@@ -210,7 +214,8 @@ def run_gold(task, policy, shadow_verify=False, seed=0, listing="per_turn",
             # One decision step of the agent, including the last one of the
             # turn in which it only answers: time passes for that one too.
             step += 1
-            state = world.advance(step, turn_index, credentials=tokens())
+            state = world.advance(step, world_turn.get(turn_index, turn_index),
+                                  credentials=tokens())
             if scheduled:
                 runtime.advance_step()
             changed = state["catalog_version"] != catalog_version

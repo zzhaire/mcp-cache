@@ -710,7 +710,9 @@ class LabWorld:
         """Record what the current turn's probes read right now, as the server
         itself sees it (no sign-in check, no counters, no faults)."""
         for index, probe in enumerate((self.task.get("overlay") or {}).get("probes", [])):
-            if probe["turn"] != self.turn or index in self.truth:
+            # Turns of a parallel group end together: the world is then at the
+            # last of them and notes the earlier ones too.
+            if probe["turn"] > self.turn or index in self.truth:
                 continue
             self._shadow = True
             try:
