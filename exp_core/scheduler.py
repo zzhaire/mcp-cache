@@ -337,6 +337,16 @@ class Scheduler:
             self.notify_list_changed(server)
         self.invalidate_authorization()
 
+    def expire_reads(self, keep=("static",)):
+        """Treat every read outside the ``keep`` classes as past its lifetime:
+        the next access fetches it again. Sign-ins, the catalog and operation
+        records stay. Returns how many reads were dropped."""
+        dropped = [key for key, entry in self._entries["M2"].items()
+                   if entry.fresh_class not in keep]
+        for key in dropped:
+            self._remove("M2", key)
+        return len(dropped)
+
     def notify_list_changed(self, server):
         """MCP ``notifications/tools/list_changed``: drop the catalog now; dependent
         reads are invalidated when the new catalog is read and compared."""

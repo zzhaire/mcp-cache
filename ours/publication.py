@@ -291,8 +291,47 @@ def about(arguments, text):
                for value in values)
 
 
+_FILLER = frozenset(
+    "a an and are as at be by for from i in is it its me my of on one or please "
+    "tell that the then this to was what which who with you your".split())
+
+
+def clauses(text):
+    """The parts of a user message, each as the set of its content words.
+
+    A message asks for several things at once ("Move 100 ... Then tell me the
+    balance of every account that belongs to me"); one part of it returning in
+    a later message is what tells the host the same reads are wanted again.
+    Words are lower-cased and lose a plural or past ending, so "lists" and
+    "listed" count as one word. Parts with fewer than three content words say
+    too little to be recognised and are dropped."""
+    parts = []
+    for part in re.split(r"[.;:,?!\n]| and | then ", text.lower()):
+        words = frozenset(re.sub(r"(ed|es|s)$", "", word) if len(word) > 4 else word
+                          for word in re.findall(r"[\w-]+", part)) - _FILLER
+        if len(words) >= 3:
+            parts.append(words)
+    return parts
+
+
+def recalls(asked_with, text, threshold=0.6):
+    """Whether ``text`` repeats a part of a message the read was asked under:
+    two parts match when they share most of their content words (Jaccard)."""
+    now = clauses(text)
+    return any(len(old & new) / len(old | new) >= threshold
+               for old in asked_with for new in now)
+
+
+def related(arguments, text, asked_with=()):
+    """0 when ``text`` names the read (``about``), 1 when it repeats a part of
+    a message the read was asked under, None when neither."""
+    if about(arguments, text):
+        return 0
+    return 1 if recalls(asked_with, text) else None
+
+
 def collect_replacements(runtime, scope, budget_bytes, shown_this_turn, visible, limit=12,
-                         full_max_bytes=1024, question=None):
+                         full_max_bytes=1024, question=None, history=None):
     """Publish only what can stand in for a call.
 
     A read made in the current turn has just been handed to the model as a
@@ -307,7 +346,10 @@ def collect_replacements(runtime, scope, budget_bytes, shown_this_turn, visible,
       themselves are published.
 
     With ``question`` (the current user message), only reads that message is
-    about are published (``about``).
+    about are published (``about``). With ``history`` as well (identity ->
+    ``{"asked_with": [...]}``), a read also counts when the message repeats a
+    part of a message it was asked under before; reads the message names come
+    first.
 
     Newest reads first, capped by ``limit`` and ``budget_bytes``. Validity is
     the runtime's own (scope, authorization, data state, TTL): nothing is
@@ -316,14 +358,24 @@ def collect_replacements(runtime, scope, budget_bytes, shown_this_turn, visible,
     if budget_bytes <= 0 or limit <= 0 or not _scheduled(runtime):
         return [], 0, []
     items, identities, used = [], [], 0
+    candidates = []
     for identity, value in runtime.iter_valid_reads():
         if identity in shown_this_turn:
             continue
         result_scope, name, arguments = json.loads(identity)
         if result_scope not in ({scope} if isinstance(scope, str) else scope):
             continue
-        if question is not None and not about(arguments, question):
+        rank = 0
+        if question is not None and history is None and not about(arguments, question):
             continue
+        if question is not None and history is not None:
+            rank = related(arguments, question,
+                           (history.get(identity) or {}).get("asked_with", ()))
+            if rank is None:
+                continue
+        candidates.append((rank, identity, value, name, arguments))
+    candidates.sort(key=lambda candidate: candidate[0])  # stable: newest first within a rank
+    for _, identity, value, name, arguments in candidates:
         # One short record per read; what the fields mean is said once, in the
         # sentence the runner puts in front of the list.
         item = {"call": name, "arguments": redact(copy.deepcopy(arguments))}
@@ -357,7 +409,7 @@ def _named(arguments, text):
                for word in words)
 
 
-def choose_prefetch(history, text, turn, is_valid, limit):
+def choose_prefetch(history, text, turn, is_valid, limit, follow=True):
     """The reads worth making before the model decides: ``[identity]``.
 
     ``history`` maps a read's identity to ``{"name", "arguments", "asked",
@@ -368,14 +420,19 @@ def choose_prefetch(history, text, turn, is_valid, limit):
     fetched ahead last turn stays followed for one more turn, no longer: one
     the agent stopped asking about is dropped. Named reads come first, then
     the most recently asked; at most ``limit``.
+
+    A read also counts as named when the message repeats a part of a message
+    it was asked under before (``recalls``). With ``follow`` off, a read is
+    not repeated just because the agent made it in the preceding turn.
     """
     chosen = []
     for identity, record in history.items():
         if is_valid(identity):
             continue
-        named = _named(record["arguments"], text)
-        followed = record["asked"] == turn - 1 or (
-            record["fetched"] == turn - 1 and record["asked"] == turn - 2)
+        named = (_named(record["arguments"], text)
+                 or recalls(record.get("asked_with", ()), text))
+        followed = follow and (record["asked"] == turn - 1 or (
+            record["fetched"] == turn - 1 and record["asked"] == turn - 2))
         if named or followed or record["asked"] == turn:
             chosen.append((not named, -record["asked"], identity))
     return [identity for _, _, identity in sorted(chosen)[:max(0, limit)]]

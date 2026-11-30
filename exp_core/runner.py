@@ -26,7 +26,7 @@ from exp_core.lab.world import served_entry
 from exp_core.scheduler_policy import apply_to_arm
 from exp_core.settings import CONTRACTS, DATA, ROOT, RESULTS, SCRATCH
 from ours.publication import (collect_operations, collect_references,
-                              ahead_item, choose_prefetch, collect_replacements,
+                              ahead_item, choose_prefetch, clauses, collect_replacements,
                               dedupe_result, version_of,
                               reference_large_repeat)
 
@@ -562,7 +562,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                     for identity in choose_prefetch(
                             read_history, question[0]["content"], turn_index,
                             lambda key: runtime.valid_read(key)[0],
-                            prefetch_cfg["max_per_decision"]):
+                            prefetch_cfg["max_per_decision"],
+                            follow=prefetch_cfg.get("follow", True)):
                         record = read_history[identity]
                         before = client.metrics["mcp_requests"]
                         try:
@@ -594,7 +595,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                             visible_versions, limit=operation_limit,
                             full_max_bytes=full_max_bytes,
                             question=(question[0]["content"]
-                                      if publish_focus == "question" else None))
+                                      if publish_focus != "all" else None),
+                            history=read_history if publish_focus == "related" else None)
                         if audit:
                             for key, value in fresh.items():
                                 audit.referenced(read_history[key]["name"],
@@ -651,10 +653,25 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                             "tool result or this list says so.")
                         block += empty_state
                 block = block.strip()
-                if not block and last_block:
+                tail = []
+                if publish_block == "tail":
+                    # The block is said after the conversation and is not kept
+                    # in it: what was sent before stays word for word the same
+                    # (a provider's prompt cache keeps matching it), and a
+                    # conversation never carries more than the current block.
+                    if block:
+                        tail = [{"role": "runtime", "content": block}]
+                        if block != last_block:
+                            row["publish_events"] += 1
+                            row["publish_bytes"] += len(block.encode())
+                            row["publish_results_count"] += len(published)
+                            row["publish_operations_count"] += len(operations)
+                            row["publish_empty_state_events"] += bool(empty_state)
+                    last_block = block
+                elif not block and last_block:
                     block = ("No earlier read result is confirmed as current any more; "
                              "disregard earlier runtime messages.")
-                if block != last_block:
+                if publish_block != "tail" and block != last_block:
                     # Design 4.3: a new block only when what is published changed.
                     last_block = block
                     if publish_block == "replace":
@@ -668,7 +685,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                     row["publish_results_count"] += len(published)
                     row["publish_operations_count"] += len(operations)
                     row["publish_empty_state_events"] += bool(empty_state)
-                context = preamble + json.dumps(messages)
+                context = preamble + json.dumps(messages + tail)
                 response, usage = generate(model, context, trace)
                 row["model_calls"] += 1
                 for key in ("input_tokens", "output_tokens", "cached_input_tokens", "reasoning_output_tokens"):
@@ -714,9 +731,17 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                         if access.readonly(name, arguments):
                             if not failed:
                                 visible_versions[identity] = version_of(result)
+                                earlier = read_history.get(identity, {})
                                 read_history[identity] = {
                                     "name": name, "arguments": arguments, "asked": turn_index,
-                                    "fetched": read_history.get(identity, {}).get("fetched", -9)}
+                                    "fetched": earlier.get("fetched", -9),
+                                    # The parts of the user messages this read was
+                                    # asked under: a later message that repeats one
+                                    # is taken to want the read again.
+                                    "asked_with": (earlier.get("asked_with", [])
+                                                   if earlier.get("asked") == turn_index
+                                                   else (earlier.get("asked_with", [])
+                                                         + clauses(question[0]["content"]))[-12:])}
                         elif not failed:
                             wrote = True
                         catalog_read = (dataset == "appworld"

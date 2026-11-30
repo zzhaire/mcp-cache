@@ -514,3 +514,68 @@ class TasksInARow(unittest.TestCase):
         self.assertEqual(requests, sorted(requests, reverse=True))
         self.assertLess(requests[-1], requests[0])
         self.assertLess(requests[0], run_gold(task, BARE)["requests"])
+
+
+class UnifiedRule(unittest.TestCase):
+    """The ``unified`` preset: one rule for every scenario."""
+
+    def _runtime(self):
+        from exp_core import runner
+        from exp_core.lab.harness import build_runtime
+        runtime = build_runtime(runner.resolve_policy("ours", {"scheduler": "unified"}))
+        for account, balance in (("checking", 500), ("savings", 1200)):
+            runtime.call("bank_get_balance", {"account": account},
+                         lambda balance=balance: {"balance": balance}, readonly=True,
+                         operation_id=account, scope="s",
+                         meta={"app": "bank", "kind": "read", "fresh_class": "slow"})
+        runtime.call("ref_rate", {"currency": "EUR"}, lambda: {"rate": 1.1}, readonly=True,
+                     operation_id="eur", scope="s",
+                     meta={"app": "ref", "kind": "read", "fresh_class": "static"})
+        return runtime
+
+    def test_a_message_recalls_a_read_asked_under_the_same_words(self):
+        from ours.publication import clauses, recalls
+        asked = clauses("Sign in to the bank. Tell me the balance of every bank account "
+                        "that belongs to me.")
+        self.assertTrue(recalls(asked, "Move 100 from savings to travel. Then tell me the "
+                                       "balance of every bank account that belongs to me."))
+        self.assertFalse(recalls(asked, "Tell me the category of the shop item named Lamp."))
+        rates = clauses("Tell me the exchange rate of every currency the reference app lists.")
+        self.assertTrue(recalls(rates, "the exchange rate of every listed currency"))
+
+    def test_named_reads_come_first_and_recalled_reads_follow(self):
+        from ours.publication import clauses, collect_replacements
+        runtime = self._runtime()
+        identities = {json.loads(identity)[2].get("account") or "EUR": identity
+                      for identity, _ in runtime.iter_valid_reads()}
+        history = {identities["savings"]: {"asked_with": clauses(
+            "Tell me the balance of every bank account that belongs to me.")}}
+        items, _, _ = collect_replacements(
+            runtime, "s", 8192, set(), {}, history=history,
+            question="The checking balance, and the balance of every bank account "
+                     "that belongs to me.")
+        self.assertEqual([item["arguments"] for item in items],
+                         [{"account": "checking"}, {"account": "savings"}])
+
+    def test_a_new_task_expires_every_read_that_can_change(self):
+        runtime = self._runtime()
+        self.assertEqual(runtime.expire_reads(keep=("static",)), 2)
+        self.assertEqual([json.loads(identity)[1] for identity, _ in runtime.iter_valid_reads()],
+                         ["ref_rate"])
+
+    def test_reads_only_followed_are_not_fetched_ahead(self):
+        from ours.publication import choose_prefetch
+        history = {"a": {"name": "t", "arguments": {"account": "checking"}, "asked": 3,
+                         "fetched": -9, "asked_with": []}}
+        text = "Tell me: the price of sku-lamp."
+        self.assertEqual(choose_prefetch(history, text, 4, lambda key: False, 6), ["a"])
+        self.assertEqual(choose_prefetch(history, text, 4, lambda key: False, 6, follow=False), [])
+        self.assertEqual(choose_prefetch(history, "the checking balance", 4,
+                                         lambda key: False, 6, follow=False), ["a"])
+
+    def test_tasks_in_a_row_stay_correct(self):
+        from exp_core import runner
+        task = load_tasks()["lab-session-tasks"]
+        run = run_gold(task, runner.resolve_policy("ours", {"scheduler": "unified"}))
+        self.assertEqual(run["oracle"]["overlay"]["verdict"], "pass")
+        self.assertEqual(run["delivery"]["stale"], 0)

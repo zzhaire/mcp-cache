@@ -660,16 +660,18 @@
         "focus": {
           "enum": [
             "all",
-            "question"
+            "question",
+            "related"
           ],
-          "description": "With select=replaces_call. all: every such read is offered. question: only reads the current user message is about - one of their argument values appears in it as a word of its own, or they take no arguments. An agent asking about something else is not handed results it has no use for."
+          "description": "With select=replaces_call. all: every such read is offered. question: only reads the current user message is about - one of their argument values appears in it as a word of its own, or they take no arguments. An agent asking about something else is not handed results it has no use for. related: also reads asked under an earlier message a part of which the current message repeats (a question that names nothing, such as 'every account that belongs to me'); reads the message names come first."
         },
         "block": {
           "enum": [
             "append",
-            "replace"
+            "replace",
+            "tail"
           ],
-          "description": "append: a new runtime message is added whenever what is published changes; earlier ones stay in the conversation. replace: the new message takes the place of the earlier ones, so a conversation holds one."
+          "description": "append: a new runtime message is added whenever what is published changes; earlier ones stay in the conversation. replace: the new message takes the place of the earlier ones, so a conversation holds one. tail: the block is said after the conversation at every decision and never stored in it, so what was sent before is never rewritten (prompt caches keep matching) and only the current block is ever carried."
         }
       }
     },
@@ -689,12 +691,17 @@
         "after_write": {
           "type": "boolean",
           "description": "Also refresh after a step that wrote, not only at the start of a turn."
+        },
+        "follow": {
+          "type": "boolean",
+          "description": "Also repeat a read just because the agent made it in the preceding turn. Off: only reads the user's message names, or was asked for under a part it repeats, are fetched ahead."
         }
       },
       "required": [
         "enabled",
         "max_per_decision",
-        "after_write"
+        "after_write",
+        "follow"
       ]
     },
     "session": {
@@ -710,7 +717,8 @@
             "none",
             "access",
             "static",
-            "all"
+            "all",
+            "revalidate"
           ],
           "description": "none: nothing, as the design sets (read results are not reused across tasks). access: the catalog and the sign-ins. static: also reads of the static class. all: every read, under the validity rules that apply within a task."
         }

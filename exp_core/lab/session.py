@@ -10,9 +10,14 @@ from the tasks before is the arm's business (``session.across_tasks``):
 - ``static``  also reads of the ``static`` class (they change with the
               catalog only);
 - ``all``     every read stays, under the validity rules that apply within a
-              task: a write, a lapsed sign-in or an expiry still ends it.
+              task: a write, a lapsed sign-in or an expiry still ends it;
+- ``revalidate``  as ``static``, and the host remembers which other reads were
+              made: it treats them as expired when a task starts (the host
+              cannot know how long ago the last task was) and fetches again,
+              before the model decides, those the new task asks about
+              (``prefetch``). What reaches the model was read in this task.
 """
-LEVELS = ("none", "access", "static", "all")
+LEVELS = ("none", "access", "static", "all", "revalidate")
 
 
 class TaskScopes:
@@ -31,7 +36,7 @@ class TaskScopes:
 
     def scope_for(self, name):
         """The scope a call's result is kept under."""
-        if self.level == "all":
+        if self.level in ("all", "revalidate"):
             return self.base
         if self.level == "static" and (self.contract.get(name) or {}).get(
                 "fresh_class") == "static":
@@ -52,4 +57,6 @@ class TaskScopes:
             self.access.tokens.clear()
             if getattr(self.runtime, "supports_meta", False):
                 self.runtime.forget_everything()
+        elif self.level == "revalidate" and getattr(self.runtime, "supports_meta", False):
+            self.runtime.expire_reads(keep=("static",))
         return True
