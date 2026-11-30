@@ -4,6 +4,15 @@
  "note": "同一用户的连续任务。由 data/lab_session.py 生成。",
  "cases": [
   {
+   "case_id": "lab-session-changed",
+   "dataset": "lab",
+   "task_id": "lab-session-changed",
+   "scenario": "session",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
    "case_id": "lab-session-tasks",
    "dataset": "lab",
    "task_id": "lab-session-tasks",

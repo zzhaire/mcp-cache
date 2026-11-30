@@ -579,3 +579,18 @@ class UnifiedRule(unittest.TestCase):
         run = run_gold(task, runner.resolve_policy("ours", {"scheduler": "unified"}))
         self.assertEqual(run["oracle"]["overlay"]["verdict"], "pass")
         self.assertEqual(run["delivery"]["stale"], 0)
+
+
+class ChangedBetweenTasks(unittest.TestCase):
+    """lab-session-changed: someone else pays in while no task is running."""
+
+    def test_keeping_every_read_hands_over_old_balances_and_the_unified_rule_does_not(self):
+        from exp_core import runner
+        task = load_tasks()["lab-session-changed"]
+        kept = run_gold(task, runner.resolve_policy("ours", {"scheduler": "session_all"}))
+        self.assertEqual(kept["oracle"]["overlay"]["verdict"], "fail")
+        self.assertGreater(kept["delivery"]["stale"], 0)
+        for preset in ("default", "session_static", "unified"):
+            run = run_gold(task, runner.resolve_policy("ours", {"scheduler": preset}))
+            self.assertEqual(run["oracle"]["overlay"]["verdict"], "pass", preset)
+            self.assertEqual(run["delivery"]["stale"], 0, preset)

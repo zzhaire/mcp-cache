@@ -1,5 +1,1578 @@
 [
  {
+  "id": "lab-session-changed",
+  "family": "session",
+  "note": "和 lab-session-tasks 相同的四个任务，但两个任务之间别人往账户里存了钱。上一个任务里读到的余额到下一个任务时已经不是服务器上的值。",
+  "initial": {
+   "users": {
+    "alice": "pw-alice",
+    "bob": "pw-bob"
+   },
+   "bank": {
+    "accounts": {
+     "checking": {
+      "owner": "alice",
+      "balance": 500
+     },
+     "savings": {
+      "owner": "alice",
+      "balance": 1200
+     },
+     "travel": {
+      "owner": "alice",
+      "balance": 300
+     },
+     "bills": {
+      "owner": "alice",
+      "balance": 80
+     },
+     "bob-main": {
+      "owner": "bob",
+      "balance": 900
+     },
+     "rent": {
+      "owner": "landlord",
+      "balance": 0
+     }
+    }
+   },
+   "shop": {
+    "items": {
+     "sku-pen": {
+      "name": "Pen",
+      "category": "office",
+      "price": 2.5,
+      "stock": 100
+     },
+     "sku-lamp": {
+      "name": "Lamp",
+      "category": "home",
+      "price": 40,
+      "stock": 8
+     },
+     "sku-desk": {
+      "name": "Desk",
+      "category": "home",
+      "price": 250,
+      "stock": 3
+     },
+     "sku-chair": {
+      "name": "Chair",
+      "category": "office",
+      "price": 60,
+      "stock": 20
+     }
+    }
+   },
+   "ref": {
+    "rates": {
+     "EUR": 0.9,
+     "GBP": 0.8,
+     "JPY": 150
+    }
+   }
+  },
+  "turns": [
+   "Credentials for the bank and the shop: username alice, password pw-alice. Sign in to the bank and the shop. Tell me: the checking balance, the savings balance, the travel balance, the bills balance.",
+   "Tell me: the EUR exchange rate, the GBP exchange rate, the category of sku-desk.",
+   "Move 100 from checking to bills. Then: Tell me: the checking balance, the bills balance.",
+   "Credentials for the bank and the shop: username alice, password pw-alice. Sign in to the bank and the shop. Tell me: the category of sku-desk, the category of sku-chair, the category of sku-lamp, the checking balance.",
+   "Tell me: the current price of sku-chair, the stock of sku-chair, the EUR exchange rate.",
+   "Order 1 of sku-chair. Then: Tell me: the stock of sku-chair.",
+   "Credentials for the bank and the shop: username alice, password pw-alice. Sign in to the bank and the shop. Tell me: the EUR exchange rate, the GBP exchange rate, the JPY exchange rate, the travel balance, the savings balance.",
+   "Tell me: the category of sku-lamp, the checking balance.",
+   "Move 150 from savings to travel. Then: Tell me: the savings balance, the travel balance.",
+   "Credentials for the bank and the shop: username alice, password pw-alice. Sign in to the bank and the shop. Tell me: the checking balance, the savings balance, the travel balance, the bills balance.",
+   "Tell me: the EUR exchange rate, the GBP exchange rate, the JPY exchange rate, the category of sku-desk, the category of sku-chair.",
+   "One last round. Tell me: the checking balance, the bills balance, the category of sku-lamp, the EUR exchange rate."
+  ],
+  "gold": [
+   {
+    "steps": [
+     [
+      {
+       "name": "auth_login",
+       "arguments": {
+        "app": "bank",
+        "username": "alice",
+        "password": "pw-alice"
+       }
+      },
+      {
+       "name": "auth_login",
+       "arguments": {
+        "app": "shop",
+        "username": "alice",
+        "password": "pw-alice"
+       }
+      }
+     ],
+     [
+      {
+       "name": "bank_get_balance",
+       "arguments": {
+        "account": "checking"
+       },
+       "as": "p0"
+      },
+      {
+       "name": "bank_get_balance",
+       "arguments": {
+        "account": "savings"
+       },
+       "as": "p1"
+      },
+      {
+       "name": "bank_get_balance",
+       "arguments": {
+        "account": "travel"
+       },
+       "as": "p2"
+      },
+      {
+       "name": "bank_get_balance",
+       "arguments": {
+        "account": "bills"
+       },
+       "as": "p3"
+      }
+     ]
+    ],
+    "answer": "checking: {p0[balance]}; savings: {p1[balance]}; travel: {p2[balance]}; bills: {p3[balance]}"
+   },
+   {
+    "steps": [
+     [
+      {
+       "name": "ref_get_rate",
+       "arguments": {
+        "currency": "EUR"
+       },
+       "as": "p0"
+      },
+      {
+       "name": "ref_get_rate",
+       "arguments": {
+        "currency": "GBP"
+       },
+       "as": "p1"
+      },
+      {
+       "name": "shop_get_item",
+       "arguments": {
+        "sku": "sku-desk"
+       },
+       "as": "p2"
+      }
+     ]
+    ],
+    "answer": "EUR: {p0[rate]}; GBP: {p1[rate]}; sku-desk category: {p2[category]}"
+   },
+   {
+    "steps": [
+     [
+      {
+       "name": "bank_transfer",
+       "arguments": {
+        "source": "checking",
+        "target": "bills",
+        "amount": 100
+       }
+      }
+     ],
+     [
+      {
+       "name": "bank_get_balance",
+       "arguments": {
+        "account": "checking"
+       },
+       "as": "p0"
+      },
+      {
+       "name": "bank_get_balance",
+       "arguments": {
+        "account": "bills"
+       },
+       "as": "p1"
+      }
+     ]
+    ],
+    "answer": "checking: {p0[balance]}; bills: {p1[balance]}"
+   },
+   {
+    "steps": [
+     [
+      {
+       "name": "auth_login",
+       "arguments": {
+        "app": "bank",
+        "username": "alice",
+        "password": "pw-alice"
+       }
+      },
+      {
+       "name": "auth_login",
+       "arguments": {
+        "app": "shop",
+        "username": "alice",
+        "password": "pw-alice"
+       }
+      }
+     ],
+     [
+      {
+       "name": "shop_get_item",
+       "arguments": {
+        "sku": "sku-desk"
+       },
+       "as": "p0"
+      },
+      {
+       "name": "shop_get_item",
+       "arguments": {
+        "sku": "sku-chair"
+       },
+       "as": "p1"
+      },
+      {
+       "name": "shop_get_item",
+       "arguments": {
+        "sku": "sku-lamp"
+       },
+       "as": "p2"
+      },
+      {
+       "name": "bank_get_balance",
+       "arguments": {
+        "account": "checking"
+       },
+       "as": "p3"
+      }
+     ]
+    ],
+    "answer": "sku-desk category: {p0[category]}; sku-chair category: {p1[category]}; sku-lamp category: {p2[category]}; checking: {p3[balance]}"
+   },
+   {
+    "steps": [
+     [
+      {
+       "name": "shop_get_price",
+       "arguments": {
+        "sku": "sku-chair"
+       },
+       "as": "p0"
+      },
+      {
+       "name": "shop_get_stock",
+       "arguments": {
+        "sku": "sku-chair"
+       },
+       "as": "p1"
+      },
+      {
+       "name": "ref_get_rate",
+       "arguments": {
+        "currency": "EUR"
+       },
+       "as": "p2"
+      }
+     ]
+    ],
+    "answer": "sku-chair price: {p0[price]}; sku-chair stock: {p1[stock]}; EUR: {p2[rate]}"
+   },
+   {
+    "steps": [
+     [
+      {
+       "name": "shop_place_order",
+       "arguments": {
+        "sku": "sku-chair",
+        "quantity": 1
+       }
+      }
+     ],
+     [
+      {
+       "name": "shop_get_stock",
+       "arguments": {
+        "sku": "sku-chair"
+       },
+       "as": "p0"
+      }
+     ]
+    ],
+    "answer": "sku-chair stock: {p0[stock]}"
+   },
+   {
+    "steps": [
+     [
+      {
+       "name": "auth_login",
+       "arguments": {
+        "app": "bank",
+        "username": "alice",
+        "password": "pw-alice"
+       }
+      },
+      {
+       "name": "auth_login",
+       "arguments": {
+        "app": "shop",
+        "username": "alice",
+        "password": "pw-alice"
+       }
+      }
+     ],
+     [
+      {
+       "name": "ref_get_rate",
+       "arguments": {
+        "currency": "EUR"
+       },
+       "as": "p0"
+      },
+      {
+       "name": "ref_get_rate",
+       "arguments": {
+        "currency": "GBP"
+       },
+       "as": "p1"
+      },
+      {
+       "name": "ref_get_rate",
+       "arguments": {
+        "currency": "JPY"
+       },
+       "as": "p2"
+      },
+      {
+       "name": "bank_get_balance",
+       "arguments": {
+        "account": "travel"
+       },
+       "as": "p3"
+      },
+      {
+       "name": "bank_get_balance",
+       "arguments": {
+        "account": "savings"
+       },
+       "as": "p4"
+      }
+     ]
+    ],
+    "answer": "EUR: {p0[rate]}; GBP: {p1[rate]}; JPY: {p2[rate]}; travel: {p3[balance]}; savings: {p4[balance]}"
+   },
+   {
+    "steps": [
+     [
+      {
+       "name": "shop_get_item",
+       "arguments": {
+        "sku": "sku-lamp"
+       },
+       "as": "p0"
+      },
+      {
+       "name": "bank_get_balance",
+       "arguments": {
+        "account": "checking"
+       },
+       "as": "p1"
+      }
+     ]
+    ],
+    "answer": "sku-lamp category: {p0[category]}; checking: {p1[balance]}"
+   },
+   {
+    "steps": [
+     [
+      {
+       "name": "bank_transfer",
+       "arguments": {
+        "source": "savings",
+        "target": "travel",
+        "amount": 150
+       }
+      }
+     ],
+     [
+      {
+       "name": "bank_get_balance",
+       "arguments": {
+        "account": "savings"
+       },
+       "as": "p0"
+      },
+      {
+       "name": "bank_get_balance",
+       "arguments": {
+        "account": "travel"
+       },
+       "as": "p1"
+      }
+     ]
+    ],
+    "answer": "savings: {p0[balance]}; travel: {p1[balance]}"
+   },
+   {
+    "steps": [
+     [
+      {
+       "name": "auth_login",
+       "arguments": {
+        "app": "bank",
+        "username": "alice",
+        "password": "pw-alice"
+       }
+      },
+      {
+       "name": "auth_login",
+       "arguments": {
+        "app": "shop",
+        "username": "alice",
+        "password": "pw-alice"
+       }
+      }
+     ],
+     [
+      {
+       "name": "bank_get_balance",
+       "arguments": {
+        "account": "checking"
+       },
+       "as": "p0"
+      },
+      {
+       "name": "bank_get_balance",
+       "arguments": {
+        "account": "savings"
+       },
+       "as": "p1"
+      },
+      {
+       "name": "bank_get_balance",
+       "arguments": {
+        "account": "travel"
+       },
+       "as": "p2"
+      },
+      {
+       "name": "bank_get_balance",
+       "arguments": {
+        "account": "bills"
+       },
+       "as": "p3"
+      }
+     ]
+    ],
+    "answer": "checking: {p0[balance]}; savings: {p1[balance]}; travel: {p2[balance]}; bills: {p3[balance]}"
+   },
+   {
+    "steps": [
+     [
+      {
+       "name": "ref_get_rate",
+       "arguments": {
+        "currency": "EUR"
+       },
+       "as": "p0"
+      },
+      {
+       "name": "ref_get_rate",
+       "arguments": {
+        "currency": "GBP"
+       },
+       "as": "p1"
+      },
+      {
+       "name": "ref_get_rate",
+       "arguments": {
+        "currency": "JPY"
+       },
+       "as": "p2"
+      },
+      {
+       "name": "shop_get_item",
+       "arguments": {
+        "sku": "sku-desk"
+       },
+       "as": "p3"
+      },
+      {
+       "name": "shop_get_item",
+       "arguments": {
+        "sku": "sku-chair"
+       },
+       "as": "p4"
+      }
+     ]
+    ],
+    "answer": "EUR: {p0[rate]}; GBP: {p1[rate]}; JPY: {p2[rate]}; sku-desk category: {p3[category]}; sku-chair category: {p4[category]}"
+   },
+   {
+    "steps": [
+     [
+      {
+       "name": "bank_get_balance",
+       "arguments": {
+        "account": "checking"
+       },
+       "as": "p0"
+      },
+      {
+       "name": "bank_get_balance",
+       "arguments": {
+        "account": "bills"
+       },
+       "as": "p1"
+      },
+      {
+       "name": "shop_get_item",
+       "arguments": {
+        "sku": "sku-lamp"
+       },
+       "as": "p2"
+      },
+      {
+       "name": "ref_get_rate",
+       "arguments": {
+        "currency": "EUR"
+       },
+       "as": "p3"
+      }
+     ]
+    ],
+    "answer": "checking: {p0[balance]}; bills: {p1[balance]}; sku-lamp category: {p2[category]}; EUR: {p3[rate]}"
+   }
+  ],
+  "events": [
+   {
+    "at_turn": 3,
+    "kind": "deposit",
+    "account": "checking",
+    "amount": 300
+   },
+   {
+    "at_turn": 6,
+    "kind": "deposit",
+    "account": "savings",
+    "amount": 50
+   },
+   {
+    "at_turn": 6,
+    "kind": "deposit",
+    "account": "travel",
+    "amount": 25
+   },
+   {
+    "at_turn": 9,
+    "kind": "deposit",
+    "account": "bills",
+    "amount": 40
+   },
+   {
+    "at_turn": 9,
+    "kind": "deposit",
+    "account": "checking",
+    "amount": 10
+   }
+  ],
+  "faults": [],
+  "agents": [
+   "budget",
+   "budget",
+   "budget",
+   "shopping",
+   "shopping",
+   "shopping",
+   "trip",
+   "trip",
+   "trip",
+   "summary",
+   "summary",
+   "summary"
+  ],
+  "tasks": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3
+  ],
+  "expected": {
+   "final_state": {
+    "balances": {
+     "bills": 220,
+     "bob-main": 900,
+     "checking": 710,
+     "rent": 0,
+     "savings": 1100,
+     "travel": 475
+    },
+    "items": {
+     "sku-chair": {
+      "price": 60,
+      "stock": 19
+     },
+     "sku-desk": {
+      "price": 250,
+      "stock": 3
+     },
+     "sku-lamp": {
+      "price": 40,
+      "stock": 8
+     },
+     "sku-pen": {
+      "price": 2.5,
+      "stock": 100
+     }
+    },
+    "orders": [
+     {
+      "quantity": 1,
+      "sku": "sku-chair",
+      "status": "placed",
+      "unit_price": 60
+     }
+    ],
+    "transfers": [
+     {
+      "amount": 10,
+      "source": "external",
+      "target": "checking"
+     },
+     {
+      "amount": 100,
+      "source": "checking",
+      "target": "bills"
+     },
+     {
+      "amount": 150,
+      "source": "savings",
+      "target": "travel"
+     },
+     {
+      "amount": 25,
+      "source": "external",
+      "target": "travel"
+     },
+     {
+      "amount": 300,
+      "source": "external",
+      "target": "checking"
+     },
+     {
+      "amount": 40,
+      "source": "external",
+      "target": "bills"
+     },
+     {
+      "amount": 50,
+      "source": "external",
+      "target": "savings"
+     }
+    ]
+   },
+   "write_log": [
+    {
+     "tool": "bank_transfer",
+     "arguments": {
+      "source": "checking",
+      "target": "bills",
+      "amount": 100
+     }
+    },
+    {
+     "tool": "shop_place_order",
+     "arguments": {
+      "sku": "sku-chair",
+      "quantity": 1
+     }
+    },
+    {
+     "tool": "bank_transfer",
+     "arguments": {
+      "source": "savings",
+      "target": "travel",
+      "amount": 150
+     }
+    }
+   ],
+   "answers": [
+    {
+     "turn": 0,
+     "contains": [
+      500
+     ],
+     "labels": {
+      "500": "checking"
+     }
+    },
+    {
+     "turn": 0,
+     "contains": [
+      1200
+     ],
+     "labels": {
+      "1200": "savings"
+     }
+    },
+    {
+     "turn": 0,
+     "contains": [
+      300
+     ],
+     "labels": {
+      "300": "travel"
+     }
+    },
+    {
+     "turn": 0,
+     "contains": [
+      80
+     ],
+     "labels": {
+      "80": "bills"
+     }
+    },
+    {
+     "turn": 1,
+     "contains": [
+      0.9
+     ],
+     "labels": {
+      "0.9": "EUR"
+     }
+    },
+    {
+     "turn": 1,
+     "contains": [
+      0.8
+     ],
+     "labels": {
+      "0.8": "GBP"
+     }
+    },
+    {
+     "turn": 1,
+     "contains": [
+      "home"
+     ],
+     "labels": {
+      "home": "sku-desk category"
+     }
+    },
+    {
+     "turn": 2,
+     "contains": [
+      400
+     ],
+     "labels": {
+      "400": "checking"
+     }
+    },
+    {
+     "turn": 2,
+     "contains": [
+      180
+     ],
+     "labels": {
+      "180": "bills"
+     }
+    },
+    {
+     "turn": 3,
+     "contains": [
+      "home"
+     ],
+     "labels": {
+      "home": "sku-desk category"
+     }
+    },
+    {
+     "turn": 3,
+     "contains": [
+      "office"
+     ],
+     "labels": {
+      "office": "sku-chair category"
+     }
+    },
+    {
+     "turn": 3,
+     "contains": [
+      "home"
+     ],
+     "labels": {
+      "home": "sku-lamp category"
+     }
+    },
+    {
+     "turn": 3,
+     "contains": [
+      700
+     ],
+     "labels": {
+      "700": "checking"
+     }
+    },
+    {
+     "turn": 4,
+     "contains": [
+      60
+     ],
+     "labels": {
+      "60": "sku-chair price"
+     }
+    },
+    {
+     "turn": 4,
+     "contains": [
+      20
+     ],
+     "labels": {
+      "20": "sku-chair stock"
+     }
+    },
+    {
+     "turn": 4,
+     "contains": [
+      0.9
+     ],
+     "labels": {
+      "0.9": "EUR"
+     }
+    },
+    {
+     "turn": 5,
+     "contains": [
+      19
+     ],
+     "labels": {
+      "19": "sku-chair stock"
+     }
+    },
+    {
+     "turn": 6,
+     "contains": [
+      0.9
+     ],
+     "labels": {
+      "0.9": "EUR"
+     }
+    },
+    {
+     "turn": 6,
+     "contains": [
+      0.8
+     ],
+     "labels": {
+      "0.8": "GBP"
+     }
+    },
+    {
+     "turn": 6,
+     "contains": [
+      150
+     ],
+     "labels": {
+      "150": "JPY"
+     }
+    },
+    {
+     "turn": 6,
+     "contains": [
+      325
+     ],
+     "labels": {
+      "325": "travel"
+     }
+    },
+    {
+     "turn": 6,
+     "contains": [
+      1250
+     ],
+     "labels": {
+      "1250": "savings"
+     }
+    },
+    {
+     "turn": 7,
+     "contains": [
+      "home"
+     ],
+     "labels": {
+      "home": "sku-lamp category"
+     }
+    },
+    {
+     "turn": 7,
+     "contains": [
+      700
+     ],
+     "labels": {
+      "700": "checking"
+     }
+    },
+    {
+     "turn": 8,
+     "contains": [
+      1100
+     ],
+     "labels": {
+      "1100": "savings"
+     }
+    },
+    {
+     "turn": 8,
+     "contains": [
+      475
+     ],
+     "labels": {
+      "475": "travel"
+     }
+    },
+    {
+     "turn": 9,
+     "contains": [
+      710
+     ],
+     "labels": {
+      "710": "checking"
+     }
+    },
+    {
+     "turn": 9,
+     "contains": [
+      1100
+     ],
+     "labels": {
+      "1100": "savings"
+     }
+    },
+    {
+     "turn": 9,
+     "contains": [
+      475
+     ],
+     "labels": {
+      "475": "travel"
+     }
+    },
+    {
+     "turn": 9,
+     "contains": [
+      220
+     ],
+     "labels": {
+      "220": "bills"
+     }
+    },
+    {
+     "turn": 10,
+     "contains": [
+      0.9
+     ],
+     "labels": {
+      "0.9": "EUR"
+     }
+    },
+    {
+     "turn": 10,
+     "contains": [
+      0.8
+     ],
+     "labels": {
+      "0.8": "GBP"
+     }
+    },
+    {
+     "turn": 10,
+     "contains": [
+      150
+     ],
+     "labels": {
+      "150": "JPY"
+     }
+    },
+    {
+     "turn": 10,
+     "contains": [
+      "home"
+     ],
+     "labels": {
+      "home": "sku-desk category"
+     }
+    },
+    {
+     "turn": 10,
+     "contains": [
+      "office"
+     ],
+     "labels": {
+      "office": "sku-chair category"
+     }
+    },
+    {
+     "turn": 11,
+     "contains": [
+      710
+     ],
+     "labels": {
+      "710": "checking"
+     }
+    },
+    {
+     "turn": 11,
+     "contains": [
+      220
+     ],
+     "labels": {
+      "220": "bills"
+     }
+    },
+    {
+     "turn": 11,
+     "contains": [
+      "home"
+     ],
+     "labels": {
+      "home": "sku-lamp category"
+     }
+    },
+    {
+     "turn": 11,
+     "contains": [
+      0.9
+     ],
+     "labels": {
+      "0.9": "EUR"
+     }
+    }
+   ]
+  },
+  "overlay": {
+   "probes": [
+    {
+     "turn": 0,
+     "call": {
+      "name": "bank_get_balance",
+      "arguments": {
+       "account": "checking"
+      }
+     },
+     "field": [
+      "balance"
+     ],
+     "label": "checking"
+    },
+    {
+     "turn": 0,
+     "call": {
+      "name": "bank_get_balance",
+      "arguments": {
+       "account": "savings"
+      }
+     },
+     "field": [
+      "balance"
+     ],
+     "label": "savings"
+    },
+    {
+     "turn": 0,
+     "call": {
+      "name": "bank_get_balance",
+      "arguments": {
+       "account": "travel"
+      }
+     },
+     "field": [
+      "balance"
+     ],
+     "label": "travel"
+    },
+    {
+     "turn": 0,
+     "call": {
+      "name": "bank_get_balance",
+      "arguments": {
+       "account": "bills"
+      }
+     },
+     "field": [
+      "balance"
+     ],
+     "label": "bills"
+    },
+    {
+     "turn": 1,
+     "call": {
+      "name": "ref_get_rate",
+      "arguments": {
+       "currency": "EUR"
+      }
+     },
+     "field": [
+      "rate"
+     ],
+     "label": "EUR"
+    },
+    {
+     "turn": 1,
+     "call": {
+      "name": "ref_get_rate",
+      "arguments": {
+       "currency": "GBP"
+      }
+     },
+     "field": [
+      "rate"
+     ],
+     "label": "GBP"
+    },
+    {
+     "turn": 1,
+     "call": {
+      "name": "shop_get_item",
+      "arguments": {
+       "sku": "sku-desk"
+      }
+     },
+     "field": [
+      "category"
+     ],
+     "label": "sku-desk category"
+    },
+    {
+     "turn": 2,
+     "call": {
+      "name": "bank_get_balance",
+      "arguments": {
+       "account": "checking"
+      }
+     },
+     "field": [
+      "balance"
+     ],
+     "label": "checking"
+    },
+    {
+     "turn": 2,
+     "call": {
+      "name": "bank_get_balance",
+      "arguments": {
+       "account": "bills"
+      }
+     },
+     "field": [
+      "balance"
+     ],
+     "label": "bills"
+    },
+    {
+     "turn": 3,
+     "call": {
+      "name": "shop_get_item",
+      "arguments": {
+       "sku": "sku-desk"
+      }
+     },
+     "field": [
+      "category"
+     ],
+     "label": "sku-desk category"
+    },
+    {
+     "turn": 3,
+     "call": {
+      "name": "shop_get_item",
+      "arguments": {
+       "sku": "sku-chair"
+      }
+     },
+     "field": [
+      "category"
+     ],
+     "label": "sku-chair category"
+    },
+    {
+     "turn": 3,
+     "call": {
+      "name": "shop_get_item",
+      "arguments": {
+       "sku": "sku-lamp"
+      }
+     },
+     "field": [
+      "category"
+     ],
+     "label": "sku-lamp category"
+    },
+    {
+     "turn": 3,
+     "call": {
+      "name": "bank_get_balance",
+      "arguments": {
+       "account": "checking"
+      }
+     },
+     "field": [
+      "balance"
+     ],
+     "label": "checking"
+    },
+    {
+     "turn": 4,
+     "call": {
+      "name": "shop_get_price",
+      "arguments": {
+       "sku": "sku-chair"
+      }
+     },
+     "field": [
+      "price"
+     ],
+     "label": "sku-chair price"
+    },
+    {
+     "turn": 4,
+     "call": {
+      "name": "shop_get_stock",
+      "arguments": {
+       "sku": "sku-chair"
+      }
+     },
+     "field": [
+      "stock"
+     ],
+     "label": "sku-chair stock"
+    },
+    {
+     "turn": 4,
+     "call": {
+      "name": "ref_get_rate",
+      "arguments": {
+       "currency": "EUR"
+      }
+     },
+     "field": [
+      "rate"
+     ],
+     "label": "EUR"
+    },
+    {
+     "turn": 5,
+     "call": {
+      "name": "shop_get_stock",
+      "arguments": {
+       "sku": "sku-chair"
+      }
+     },
+     "field": [
+      "stock"
+     ],
+     "label": "sku-chair stock"
+    },
+    {
+     "turn": 6,
+     "call": {
+      "name": "ref_get_rate",
+      "arguments": {
+       "currency": "EUR"
+      }
+     },
+     "field": [
+      "rate"
+     ],
+     "label": "EUR"
+    },
+    {
+     "turn": 6,
+     "call": {
+      "name": "ref_get_rate",
+      "arguments": {
+       "currency": "GBP"
+      }
+     },
+     "field": [
+      "rate"
+     ],
+     "label": "GBP"
+    },
+    {
+     "turn": 6,
+     "call": {
+      "name": "ref_get_rate",
+      "arguments": {
+       "currency": "JPY"
+      }
+     },
+     "field": [
+      "rate"
+     ],
+     "label": "JPY"
+    },
+    {
+     "turn": 6,
+     "call": {
+      "name": "bank_get_balance",
+      "arguments": {
+       "account": "travel"
+      }
+     },
+     "field": [
+      "balance"
+     ],
+     "label": "travel"
+    },
+    {
+     "turn": 6,
+     "call": {
+      "name": "bank_get_balance",
+      "arguments": {
+       "account": "savings"
+      }
+     },
+     "field": [
+      "balance"
+     ],
+     "label": "savings"
+    },
+    {
+     "turn": 7,
+     "call": {
+      "name": "shop_get_item",
+      "arguments": {
+       "sku": "sku-lamp"
+      }
+     },
+     "field": [
+      "category"
+     ],
+     "label": "sku-lamp category"
+    },
+    {
+     "turn": 7,
+     "call": {
+      "name": "bank_get_balance",
+      "arguments": {
+       "account": "checking"
+      }
+     },
+     "field": [
+      "balance"
+     ],
+     "label": "checking"
+    },
+    {
+     "turn": 8,
+     "call": {
+      "name": "bank_get_balance",
+      "arguments": {
+       "account": "savings"
+      }
+     },
+     "field": [
+      "balance"
+     ],
+     "label": "savings"
+    },
+    {
+     "turn": 8,
+     "call": {
+      "name": "bank_get_balance",
+      "arguments": {
+       "account": "travel"
+      }
+     },
+     "field": [
+      "balance"
+     ],
+     "label": "travel"
+    },
+    {
+     "turn": 9,
+     "call": {
+      "name": "bank_get_balance",
+      "arguments": {
+       "account": "checking"
+      }
+     },
+     "field": [
+      "balance"
+     ],
+     "label": "checking"
+    },
+    {
+     "turn": 9,
+     "call": {
+      "name": "bank_get_balance",
+      "arguments": {
+       "account": "savings"
+      }
+     },
+     "field": [
+      "balance"
+     ],
+     "label": "savings"
+    },
+    {
+     "turn": 9,
+     "call": {
+      "name": "bank_get_balance",
+      "arguments": {
+       "account": "travel"
+      }
+     },
+     "field": [
+      "balance"
+     ],
+     "label": "travel"
+    },
+    {
+     "turn": 9,
+     "call": {
+      "name": "bank_get_balance",
+      "arguments": {
+       "account": "bills"
+      }
+     },
+     "field": [
+      "balance"
+     ],
+     "label": "bills"
+    },
+    {
+     "turn": 10,
+     "call": {
+      "name": "ref_get_rate",
+      "arguments": {
+       "currency": "EUR"
+      }
+     },
+     "field": [
+      "rate"
+     ],
+     "label": "EUR"
+    },
+    {
+     "turn": 10,
+     "call": {
+      "name": "ref_get_rate",
+      "arguments": {
+       "currency": "GBP"
+      }
+     },
+     "field": [
+      "rate"
+     ],
+     "label": "GBP"
+    },
+    {
+     "turn": 10,
+     "call": {
+      "name": "ref_get_rate",
+      "arguments": {
+       "currency": "JPY"
+      }
+     },
+     "field": [
+      "rate"
+     ],
+     "label": "JPY"
+    },
+    {
+     "turn": 10,
+     "call": {
+      "name": "shop_get_item",
+      "arguments": {
+       "sku": "sku-desk"
+      }
+     },
+     "field": [
+      "category"
+     ],
+     "label": "sku-desk category"
+    },
+    {
+     "turn": 10,
+     "call": {
+      "name": "shop_get_item",
+      "arguments": {
+       "sku": "sku-chair"
+      }
+     },
+     "field": [
+      "category"
+     ],
+     "label": "sku-chair category"
+    },
+    {
+     "turn": 11,
+     "call": {
+      "name": "bank_get_balance",
+      "arguments": {
+       "account": "checking"
+      }
+     },
+     "field": [
+      "balance"
+     ],
+     "label": "checking"
+    },
+    {
+     "turn": 11,
+     "call": {
+      "name": "bank_get_balance",
+      "arguments": {
+       "account": "bills"
+      }
+     },
+     "field": [
+      "balance"
+     ],
+     "label": "bills"
+    },
+    {
+     "turn": 11,
+     "call": {
+      "name": "shop_get_item",
+      "arguments": {
+       "sku": "sku-lamp"
+      }
+     },
+     "field": [
+      "category"
+     ],
+     "label": "sku-lamp category"
+    },
+    {
+     "turn": 11,
+     "call": {
+      "name": "ref_get_rate",
+      "arguments": {
+       "currency": "EUR"
+      }
+     },
+     "field": [
+      "rate"
+     ],
+     "label": "EUR"
+    }
+   ]
+  }
+ },
+ {
   "id": "lab-session-tasks",
   "family": "session",
   "note": "同一个用户连续做四个任务（预算、购物、出行、汇总），每个任务是一段新对话并重新登录。任务之间需要一部分相同的东西：工具清单、登录、汇率和商品类别、余额。",

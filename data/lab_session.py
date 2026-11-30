@@ -49,9 +49,27 @@ TASKS = [
 ]
 
 
+# Someone else pays into the user's accounts while no task is running: each
+# deposit lands before the first turn of the next task. A balance carried over
+# from the task before is then no longer what the server holds.
+BETWEEN = [
+    {"at_turn": 3, "kind": "deposit", "account": "checking", "amount": 300},
+    {"at_turn": 6, "kind": "deposit", "account": "savings", "amount": 50},
+    {"at_turn": 6, "kind": "deposit", "account": "travel", "amount": 25},
+    {"at_turn": 9, "kind": "deposit", "account": "bills", "amount": 40},
+    {"at_turn": 9, "kind": "deposit", "account": "checking", "amount": 10},
+]
+
+
 def build():
     turns = [t for _, task in TASKS for t in task]
+    settings = dict(agents=[name for name, task in TASKS for _ in task],
+                    tasks=[index for index, (_, task) in enumerate(TASKS) for _ in task])
     return [build_task(
+        "lab-session-changed", "session",
+        "和 lab-session-tasks 相同的四个任务，但两个任务之间别人往账户里存了钱。"
+        "上一个任务里读到的余额到下一个任务时已经不是服务器上的值。",
+        turns, events=BETWEEN, **settings), build_task(
         "lab-session-tasks", "session",
         "同一个用户连续做四个任务（预算、购物、出行、汇总），每个任务是一段新对话并重新登录。"
         "任务之间需要一部分相同的东西：工具清单、登录、汇率和商品类别、余额。",
