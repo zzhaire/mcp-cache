@@ -57,6 +57,9 @@ class Access:
         # Lab server: the sign-in token per app, presented with every request.
         # Carrying it is part of the transport, the same for every method.
         self.tokens = {}
+        # Which scope a call's result is kept under; a session of several tasks
+        # replaces this (exp_core/lab/session.py).
+        self.scope_for = lambda name: self.scope
         if (dataset == "lab" and getattr(runtime, "supports_meta", False)
                 and runtime.reconciler is None):
             runtime.reconciler = self._reconcile
@@ -182,7 +185,7 @@ class Access:
             readonly_arg = readonly
         try:
             return runtime.execute(name, arguments, fetch, readonly=readonly_arg,
-                                   operation_id=operation_id, scope=self.scope,
+                                   operation_id=operation_id, scope=self.scope_for(name),
                                    max_attempts=CONTRACT["retry_budget"],
                                    invalidate=not neutral,
                                    **({"meta": meta} if scheduled else {}))

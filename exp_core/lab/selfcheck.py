@@ -71,6 +71,7 @@ SUITES = {"basic": ["lab-cases.json"], "stress": ["lab-stress-cases.json"],
           "long": ["lab-long-cases.json"],
           "gain": ["lab-gain-cases.json"],
           "par": ["lab-par-cases.json"],
+          "session": ["lab-session-cases.json"],
           "heldout": ["lab-heldout-cases.json"],
           "all": ["lab-cases.json", "lab-stress-cases.json"]}
 

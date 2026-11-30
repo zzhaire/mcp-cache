@@ -20,6 +20,7 @@ from exp_core.access import Access
 from exp_core.redaction import redact
 from exp_core.methods import ARM_NAMES, METHOD_INFO, policy_sha256, resolve_arm
 from exp_core.scheduler import Scheduler
+from exp_core.lab.session import TaskScopes
 from exp_core.lab.factors import DeliveryAudit, degrade_contract
 from exp_core.lab.world import served_entry
 from exp_core.scheduler_policy import apply_to_arm
@@ -447,6 +448,11 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
             if (group != list(range(group[0], group[-1] + 1)) or not agents
                     or len({agents[index] for index in group}) != len(group)):
                 raise ValueError("a parallel group is consecutive turns of different agents")
+        # "tasks": the turns are several tasks of one user, one after another.
+        task_scopes = TaskScopes(
+            scope, info.get("tasks") if lab else None,
+            ((scheduler_policy or {}).get("session") or {}).get("across_tasks", "none"),
+            info.get("contract") if lab else None, runtime, access)
         histories, last_blocks = {}, {}
         shared = {"messages": messages, "last_block": last_block,
                   "visible_identities": visible_identities,
@@ -583,7 +589,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                         ahead_bytes = sum(len(json.dumps(item, default=str).encode())
                                           for item in ahead)
                         published, published_bytes, identities = collect_replacements(
-                            runtime, scope, budget - ahead_bytes,
+                            runtime, task_scopes.scopes(), budget - ahead_bytes,
                             (turn_identities - ahead_identities) | set(fresh),
                             visible_versions, limit=operation_limit,
                             full_max_bytes=full_max_bytes,
@@ -682,7 +688,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                     else:
                         # Host generates UUID v4; internal retries keep this identity.
                         operation_id = str(uuid.uuid4())
-                        identity = json.dumps([scope, name, arguments], sort_keys=True)
+                        identity = json.dumps([access.scope_for(name), name, arguments],
+                                              sort_keys=True)
                         step_called.add(identity)
                         repeated_in_turn = identity in turn_identities
                         turn_identities.add(identity)
@@ -810,6 +817,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
         finished, turn_index = object(), 0
         while turn_index < len(turns):
             group = next((g for g in parallel if g[0] == turn_index), [turn_index])
+            task_scopes.enter(turn_index)
             players = [play(index, turns[index], group[-1]) for index in group]
             while players:
                 players = [player for player in players if next(player, finished) is not finished]

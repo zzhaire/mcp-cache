@@ -18,6 +18,7 @@ import uuid
 
 from exp_core.access import Access
 from exp_core.adapters.server import ResponseCache, is_cacheable
+from exp_core.lab.session import TaskScopes
 from exp_core.lab.factors import DeliveryAudit, degrade_contract
 from exp_core.lab.domains import make_world
 from exp_core.lab.world import served_entry
@@ -42,7 +43,8 @@ def load_tasks(path=TASKS_PATH):
         for extra in sorted([*path.parent.glob("recon-*-tasks.json"),
                              *path.parent.glob("lab-long-tasks.json"),
                              *path.parent.glob("lab-gain-tasks.json"),
-                             *path.parent.glob("lab-par-tasks.json")]):
+                             *path.parent.glob("lab-par-tasks.json"),
+                             *path.parent.glob("lab-session-tasks.json")]):
             tasks.update({task["id"]: task
                           for task in json.loads(extra.read_text(encoding="utf-8"))})
     return tasks
@@ -206,7 +208,12 @@ def run_gold(task, policy, shadow_verify=False, seed=0, listing="per_turn",
     # Turns of a parallel group share the world's turn (its last index); the
     # reference solution plays them one after another.
     world_turn = {index: group[-1] for group in task.get("parallel") or [] for index in group}
+    task_scopes = TaskScopes(scope, task.get("tasks"),
+                             ((policy.get("scheduler") or {}).get("session") or {}).get(
+                                 "across_tasks", "none"), truth, runtime, access)
     for turn_index, turn in enumerate(task["gold"]):
+        if task_scopes.enter(turn_index):
+            logins.clear()
         script = TurnScript(turn, truth, logins)
         first = True
         served.append([])

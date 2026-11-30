@@ -320,7 +320,7 @@ def collect_replacements(runtime, scope, budget_bytes, shown_this_turn, visible,
         if identity in shown_this_turn:
             continue
         result_scope, name, arguments = json.loads(identity)
-        if result_scope != scope:
+        if result_scope not in ({scope} if isinstance(scope, str) else scope):
             continue
         if question is not None and not about(arguments, question):
             continue

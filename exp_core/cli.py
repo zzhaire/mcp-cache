@@ -25,7 +25,8 @@ FUNCTIONS = {"recon-build": ("data.recon.check", "build"),
              "recon-report": ("data.recon.check", "report"),
              "long-build": ("data.lab_long", "main"),
              "gain-build": ("data.lab_gain", "main"),
-             "par-build": ("data.lab_par", "main")}
+             "par-build": ("data.lab_par", "main"),
+             "session-build": ("data.lab_session", "main")}
 
 
 def profile_parser(profile):

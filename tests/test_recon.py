@@ -496,3 +496,21 @@ class FocusedPublication(unittest.TestCase):
                                           question="Tell me: the savings balance.")
         self.assertEqual(len(every), 2)
         self.assertEqual([item["arguments"] for item in some], [{"account": "savings"}])
+
+
+class TasksInARow(unittest.TestCase):
+    """data/lab_session.py: what the host keeps from one task to the next."""
+
+    def test_more_is_kept_means_fewer_requests_and_nothing_stale(self):
+        from exp_core import runner
+        task = load_tasks()["lab-session-tasks"]
+        requests = []
+        for preset in ("publish_replacements", "session_access", "session_static",
+                       "session_all"):
+            run = run_gold(task, runner.resolve_policy("ours", {"scheduler": preset}))
+            self.assertEqual(run["oracle"]["overlay"]["verdict"], "pass", preset)
+            self.assertEqual(run["delivery"]["stale"], 0, preset)
+            requests.append(run["requests"])
+        self.assertEqual(requests, sorted(requests, reverse=True))
+        self.assertLess(requests[-1], requests[0])
+        self.assertLess(requests[0], run_gold(task, BARE)["requests"])

@@ -19,7 +19,8 @@
     "retry",
     "recovery",
     "publish",
-    "prefetch"
+    "prefetch",
+    "session"
   ],
   "$defs": {
     "module_map_number": {
@@ -695,6 +696,25 @@
         "max_per_decision",
         "after_write"
       ]
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "across_tasks"
+      ],
+      "description": "What the host keeps when the same user starts another task (exp_core/lab/session.py).",
+      "properties": {
+        "across_tasks": {
+          "enum": [
+            "none",
+            "access",
+            "static",
+            "all"
+          ],
+          "description": "none: nothing, as the design sets (read results are not reused across tasks). access: the catalog and the sign-ins. static: also reads of the static class. all: every read, under the validity rules that apply within a task."
+        }
+      }
     }
   }
 }

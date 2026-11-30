@@ -95,7 +95,7 @@ class Benchmark:
                 info["instructions"] = instructions
             # How the host keeps the conversation (see the runner): compacted
             # history, and which agent of several takes each turn.
-            for key in ("context", "agents", "parallel"):
+            for key in ("context", "agents", "parallel", "tasks"):
                 if task.get(key):
                     info[key] = task[key]
             return info

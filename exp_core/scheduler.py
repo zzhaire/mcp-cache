@@ -328,6 +328,15 @@ class Scheduler:
                 self._shared("M1")[key] = copy.deepcopy(value)
         return value
 
+    def forget_everything(self):
+        """A new task on a host that keeps nothing between tasks: every read,
+        operation record, catalog and sign-in from before is gone."""
+        self._bump({ALL})
+        for server in {key[0] if isinstance(key, tuple) else key
+                       for key in list(self._entries["M1"])} | {"lab"}:
+            self.notify_list_changed(server)
+        self.invalidate_authorization()
+
     def notify_list_changed(self, server):
         """MCP ``notifications/tools/list_changed``: drop the catalog now; dependent
         reads are invalidated when the new catalog is read and compared."""
