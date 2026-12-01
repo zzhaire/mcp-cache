@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1060" viewBox="0 0 1500 1060" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <rect width="1500" height="1060" fill="#ffffff"/>
+
+  <text x="750" y="40" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">Running example：两个智能体交接，缓存命中的流程</text>
+  <text x="750" y="68" text-anchor="middle" font-size="14" fill="#64748b">取自 lab-gain-handoff（三智能体交接），只画财务和报告两个智能体、只画余额；balance 是慢变数据，可以缓存</text>
+
+  <!-- participants -->
+  <rect x="60" y="88" width="220" height="50" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="170" y="120" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">财务智能体</text>
+  <rect x="330" y="88" width="220" height="50" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="440" y="120" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">报告智能体</text>
+  <rect x="640" y="88" width="420" height="50" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="850" y="120" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">Host 缓存层</text>
+  <rect x="1180" y="88" width="250" height="50" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="1305" y="120" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">MCP 服务器</text>
+
+  <!-- lifelines -->
+  <line x1="170" y1="138" x2="170" y2="850" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="440" y1="138" x2="440" y2="850" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="850" y1="138" x2="850" y2="850" stroke="#93c5fd" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="1305" y1="138" x2="1305" y2="850" stroke="#86efac" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <!-- ===== Step 1 ===== -->
+  <rect x="20" y="152" width="1460" height="150" rx="8" fill="#f8fafc"/>
+  <text x="32" y="176" font-size="15" font-weight="700" fill="#334155">第 1 轮 · 财务</text>
+  <text x="32" y="198" font-size="13" fill="#64748b">"查 checking、savings、</text>
+  <text x="32" y="216" font-size="13" fill="#64748b">travel 的余额"</text>
+  <line x1="172" y1="236" x2="638" y2="236" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="405" y="228" text-anchor="middle" font-size="13" fill="#334155">bank_get_balance × 3</text>
+  <rect x="660" y="168" width="380" height="42" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="850" y="195" text-anchor="middle" font-size="14" fill="#0f172a">M2 未命中（M3 提供登录）</text>
+  <line x1="1062" y1="226" x2="1303" y2="226" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1182" y="218" text-anchor="middle" font-size="13" fill="#334155">3 个请求</text>
+  <line x1="1303" y1="250" x2="1062" y2="250" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="660" y="256" width="380" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="850" y="282" text-anchor="middle" font-size="14" fill="#14532d">写入 M2：balance/checking、savings、travel ✓</text>
+
+  <!-- ===== Step 2 ===== -->
+  <rect x="20" y="316" width="1460" height="150" rx="8" fill="#fffbeb"/>
+  <text x="32" y="340" font-size="15" font-weight="700" fill="#334155">第 3 轮 · 报告</text>
+  <text x="32" y="362" font-size="13" fill="#64748b">"报告要 checking、</text>
+  <text x="32" y="380" font-size="13" fill="#64748b">savings 的余额"</text>
+  <rect x="660" y="330" width="380" height="64" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="850" y="356" text-anchor="middle" font-size="14" fill="#0f172a">决策前：M2 里有、仍有效、问题点名了，</text>
+  <text x="850" y="380" text-anchor="middle" font-size="14" fill="#0f172a">报告智能体自己的对话里没有 → 发布</text>
+  <line x1="658" y1="412" x2="442" y2="412" stroke="#d97706" stroke-width="2.5" marker-end="url(#o)"/>
+  <text x="550" y="404" text-anchor="middle" font-size="13" fill="#b45309">runtime 块：两个余额的值</text>
+  <rect x="300" y="422" width="280" height="38" rx="6" fill="#ffffff" stroke="#d97706"/>
+  <text x="440" y="447" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">直接回答，不调工具</text>
+  <text x="1305" y="400" text-anchor="middle" font-size="14" fill="#16a34a">0 个请求</text>
+  <text x="1305" y="422" text-anchor="middle" font-size="13" fill="#64748b">（模型也少一轮）</text>
+
+  <!-- ===== Step 3 ===== -->
+  <rect x="20" y="480" width="1460" height="150" rx="8" fill="#f8fafc"/>
+  <text x="32" y="504" font-size="15" font-weight="700" fill="#334155">第 4 轮 · 财务</text>
+  <text x="32" y="526" font-size="13" fill="#64748b">"从 savings 转 200</text>
+  <text x="32" y="544" font-size="13" fill="#64748b">到 checking"</text>
+  <line x1="172" y1="560" x2="638" y2="560" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="405" y="552" text-anchor="middle" font-size="13" fill="#334155">bank_transfer(savings → checking, 200)</text>
+  <line x1="1062" y1="520" x2="1303" y2="520" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1182" y="512" text-anchor="middle" font-size="13" fill="#334155">写请求（必须发）</text>
+  <line x1="1303" y1="544" x2="1062" y2="544" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1182" y="562" text-anchor="middle" font-size="13" fill="#334155">成功</text>
+  <rect x="660" y="494" width="380" height="40" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="850" y="520" text-anchor="middle" font-size="14" fill="#0f172a">写不走缓存，直接转发</text>
+  <rect x="660" y="572" width="380" height="52" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="850" y="594" text-anchor="middle" font-size="14" fill="#7f1d1d">按标签作废 balance/savings、balance/checking</text>
+  <text x="850" y="615" text-anchor="middle" font-size="13" fill="#7f1d1d">travel 不受影响、仍有效；M4 记：转账已完成</text>
+
+  <!-- ===== Step 4 ===== -->
+  <rect x="20" y="644" width="1460" height="200" rx="8" fill="#fffbeb"/>
+  <text x="32" y="668" font-size="15" font-weight="700" fill="#334155">第 5 轮 · 报告</text>
+  <text x="32" y="690" font-size="13" fill="#64748b">"报告要 checking、</text>
+  <text x="32" y="708" font-size="13" fill="#64748b">savings、travel 的余额"</text>
+  <rect x="660" y="656" width="380" height="64" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="850" y="682" text-anchor="middle" font-size="14" fill="#0f172a">回合开始提前读：checking、savings</text>
+  <text x="850" y="706" text-anchor="middle" font-size="14" fill="#0f172a">被点名且已失效 → Host 自己重读</text>
+  <line x1="1062" y1="676" x2="1303" y2="676" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1182" y="668" text-anchor="middle" font-size="13" fill="#334155">2 个读请求</text>
+  <line x1="1303" y1="700" x2="1062" y2="700" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1182" y="718" text-anchor="middle" font-size="13" fill="#334155">新余额</text>
+  <text x="1182" y="752" text-anchor="middle" font-size="13" fill="#16a34a">travel 仍有效，不发</text>
+  <rect x="660" y="730" width="380" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="850" y="756" text-anchor="middle" font-size="14" fill="#14532d">M2 更新为新值（脏数据由系统覆盖写）</text>
+  <line x1="658" y1="790" x2="442" y2="790" stroke="#d97706" stroke-width="2.5" marker-end="url(#o)"/>
+  <text x="550" y="782" text-anchor="middle" font-size="13" fill="#b45309">runtime 块：三个最新余额</text>
+  <rect x="300" y="800" width="280" height="38" rx="6" fill="#ffffff" stroke="#d97706"/>
+  <text x="440" y="825" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">直接答对，不调工具</text>
+
+  <!-- comparison -->
+  <rect x="20" y="866" width="710" height="176" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="40" y="896" font-size="16" font-weight="700" fill="#991b1b">无缓存（裸奔）时</text>
+  <text x="40" y="926" font-size="14" fill="#0f172a">第 3 轮：报告智能体看不到财务读过的值，要自己调 2 次工具，多一轮</text>
+  <text x="40" y="954" font-size="14" fill="#0f172a">第 5 轮：要么再调 3 次工具，又多一轮；</text>
+  <text x="40" y="980" font-size="14" fill="#0f172a">要么沿用自己对话里第 3 轮的旧余额 → <tspan font-weight="700" fill="#b91c1c">答错</tspan></text>
+  <text x="40" y="1014" font-size="13" fill="#64748b">服务器每次都要处理全部读请求</text>
+
+  <rect x="750" y="866" width="730" height="176" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="770" y="896" font-size="16" font-weight="700" fill="#166534">实测：整条 case（10 轮），统一规则 vs 无缓存</text>
+  <text x="770" y="926" font-size="14" fill="#0f172a">请求数 少 44%    模型调用轮数 少 28%</text>
+  <text x="770" y="954" font-size="14" fill="#0f172a">输入 token 少 25%    用时 少 25%</text>
+  <text x="770" y="982" font-size="14" fill="#0f172a">答对：无缓存 32/37（3 次都是）→ 统一规则 37/37（3 次都是）</text>
+  <text x="770" y="1014" font-size="13" fill="#64748b">Claude Haiku 5.5，每种设置跑 3 次；"答对"那一行是 3 次各自的值</text>
+</svg>

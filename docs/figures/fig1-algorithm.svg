@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="976" viewBox="0 0 1400 976" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="976" fill="#ffffff"/>
+
+  <text x="700" y="44" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">MCP 缓存层：存什么、什么时候丢、给模型什么</text>
+
+  <!-- Agents -->
+  <text x="150" y="118" text-anchor="middle" font-size="16" font-weight="700" fill="#334155">智能体（模型）</text>
+  <rect x="50" y="140" width="200" height="90" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="150" y="182" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Agent 1</text>
+  <text x="150" y="208" text-anchor="middle" font-size="14" fill="#475569">如：财务智能体</text>
+  <rect x="50" y="260" width="200" height="90" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="150" y="302" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Agent 2</text>
+  <text x="150" y="328" text-anchor="middle" font-size="14" fill="#475569">如：报告智能体</text>
+  <text x="150" y="384" text-anchor="middle" font-size="14" fill="#64748b">多个智能体共用一个 Host</text>
+
+  <!-- agent <-> host arrows -->
+  <line x1="252" y1="175" x2="318" y2="175" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="318" y1="200" x2="252" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="252" y1="295" x2="318" y2="295" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="318" y1="320" x2="252" y2="320" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="285" y="166" text-anchor="middle" font-size="12" fill="#475569">工具调用</text>
+  <text x="285" y="218" text-anchor="middle" font-size="12" fill="#475569">结果</text>
+
+  <!-- Host -->
+  <rect x="320" y="80" width="700" height="560" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="670" y="112" text-anchor="middle" font-size="20" font-weight="700" fill="#1d4ed8">Host 缓存层</text>
+
+  <!-- M1 -->
+  <rect x="340" y="128" width="325" height="160" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="340" y="128" width="325" height="36" rx="10" fill="#dbeafe"/>
+  <rect x="340" y="150" width="325" height="14" fill="#dbeafe"/>
+  <text x="356" y="152" font-size="16" font-weight="700" fill="#1e3a8a">M1 工具清单（MCP meta）</text>
+  <text x="356" y="190" font-size="14" fill="#0f172a"><tspan font-weight="700" fill="#15803d">存</tspan>  工具列表、版本、服务器、登录身份</text>
+  <text x="356" y="222" font-size="14" fill="#0f172a"><tspan font-weight="700" fill="#b91c1c">丢</tspan>  工具清单变更（版本变了）</text>
+  <text x="378" y="246" font-size="14" fill="#0f172a">登出、换人</text>
+  <text x="356" y="274" font-size="13" fill="#64748b">换任务时保留</text>
+
+  <!-- M2 -->
+  <rect x="680" y="128" width="325" height="160" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="680" y="128" width="325" height="36" rx="10" fill="#dbeafe"/>
+  <rect x="680" y="150" width="325" height="14" fill="#dbeafe"/>
+  <text x="696" y="152" font-size="16" font-weight="700" fill="#1e3a8a">M2 读结果</text>
+  <text x="696" y="190" font-size="14" fill="#0f172a"><tspan font-weight="700" fill="#15803d">存</tspan>  (工具, 参数) → 结果 + 依赖标签</text>
+  <text x="718" y="212" font-size="13" fill="#64748b">价格、库存这类随时会变的值不存</text>
+  <text x="696" y="240" font-size="14" fill="#0f172a"><tspan font-weight="700" fill="#b91c1c">丢</tspan>  写操作改到它的标签；登出、换人</text>
+  <text x="718" y="264" font-size="14" fill="#0f172a">换任务（不变的数据除外）</text>
+
+  <!-- M3 -->
+  <rect x="340" y="302" width="325" height="140" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="340" y="302" width="325" height="36" rx="10" fill="#dbeafe"/>
+  <rect x="340" y="324" width="325" height="14" fill="#dbeafe"/>
+  <text x="356" y="326" font-size="16" font-weight="700" fill="#1e3a8a">M3 登录凭证（Cookie）</text>
+  <text x="356" y="366" font-size="14" fill="#0f172a"><tspan font-weight="700" fill="#15803d">存</tspan>  会话级凭证（服务、账号、权限）</text>
+  <text x="356" y="398" font-size="14" fill="#0f172a"><tspan font-weight="700" fill="#b91c1c">丢</tspan>  过期、登出、被撤销</text>
+  <text x="356" y="426" font-size="13" fill="#64748b">换任务时保留：重新登录不必再发请求</text>
+
+  <!-- M4 -->
+  <rect x="680" y="302" width="325" height="140" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="680" y="302" width="325" height="36" rx="10" fill="#dbeafe"/>
+  <rect x="680" y="324" width="325" height="14" fill="#dbeafe"/>
+  <text x="696" y="326" font-size="16" font-weight="700" fill="#1e3a8a">M4 操作记录（task meta）</text>
+  <text x="696" y="366" font-size="14" fill="#0f172a"><tspan font-weight="700" fill="#15803d">存</tspan>  每个操作：完成 / 失败 / 结果未知</text>
+  <text x="696" y="398" font-size="14" fill="#0f172a"><tspan font-weight="700" fill="#b91c1c">丢</tspan>  任务结束清空</text>
+  <text x="696" y="426" font-size="13" fill="#64748b">结果未知的写，对账前不许重发</text>
+
+  <!-- scheduler steps -->
+  <text x="356" y="478" font-size="15" font-weight="700" fill="#1d4ed8">每次调用 / 每次决策时做三件事</text>
+  <rect x="340" y="492" width="665" height="40" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="356" y="518" font-size="14" fill="#0f172a"><tspan font-weight="700" fill="#1d4ed8">① 查缓存</tspan>  工具调用先查 M1–M4：命中且有效 → 直接返回；未命中 → 才发给服务器，结果写入</text>
+  <rect x="340" y="540" width="665" height="40" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="356" y="566" font-size="14" fill="#0f172a"><tspan font-weight="700" fill="#1d4ed8">② 写后作废</tspan>  写成功 → 只作废它改到的标签（转账只作废这两个账户的余额），M4 记一笔</text>
+  <rect x="340" y="588" width="665" height="40" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="356" y="614" font-size="14" fill="#0f172a"><tspan font-weight="700" fill="#b45309">③ 决策前</tspan>  问题涉及、但已失效的值 → Host 先重读（不让模型操心脏数据）；再挑出要给模型的结果</text>
+
+  <!-- MCP server -->
+  <rect x="1100" y="200" width="250" height="170" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="1225" y="262" text-anchor="middle" font-size="19" font-weight="700" fill="#14532d">MCP 服务器</text>
+  <text x="1225" y="292" text-anchor="middle" font-size="14" fill="#166534">银行 / 商店 / 汇率 …</text>
+  <text x="1225" y="318" text-anchor="middle" font-size="13" fill="#166534">（实验里可注入改数据、</text>
+  <text x="1225" y="338" text-anchor="middle" font-size="13" fill="#166534">登录失效、丢包）</text>
+  <line x1="1022" y1="250" x2="1098" y2="250" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="1098" y1="320" x2="1022" y2="320" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1060" y="234" text-anchor="middle" font-size="12" fill="#475569">只发未命中</text>
+  <text x="1060" y="219" text-anchor="middle" font-size="12" fill="#475569">+ 提前读</text>
+  <text x="1060" y="342" text-anchor="middle" font-size="12" fill="#475569">结果</text>
+
+  <!-- arrow from ③ down to context -->
+  <path d="M 672 630 L 672 690 L 1035 690 L 1035 728" fill="none" stroke="#d97706" stroke-width="2.5" marker-end="url(#ab)" style="stroke:#d97706"/>
+  <text x="850" y="682" text-anchor="middle" font-size="13" fill="#b45309">每次模型做决定前重算</text>
+
+  <!-- Context bar -->
+  <text x="50" y="718" font-size="18" font-weight="700" fill="#0f172a">给模型的上下文</text>
+  <rect x="50" y="730" width="200" height="60" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="150" y="766" text-anchor="middle" font-size="15" fill="#0f172a">系统说明 + 工具</text>
+  <rect x="258" y="730" width="640" height="60" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="578" y="758" text-anchor="middle" font-size="15" fill="#0f172a">对话历史（用户提问、工具调用和结果）</text>
+  <text x="578" y="779" text-anchor="middle" font-size="13" fill="#64748b">一个字不改 → 模型提供方的 prompt cache 能一直命中</text>
+  <rect x="906" y="730" width="444" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="1128" y="758" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e">末尾 runtime 块</text>
+  <text x="1128" y="779" text-anchor="middle" font-size="13" fill="#92400e">只挂在末尾、不写进历史，每次换新</text>
+
+  <!-- what goes into the runtime block -->
+  <rect x="50" y="808" width="1300" height="154" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="70" y="836" font-size="15" font-weight="700" fill="#92400e">runtime 块里放什么（检索规则）</text>
+  <text x="70" y="864" font-size="14" fill="#0f172a">1. 只放 M2 里<tspan font-weight="700">仍然有效</tspan>、且<tspan font-weight="700">模型眼前没有</tspan>的读结果；本轮刚返回过的不重复</text>
+  <text x="70" y="890" font-size="14" fill="#0f172a">2. 只放<tspan font-weight="700">和当前问题有关</tspan>的：问题点名的排前面，其次是问题重复了之前某次提问时读过的；按字节预算截断</text>
+  <text x="70" y="916" font-size="14" fill="#0f172a">3. 结果还在对话里 → 只给一句"仍有效"；别的智能体读的、或历史被压缩掉的 → 直接给关键字段的值</text>
+  <text x="70" y="940" font-size="14" fill="#0f172a">4. 附上 M4 里失败 / 结果未知的操作，提醒模型不要盲目重试</text>
+</svg>
