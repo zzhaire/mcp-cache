@@ -665,6 +665,20 @@
           ],
           "description": "With select=replaces_call. all: every such read is offered. question: only reads the current user message is about - one of their argument values appears in it as a word of its own, or they take no arguments. An agent asking about something else is not handed results it has no use for. related: also reads asked under an earlier message a part of which the current message repeats (a question that names nothing, such as 'every account that belongs to me'); reads the message names come first."
         },
+        "completed_writes": {
+          "enum": [
+            "none",
+            "others"
+          ],
+          "description": "Whether writes that were applied are told to decision makers that did not make them. none: only failed or uncertain operations are published. others: when several agents or sessions work through one host, each is also told the writes the others completed (request only, no result), so that a session taking over from another does not make them again. Optional; none when absent."
+        },
+        "order": {
+          "enum": [
+            "recent",
+            "hits"
+          ],
+          "description": "Order of the reads offered with select=replaces_call, within the same relevance. recent: newest first. hits: the reads agents' calls were most often answered from the cache for come first (count kept across invalidation and re-read), newest first among equal counts; when max_items or budget_bytes is reached the least used are left out. Optional; recent when absent."
+        },
         "block": {
           "enum": [
             "append",

@@ -306,6 +306,57 @@ class PublishWhatReplacesACall(unittest.TestCase):
         self.assertLessEqual(used, 300)
 
 
+class PublishMostUsedFirst(unittest.TestCase):
+    """publish.order = hits: the reads the agents hit most come first."""
+
+    def read(self, runtime, account, log, tags):
+        meta = {"server": "srv", "app": "bank", "tool": None, "principal": None,
+                "fresh_class": "slow", "reads": tags, "affects": []}
+        return runtime.call("bank_get_balance", {"account": account},
+                            lambda: (log.append(1), {"balance": len(log)})[1],
+                            readonly=True, scope="s", meta=meta)
+
+    def scheduler(self):
+        from exp_core.scheduler import Scheduler
+        from exp_core.scheduler_policy import resolve
+        return Scheduler(resolve({"base": "unified_hits", "overrides": {
+            "ttl": {"adaptive": {"enabled": False}}}}))
+
+    def test_hits_order_puts_the_most_used_first_and_drops_the_least_used(self):
+        from ours.publication import collect_replacements
+        runtime, logs = self.scheduler(), {"a": [], "b": [], "c": []}
+        # a: read once, never hit. b: hit three times. c: hit once, read last.
+        for account, times in (("a", 1), ("b", 4), ("c", 2)):
+            for _ in range(times):
+                self.read(runtime, account, logs[account], [f"bal/{account}"])
+        names = lambda ids: [json.loads(i)[2]["account"] for i in ids]  # noqa: E731
+        _, _, recent = collect_replacements(runtime, "s", 8192, set(), set())
+        _, _, hits = collect_replacements(runtime, "s", 8192, set(), set(), order="hits")
+        self.assertEqual(names(recent), ["c", "b", "a"])
+        self.assertEqual(names(hits), ["b", "c", "a"])
+        # At the cap the least used read is the one left out.
+        _, _, capped = collect_replacements(runtime, "s", 8192, set(), set(), limit=2,
+                                            order="hits")
+        self.assertEqual(names(capped), ["b", "c"])
+
+    def test_the_count_survives_a_write_and_exact_lookup_is_unchanged(self):
+        runtime, log = self.scheduler(), []
+        for _ in range(3):
+            self.assertEqual(self.read(runtime, "b", log, ["bal/b"]), {"balance": 1})
+        identity = json.dumps(["s", "bank_get_balance", {"account": "b"}], sort_keys=True)
+        self.assertEqual(runtime.hits_of(identity), 2)
+        runtime.call("bank_transfer", {"to": "b"}, lambda: "ok", readonly=False, scope="s",
+                     meta={"server": "srv", "app": "bank", "tool": None, "principal": None,
+                           "fresh_class": "slow", "reads": [], "affects": ["bal/b"]})
+        # Invalidated: the next call goes to the server and gets the new value ...
+        self.assertEqual(self.read(runtime, "b", log, ["bal/b"]), {"balance": 2})
+        self.assertEqual(len(log), 2)
+        # ... and the count of earlier uses is kept.
+        self.assertEqual(runtime.hits_of(identity), 2)
+        self.assertEqual(self.read(runtime, "b", log, ["bal/b"]), {"balance": 2})
+        self.assertEqual(runtime.hits_of(identity), 3)
+
+
 class ReadAhead(unittest.TestCase):
     def history(self):
         def read(tool, key, name, asked, fetched=-9):
@@ -373,7 +424,7 @@ class GainCases(unittest.TestCase):
     property of the task, and the control has none."""
 
     WANT = {"lab-gain-revisit": 5, "lab-gain-chain": 3, "lab-gain-handoff": 4,
-            "lab-gain-control": 0}
+            "lab-gain-relay": 2, "lab-gain-control": 0}
 
     def test_turns_that_need_no_call(self):
         from exp_core import runner
@@ -404,6 +455,93 @@ class GainCases(unittest.TestCase):
                     harness.Backend.invoke, harness.TurnScript.answer = invoke, answer
                 self.assertEqual(run["oracle"]["verdict"], "pass", task_id)
                 self.assertEqual(sum(count == 0 for count in reached[:-1]), expected, task_id)
+
+
+    def test_the_relay_hands_over_through_the_host_only(self):
+        """Session B starts after session A has ended, in a conversation of its
+        own, and the request is finished with each write applied once."""
+        from exp_core.lab import harness
+        task = harness.load_tasks()["lab-gain-relay"]
+        agents = task["agents"]
+        first_b = agents.index("session-b")
+        self.assertEqual(set(agents[:first_b]), {"session-a"})
+        self.assertEqual(set(agents[first_b:]), {"session-b"})
+        writes = [(w["tool"], w["arguments"]) for w in task["expected"]["write_log"]]
+        transfer = ("bank_transfer", {"source": "savings", "target": "checking", "amount": 200})
+        self.assertEqual(writes.count(transfer), 1)
+        self.assertEqual(writes.count(("shop_place_order", {"sku": "sku-desk", "quantity": 1})),
+                         1)
+
+
+class CompletedWritesAreHandedOver(unittest.TestCase):
+    """publish.completed_writes = others: a session is told the writes another
+    one completed through the same host."""
+
+    def scheduler(self):
+        from exp_core.scheduler import Scheduler
+        from exp_core.scheduler_policy import resolve
+        return Scheduler(resolve({"base": "unified", "overrides": {
+            "ttl": {"adaptive": {"enabled": False}}}}))
+
+    def test_only_applied_writes_of_the_listed_operations_are_given(self):
+        from ours.publication import collect_completed_writes
+        from exp_core.runtime import AccessFailure
+        runtime = self.scheduler()
+        meta = {"server": "srv", "app": "bank", "tool": None, "principal": None,
+                "fresh_class": "slow", "reads": [], "affects": ["bal/savings"]}
+        runtime.call("bank_transfer", {"source": "savings", "amount": 200}, lambda: {"id": 1},
+                     operation_id="done", scope="s", meta=meta)
+        runtime.call("bank_transfer", {"source": "savings", "amount": 5}, lambda: {"id": 2},
+                     operation_id="mine", scope="s", meta=meta)
+        runtime.call("bank_get_balance", {"account": "savings"}, lambda: {"balance": 1},
+                     readonly=True, operation_id="read", scope="s",
+                     meta={**meta, "reads": ["bal/savings"], "affects": []})
+
+        def refuse():
+            raise AccessFailure("business_error", outcome="not_executed", detail="no funds")
+        with self.assertRaises(AccessFailure):
+            runtime.call("bank_transfer", {"source": "savings", "amount": 9e9}, refuse,
+                         operation_id="refused", scope="s", meta=meta)
+        items = collect_completed_writes(runtime, ["done", "read", "refused", "gone"])
+        self.assertEqual(items, [{"name": "bank_transfer",
+                                  "arguments": {"source": "savings", "amount": 200},
+                                  "state": "completed"}])
+        self.assertEqual(collect_completed_writes(runtime, ["done"], budget_bytes=10), [])
+
+    def test_the_new_session_of_the_relay_is_told_the_transfer_is_done(self):
+        import glob
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        from exp_core import runner
+        from exp_core.lab.harness import load_tasks
+        from exp_core.lab.selfcheck import SEED, scripted_agent
+        task = load_tasks()["lab-gain-relay"]
+        first_b = task["agents"].index("session-b")
+        for preset, told in (("default", False), ("unified", True)):
+            inner, shown = scripted_agent(task), []
+
+            def generate(model, context, trace, *args, _inner=inner, _shown=shown, **kwargs):
+                _shown.append(context.split("Conversation:\n", 1)[1])
+                return _inner(model, context, trace, *args, **kwargs)
+
+            with tempfile.TemporaryDirectory() as temp:
+                with mock.patch.object(runner, "generate", generate), \
+                        mock.patch("builtins.print"):
+                    runner.run_task("lab", task["id"], "scripted", "ours", Path(temp),
+                                    max_steps=8, policy={"scheduler": preset},
+                                    case_id=task["id"], case_split="dev", seed=SEED)
+                self.assertTrue(glob.glob(f"{temp}/*.result.json"))
+            note = "has already completed through this host"
+            # Session A made the transfer itself: it is never told about it.
+            relay = "taking over this user's work"
+            self.assertIn(relay, task["turns"][first_b])
+            a_turns = [c for c in shown if relay not in c]
+            self.assertFalse(any(note in c for c in a_turns), preset)
+            b_first = next(c for c in shown if relay in c)
+            self.assertEqual(note in b_first, told, preset)
+            if told:
+                self.assertIn('\\"name\\":\\"bank_transfer\\"', b_first)
 
 
 class RefusalsFollowTheState(unittest.TestCase):

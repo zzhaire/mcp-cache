@@ -12,7 +12,8 @@
     "session_access": "新发布规则，同一用户的连续任务之间保留：工具清单和登录。跨任务复用读取结果不在设计稿内。",
     "session_static": "新发布规则，同一用户的连续任务之间保留：工具清单、登录和不变类的读取结果。跨任务复用读取结果不在设计稿内。",
     "session_all": "新发布规则，同一用户的连续任务之间保留：工具清单、登录和全部读取结果（仍受任务内的有效性规则约束）。跨任务复用读取结果不在设计稿内。",
-    "unified": "一条规则用于所有场景：发布模型眼前没有、且与当前问题有关的有效读取（问题点名的在前，其次是问题重复了之前某次提问时读过的）；发布内容放在对话末尾、不写进历史；turn 开始和写之后，Host 提前重读问题涉及而手里已失效的值；换任务时保留登录、目录和不变的数据，其余读取视为过期，由提前重读补上。不在设计稿内。"
+    "unified": "一条规则用于所有场景：发布模型眼前没有、且与当前问题有关的有效读取（问题点名的在前，其次是问题重复了之前某次提问时读过的）；发布内容放在对话末尾、不写进历史；turn 开始和写之后，Host 提前重读问题涉及而手里已失效的值；换任务时保留登录、目录和不变的数据，其余读取视为过期，由提前重读补上。多个智能体或会话共用 Host 时，别人已完成的写操作也告诉当前这一个（2026-12-01 加入，只影响多智能体任务）。不在设计稿内。",
+    "unified_hits": "unified 加上按命中次数排序：同一相关度内，被智能体从缓存命中次数多的读排在前面（次数相同按新旧），条数或字节到上限时丢掉用得最少的。命中次数在作废、重读之后仍累计。不在设计稿内。"
   },
   "default": {
     "version": "scheduler-v0",
@@ -440,7 +441,25 @@
       "publish": {
         "select": "replaces_call",
         "focus": "related",
-        "block": "tail"
+        "block": "tail",
+        "completed_writes": "others"
+      },
+      "prefetch": {
+        "enabled": true,
+        "follow": false,
+        "max_per_decision": 8
+      },
+      "session": {
+        "across_tasks": "revalidate"
+      }
+    },
+    "unified_hits": {
+      "publish": {
+        "select": "replaces_call",
+        "focus": "related",
+        "block": "tail",
+        "order": "hits",
+        "completed_writes": "others"
       },
       "prefetch": {
         "enabled": true,

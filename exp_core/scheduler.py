@@ -91,6 +91,10 @@ class Scheduler:
         self._bytes = dict.fromkeys(MODULES, 0)
         self._seq = 0
         self._aging = 0.0
+        # Cache hits per read identity. Unlike ``entry.hits`` it survives the
+        # entry being invalidated and re-read, so it says how often the agents
+        # have used this read, not how long the current value has lived.
+        self.read_hits = defaultdict(int)
         self.failure_index = {}
         self.last_catalog = {}
         # Servers whose catalog was announced as changed (list_changed) and not re-read yet.
@@ -522,6 +526,14 @@ class Scheduler:
             return True
         return self._tags_valid(record.get("_cond", {}))
 
+    def operation_done(self, record):
+        """Whether a record is a write that was applied and is still remembered
+        under the current authorization: what a decision maker that did not
+        make it has to be told, so that it is not made a second time."""
+        return (record.get("state") == "completed" and not record.get("readonly")
+                and self._tags_valid(record.get("_auth", {}))
+                and self._record_alive(record))
+
     def _store_operation(self, operation_id, record):
         entry = Entry("M4", operation_id, record, _size({k: v for k, v in record.items()
                                                          if k != "failure"}), {})
@@ -723,6 +735,7 @@ class Scheduler:
                     return self._verified_hit(entry, info, fetch, identity, scope, name)
                 self._touch(entry)
                 self.stats["M2_hits"] += 1
+                self.read_hits[identity] += 1
                 return copy.deepcopy(entry.value)
         self.stats["backend_calls"] += 1
         record = {
@@ -910,6 +923,10 @@ class Scheduler:
         for entry in sorted(self._entries["M2"].values(), key=lambda e: -e.seq):
             if self._valid(entry):
                 yield entry.key, entry.value
+
+    def hits_of(self, identity):
+        """How many times agents' calls for this read were answered from M2."""
+        return self.read_hits.get(identity, 0)
 
     def valid_read(self, identity):
         entry = self._entries["M2"].get(identity)

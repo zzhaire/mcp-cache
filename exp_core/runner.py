@@ -25,7 +25,8 @@ from exp_core.lab.factors import DeliveryAudit, degrade_contract
 from exp_core.lab.world import served_entry
 from exp_core.scheduler_policy import apply_to_arm
 from exp_core.settings import CONTRACTS, DATA, ROOT, RESULTS, SCRATCH
-from ours.publication import (collect_operations, collect_references,
+from ours.publication import (collect_completed_writes, collect_operations,
+                              collect_references,
                               ahead_item, choose_prefetch, clauses, collect_replacements,
                               dedupe_result, version_of,
                               reference_large_repeat)
@@ -323,6 +324,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
         publish_select = publish_cfg["select"]
         publish_focus = publish_cfg.get("focus", "all")
         publish_block = publish_cfg.get("block", "append")
+        publish_order = publish_cfg.get("order", "recent")
+        publish_done = publish_cfg.get("completed_writes", "none")
         prefetch_cfg = scheduler_policy["prefetch"]
         full_max_bytes = publish_cfg["full_max_bytes"]
         ops_first = publish_cfg["ops_first"]
@@ -350,6 +353,10 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
     # agent has made (for reading ahead): identity -> name, arguments, turns.
     visible_versions, read_history = {}, {}
     row["prefetch_reads"] = row["prefetch_requests"] = row["prefetch_published"] = 0
+    # Who made each write that was applied (operation id -> agent): a write is
+    # in its maker's conversation, the others have to be told.
+    write_makers = {}
+    row["publish_completed_writes_count"] = 0
     # Ordered most-recent-first; the augmentation turn names up to three.
     recent_reads = []
     port = free_port()
@@ -596,7 +603,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                             full_max_bytes=full_max_bytes,
                             question=(question[0]["content"]
                                       if publish_focus != "all" else None),
-                            history=read_history if publish_focus == "related" else None)
+                            history=read_history if publish_focus == "related" else None,
+                            order=publish_order)
                         if audit:
                             for key, value in fresh.items():
                                 audit.referenced(read_history[key]["name"],
@@ -652,6 +660,21 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                             "list is exhaustive; do not report a tool failure unless a "
                             "tool result or this list says so.")
                         block += empty_state
+                done_elsewhere = []
+                if (scheduler_policy and publish_done == "others" and agents
+                        and arm_policy["publish_operations"]):
+                    spent = published_bytes + sum(
+                        len(json.dumps(item, default=str).encode()) for item in operations)
+                    done_elsewhere = collect_completed_writes(
+                        runtime, [key for key, maker in write_makers.items()
+                                  if maker != speaker],
+                        limit=operation_limit, budget_bytes=max(0, budget - spent))
+                    if done_elsewhere:
+                        block += (
+                            "\nActions another session or agent of this user has already "
+                            "completed through this host (they are done: do not perform them "
+                            "again unless the user now asks for a new one):\n"
+                            + json.dumps(done_elsewhere, default=str, separators=(",", ":")))
                 block = block.strip()
                 tail = []
                 if publish_block == "tail":
@@ -666,6 +689,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                             row["publish_bytes"] += len(block.encode())
                             row["publish_results_count"] += len(published)
                             row["publish_operations_count"] += len(operations)
+                            row["publish_completed_writes_count"] += len(done_elsewhere)
                             row["publish_empty_state_events"] += bool(empty_state)
                     last_block = block
                 elif not block and last_block:
@@ -684,6 +708,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                     row["publish_bytes"] += len(block.encode())
                     row["publish_results_count"] += len(published)
                     row["publish_operations_count"] += len(operations)
+                    row["publish_completed_writes_count"] += len(done_elsewhere)
                     row["publish_empty_state_events"] += bool(empty_state)
                 context = preamble + json.dumps(messages + tail)
                 response, usage = generate(model, context, trace)
@@ -744,6 +769,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                                                          + clauses(question[0]["content"]))[-12:])}
                         elif not failed:
                             wrote = True
+                            if lab and access.lab_contract.get(name, {}).get("kind") == "write":
+                                write_makers[operation_id] = speaker
                         catalog_read = (dataset == "appworld"
                                         and readonly(dataset, name, arguments))
                         if catalog_read:

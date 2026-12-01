@@ -1,7 +1,7 @@
 {
  "version": "lab-gain-cases-v0",
  "suite": "lab",
- "note": "为模型侧开销设计的四条：回访、多步查询、三智能体交接、无可复用内容的对照。由 data/lab_gain.py 生成。",
+ "note": "为模型侧开销设计的五条：回访、多步查询、三智能体交接、会话接力、无可复用内容的对照。由 data/lab_gain.py 生成。",
  "cases": [
   {
    "case_id": "lab-gain-revisit",
@@ -26,6 +26,15 @@
    "dataset": "lab",
    "task_id": "lab-gain-handoff",
    "scenario": "gain_handoff",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-gain-relay",
+   "dataset": "lab",
+   "task_id": "lab-gain-relay",
+   "scenario": "gain_relay",
    "split": "dev",
    "augmented": false,
    "augmentation": null

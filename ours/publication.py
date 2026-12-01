@@ -331,7 +331,7 @@ def related(arguments, text, asked_with=()):
 
 
 def collect_replacements(runtime, scope, budget_bytes, shown_this_turn, visible, limit=12,
-                         full_max_bytes=1024, question=None, history=None):
+                         full_max_bytes=1024, question=None, history=None, order="recent"):
     """Publish only what can stand in for a call.
 
     A read made in the current turn has just been handed to the model as a
@@ -351,7 +351,10 @@ def collect_replacements(runtime, scope, budget_bytes, shown_this_turn, visible,
     part of a message it was asked under before; reads the message names come
     first.
 
-    Newest reads first, capped by ``limit`` and ``budget_bytes``. Validity is
+    Newest reads first, capped by ``limit`` and ``budget_bytes``; with
+    ``order="hits"``, within the same relevance the reads the agents have hit
+    most often come first (newest first among equal counts), so when the cap
+    is reached it is the least used reads that are left out. Validity is
     the runtime's own (scope, authorization, data state, TTL): nothing is
     published that a repeated call would not be answered with from the cache.
     """
@@ -374,7 +377,11 @@ def collect_replacements(runtime, scope, budget_bytes, shown_this_turn, visible,
             if rank is None:
                 continue
         candidates.append((rank, identity, value, name, arguments))
-    candidates.sort(key=lambda candidate: candidate[0])  # stable: newest first within a rank
+    hits = getattr(runtime, "hits_of", None)
+    if order == "hits" and hits is not None:
+        candidates.sort(key=lambda candidate: (candidate[0], -hits(candidate[1])))
+    else:
+        candidates.sort(key=lambda candidate: candidate[0])  # stable: newest first within a rank
     for _, identity, value, name, arguments in candidates:
         # One short record per read; what the fields mean is said once, in the
         # sentence the runner puts in front of the list.
@@ -460,6 +467,37 @@ def describe_failure(record):
         return head + executed + ". The failure was temporary; the same request may succeed later."
     return (head + executed + ". The state it depends on has not changed since, so the "
             "same request would fail again.")
+
+
+def collect_completed_writes(runtime, operation_ids, limit=12, budget_bytes=None):
+    """Writes another decision maker completed through this host: ``[item]``.
+
+    ``operation_ids`` are the operations the current decision maker did not
+    make itself (its own are in its conversation). A session that takes over
+    from another has no other way to learn that part of the request is done;
+    without it the write is made twice. Only the request is given, never the
+    result; oldest first, capped by ``limit`` and ``budget_bytes``.
+    """
+    done = getattr(runtime, "operation_done", None)
+    if done is None or limit <= 0:
+        return []
+    records = runtime.operations
+    chosen = sorted((records[key].get("created_at", 0), str(key)) for key in operation_ids
+                    if key in records and done(records[key]))
+    items, used = [], 0
+    for _, key in chosen:
+        request = records[key].get("request") or {}
+        item = {"name": request.get("name"),
+                "arguments": redact(copy.deepcopy(request.get("arguments"))),
+                "state": "completed"}
+        size = _json_bytes(item)
+        if budget_bytes is not None and used + size > budget_bytes:
+            break
+        items.append(item)
+        used += size
+        if len(items) >= limit:
+            break
+    return items
 
 
 def collect_operations(runtime, limit=20, budget_bytes=None, failure_form="verbatim"):
