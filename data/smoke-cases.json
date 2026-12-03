@@ -1,0 +1,468 @@
+{
+ "version": "smoke-v2",
+ "suite": "lab",
+ "seed": 20261116,
+ "note": "29 条冒烟 case：三个公开数据集各 9 类场景。6 类是缓存能省的（M1 到 M4 各有对应），3 类是缓存可能给出错值的（外部缓慢变化、外部频繁变化、登出换用户，adverse 为 true）。另加会话接力和无可复用内容的对照。由 data/select_smoke.py 按规则选出，不读取被测方法的任何结果。",
+ "cases": [
+  {
+   "case_id": "recon-appworld-c901732_2-catalog",
+   "dataset": "lab",
+   "task_id": "recon-appworld-c901732_2-catalog",
+   "scenario": "catalog",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "eligible": 10,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-appworld-b0a8eae_3-repeat_read",
+   "dataset": "lab",
+   "task_id": "recon-appworld-b0a8eae_3-repeat_read",
+   "scenario": "repeat_read",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "eligible": 9,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-appworld-e7a10f8_2-write_then_read",
+   "dataset": "lab",
+   "task_id": "recon-appworld-e7a10f8_2-write_then_read",
+   "scenario": "write_then_read",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "eligible": 9,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-appworld-2a163ab_3-gain_handoff",
+   "dataset": "lab",
+   "task_id": "recon-appworld-2a163ab_3-gain_handoff",
+   "scenario": "gain_handoff",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "eligible": 9,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-appworld-22cc237_1-auth_expiry",
+   "dataset": "lab",
+   "task_id": "recon-appworld-22cc237_1-auth_expiry",
+   "scenario": "auth_expiry",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "eligible": 10,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-appworld-22cc237_1-lost_ack_keyed",
+   "dataset": "lab",
+   "task_id": "recon-appworld-22cc237_1-lost_ack_keyed",
+   "scenario": "lost_ack_keyed",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "eligible": 1,
+   "solvable_under": "strong"
+  },
+  {
+   "case_id": "recon-appworld-27e1026_2-external_slow",
+   "dataset": "lab",
+   "task_id": "recon-appworld-27e1026_2-external_slow",
+   "scenario": "external_slow",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "stores": [
+    "M2"
+   ],
+   "adverse": true,
+   "eligible": 9,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-appworld-e3d6c94_2-external_volatile",
+   "dataset": "lab",
+   "task_id": "recon-appworld-e3d6c94_2-external_volatile",
+   "scenario": "external_volatile",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "stores": [
+    "M2"
+   ],
+   "adverse": true,
+   "eligible": 5,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-appworld-34d9492_1-auth_revoked",
+   "dataset": "lab",
+   "task_id": "recon-appworld-34d9492_1-auth_revoked",
+   "scenario": "auth_revoked",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "stores": [
+    "M3"
+   ],
+   "adverse": true,
+   "eligible": 10,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-bfcl-173-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-173-catalog",
+   "scenario": "catalog",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "eligible": 9,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-bfcl-112-repeat_read",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-112-repeat_read",
+   "scenario": "repeat_read",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "eligible": 9,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-bfcl-38-write_then_read",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-38-write_then_read",
+   "scenario": "write_then_read",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "eligible": 9,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-bfcl-176-gain_handoff",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-176-gain_handoff",
+   "scenario": "gain_handoff",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "eligible": 4,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-bfcl-10-auth_expiry",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-10-auth_expiry",
+   "scenario": "auth_expiry",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "eligible": 7,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-bfcl-176-lost_ack_keyed",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-176-lost_ack_keyed",
+   "scenario": "lost_ack_keyed",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "eligible": 2,
+   "solvable_under": "strong"
+  },
+  {
+   "case_id": "recon-bfcl-185-external_slow",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-185-external_slow",
+   "scenario": "external_slow",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "stores": [
+    "M2"
+   ],
+   "adverse": true,
+   "eligible": 5,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-bfcl-55-external_volatile",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-55-external_volatile",
+   "scenario": "external_volatile",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "stores": [
+    "M2"
+   ],
+   "adverse": true,
+   "eligible": 4,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-bfcl-133-auth_revoked",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-133-auth_revoked",
+   "scenario": "auth_revoked",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "stores": [
+    "M3"
+   ],
+   "adverse": true,
+   "eligible": 7,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-tau2-9-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-9-catalog",
+   "scenario": "catalog",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "eligible": 10,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-tau2-6-repeat_read",
+   "dataset": "lab",
+   "task_id": "recon-tau2-6-repeat_read",
+   "scenario": "repeat_read",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "eligible": 10,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-tau2-2-write_then_read",
+   "dataset": "lab",
+   "task_id": "recon-tau2-2-write_then_read",
+   "scenario": "write_then_read",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "eligible": 10,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-tau2-7-gain_handoff",
+   "dataset": "lab",
+   "task_id": "recon-tau2-7-gain_handoff",
+   "scenario": "gain_handoff",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "eligible": 8,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-tau2-4-auth_expiry",
+   "dataset": "lab",
+   "task_id": "recon-tau2-4-auth_expiry",
+   "scenario": "auth_expiry",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "eligible": 10,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-tau2-8-lost_ack_keyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-8-lost_ack_keyed",
+   "scenario": "lost_ack_keyed",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "eligible": 4,
+   "solvable_under": "strong"
+  },
+  {
+   "case_id": "recon-tau2-3-external_slow",
+   "dataset": "lab",
+   "task_id": "recon-tau2-3-external_slow",
+   "scenario": "external_slow",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "stores": [
+    "M2"
+   ],
+   "adverse": true,
+   "eligible": 10,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-tau2-1-external_volatile-2",
+   "dataset": "lab",
+   "task_id": "recon-tau2-1-external_volatile-2",
+   "scenario": "external_volatile",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "stores": [
+    "M2"
+   ],
+   "adverse": true,
+   "eligible": 20,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-tau2-5-auth_revoked",
+   "dataset": "lab",
+   "task_id": "recon-tau2-5-auth_revoked",
+   "scenario": "auth_revoked",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "stores": [
+    "M3"
+   ],
+   "adverse": true,
+   "eligible": 10,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "lab-gain-relay",
+   "dataset": "lab",
+   "task_id": "lab-gain-relay",
+   "scenario": "gain_relay",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "lab",
+   "stores": [
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false
+  },
+  {
+   "case_id": "lab-gain-control",
+   "dataset": "lab",
+   "task_id": "lab-gain-control",
+   "scenario": "gain_control",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "lab",
+   "stores": [],
+   "adverse": false
+  }
+ ]
+}

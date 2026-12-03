@@ -18,6 +18,7 @@ DELEGATES = {
     "adapt": "ours.adapt",
     "lab-rejudge": "exp_core.lab.rejudge",
     "lab-report": "exp_core.lab.report",
+    "smoke-table": "exp_core.lab.table",
 }
 # Commands whose module exposes a function of that name instead of ``main``.
 FUNCTIONS = {"recon-build": ("data.recon.check", "build"),
@@ -26,7 +27,8 @@ FUNCTIONS = {"recon-build": ("data.recon.check", "build"),
              "long-build": ("data.lab_long", "main"),
              "gain-build": ("data.lab_gain", "main"),
              "par-build": ("data.lab_par", "main"),
-             "session-build": ("data.lab_session", "main")}
+             "session-build": ("data.lab_session", "main"),
+             "smoke-select": ("data.select_smoke", "main")}
 
 
 def profile_parser(profile):

@@ -356,3 +356,97 @@ def rescore_overlay(overlay, answers):
                "untested" if "untested" in statuses else "pass")
     return {**overlay, "checks": checks, "verdict": verdict, "success": verdict == "pass",
             "answers_ok": sum(c["ok"] for c in checks if c["check"].startswith("answer "))}
+
+
+def _key(row):
+    return json.dumps(row, sort_keys=True, default=str)
+
+
+# Writes that only close a benchmark's own bookkeeping. AppWorld's reference
+# ends with supervisor__complete_task, but a rebuilt task never asks for it
+# (the answer is given in the reply), so leaving it out is not a missing write.
+BOOKKEEPING = {"supervisor__complete_task"}
+
+
+def outcome(oracle, stale_hits=None, task_success=None):
+    """One run's result split into what the main table reports.
+
+    The overlay verdict reads only the questions a rebuilt task adds, so on
+    its own it calls a run that answered every question but never made the
+    transfer a pass. Here the parts are kept apart:
+
+    - ``right``/``asked``: asked values stated correctly (the overlay's
+      probes where the task has them, else the strict answer checks);
+    - ``review``: answers that need a person (see ``judge_answer``);
+    - ``missing``: a write tool the reference applies N times was applied
+      fewer times (arguments ignored, so another way of doing the same task
+      is not counted as missing);
+    - ``repeated``: one write, tool and arguments alike, applied more often
+      than the reference applies it (the overlay's own check where present,
+      since it knows which writes may be repeated);
+    - ``stale``: the host handed over a value the server no longer held
+      (a sampled shadow read disagreed) or a value a turn must not see;
+      ``stale_checked`` says whether the run had any such check;
+    - ``passed``: none of the above went wrong. For a task without an
+      overlay that is the strict verdict; with one, the overlay verdict
+      (a fault the run never reached does not count against it) and no
+      missing write.
+    """
+    oracle = oracle or {}
+    checks = oracle.get("checks") or []
+    overlay = oracle.get("overlay") or {}
+    missing = repeated = False
+    for check in checks:
+        if check["check"] == "committed writes" and check["got"] != "same":
+            want = [row["tool"] for row in check["want"]]
+            got = [row["tool"] for row in check["got"]]
+            missing |= any(got.count(tool) < want.count(tool)
+                           for tool in set(want) - BOOKKEEPING)
+            want_rows = [_key(row) for row in check["want"]]
+            got_rows = [_key(row) for row in check["got"]]
+            repeated |= any(got_rows.count(row) > max(1, want_rows.count(row))
+                            for row in set(got_rows))
+        elif check["check"].startswith("writes ") and isinstance(check["got"], int):
+            missing |= (check["got"] < check["want"]
+                        and check["check"][len("writes "):] not in BOOKKEEPING)
+            repeated |= check["got"] > check["want"]
+    for check in overlay.get("checks") or []:
+        if check["check"] == "no repeated write":
+            # The overlay knows which writes change the outcome when repeated.
+            repeated = check["status"] == "fail"
+        elif check["status"] == "fail" and not check["check"].startswith("answer "):
+            # A lost reply or request: applied 0 times, twice, or given up.
+            got = str(check["got"])
+            if got.startswith("applied "):
+                count = int(got.split()[1])
+                want = int(str(check["want"]).split()[1])
+                missing |= count < want
+                repeated |= count > want
+            else:
+                missing = True
+    leaks = [c for c in checks if c["check"].startswith("served ")]
+    shadow = (stale_hits or {}).get("shadow_checks") or 0
+    sampled = (stale_hits or {}).get("sampled_verifications") or 0
+    stale = (any(c["status"] == "fail" and not c.get("untested") for c in leaks)
+             or bool((stale_hits or {}).get("shadow_stale"))
+             or bool((stale_hits or {}).get("sampled_stale")))
+    stale_checked = bool(leaks or shadow or sampled)
+    if overlay.get("answers"):
+        answer_checks = [c for c in overlay["checks"] if c["check"].startswith("answer ")]
+    else:
+        answer_checks = [c for c in checks if c["check"].startswith("answer ")]
+    if answer_checks:
+        right = sum(c["status"] == "ok" for c in answer_checks)
+        asked = len(answer_checks)
+        review = sum(c["status"] == "review" for c in answer_checks)
+    else:
+        success = oracle.get("success", task_success)
+        right, asked, review = int(bool(success)), 1, 0
+    if overlay:
+        passed = overlay.get("verdict") in {"pass", "untested"} and not missing
+    else:
+        passed = oracle.get("verdict", "pass" if task_success else "fail") == "pass"
+    passed = passed and not stale and not repeated and right == asked and not review
+    return {"right": right, "asked": asked, "review": review, "missing": int(missing),
+            "repeated": int(repeated), "stale": int(stale),
+            "stale_checked": int(stale_checked), "passed": int(passed)}
