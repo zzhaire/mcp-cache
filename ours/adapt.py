@@ -196,6 +196,12 @@ def tune(runs, policy, tasks, axes=REPLAY_AXES, rounds=3):
         improved = False
         for path in axes:
             for label, candidate in neighbours(policy, path, space):
+                if (path == "ttl.volatile"
+                        and get_value(candidate, path) > get_value(policy, path)):
+                    # The server says these values change on their own. One
+                    # recorded run in which they did not is no evidence that
+                    # they may be kept longer: this axis is only ever tightened.
+                    continue
                 got = score(runs, candidate, tasks)
                 if (got["stale"], got["requests"]) < (best["stale"], best["requests"]):
                     notes.append(f"{path}：{get_value(policy, path)} 改为 {get_value(candidate, path)}，"
@@ -215,6 +221,9 @@ def adapt(runs, tasks, base="default"):
         prof = profile_run(run, make_world(tasks[run["task_id"]]).contract(), prof)
     derived, notes = derive(prof, base_policy)
     tuned, predicted, tune_notes = tune(runs, derived, tasks)
+    # One name for the method whatever was fitted: the parameters differ from
+    # one group of runs to the next, the method ("base, then fitted") does not.
+    tuned["preset"] = f"{base_policy.get('preset', base)}+adapt"
     for key in ("auth", "catalog", "errors"):
         prof[key] = dict(prof[key])
     return {"policy": tuned, "profile": prof, "notes": notes + tune_notes,

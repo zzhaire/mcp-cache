@@ -1,0 +1,34 @@
+{
+ "version": "lab-adaptive-cases-v0",
+ "suite": "lab",
+ "note": "检验“跑一次、自动定参”的三条：会话接力（没有外部变化，定参不应改变任何东西），以及两条服务器契约说只随自己的写变化、实际会被别人改的 case（不定参会读到过期值）。",
+ "cases": [
+  {
+   "case_id": "lab-gain-relay",
+   "dataset": "lab",
+   "task_id": "lab-gain-relay",
+   "scenario": "gain_relay",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-contract-drift",
+   "dataset": "lab",
+   "task_id": "lab-contract-drift",
+   "scenario": "external_change",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "m2-contract-drift-repeated",
+   "dataset": "lab",
+   "task_id": "m2-contract-drift-repeated",
+   "scenario": "m2_reads",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null
+  }
+ ]
+}
