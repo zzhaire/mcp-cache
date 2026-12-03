@@ -172,10 +172,19 @@ class Scheduler:
         under a sign-in is handed over only in a turn in which the server has
         accepted that sign-in: the first such read of a turn goes to the server,
         which either confirms the sign-in or refuses it."""
-        if (self.policy.get("session") or {}).get("confirm_sign_in", "never") != "turn":
+        if (self.policy.get("session") or {}).get("confirm_sign_in", "never") == "never":
             return True
-        return all(self._confirmed_turn.get(tag[5:]) == self.turn
+        return all(self._sign_in_fresh(tag[5:])
                    for tag in entry.tags if tag.startswith("auth:"))
+
+    def _sign_in_fresh(self, principal):
+        """Whether the server accepted this sign-in recently enough: in this turn,
+        or, with ``session.confirm_every_turns: N``, in one of the last N turns
+        (a lease: what was read under a sign-in the server has since dropped can
+        be handed over for at most N - 1 more turns)."""
+        confirmed = self._confirmed_turn.get(principal)
+        every = (self.policy.get("session") or {}).get("confirm_every_turns", 1)
+        return confirmed is not None and self.turn - confirmed < every
 
     def _usable(self, entry):
         return self._valid(entry) and self._confirmed(entry)
@@ -1028,6 +1037,21 @@ class Scheduler:
         for entry in sorted(self._entries["M2"].values(), key=lambda e: -e.seq):
             if self._usable(entry):
                 yield entry.key, entry.value
+
+    def unconfirmed_reads(self):
+        """{principal: [identity, ...] newest first} of M2 results that are valid
+        but held back only because their sign-in has not been confirmed in this
+        turn (``session.confirm_sign_in: turn_ahead``). One read per principal
+        that reaches the server confirms or refuses the sign-in."""
+        self._lapse_authorizations()
+        pending = {}
+        for entry in sorted(self._entries["M2"].values(), key=lambda e: -e.seq):
+            if not self._valid(entry) or self._confirmed(entry):
+                continue
+            for tag in entry.tags:
+                if tag.startswith("auth:") and not self._sign_in_fresh(tag[5:]):
+                    pending.setdefault(tag[5:], []).append(entry.key)
+        return pending
 
     def hits_of(self, identity):
         """How many times agents' calls for this read were answered from M2."""

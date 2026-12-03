@@ -1,8 +1,8 @@
 {
- "version": "smoke-v2",
+ "version": "smoke-v3",
  "suite": "lab",
  "seed": 20261116,
- "note": "29 条冒烟 case：三个公开数据集各 9 类场景。6 类是缓存能省的（M1 到 M4 各有对应），3 类是缓存可能给出错值的（外部缓慢变化、外部频繁变化、登出换用户，adverse 为 true）。另加会话接力和无可复用内容的对照。由 data/select_smoke.py 按规则选出，不读取被测方法的任何结果。",
+ "note": "34 条冒烟 case，全部来自开发集（split=dev），和正式集的原始任务不重叠。三个公开数据集各 9 类场景：6 类是缓存能省的（M1 到 M4 各有对应），3 类是缓存可能给出错值的（外部缓慢变化、外部频繁变化、服务器吊销登录，adverse 为 true）。正式集里另有 5 类场景（重问、临时故障、三种回复或请求丢失），各取 1 条。另加会话接力和无可复用内容的对照。由 data/select_smoke.py 按规则选出，不读取被测方法的任何结果。",
  "cases": [
   {
    "case_id": "recon-appworld-c901732_2-catalog",
@@ -13,6 +13,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "appworld",
+   "source_task_id": "c901732_2",
    "stores": [
     "M1"
    ],
@@ -29,6 +30,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "appworld",
+   "source_task_id": "b0a8eae_3",
    "stores": [
     "M2"
    ],
@@ -45,6 +47,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "appworld",
+   "source_task_id": "e7a10f8_2",
    "stores": [
     "M2"
    ],
@@ -61,6 +64,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "appworld",
+   "source_task_id": "2a163ab_3",
    "stores": [
     "M2"
    ],
@@ -77,6 +81,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "appworld",
+   "source_task_id": "22cc237_1",
    "stores": [
     "M3"
    ],
@@ -93,6 +98,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "appworld",
+   "source_task_id": "22cc237_1",
    "stores": [
     "M4"
    ],
@@ -109,6 +115,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "appworld",
+   "source_task_id": "27e1026_2",
    "stores": [
     "M2"
    ],
@@ -125,6 +132,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "appworld",
+   "source_task_id": "e3d6c94_2",
    "stores": [
     "M2"
    ],
@@ -141,6 +149,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "appworld",
+   "source_task_id": "34d9492_1",
    "stores": [
     "M3"
    ],
@@ -157,6 +166,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_173",
    "stores": [
     "M1"
    ],
@@ -173,6 +183,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_112",
    "stores": [
     "M2"
    ],
@@ -189,6 +200,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_38",
    "stores": [
     "M2"
    ],
@@ -205,6 +217,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_176",
    "stores": [
     "M2"
    ],
@@ -221,6 +234,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_10",
    "stores": [
     "M3"
    ],
@@ -237,6 +251,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_176",
    "stores": [
     "M4"
    ],
@@ -253,6 +268,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_185",
    "stores": [
     "M2"
    ],
@@ -269,6 +285,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_55",
    "stores": [
     "M2"
    ],
@@ -285,6 +302,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_133",
    "stores": [
     "M3"
    ],
@@ -301,6 +319,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|data_usage_exceeded[PERSONA:Hard]",
    "stores": [
     "M1"
    ],
@@ -317,6 +336,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|unseat_sim_card[PERSONA:None]",
    "stores": [
     "M2"
    ],
@@ -333,6 +353,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
    "stores": [
     "M2"
    ],
@@ -349,6 +370,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
    "stores": [
     "M2"
    ],
@@ -365,6 +387,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference[PERSONA:Hard]",
    "stores": [
     "M3"
    ],
@@ -381,6 +404,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]data_saver_mode_on|data_usage_exceeded[PERSONA:Easy]",
    "stores": [
     "M4"
    ],
@@ -397,6 +421,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]break_app_storage_permission|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
    "stores": [
     "M2"
    ],
@@ -413,6 +438,7 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]data_saver_mode_on|user_abroad_roaming_enabled_off[PERSONA:Easy]",
    "stores": [
     "M2"
    ],
@@ -429,12 +455,93 @@
    "augmented": false,
    "augmentation": null,
    "source_dataset": "tau2",
+   "source_task_id": "[service_issue]break_apn_settings|contract_end_suspension|lock_sim_card_pin[PERSONA:Hard]",
    "stores": [
     "M3"
    ],
    "adverse": true,
    "eligible": 10,
    "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-tau2-5-gain_revisit",
+   "dataset": "lab",
+   "task_id": "recon-tau2-5-gain_revisit",
+   "scenario": "gain_revisit",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]break_apn_settings|contract_end_suspension|lock_sim_card_pin[PERSONA:Hard]",
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-appworld-60d0b5b_2-transient",
+   "dataset": "lab",
+   "task_id": "recon-appworld-60d0b5b_2-transient",
+   "scenario": "transient",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "60d0b5b_2",
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare"
+  },
+  {
+   "case_id": "recon-tau2-2-lost_request_keyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-2-lost_request_keyed",
+   "scenario": "lost_request_keyed",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong"
+  },
+  {
+   "case_id": "recon-tau2-8-lost_ack_unkeyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-8-lost_ack_unkeyed",
+   "scenario": "lost_ack_unkeyed",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]data_saver_mode_on|data_usage_exceeded[PERSONA:Easy]",
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong"
+  },
+  {
+   "case_id": "recon-tau2-9-lost_request_unkeyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-9-lost_request_unkeyed",
+   "scenario": "lost_request_unkeyed",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|data_usage_exceeded[PERSONA:Hard]",
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong"
   },
   {
    "case_id": "lab-gain-relay",

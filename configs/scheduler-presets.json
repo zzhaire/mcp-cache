@@ -448,11 +448,11 @@
       "prefetch": {
         "enabled": true,
         "follow": false,
-        "max_per_decision": 8
+        "max_per_decision": 3
       },
       "session": {
         "across_tasks": "revalidate",
-        "confirm_sign_in": "turn"
+        "confirm_sign_in": "turn_ahead"
       },
       "recovery": {
         "repeat_write": "confirm_once"
@@ -469,11 +469,11 @@
       "prefetch": {
         "enabled": true,
         "follow": false,
-        "max_per_decision": 8
+        "max_per_decision": 3
       },
       "session": {
         "across_tasks": "revalidate",
-        "confirm_sign_in": "turn"
+        "confirm_sign_in": "turn_ahead"
       },
       "recovery": {
         "repeat_write": "confirm_once"
@@ -490,11 +490,11 @@
       "prefetch": {
         "enabled": true,
         "follow": false,
-        "max_per_decision": 8
+        "max_per_decision": 3
       },
       "session": {
         "across_tasks": "revalidate",
-        "confirm_sign_in": "turn"
+        "confirm_sign_in": "turn_ahead"
       },
       "recovery": {
         "repeat_write": "confirm_once"

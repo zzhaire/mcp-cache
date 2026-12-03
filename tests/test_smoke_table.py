@@ -104,6 +104,39 @@ def strict(checks, verdict=None):
     return {"verdict": verdict or ("fail" if "fail" in statuses else "pass"), "checks": checks}
 
 
+class CostPerCorrect(unittest.TestCase):
+    @staticmethod
+    def runs(cost, right):
+        cases = ("recon-bfcl-10-repeat_read", "recon-bfcl-10-gain_handoff",
+                 "recon-tau2-1-external_volatile-2")
+        return {case: [{"tokens": cost, "requests": cost / 10, "model_calls": cost / 100,
+                        "right": right}] for case in cases}
+
+    def test_cases_of_one_public_task_are_drawn_together(self):
+        self.assertEqual(table.original_task("recon-bfcl-10-gain_handoff"), "recon-bfcl-10")
+        self.assertEqual(table.original_task("recon-tau2-1-external_volatile-2"),
+                         "recon-tau2-1")
+        self.assertEqual(table.original_task("recon-appworld-22cc237_1-catalog"),
+                         "recon-appworld-22cc237_1")
+        self.assertEqual(table.original_task("lab-gain-relay"), "lab-gain-relay")
+
+    def test_answering_less_is_not_counted_as_saving(self):
+        methods = {"bare": self.runs(1000, 4), "ours": self.runs(800, 2)}
+        record, = table.cost_per_correct(methods, "bare", draws=50)
+        self.assertEqual((record["cases"], record["tasks"]), (3, 2))
+        self.assertAlmostEqual(record["tokens_raw"][0], -20)
+        self.assertAlmostEqual(record["tokens_per_correct"][0], 60)  # 400 vs 250 a right answer
+        # Every case moves the same way, so the interval is the point.
+        self.assertAlmostEqual(record["tokens_per_correct"][1], 60)
+        self.assertAlmostEqual(record["tokens_per_correct"][2], 60)
+
+    def test_no_right_answer_leaves_the_cost_per_correct_undefined(self):
+        methods = {"bare": self.runs(1000, 4), "ours": self.runs(800, 0)}
+        record, = table.cost_per_correct(methods, "bare", draws=10)
+        self.assertIsNone(record["requests_per_correct"])
+        self.assertIn("—", table._interval(record["requests_per_correct"]))
+
+
 class Outcome(unittest.TestCase):
     """The parts a run is scored on are kept apart, so one cannot hide another."""
 
@@ -180,8 +213,8 @@ class SmokeSuite(unittest.TestCase):
     def test_dev_cases_covering_every_store_in_every_dataset(self):
         from data import select_smoke
         cases = json.loads(select_smoke.OUTPUT.read_text(encoding="utf-8"))["cases"]
-        self.assertEqual(len(cases), 29)
-        self.assertEqual(len({c["case_id"] for c in cases}), 29)
+        self.assertEqual(len(cases), 34)
+        self.assertEqual(len({c["case_id"] for c in cases}), 34)
         self.assertEqual({c["split"] for c in cases}, {"dev"})
         for dataset in select_smoke.DATASETS:
             stores = {s for c in cases if c["source_dataset"] == dataset for s in c["stores"]}
@@ -195,6 +228,52 @@ class SmokeSuite(unittest.TestCase):
                              if c["source_dataset"] == dataset and c["adverse"])
             self.assertEqual(adverse, sorted(select_smoke.ADVERSE), dataset)
         self.assertEqual(sum(c["adverse"] for c in cases), 9)
+
+    def test_every_family_of_the_formal_set_is_in_the_smoke_suite(self):
+        from data import select_formal, select_smoke
+        smoke = json.loads(select_smoke.OUTPUT.read_text(encoding="utf-8"))["cases"]
+        formal = json.loads(select_formal.OUTPUT.read_text(encoding="utf-8"))["cases"]
+        self.assertLessEqual({c["scenario"] for c in formal}, {c["scenario"] for c in smoke})
+
+
+@unittest.skipUnless((DATA / "formal-cases.json").is_file(), "the formal set is not built")
+class FormalSet(unittest.TestCase):
+    def setUp(self):
+        from data import select_formal, select_smoke
+        self.formal = json.loads(select_formal.OUTPUT.read_text(encoding="utf-8"))["cases"]
+        self.smoke = json.loads(select_smoke.OUTPUT.read_text(encoding="utf-8"))["cases"]
+        self.module = select_formal
+
+    def test_the_frozen_file_is_what_the_rules_select(self):
+        self.assertEqual(self.formal, self.module.select())
+
+    def test_no_source_task_is_shared_with_the_dev_side(self):
+        formal = {(c["source_dataset"], c["source_task_id"]) for c in self.formal}
+        smoke = {(c["source_dataset"], c["source_task_id"]) for c in self.smoke
+                 if c["source_dataset"] != "lab"}
+        self.assertEqual(formal & smoke, set())
+        self.assertEqual({c["split"] for c in self.formal}, {"heldout"})
+        for dataset in ("appworld", "bfcl", "tau2"):
+            dev = {c["source_task_id"] for c in json.loads(
+                (DATA / f"recon-{dataset}-cases.json").read_text())["cases"]
+                if c["split"] == "dev"}
+            self.assertEqual({s for d, s in formal if d == dataset} & dev, set(), dataset)
+
+    def test_source_tasks_seen_before_the_freeze_are_left_out(self):
+        for case in self.formal:
+            self.assertNotIn(case["source_task_id"],
+                             self.module.TOUCHED[case["source_dataset"]])
+
+    def test_a_prefix_is_balanced_across_datasets(self):
+        first = [c["source_dataset"] for c in sorted(self.formal, key=lambda c: c["order"])][:60]
+        self.assertEqual({d: first.count(d) for d in set(first)},
+                         {"appworld": 20, "bfcl": 20, "tau2": 20})
+        self.assertEqual(sorted(c["order"] for c in self.formal), list(range(len(self.formal))))
+
+    def test_size(self):
+        self.assertEqual(len(self.formal), 259)
+        self.assertEqual(len({(c["source_dataset"], c["source_task_id"])
+                              for c in self.formal}), 26)
 
 if __name__ == "__main__":
     unittest.main()

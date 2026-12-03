@@ -1,0 +1,87 @@
+"""The frozen algorithm: ``./run freeze`` records it, the tests check it.
+
+Everything that decides what a method does during a run is listed in FILES:
+the host (scheduler, access layer, runner and its prompt), our publication
+rules, the related-work and baseline methods, the lab server, and the scheduler
+presets. ``configs/freeze.json`` holds the sha256 of each file and of every
+scheduler preset as resolved. ``tests/test_freeze.py`` fails when any of them
+changes, so a change after the freeze is a decision, written down by running
+``./run freeze`` again with a reason, not an accident.
+
+Left out on purpose: the model backends (``exp_core/model.py``; adding a
+backend does not change a method), the judge and the tables (results can be
+scored again offline), and the case builders (the cases are fixed by their
+own files).
+"""
+import argparse
+import datetime
+import hashlib
+import json
+
+from exp_core.settings import CONFIGS, ROOT
+
+RECORD = CONFIGS / "freeze.json"
+FILES = (
+    "exp_core/access.py", "exp_core/methods.py", "exp_core/policies.py",
+    "exp_core/redaction.py", "exp_core/runner.py", "exp_core/runtime.py",
+    "exp_core/scheduler.py", "exp_core/scheduler_policy.py",
+    "exp_core/contracts/access.json", "exp_core/contracts/operation.schema.json",
+    "exp_core/contracts/scheduler.json",
+    "exp_core/lab/world.py",
+    "ours/method.py", "ours/publication.py", "ours/selection.py",
+    "ours/scheduler.schema.json", "configs/scheduler-presets.json",
+)
+FOLDERS = ("related_work",)
+
+
+def files():
+    paths = [ROOT / name for name in FILES]
+    for folder in FOLDERS:
+        paths.extend(sorted((ROOT / folder).rglob("*.py")))
+    return sorted({path.relative_to(ROOT).as_posix() for path in paths})
+
+
+def current():
+    """``{"files": {path: sha256}, "presets": {name: policy sha256}}`` now."""
+    from exp_core.policies import policy_sha256
+    from exp_core.scheduler_policy import load_presets, resolve
+    digests = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in files()}
+    presets = {name: policy_sha256(resolve(name)) for name in sorted(load_presets())}
+    return {"files": digests, "presets": presets}
+
+
+def differences(record=None):
+    """``[(kind, name, recorded, now)]`` between the record and the tree."""
+    record = record or json.loads(RECORD.read_text(encoding="utf-8"))
+    now = current()
+    out = []
+    for kind in ("files", "presets"):
+        for name in sorted(set(record[kind]) | set(now[kind])):
+            if record[kind].get(name) != now[kind].get(name):
+                out.append((kind, name, record[kind].get(name), now[kind].get(name)))
+    return out
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="run freeze", description=__doc__.split("\n\n")[0])
+    parser.add_argument("--check", action="store_true", help="only report differences")
+    parser.add_argument("--reason", help="why the frozen algorithm is recorded again")
+    args = parser.parse_args(argv)
+    if args.check:
+        changed = differences()
+        for kind, name, before, after in changed:
+            print(f"{kind:8}{name}: {str(before)[:12]} -> {str(after)[:12]}")
+        print("frozen algorithm unchanged" if not changed else f"{len(changed)} differences")
+        return 1 if changed else 0
+    if not args.reason:
+        parser.error("--reason is required when recording the freeze")
+    history = []
+    if RECORD.is_file():
+        old = json.loads(RECORD.read_text(encoding="utf-8"))
+        history = old.get("history", []) + [{k: old[k] for k in ("date", "reason")}]
+    record = {"date": datetime.date.today().isoformat(), "reason": args.reason,
+              **current(), "history": history}
+    RECORD.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"recorded {len(record['files'])} files and {len(record['presets'])} presets "
+          f"-> {RECORD.relative_to(ROOT)}")
+    return 0

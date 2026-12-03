@@ -449,7 +449,10 @@ def main(argv=None, *, document=None, execution_settings=None, suite_sha256=None
             }, indent=2), encoding="utf-8")
         completed = completed_identities(output)
         pending = pending_jobs(jobs, completed)
-        pending.sort(key=lambda job: (ARM_NAMES.index(job["arm"]), job["case_id"]))
+        # Extra arms (the capability-equal "strong" baseline) are not in the
+        # default list; they sort after it instead of failing the run.
+        order = (*ARM_NAMES, *EXTRA_ARMS)
+        pending.sort(key=lambda job: (order.index(job["arm"]), job["case_id"]))
         print(f"matrix: {len(jobs)} jobs, {len(jobs) - len(pending)} terminal, "
               f"{len(pending)} to run -> {output}", flush=True)
         if pending:

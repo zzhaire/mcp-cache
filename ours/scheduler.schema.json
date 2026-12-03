@@ -753,9 +753,15 @@
         "confirm_sign_in": {
           "enum": [
             "never",
-            "turn"
+            "turn",
+            "turn_ahead"
           ],
-          "description": "never: a result read under a sign-in is handed over while the host believes the sign-in holds. turn: only in a turn in which the server has accepted that sign-in; the first such read of a turn goes to the server. A server can drop a sign-in without telling the host."
+          "description": "never: a result read under a sign-in is handed over while the host believes the sign-in holds. turn: only in a turn in which the server has accepted that sign-in; the first such read of a turn goes to the server. A server can drop a sign-in without telling the host. turn_ahead: as turn, but at the start of each turn the host itself sends one read per such sign-in (one it holds a result for), so that what was read under it can be handed over from the first decision."
+        },
+        "confirm_every_turns": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "With confirm_sign_in turn or turn_ahead: a sign-in the server accepted counts as confirmed for this many turns (1 = every turn). A lease: a sign-in dropped by the server can go unnoticed for up to N - 1 turns."
         }
       }
     }

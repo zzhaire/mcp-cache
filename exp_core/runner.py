@@ -29,7 +29,13 @@ from ours.publication import (collect_completed_writes, collect_operations,
                               collect_references,
                               ahead_item, choose_prefetch, clauses, collect_replacements,
                               dedupe_result, version_of,
-                              reference_large_repeat)
+                              reference_large_repeat, about, related)
+
+def note_ahead_recall(row):
+    """The model called a read whose value the host had just fetched ahead and
+    shown: the read ahead did not spare a call."""
+    row["prefetch_recalled"] += 1
+
 
 READS = {"cat", "diff", "du", "find", "grep", "ls", "pwd", "tail", "wc"}
 
@@ -328,6 +334,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
         publish_match = publish_cfg.get("match", "v1")
         publish_done = publish_cfg.get("completed_writes", "none")
         prefetch_cfg = scheduler_policy["prefetch"]
+        confirm_ahead = ((scheduler_policy.get("session") or {}).get("confirm_sign_in")
+                         == "turn_ahead")
         full_max_bytes = publish_cfg["full_max_bytes"]
         ops_first = publish_cfg["ops_first"]
         failure_form = publish_cfg["failure_form"]
@@ -340,6 +348,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
         publish_select, publish_focus, publish_block = "current_turn", "all", "append"
         publish_match = "v1"
         prefetch_cfg = {"enabled": False}
+        confirm_ahead = False
         failure_form = "verbatim"
     # Evaluation switch: compare every cache hit with the backend through an
     # unmetered control call. It never changes what the agent sees.
@@ -355,6 +364,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
     # agent has made (for reading ahead): identity -> name, arguments, turns.
     visible_versions, read_history = {}, {}
     row["prefetch_reads"] = row["prefetch_requests"] = row["prefetch_published"] = 0
+    row["sign_in_confirm_reads"] = row["sign_in_confirm_requests"] = 0
+    row["prefetch_recalled"] = 0
     # Who made each write that was applied (operation id -> agent): a write is
     # in its maker's conversation, the others have to be told.
     write_makers = {}
@@ -629,6 +640,50 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                         fresh[identity] = value
                         record["fetched"] = turn_index
                     ahead_identities.update(fresh)
+                if (step == 0 and confirm_ahead and arm_policy["publish_read_results"]
+                        and publish_select == "replaces_call"):
+                    # What was read under a sign-in is held back until the server
+                    # has accepted that sign-in in this turn. Rather than leave
+                    # it to the agent's first call, the host sends one read per
+                    # such sign-in itself: its answer confirms the sign-in (and
+                    # with it the rest) or refuses it, and is published too.
+                    scopes_now = set(task_scopes.scopes())
+
+                    def would_publish(key):
+                        # The same filter the block applies below: confirm only a
+                        # sign-in that holds something this turn would be shown.
+                        result_scope, _, arguments = json.loads(key)
+                        if key not in own_history or result_scope not in scopes_now:
+                            return False
+                        if publish_focus == "all":
+                            return True
+                        if publish_focus == "related":
+                            return related(arguments, question[0]["content"],
+                                           own_history[key].get("asked_with", ()),
+                                           match=publish_match) is not None
+                        return about(arguments, question[0]["content"])
+
+                    for principal, keys in runtime.unconfirmed_reads().items():
+                        key = next((key for key in keys if would_publish(key)), None)
+                        if key is None or runtime.valid_read(key)[0]:
+                            continue  # nothing to hand over, or already confirmed
+                        record = read_history[key]
+                        before = client.metrics["mcp_requests"]
+                        confirm_operation = str(uuid.uuid4())
+                        host_operations.add(confirm_operation)
+                        try:
+                            value = access.call(record["name"], record["arguments"],
+                                                confirm_operation)
+                        except Exception as error:
+                            value = failure_result(error, "")
+                        row["sign_in_confirm_reads"] += 1
+                        row["sign_in_confirm_requests"] += (client.metrics["mcp_requests"]
+                                                            - before)
+                        if isinstance(value, dict) and "error" in value:
+                            continue  # refused: nothing read under it is handed over
+                        fresh[key] = value
+                        record["fetched"] = turn_index
+                        ahead_identities.add(key)
                 wrote = signed_in = False
                 if arm_policy["publish_read_results"]:
                     # Scope, auth and data validity and TTL are re-checked here.
@@ -789,6 +844,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                             executed_ok.add(name)
                         # The result is now part of the visible conversation.
                         visible_identities.add(identity)
+                        if identity in ahead_identities:
+                            note_ahead_recall(row)
                         ahead_identities.discard(identity)
                         failed = isinstance(result, dict) and "error" in result
                         if access.readonly(name, arguments):

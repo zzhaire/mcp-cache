@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-03",
+ "reason": "Add session.confirm_every_turns (off by default, lease ablation only: unsafe under silent revocation). The main presets are unchanged: replay of smoke, gain12 and the adverse set gives the same numbers as the previous record. Tried and dropped: feedback-adjusted prefetch, refresh-only-reasked after writes.",
+ "files": {
+  "configs/scheduler-presets.json": "c496b10d63ad6bf1dc06a6ab88f7c4e1bc3c7ac6beebc60178eaa2f0c14f3700",
+  "exp_core/access.py": "b465da69abc2fa7e8673c3a9d137b9908c7b6b4a9cfc4e631b99ffcfe5a5afa7",
+  "exp_core/contracts/access.json": "5e1d7cc8580cc34b53ca848c2c6427569189975eaf0a59ab81ff0e263e411a08",
+  "exp_core/contracts/operation.schema.json": "0f61747262342d77c70271d177bf8b22578a185a3bc6a9d255b5a6a8ec674b9f",
+  "exp_core/contracts/scheduler.json": "83d2176a9832c9f2758e38710f5052caa561356d7cb6bc384fabbca3b07b9fdd",
+  "exp_core/lab/world.py": "113415dd5e66be7a2557baedbba01dad2e709ebc47458e2acf373ceed09d9dd3",
+  "exp_core/methods.py": "1efc8e8e63e5ec9b4d2f53ba13e2eab6b09548719f4efd60014c0cb07245de7b",
+  "exp_core/policies.py": "571ba36b961d9ac7a3d8f7c400abd8a354ac8da7118dd5bd5e4a775bd2a179bd",
+  "exp_core/redaction.py": "ae99fb40c240a7bfc74348d7d43060abe46eefdddecd5a836c94b11e68d3e4de",
+  "exp_core/runner.py": "567aa39bd03d81d36abd181278d95c15cdce352e75a9317323ce72da00138a93",
+  "exp_core/runtime.py": "74fb4b1c4864ffc6bfe65ff633aab33942d96d9690934b04973ec8945463e1da",
+  "exp_core/scheduler.py": "a90c8cebac5e829bb31e2354c88d92751661bca66bc5630b8e5499c4d8a0b89c",
+  "exp_core/scheduler_policy.py": "c359cffab3c8f3ddfa0f3a3aae450d4ec09b705a743abf87e741111adee54782",
+  "ours/method.py": "5e63cfc9b1498438439b4c2bc0e1007fc3a13eed4e5561a76f75866b0c695e51",
+  "ours/publication.py": "8a24f9d5d8762221c7cd23790357bd8d36f1c3bc786d56d3d62fb5d3f76443c5",
+  "ours/scheduler.schema.json": "5fc44519103f3e614103e4ab525f9efcc889b6d540f8efa4b4a6bf6fb80d641e",
+  "ours/selection.py": "9eea2297a0c14cd48d3e028a0c31b7f2ad9a389a04c85d6321472d5d4fd78c5a",
+  "related_work/__init__.py": "2fcc9bf922175d7c49f63ca0e53df8eed449dad29445d5449400246bb94696d2",
+  "related_work/fastmcp/__init__.py": "46cf81aaef722a626bc24c704bcd168146a6051af0c38e0ef22d2c179c729840",
+  "related_work/fastmcp/method.py": "94f3828c2ea2de7006bbe9e445e394a3751f987a7e4ff16d417371b7f12469e0",
+  "related_work/gateway/__init__.py": "6dd3a8685b5ca36aa75dae9966ce4ad49fbdb98c4f95bb3269ba73bfcb610d36",
+  "related_work/gateway/method.py": "7b43b2499ca5757a67c52c1f6fa4b73430a996ed9a3c994f44841c8caa14ad78",
+  "related_work/mehan/__init__.py": "5081afe83b97fcf16fb13e32b5bc197adcacfe2fc7319b78d918f09935df4d7f",
+  "related_work/mehan/method.py": "a05e6fc31521fa64707b8f9a3565c90667c6940894341bdf5bf9ef08a11a09cf",
+  "related_work/merchant/__init__.py": "99747bbd6b62cead668cb60237158da21064c318e917a2849c5686539aed127e",
+  "related_work/merchant/method.py": "1b000ce9e5a5c98cd87d7c2c1cc16af93a9474b0b1a6cfdc045a2f8dd55aa122",
+  "related_work/openai/__init__.py": "b777a2bee4562764f4a5982ce219038882fcaef1ce0ed9ae94824ed2177fd583",
+  "related_work/openai/method.py": "50ba757e387c4b77bb13e33dfba9d60115d8ac74d28276a4baaef142c4dc95eb",
+  "related_work/strong/__init__.py": "2feb7608298c1706f94036f34a0d83dcde5577f9442ed90ba45487f7eb54fc69",
+  "related_work/strong/method.py": "c41a6956965cb27a4eca9dda5129f91f9ac6dc5a8f1bfa9916a8963df3d47d00"
+ },
+ "presets": {
+  "ablation_current": "cbf602b3a40c6be36ebbc99e73704e4fd5908c26de176208acf27f85ff78ef6b",
+  "auth_churn": "212c7f27e7bd8be4aa8e02e41d3dd36ee45ec0e374e4c873ccfc52b70921bc3c",
+  "catalog_heavy": "63a8d3629542e2901faa6654f4d7b1337ff884819a9b3509d91c0270d1faef0c",
+  "default": "991a5983ee09d92958d39e1d3b5daf57527206874b0e13fae4b719fa4145dba8",
+  "fixed_rules": "8f4e4bc4d8970fdbb3c04eb3831073b1a6f117f9af770641ad39118e09babfbc",
+  "high_latency": "dfa0dbb738605f1121181726396d8d94b6b62a2727286fc38ea1b6501bd57d21",
+  "publish_focused": "7e140a394ba10db001f2b72baf05521b68b748ac08c4f0608f29f4d1ccbf0b5e",
+  "publish_replacements": "55857490174f7c63fdc8305888b3b1b55bfaae9513b2051f617b54d8d5c7f557",
+  "read_ahead": "0ef64d2349ec9cf0ce8633cbd594c55e910c8372f00ec2b36b44e191cfb0cd6f",
+  "read_heavy": "c9cd9ca0a9fb9e130190ae0a5bb7b66a8140748a399591816fba84129b47c4f0",
+  "session_access": "d07a33b58b88009c9459f0b1dd57fe64aa5637918deb28742fde11f0a05f862d",
+  "session_all": "1715a50801d0456bed9bf75099eef3c0c015171504a7fe87ede4a3a2963e9053",
+  "session_static": "1254b2c1c39982e13179a1fe450edf871e06d5d2c4536844b0a7616e66a08d14",
+  "unified": "bb8d1c28717f42d994d6afa98bc984536e2c466a5119e2ef1f48f26eee7ac9ae",
+  "unified_hits": "6d8dceada51db0ad335e4c78edda9d62948ccbb327424497b53619c6b0289e9d",
+  "unified_match": "e8477068ded33637119907c83ea79b52d4f575c4073d5fe5f540c9469fbaf3ad",
+  "write_heavy": "0bf52c63dee9a00cc975bbd65874e3b422235050d7a21024612f78d1f752cf97"
+ },
+ "history": [
+  {
+   "date": "2026-12-03",
+   "reason": "ACL 2027 运行前冻结：unified（含 repeat_write=confirm_once、每轮确认登录）为主方法，unified_match 只作消融变体。提交 5acf361 之后。"
+  },
+  {
+   "date": "2026-12-03",
+   "reason": "ACL 2027 运行前冻结（2026-12-03 重记）：unified 改为轮初确认登录（session.confirm_sign_in=turn_ahead，只确认附加块本轮会放出其值的登录）、每次决策最多提前读 3 个（prefetch.max_per_decision 8→3）；仍含 repeat_write=confirm_once。依据只来自开发集（冒烟集与 12 条收益 case）的参考解回放；正式集只用于安全性核对。unified_match 只作消融变体。"
+  }
+ ]
+}

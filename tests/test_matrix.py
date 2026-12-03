@@ -22,7 +22,10 @@ def load_cases():
 
 def dry_run(*args):
     result = subprocess.run(
-        [sys.executable, str(ROOT / "run"), "smoke", "--dry-run", "--split", "all", *args],
+        # The 36-scenario matrix these tests were written for; the smoke profile
+        # itself now points at data/smoke-cases.json.
+        [sys.executable, str(ROOT / "run"), "smoke", "--dry-run", "--split", "all",
+         "--manifest", str(SCENARIOS), *args],
         capture_output=True, text=True, cwd=ROOT)
     if result.returncode != 0:
         raise AssertionError(result.stderr)

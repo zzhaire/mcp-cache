@@ -5,9 +5,12 @@ Twenty-seven cases come from the public benchmarks rebuilt on the lab server
 of nine scenario families. Six families are where a cache has something to
 save, so that every store has cases that exercise it. Three are where a cache
 can hand over a wrong value (``ADVERSE``): a value somebody else changes,
-slowly or often, and a user who signs out and is replaced by another. A suite
-without them could not show the method losing. Two more cases are our own: the
-session relay and the control with nothing to reuse.
+slowly or often, and a session the server drops. A suite without them could
+not show the method losing. Five more cases, one per family of the formal set
+not among the nine (``EXTRA``), come from whichever dataset ranks first. Two
+more are our own: the session relay and the control with nothing to reuse.
+Every case is in the dev split; the formal set (data/select_formal.py) takes
+only heldout source tasks, so the two never share an original task.
 
 The selector never reads a result of the method under test. A rebuilt case is
 eligible when it is in the dev split, was not used in an earlier pilot, and
@@ -36,6 +39,16 @@ FAMILIES = {
     "external_slow": ("M2", "bare"),
     "external_volatile": ("M2", "bare"),
     "auth_revoked": ("M3", "bare"),
+}
+# Families of the formal set that the nine above do not cover. The smoke suite
+# takes one case of each, from whichever dataset ranks first, so that every
+# family the formal runs meet has gone through the pipeline once.
+EXTRA = {
+    "gain_revisit": ("M2", "bare"),
+    "transient": ("M4", "bare"),
+    "lost_request_keyed": ("M4", "strong"),
+    "lost_ack_unkeyed": ("M4", "strong"),
+    "lost_request_unkeyed": ("M4", "strong"),
 }
 # Nothing here is saved by answering from the cache; answering from it is wrong.
 ADVERSE = ("external_slow", "external_volatile", "auth_revoked")
@@ -81,9 +94,24 @@ def select():
             chosen.append({
                 "case_id": case["case_id"], "dataset": "lab", "task_id": case["task_id"],
                 "scenario": family, "split": "dev", "augmented": False, "augmentation": None,
-                "source_dataset": dataset, "stores": [store],
+                "source_dataset": dataset, "source_task_id": case["source_task_id"],
+                "stores": [store],
                 "adverse": family in ADVERSE,
                 "eligible": len(eligible), "solvable_under": method})
+    for family, (store, method) in EXTRA.items():
+        pool = [c for dataset in DATASETS for c in _cases(f"recon-{dataset}-cases.json")
+                if c["scenario"] == family and c["split"] == "dev"
+                and c["case_id"] not in piloted]
+        ranked = sorted(pool, key=lambda c: _rank(c["case_id"]))
+        case = next((c for c in ranked if _solvable(tasks[c["task_id"]], method)), None)
+        if case is None:
+            raise ValueError(f"{family}: no eligible case")
+        chosen.append({
+            "case_id": case["case_id"], "dataset": "lab", "task_id": case["task_id"],
+            "scenario": family, "split": "dev", "augmented": False, "augmentation": None,
+            "source_dataset": case["source_dataset"],
+            "source_task_id": case["source_task_id"], "stores": [store], "adverse": False,
+            "solvable_under": method})
     for case_id, name, stores in OWN:
         case = next(c for c in _cases(name) if c["case_id"] == case_id)
         chosen.append({**case, "source_dataset": "lab", "stores": stores, "adverse": False})
@@ -93,10 +121,12 @@ def select():
 def main(argv=None):
     cases = select()
     OUTPUT.write_text(json.dumps({
-        "version": "smoke-v2", "suite": "lab", "seed": SEED,
-        "note": f"{len(cases)} 条冒烟 case：三个公开数据集各 9 类场景。6 类是缓存能省的"
-                "（M1 到 M4 各有对应），3 类是缓存可能给出错值的（外部缓慢变化、外部频繁变化、"
-                "登出换用户，adverse 为 true）。另加会话接力和无可复用内容的对照。"
+        "version": "smoke-v3", "suite": "lab", "seed": SEED,
+        "note": f"{len(cases)} 条冒烟 case，全部来自开发集（split=dev），和正式集的原始任务不重叠。"
+                "三个公开数据集各 9 类场景：6 类是缓存能省的（M1 到 M4 各有对应），3 类是缓存可能"
+                "给出错值的（外部缓慢变化、外部频繁变化、服务器吊销登录，adverse 为 true）。"
+                "正式集里另有 5 类场景（重问、临时故障、三种回复或请求丢失），各取 1 条。"
+                "另加会话接力和无可复用内容的对照。"
                 "由 data/select_smoke.py 按规则选出，不读取被测方法的任何结果。",
         "cases": cases}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for case in cases:

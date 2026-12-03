@@ -1,8 +1,15 @@
 {
   "profile": "full",
   "purpose": "formal_evaluation",
-  "manifest": "data/full-manifest.json",
-  "methods": ["bare", "openai", "fastmcp", "gateway", "merchant", "ours"],
+  "manifest": "data/formal-cases.json",
+  "methods": [
+    "bare",
+    "openai",
+    "fastmcp",
+    "gateway",
+    "merchant",
+    "ours"
+  ],
   "split": "heldout",
   "model": "DeepSeek-V4.1-Flash",
   "max_steps": 16,
