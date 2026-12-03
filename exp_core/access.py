@@ -66,6 +66,13 @@ class Access:
         self.read_contract = read_contract or {}
         self.credential_lookups = 0
 
+    def subject_of(self, name):
+        """The user signed in, through this host, to the app a tool belongs to;
+        ``None`` for a tool that needs no sign-in or when nobody is signed in.
+        What the host remembers about one user's reads is not acted on for another."""
+        principal = (self.lab_contract.get(name) or {}).get("principal")
+        return self._subjects.get(principal) if principal else None
+
     def readonly(self, name, arguments):
         if self.dataset == "lab":
             # A strict read is "undeclared" for caches that have no strict class.

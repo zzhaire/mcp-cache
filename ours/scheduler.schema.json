@@ -528,6 +528,13 @@
           ],
           "description": "identity：同一工具+参数、同一授权/数据条件下的不可重试失败可以跨调用复用（runner 每次调用都生成新 op_id）"
         },
+        "repeat_write": {
+          "enum": [
+            "send",
+            "confirm_once"
+          ],
+          "description": "confirm_once：同一轮里，一个写已经成功，之后某一步又原样发出（工具、参数相同，中间没有别的写），先不发，告诉智能体已做过；它再发一次才放行。缺省 send"
+        },
         "allow_revalidate": {
           "type": "boolean",
           "description": "v0 尚未实现：仅为 schema 预留，设为 true 时加载器拒绝"
@@ -672,6 +679,13 @@
           ],
           "description": "Whether writes that were applied are told to decision makers that did not make them. none: only failed or uncertain operations are published. others: when several agents or sessions work through one host, each is also told the writes the others completed (request only, no result), so that a session taking over from another does not make them again. Optional; none when absent."
         },
+        "match": {
+          "enum": [
+            "v1",
+            "v2"
+          ],
+          "description": "How a user message is matched against reads with focus=related. v1: an argument value named as a word, or a part of the message sharing at least 0.6 of its content words (Jaccard) with a part of a message the read was asked under; words lose ed/es/s past four letters. v2: the same, with both forms of a word reduced to one stem (rate/rates, currency/currencies), and a message that uses the plural of one of the read's argument names (accounts for account=...) also counts as related, after named reads. Reading ahead uses only the stem change. Optional; v1 when absent."
+        },
         "order": {
           "enum": [
             "recent",
@@ -735,6 +749,13 @@
             "revalidate"
           ],
           "description": "none: nothing, as the design sets (read results are not reused across tasks). access: the catalog and the sign-ins. static: also reads of the static class. all: every read, under the validity rules that apply within a task."
+        },
+        "confirm_sign_in": {
+          "enum": [
+            "never",
+            "turn"
+          ],
+          "description": "never: a result read under a sign-in is handed over while the host believes the sign-in holds. turn: only in a turn in which the server has accepted that sign-in; the first such read of a turn goes to the server. A server can drop a sign-in without telling the host."
         }
       }
     }

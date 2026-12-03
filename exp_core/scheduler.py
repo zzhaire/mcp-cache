@@ -77,6 +77,7 @@ class Scheduler:
         self.m4_failure_only = m4_failure_only
         self.rules = set(policy["coupling"]["enabled_rules"])
         self._authorized_until = {}  # principal -> when its sign-in runs out
+        self._confirmed_turn = {}  # principal -> the turn the server last accepted its sign-in
         # principal -> callable() returning (token, valid_until) or None.
         self.refreshers = dict(refreshers or {})
         # callable(request) returning ("executed", value) / ("not_executed", None) / None.
@@ -96,6 +97,14 @@ class Scheduler:
         # have used this read, not how long the current value has lived.
         self.read_hits = defaultdict(int)
         self.failure_index = {}
+        # Writes completed this user turn, in order: [(step, fingerprint, op id)].
+        # A repeat of one of them is held back once (recovery.repeat_write).
+        self.turn_writes = []
+        # Order of the latest success of each request (identity fingerprint):
+        # a failure that a later success of the same request followed is history.
+        self._op_order = 0
+        self.succeeded = {}
+        self.repeat_warned = set()
         self.last_catalog = {}
         # Servers whose catalog was announced as changed (list_changed) and not re-read yet.
         self.catalog_dirty = set()
@@ -119,7 +128,7 @@ class Scheduler:
                       "shadow_checks": 0, "shadow_stale": 0, "shadow_errors": 0,
                       "shadow_time_s": 0.0, "breaker_trips": 0,
                       "breaker_short_circuits": 0, "idempotent_retries": 0,
-                      "catalog_silent_changes": 0}
+                      "catalog_silent_changes": 0, "M4_repeat_holds": 0}
 
     # ------------------------------------------------------------------ tags
     def _snapshot(self, tags):
@@ -153,6 +162,23 @@ class Scheduler:
 
     def _valid(self, entry):
         return self._alive(entry) and self._tags_valid(entry.tags)
+
+    def _confirmed(self, entry):
+        """Whether a read made under a sign-in may be handed over now.
+
+        A server can drop a sign-in without telling the host (revocation, a
+        password change elsewhere). The host only learns of it from a call that
+        reaches the server. With ``session.confirm_sign_in: turn`` a result read
+        under a sign-in is handed over only in a turn in which the server has
+        accepted that sign-in: the first such read of a turn goes to the server,
+        which either confirms the sign-in or refuses it."""
+        if (self.policy.get("session") or {}).get("confirm_sign_in", "never") != "turn":
+            return True
+        return all(self._confirmed_turn.get(tag[5:]) == self.turn
+                   for tag in entry.tags if tag.startswith("auth:"))
+
+    def _usable(self, entry):
+        return self._valid(entry) and self._confirmed(entry)
 
     # ------------------------------------------------------------- the store
     def _pinned(self, entry):
@@ -265,6 +291,9 @@ class Scheduler:
     def advance_step(self):
         """Call once per agent decision step, before the model is asked."""
         self.step += 1
+        # What is published before the decision must not rest on a sign-in the
+        # host knows has run out; a call would notice, publishing has to as well.
+        self._lapse_authorizations()
         idle = self.policy["forget"]["idle_steps"]
         for key, entry in list(self._entries["M2"].items()):
             if not self._alive(entry) or (idle and self.step - entry.last_step >= idle):
@@ -274,6 +303,7 @@ class Scheduler:
     def end_turn(self):
         """Call at each user-turn boundary."""
         self.turn += 1
+        self.turn_writes, self.repeat_warned = [], set()
         mode = self.policy["forget"]["on_turn_end"]
         for key, entry in list(self._entries["M2"].items()):
             if mode == "drop_all_M2" or (mode == "drop_volatile"
@@ -420,6 +450,7 @@ class Scheduler:
         if principal:
             # The latest sign-in decides until when this principal is authorized.
             self._authorized_until[principal] = valid_until
+            self._confirmed_turn[principal] = self.turn
         key = self._credential_key(service, subject, scopes, principal)
         entry = Entry("M3", key, token, _size(token), self._snapshot(tags),
                       expiry=(valid_until, None, None),
@@ -494,6 +525,8 @@ class Scheduler:
         """Logout, revocation or password change. ``None`` means every principal."""
         for name in ([principal] if principal else list(self._authorized_until)):
             self._authorized_until.pop(name, None)
+        for name in ([principal] if principal else list(self._confirmed_turn)):
+            self._confirmed_turn.pop(name, None)
         self.auth_epoch += 1
         partition = self.policy["coupling"]["partition_by_principal"]
         if principal is None or not partition:
@@ -519,17 +552,25 @@ class Scheduler:
                 for entry in self._entries["M4"].values()]
 
     def operation_current(self, record):
-        """Whether a failed/uncertain record still describes the current conditions."""
+        """Whether a failed/uncertain record still describes the current conditions.
+
+        An uncertain write stays until it is reconciled. A failure stays while
+        what it depended on is unchanged, it is younger than
+        ``recovery.failure_ttl`` (as when it is reused for a call), and the
+        same request has not succeeded since."""
         if not self._tags_valid(record.get("_auth", {})):
             return False
         if record.get("state") == "uncertain":
             return True
-        return self._tags_valid(record.get("_cond", {}))
+        if self.succeeded.get(record.get("identity_sha256"), -1) > record.get("_order", -1):
+            return False
+        return self._tags_valid(record.get("_cond", {})) and self._failure_fresh(record)
 
     def operation_done(self, record):
         """Whether a record is a write that was applied and is still remembered
         under the current authorization: what a decision maker that did not
         make it has to be told, so that it is not made a second time."""
+        self._lapse_authorizations()
         return (record.get("state") == "completed" and not record.get("readonly")
                 and self._tags_valid(record.get("_auth", {}))
                 and self._record_alive(record))
@@ -626,6 +667,11 @@ class Scheduler:
                         and error.outcome == "not_executed"
                         and self.policy["recovery"]["auth"] == "refresh_then_retry_once"
                         and principal in self.refreshers):
+                    # The server turned the session away: what was read under it
+                    # is no longer vouched for, whether or not signing in again
+                    # works. (A renewal on the host's own schedule keeps reads;
+                    # see coupling rule auth_upgrade_keeps_m2.)
+                    self.invalidate_authorization(principal)
                     fresh = self.refreshers[principal]()
                     if fresh:
                         refreshed = True
@@ -698,7 +744,11 @@ class Scheduler:
                     return copy.deepcopy(verdict[1])
                 old = self._entries["M4"][operation_id].value
             auth_same = self._tags_valid(old["_auth"])
-            if not readonly and not auth_same:
+            # A write the server refused for want of a valid session was not
+            # applied: sending it under the new sign-in is the point of signing in.
+            refused_session = (old["state"] == "failed" and old.get("error_code") in AUTH_CODES
+                               and old.get("outcome") == "not_executed")
+            if not readonly and not auth_same and not refused_session:
                 raise AccessFailure("operation_authorization_changed")
             valid = auth_same and (not readonly or (self._tags_valid(old["_cond"])
                                                     and self._record_alive(old)))
@@ -722,13 +772,20 @@ class Scheduler:
                     and self._tags_valid(prior.value["_cond"])
                     and self._failure_fresh(prior.value)):
                 raise self._failure_replay(prior.value)
+        if not readonly and m4_on:
+            self._hold_repeat(fingerprint, name)
         cacheable = readonly and info["fresh_class"] != "strict"
         if readonly:
             self.stats["M2_eligible"] += 1
             if not cacheable:
                 self.stats["M2_strict_bypass"] += 1
             entry = self._entries["M2"].get(identity)
-            if "M2" not in self.disabled and cacheable and entry and self._valid(entry):
+            held = "M2" not in self.disabled and cacheable and entry and self._valid(entry)
+            if held and not self._confirmed(entry):
+                # Ask the server instead: its answer confirms or refuses the sign-in.
+                self.stats["M2_sign_in_checks"] = self.stats.get("M2_sign_in_checks", 0) + 1
+                held = False
+            if held:
                 self._shadow_check(entry, info)
                 adaptive = self.policy["ttl"]["adaptive"]
                 if adaptive["enabled"] and self.rng.random() < adaptive["verify_sample_rate"]:
@@ -750,7 +807,8 @@ class Scheduler:
             "request": {"name": name, "arguments": copy.deepcopy(arguments)},
             "_cond": self._snapshot(self._depends_on(info, readonly)),
             "_auth": self._snapshot(info["auth_tags"]),
-            "_server": info["server"], "_tool": info["tool"], "_step": self.step}
+            "_server": info["server"], "_tool": info["tool"], "_step": self.step,
+            "_order": self._next_order()}
         start = self.clock()
         try:
             value = fetch()
@@ -795,6 +853,8 @@ class Scheduler:
                     self.failure_index[fingerprint] = operation_id
             raise
         latency_ms = (self.clock() - start) * 1000
+        if info["principal"]:
+            self._confirmed_turn[info["principal"]] = self.turn  # the server accepted it
         if not readonly and invalidate:
             self.data_epoch += 1
             self._bump(self._write_tags(info, unknown=False))
@@ -812,7 +872,51 @@ class Scheduler:
                                       "error_code": None})
             self.failure_index.pop(fingerprint, None)
             self._store_operation(operation_id, record)
+        self.succeeded[fingerprint] = self._next_order()
+        if not readonly:
+            self.turn_writes.append((self.step, fingerprint, operation_id))
+            self.repeat_warned.discard(fingerprint)
         return value
+
+    def _next_order(self):
+        self._op_order += 1
+        return self._op_order
+
+    def _hold_repeat(self, fingerprint, name):
+        """Hold back a write the agent already made this turn (recovery.repeat_write).
+
+        A model sometimes sends a write again after it succeeded: it restates
+        the calls it already made next to its final answer, or loses track of a
+        batch. A fresh operation id is made for every call, so the operation
+        record alone cannot tell this from a new request. The repeat is held
+        back when the same write (tool, arguments, scope) completed at an
+        earlier step of this turn and no other write came after it, except
+        writes of that same step (the rest of its batch). The agent is told
+        what was done and may send it again: the second time it is sent."""
+        if self.policy["recovery"].get("repeat_write", "send") != "confirm_once":
+            return
+        if fingerprint in self.repeat_warned:
+            return  # told once; sending it again is the agent's decision
+        for index in range(len(self.turn_writes) - 1, -1, -1):
+            step, done, operation_id = self.turn_writes[index]
+            if done != fingerprint:
+                continue
+            later = self.turn_writes[index + 1:]
+            if step < self.step and all(other == step for other, _, _ in later):
+                self.repeat_warned.add(fingerprint)
+                self.stats["M4_repeat_holds"] += 1
+                entry = self._entries["M4"].get(operation_id) if operation_id else None
+                result = entry.value.get("result") if entry else None
+                raise AccessFailure(
+                    "already_done_this_turn", retryable=False, outcome="not_executed",
+                    detail=(f"{name} with these same arguments already succeeded earlier "
+                            f"in this turn" + (f" (operation {operation_id})"
+                                              if operation_id else "")
+                            + (f" and returned {_canonical(result)[:200]}"
+                               if result is not None else "")
+                            + ". It was not sent again. If the user wants it applied "
+                              "a second time, call it again."))
+            return
 
     # ------------------------------------------------- M2 freshness learning
     def _class_ttl(self, info):
@@ -920,8 +1024,9 @@ class Scheduler:
     # ------------------------------------------------------- publication API
     def iter_valid_reads(self):
         """(identity, value) of currently valid M2 entries, newest first."""
+        self._lapse_authorizations()
         for entry in sorted(self._entries["M2"].values(), key=lambda e: -e.seq):
-            if self._valid(entry):
+            if self._usable(entry):
                 yield entry.key, entry.value
 
     def hits_of(self, identity):
@@ -929,8 +1034,9 @@ class Scheduler:
         return self.read_hits.get(identity, 0)
 
     def valid_read(self, identity):
+        self._lapse_authorizations()
         entry = self._entries["M2"].get(identity)
-        if entry is not None and self._valid(entry):
+        if entry is not None and self._usable(entry):
             return True, entry.value
         return False, None
 

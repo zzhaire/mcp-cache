@@ -75,22 +75,55 @@ def key_values(value, max_bytes):
 
     A record keeps its scalar fields; a list keeps its records the same way.
     What does not fit in ``max_bytes`` is left out and named, so the model can
-    tell a complete summary from one that needs the tool again.
+    tell a complete summary from one that needs the tool again. A single value
+    larger than ``max_bytes`` (a long text) is left out on its own, before the
+    other fields are, so it does not push out the short ones next to it. Values
+    are never cut short: a truncated text would read as the whole one.
     """
     if _scalar(value):
-        return value
+        return value if _json_bytes(value) <= max_bytes else {"_omitted": ["value"]}
     if isinstance(value, dict):
-        kept = {k: v for k, v in value.items() if _scalar(v)}
-        omitted = sorted(str(k) for k in value if k not in kept)
-        while kept and _json_bytes(kept) > max_bytes:
+        # Fields in their order, as long as they fit; a field that does not fit
+        # (a long text) is skipped and the shorter ones after it still go in.
+        kept, used = {}, 2
+        for key, item in value.items():
+            if not _scalar(item):
+                continue
+            cost = _json_bytes({key: item})  # its "key": value and a ", " in place of {}
+            if used + cost <= max_bytes:
+                kept[key] = item
+                used += cost
+        omitted = [str(k) for k in value if k not in kept]
+
+        def summary():
+            return {**kept, "_omitted": _names(omitted, max_bytes)} if omitted else kept
+        # The names of what is left out count against the cap too.
+        while kept and _json_bytes(summary()) > max_bytes:
             omitted.append(str(kept.popitem()[0]))
-        return {**kept, "_omitted": sorted(omitted)} if omitted else kept
+        return summary()
     if isinstance(value, (list, tuple)):
         rows = [key_values(row, max_bytes) for row in value]
         if _json_bytes(rows) <= max_bytes:
             return rows
         return {"count": len(rows), "_omitted": ["rows"]}
     return {"_omitted": ["value"]}
+
+
+def _names(names, max_bytes):
+    """The sorted names of omitted fields, as many as fit in ``max_bytes``; the
+    rest are counted ("+12 more")."""
+    names = sorted(names)
+    if _json_bytes({"_omitted": names}) <= max_bytes:
+        return names
+    # Room for the names and for the "+N more" note that ends the list.
+    used, listed = _json_bytes({"_omitted": [f"+{len(names)} more"]}), []
+    for name in names:
+        cost = _json_bytes(name) + 2  # and its ", "
+        if used + cost > max_bytes:
+            break
+        listed.append(name)
+        used += cost
+    return listed + [f"+{len(names) - len(listed)} more"]
 
 
 def version_of(value):
@@ -296,42 +329,98 @@ _FILLER = frozenset(
     "tell that the then this to was what which who with you your".split())
 
 
-def clauses(text):
+def _stem(word, match="v1"):
+    """A word without its plural or past ending.
+
+    v1 cuts ed/es/s off words longer than four letters, which treats the two
+    forms of one word differently ("rates" -> "rat" but "rate" stays). v2 maps
+    both forms to one stem: "rate"/"rates" -> "rat", "currency"/"currencies"
+    -> "currency", "list"/"lists"/"listed" -> "list"."""
+    if match != "v2":
+        return re.sub(r"(ed|es|s)$", "", word) if len(word) > 4 else word
+    if len(word) <= 3:
+        return word
+    if word.endswith("ies") and len(word) > 4:
+        word = word[:-3] + "y"
+    elif word.endswith("sses"):
+        word = word[:-2]
+    elif word.endswith("es") and word[:-2].endswith(("s", "x", "ch", "sh")):
+        word = word[:-2]
+    elif word.endswith("s") and not word.endswith("ss"):
+        word = word[:-1]
+    elif word.endswith("ed") and len(word) > 4:
+        word = word[:-2]
+    if len(word) > 3 and word.endswith("e"):
+        word = word[:-1]
+    return word
+
+
+def clauses(text, match="v1"):
     """The parts of a user message, each as the set of its content words.
 
     A message asks for several things at once ("Move 100 ... Then tell me the
     balance of every account that belongs to me"); one part of it returning in
     a later message is what tells the host the same reads are wanted again.
     Words are lower-cased and lose a plural or past ending, so "lists" and
-    "listed" count as one word. Parts with fewer than three content words say
-    too little to be recognised and are dropped."""
+    "listed" count as one word (``_stem``). Parts with fewer than three
+    content words say too little to be recognised and are dropped."""
     parts = []
     for part in re.split(r"[.;:,?!\n]| and | then ", text.lower()):
-        words = frozenset(re.sub(r"(ed|es|s)$", "", word) if len(word) > 4 else word
+        words = frozenset(_stem(word, match)
                           for word in re.findall(r"[\w-]+", part)) - _FILLER
         if len(words) >= 3:
             parts.append(words)
     return parts
 
 
-def recalls(asked_with, text, threshold=0.6):
+def recalls(asked_with, text, threshold=0.6, match="v1"):
     """Whether ``text`` repeats a part of a message the read was asked under:
     two parts match when they share most of their content words (Jaccard)."""
-    now = clauses(text)
+    now = clauses(text, match)
     return any(len(old & new) / len(old | new) >= threshold
                for old in asked_with for new in now)
 
 
-def related(arguments, text, asked_with=()):
+def _plurals(name):
+    """The plural of a one-word argument name: account -> accounts,
+    currency -> currencies, box -> boxes. Other names have none."""
+    name = name.lower()
+    if not name.isalpha() or len(name) < 3:
+        return ()
+    if name.endswith("y") and name[-2] not in "aeiou":
+        return (name[:-1] + "ies",)
+    if name.endswith(("s", "x", "ch", "sh")):
+        return (name + "es",)
+    return (name + "s",)
+
+
+def names_kind(arguments, text):
+    """Whether ``text`` asks about a kind of thing a read is one of: it uses
+    the plural of one of the read's argument names ("which of my accounts
+    holds the most" for a read with ``account=...``)."""
+    lowered = text.lower()
+    return any(re.search(rf"(?<![\w-]){plural}(?![\w-])", lowered)
+               for name in arguments for plural in _plurals(str(name)))
+
+
+def related(arguments, text, asked_with=(), match="v1"):
     """0 when ``text`` names the read (``about``), 1 when it repeats a part of
-    a message the read was asked under, None when neither."""
+    a message the read was asked under, None when neither.
+
+    With ``match="v2"`` a message that uses the plural of one of the read's
+    argument names (``names_kind``) also counts as 1."""
     if about(arguments, text):
         return 0
-    return 1 if recalls(asked_with, text) else None
+    if recalls(asked_with, text, match=match):
+        return 1
+    if match == "v2" and names_kind(arguments, text):
+        return 1
+    return None
 
 
 def collect_replacements(runtime, scope, budget_bytes, shown_this_turn, visible, limit=12,
-                         full_max_bytes=1024, question=None, history=None, order="recent"):
+                         full_max_bytes=1024, question=None, history=None, order="recent",
+                         match="v1"):
     """Publish only what can stand in for a call.
 
     A read made in the current turn has just been handed to the model as a
@@ -373,7 +462,7 @@ def collect_replacements(runtime, scope, budget_bytes, shown_this_turn, visible,
             continue
         if question is not None and history is not None:
             rank = related(arguments, question,
-                           (history.get(identity) or {}).get("asked_with", ()))
+                           (history.get(identity) or {}).get("asked_with", ()), match=match)
             if rank is None:
                 continue
         candidates.append((rank, identity, value, name, arguments))
@@ -416,7 +505,7 @@ def _named(arguments, text):
                for word in words)
 
 
-def choose_prefetch(history, text, turn, is_valid, limit, follow=True):
+def choose_prefetch(history, text, turn, is_valid, limit, follow=True, match="v1"):
     """The reads worth making before the model decides: ``[identity]``.
 
     ``history`` maps a read's identity to ``{"name", "arguments", "asked",
@@ -437,7 +526,7 @@ def choose_prefetch(history, text, turn, is_valid, limit, follow=True):
         if is_valid(identity):
             continue
         named = (_named(record["arguments"], text)
-                 or recalls(record.get("asked_with", ()), text))
+                 or recalls(record.get("asked_with", ()), text, match=match))
         followed = follow and (record["asked"] == turn - 1 or (
             record["fetched"] == turn - 1 and record["asked"] == turn - 2))
         if named or followed or record["asked"] == turn:
@@ -469,14 +558,17 @@ def describe_failure(record):
             "same request would fail again.")
 
 
-def collect_completed_writes(runtime, operation_ids, limit=12, budget_bytes=None):
+def collect_completed_writes(runtime, operation_ids, limit=12, budget_bytes=None, notes=None):
     """Writes another decision maker completed through this host: ``[item]``.
 
     ``operation_ids`` are the operations the current decision maker did not
     make itself (its own are in its conversation). A session that takes over
     from another has no other way to learn that part of the request is done;
     without it the write is made twice. Only the request is given, never the
-    result; oldest first, capped by ``limit`` and ``budget_bytes``.
+    result. When there are more than fit, the most recent are kept (what was
+    done last is what a hand-over is most likely about); they are listed
+    oldest first. ``notes`` maps an operation id to fields added to its item
+    (when it was done), so the reader can tell a hand-over from an old action.
     """
     done = getattr(runtime, "operation_done", None)
     if done is None or limit <= 0:
@@ -485,11 +577,11 @@ def collect_completed_writes(runtime, operation_ids, limit=12, budget_bytes=None
     chosen = sorted((records[key].get("created_at", 0), str(key)) for key in operation_ids
                     if key in records and done(records[key]))
     items, used = [], 0
-    for _, key in chosen:
+    for _, key in reversed(chosen):
         request = records[key].get("request") or {}
         item = {"name": request.get("name"),
                 "arguments": redact(copy.deepcopy(request.get("arguments"))),
-                "state": "completed"}
+                "state": "completed", **((notes or {}).get(key) or {})}
         size = _json_bytes(item)
         if budget_bytes is not None and used + size > budget_bytes:
             break
@@ -497,10 +589,11 @@ def collect_completed_writes(runtime, operation_ids, limit=12, budget_bytes=None
         used += size
         if len(items) >= limit:
             break
-    return items
+    return items[::-1]
 
 
-def collect_operations(runtime, limit=20, budget_bytes=None, failure_form="verbatim"):
+def collect_operations(runtime, limit=20, budget_bytes=None, failure_form="verbatim",
+                       skip=()):
     """Summarize failed/uncertain operations under the current epochs.
 
     The summary never contains results or failure objects. An uncertain write
@@ -513,9 +606,13 @@ def collect_operations(runtime, limit=20, budget_bytes=None, failure_form="verba
     items, used = [], 0
     ordered = sorted(runtime.operations.items(),
                      key=lambda pair: (pair[1].get("created_at", 0), str(pair[0])))
-    for _, record in ordered:
+    for key, record in ordered:
         state = record.get("state")
         if state not in {"failed", "uncertain"}:
+            continue
+        if key in skip:
+            # A read the host tried on its own (reading ahead): the agent did
+            # not attempt it, and it may name things this agent never asked about.
             continue
         if record.get("error_code") == "invalid_arguments":
             # A malformed request is not a fact about the tool or the data: an

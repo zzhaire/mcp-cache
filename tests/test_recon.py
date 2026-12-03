@@ -532,7 +532,7 @@ class CompletedWritesAreHandedOver(unittest.TestCase):
                                     max_steps=8, policy={"scheduler": preset},
                                     case_id=task["id"], case_split="dev", seed=SEED)
                 self.assertTrue(glob.glob(f"{temp}/*.result.json"))
-            note = "has already completed through this host"
+            note = "completed earlier in this task through this host"
             # Session A made the transfer itself: it is never told about it.
             relay = "taking over this user's work"
             self.assertIn(relay, task["turns"][first_b])
@@ -680,6 +680,48 @@ class UnifiedRule(unittest.TestCase):
         self.assertFalse(recalls(asked, "Tell me the category of the shop item named Lamp."))
         rates = clauses("Tell me the exchange rate of every currency the reference app lists.")
         self.assertTrue(recalls(rates, "the exchange rate of every listed currency"))
+
+    def test_v2_gives_both_forms_of_a_word_one_stem(self):
+        from ours.publication import _stem
+        for a, b in (("rate", "rates"), ("currency", "currencies"), ("list", "listed"),
+                     ("list", "lists"), ("name", "named"), ("account", "accounts")):
+            self.assertEqual(_stem(a, "v2"), _stem(b, "v2"), (a, b))
+        self.assertNotEqual(_stem("rate"), _stem("rates"))  # v1 as it was
+
+    def test_v2_counts_the_plural_of_an_argument_name_as_related(self):
+        from ours.publication import related
+        question = "Which of my bank accounts holds the most, and how much is in it?"
+        self.assertIsNone(related({"account": "checking"}, question))
+        self.assertEqual(related({"account": "checking"}, question, match="v2"), 1)
+        rates = "Tell me the category of Desk and the exchange rates of the listed currencies."
+        self.assertEqual(related({"currency": "EUR"}, rates, match="v2"), 1)
+        self.assertIsNone(related({"sku": "sku-desk"}, "Which account holds the most?",
+                                  match="v2"))
+        self.assertEqual(related({"account": "checking"}, "the checking balance",
+                                 match="v2"), 0)
+
+    def test_v2_offers_every_read_of_the_kind_the_message_asks_about(self):
+        from ours.publication import collect_replacements
+        runtime = self._runtime()
+        question = "Which of my bank accounts holds the most?"
+        items, _, _ = collect_replacements(runtime, "s", 8192, set(), {},
+                                           history={}, question=question)
+        self.assertEqual(items, [])
+        items, _, _ = collect_replacements(runtime, "s", 8192, set(), {},
+                                           history={}, question=question, match="v2")
+        self.assertEqual(sorted(item["arguments"]["account"] for item in items),
+                         ["checking", "savings"])
+
+    def test_unified_match_is_unified_with_v2_matching(self):
+        from exp_core import runner
+        base = runner.resolve_policy("ours", {"scheduler": "unified"})["scheduler"]
+        new = runner.resolve_policy("ours", {"scheduler": "unified_match"})["scheduler"]
+        self.assertEqual(base["publish"].get("match", "v1"), "v1")
+        self.assertEqual(new["publish"]["match"], "v2")
+        for policy in (base, new):
+            policy["publish"].pop("match", None)
+            policy.pop("preset", None)
+        self.assertEqual(base, new)
 
     def test_named_reads_come_first_and_recalled_reads_follow(self):
         from ours.publication import clauses, collect_replacements

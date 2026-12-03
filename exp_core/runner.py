@@ -325,6 +325,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
         publish_focus = publish_cfg.get("focus", "all")
         publish_block = publish_cfg.get("block", "append")
         publish_order = publish_cfg.get("order", "recent")
+        publish_match = publish_cfg.get("match", "v1")
         publish_done = publish_cfg.get("completed_writes", "none")
         prefetch_cfg = scheduler_policy["prefetch"]
         full_max_bytes = publish_cfg["full_max_bytes"]
@@ -337,6 +338,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
         reference_limit, operation_limit = 3, 20
         publish_mode, full_max_bytes, ops_first = "ref_only", 0, False
         publish_select, publish_focus, publish_block = "current_turn", "all", "append"
+        publish_match = "v1"
         prefetch_cfg = {"enabled": False}
         failure_form = "verbatim"
     # Evaluation switch: compare every cache hit with the backend through an
@@ -356,6 +358,9 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
     # Who made each write that was applied (operation id -> agent): a write is
     # in its maker's conversation, the others have to be told.
     write_makers = {}
+    # Operations the host started itself when reading ahead: their failures are
+    # not something the agent attempted.
+    host_operations = set()
     row["publish_completed_writes_count"] = 0
     # Ordered most-recent-first; the augmentation turn names up to three.
     recent_reads = []
@@ -499,6 +504,9 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
             # Reads the host made ahead in this turn and the agent has not
             # asked for since; ``wrote`` marks a step that changed something.
             ahead_identities, wrote = set(), False
+            # Reads ahead that failed in this turn, and whether a sign-in has
+            # succeeded since: those are worth one more try, nothing else is.
+            ahead_failed, signed_in = set(), False
             protocol_corrections = 0
             turn_answer = ""
             for step in range(max_steps):
@@ -554,38 +562,74 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                 def gather_operations(remaining):
                     return collect_operations(runtime, limit=operation_limit,
                                               budget_bytes=max(0, remaining),
-                                              failure_form=failure_form)
+                                              failure_form=failure_form,
+                                              skip=host_operations)
 
                 if ops_first and arm_policy["publish_operations"]:
                     operations = gather_operations(budget)
                     budget -= sum(len(json.dumps(item, default=str).encode())
                                   for item in operations)
+                done_elsewhere, done_bytes = [], 0
+                if (scheduler_policy and publish_done == "others" and agents
+                        and arm_policy["publish_operations"]):
+                    # Before the reads, out of the same budget: a hand-over that
+                    # is crowded out by read results is a write made twice.
+                    # Only writes of the task at hand: what the host keeps
+                    # between tasks is the session rule's business, and an
+                    # action of an earlier task is not something to hold back.
+                    task_now = task_scopes.current
+                    theirs = {key: made for key, made in write_makers.items()
+                              if made["by"] != speaker and made["task"] == task_now}
+                    done_elsewhere = collect_completed_writes(
+                        runtime, theirs, limit=operation_limit, budget_bytes=budget,
+                        notes={key: {"turns_ago": turn_index - made["turn"]}
+                               for key, made in theirs.items()})
+                    done_bytes = sum(len(json.dumps(item, default=str).encode())
+                                     for item in done_elsewhere)
+                    budget -= done_bytes
+                # What the host remembers of one user's reads is not acted on
+                # for another: after a sign-out or a change of user the reads of
+                # the previous one are neither repeated nor used to rank.
+                own_history = {key: record for key, record in read_history.items()
+                               if record.get("subject") == access.subject_of(record["name"])}
                 fresh = {}
+                retry_failed = signed_in and bool(ahead_failed)
                 if (prefetch_cfg["enabled"] and arm_policy["publish_read_results"]
                         and publish_select == "replaces_call"
-                        and (step == 0 or (wrote and prefetch_cfg["after_write"]))):
+                        and (step == 0 or (wrote and prefetch_cfg["after_write"])
+                             or retry_failed)):
                     # Read ahead: repeat reads the agent made before and is about
                     # to need again, so this decision can be the answer.
+                    only_failed = not (step == 0 or (wrote and prefetch_cfg["after_write"]))
                     for identity in choose_prefetch(
-                            read_history, question[0]["content"], turn_index,
+                            own_history, question[0]["content"], turn_index,
                             lambda key: runtime.valid_read(key)[0],
                             prefetch_cfg["max_per_decision"],
-                            follow=prefetch_cfg.get("follow", True)):
+                            follow=prefetch_cfg.get("follow", True),
+                            match=publish_match):
+                        if only_failed and identity not in ahead_failed:
+                            continue
+                        if runtime.valid_read(identity)[0]:
+                            continue  # an earlier read of this round confirmed the sign-in
                         record = read_history[identity]
                         before = client.metrics["mcp_requests"]
+                        ahead_operation = str(uuid.uuid4())
+                        host_operations.add(ahead_operation)
                         try:
                             value = access.call(record["name"], record["arguments"],
-                                                str(uuid.uuid4()))
+                                                ahead_operation)
                         except Exception as error:
                             value = failure_result(error, "")
                         row["prefetch_reads"] += 1
                         row["prefetch_requests"] += client.metrics["mcp_requests"] - before
                         if isinstance(value, dict) and "error" in value:
+                            ahead_failed.add(identity)
                             continue
+                        ahead_failed.discard(identity)
                         fresh[identity] = value
                         record["fetched"] = turn_index
                     ahead_identities.update(fresh)
-                wrote = False
+                wrote = signed_in = False
                 if arm_policy["publish_read_results"]:
                     # Scope, auth and data validity and TTL are re-checked here.
                     if publish_select == "replaces_call":
@@ -603,8 +647,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                             full_max_bytes=full_max_bytes,
                             question=(question[0]["content"]
                                       if publish_focus != "all" else None),
-                            history=read_history if publish_focus == "related" else None,
-                            order=publish_order)
+                            history=own_history if publish_focus == "related" else None,
+                            order=publish_order, match=publish_match)
                         if audit:
                             for key, value in fresh.items():
                                 audit.referenced(read_history[key]["name"],
@@ -660,21 +704,15 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                             "list is exhaustive; do not report a tool failure unless a "
                             "tool result or this list says so.")
                         block += empty_state
-                done_elsewhere = []
-                if (scheduler_policy and publish_done == "others" and agents
-                        and arm_policy["publish_operations"]):
-                    spent = published_bytes + sum(
-                        len(json.dumps(item, default=str).encode()) for item in operations)
-                    done_elsewhere = collect_completed_writes(
-                        runtime, [key for key, maker in write_makers.items()
-                                  if maker != speaker],
-                        limit=operation_limit, budget_bytes=max(0, budget - spent))
-                    if done_elsewhere:
-                        block += (
-                            "\nActions another session or agent of this user has already "
-                            "completed through this host (they are done: do not perform them "
-                            "again unless the user now asks for a new one):\n"
-                            + json.dumps(done_elsewhere, default=str, separators=(",", ":")))
+                if done_elsewhere:
+                    block += (
+                        "\nWrites another session or agent of this user completed earlier in "
+                        "this task through this host ('turns_ago': how many user turns back). "
+                        "They are listed so that work handed over is not done a second time. "
+                        "They are not a reason to skip an action the user is asking for now: "
+                        "if the current message asks for one of them as a new action, perform "
+                        "it:\n"
+                        + json.dumps(done_elsewhere, default=str, separators=(",", ":")))
                 block = block.strip()
                 tail = []
                 if publish_block == "tail":
@@ -759,6 +797,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                                 earlier = read_history.get(identity, {})
                                 read_history[identity] = {
                                     "name": name, "arguments": arguments, "asked": turn_index,
+                                    "subject": access.subject_of(name),
                                     "fetched": earlier.get("fetched", -9),
                                     # The parts of the user messages this read was
                                     # asked under: a later message that repeats one
@@ -766,11 +805,22 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                                     "asked_with": (earlier.get("asked_with", [])
                                                    if earlier.get("asked") == turn_index
                                                    else (earlier.get("asked_with", [])
-                                                         + clauses(question[0]["content"]))[-12:])}
+                                                         + clauses(question[0]["content"],
+                                                                   publish_match))[-12:])}
                         elif not failed:
-                            wrote = True
-                            if lab and access.lab_contract.get(name, {}).get("kind") == "write":
-                                write_makers[operation_id] = speaker
+                            kind = access.lab_contract.get(name, {}).get("kind") if lab else None
+                            # A sign-in changes nothing that was read; it only
+                            # makes reads ahead that failed worth another try.
+                            # Outside the lab the contract does not say what a
+                            # non-read call is, so it counts as a write.
+                            if kind in ("login", "logout"):
+                                signed_in = kind == "login"
+                            elif not lab or kind == "write":
+                                wrote = True
+                            if kind == "write":
+                                write_makers[operation_id] = {
+                                    "by": speaker, "task": task_scopes.current,
+                                    "turn": turn_index}
                         catalog_read = (dataset == "appworld"
                                         and readonly(dataset, name, arguments))
                         if catalog_read:
