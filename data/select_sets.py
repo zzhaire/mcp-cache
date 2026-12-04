@@ -5,14 +5,18 @@
   families where a host can fairly do work for the agent (R4): the value is not
   in front of the model (revisit after the history was compacted, handoff to
   another agent) or the sign-in changed (expired, revoked).
-- ``appendix-cases.json``: the overhead check (R5). Every other family on the
-  same source tasks: reading again on request, reading after a write, values
-  changed by others, the catalog, faults. It shows what the method costs where
-  there is nothing to reuse, and the correctness floor.
+- ``appendix-cases.json``: the overhead and staleness check (R5, narrowed on
+  2026-12-04). Values that somebody else changes, slowly or often
+  (``APPENDIX``): nothing may be reused there, so they show what the method
+  costs without reuse and that it does not hand over a stale value. From the
+  main set's source tasks in pool order, at most ``APPENDIX_SOURCES`` per
+  dataset, one case of each such family per source task; plus our own control
+  with nothing to reuse. Other families (asking again, reading after a write,
+  the catalog, faults on writes) are left out: they are not what the paper
+  claims.
 - ``smoke-cases.json``: the smoke suite, from the dev split only: two cases of
-  each R4 family per dataset (from different source tasks where possible), one
-  case of every other family, datasets taking turns, and our own session relay
-  and its control.
+  each R4 family per dataset (from different source tasks where possible), and
+  our own session relay and its control.
 
 A rebuilt case (``data/recon``) is eligible when its reference solution
   - takes at most 16 steps in every turn, the protocol's cap (R2),
@@ -47,6 +51,8 @@ TURN_CAP = 16
 FIRST_TURN_CAP = 10
 PER_DATASET = 20
 SMOKE_PER_MAIN_FAMILY = 2
+APPENDIX = ("external_slow", "external_volatile")
+APPENDIX_SOURCES = 8
 OUTPUTS = {name: DATA / f"{name}-cases.json" for name in ("main", "appendix", "smoke")}
 # The store each family exercises.
 STORES = {
@@ -171,11 +177,21 @@ def select(workers=None):
             if len(picked) == PER_DATASET:
                 break
         sources[d] = [good[0]["source_task_id"] for good in picked]
-        for queue, keep in ((main_q, True), (appendix_q, False)):
-            queue.append(_interleave(
-                sorted((entry(c, d) for c in good if (c["scenario"] in MAIN) == keep),
-                       key=lambda e: _rank(e["case_id"]))
-                for good in picked))
+        main_q.append(_interleave(
+            sorted((entry(c, d) for c in good if c["scenario"] in MAIN),
+                   key=lambda e: _rank(e["case_id"]))
+            for good in picked))
+        lists = []
+        for good in picked:
+            ranked = sorted((c for c in good if c["scenario"] in APPENDIX),
+                            key=lambda c: _rank(c["case_id"]))
+            one = [next(c for c in ranked if c["scenario"] == f)
+                   for f in APPENDIX if any(c["scenario"] == f for c in ranked)]
+            if one:
+                lists.append([entry(c, d) for c in one])
+            if len(lists) == APPENDIX_SOURCES:
+                break
+        appendix_q.append(_interleave(lists))
 
     # Smoke suite: dev source tasks.
     smoke = []
@@ -195,20 +211,14 @@ def select(workers=None):
                 if len(got) == SMOKE_PER_MAIN_FAMILY:
                     break
             smoke += [entry(c, d) for c in got]
-    others = sorted({c["scenario"] for d in DATASETS for c in cases[d]} - set(MAIN))
-    for i, family in enumerate(others):
-        for d in DATASETS[i % 3:] + DATASETS[:i % 3]:
-            pool = dev_pool(d, family)
-            if pool:
-                smoke.append(entry(pool[0], d))
-                break
     own = {}
     for case_id, name, main in OWN:
         c = next(c for c in _cases(name) if c["case_id"] == case_id)
         own[case_id] = {**c, "main": main, "source_dataset": "lab", "source_task_id": case_id}
     smoke += list(own.values())
+    appendix = _interleave(appendix_q) + [own["lab-gain-control"]]
 
-    sets = {"main": _interleave(main_q), "appendix": _interleave(appendix_q), "smoke": smoke}
+    sets = {"main": _interleave(main_q), "appendix": appendix, "smoke": smoke}
     sets = {name: [{**c, "order": i} for i, c in enumerate(items)] for name, items in sets.items()}
 
     def summary(items):
@@ -227,8 +237,8 @@ def select(workers=None):
 
 NOTES = {
     "main": "主表：留出集原任务（每个数据集按哈希顺序最多 20 个），只收回访、交接、登录过期、登录作废 4 族。",
-    "appendix": "附录开销检查集：和主表同一批原任务上的其余各族，用来说明没有复用时的开销和正确性底线。",
-    "smoke": "冒烟集：全部来自开发集。主表 4 族每个数据集各 2 例，其余各族各 1 例，另加会话接力和对照。",
+    "appendix": "附录开销和过时检查集：主表原任务上的外部慢变、外部易变两族（每个数据集最多 8 个原任务，每族每个原任务 1 例），加无可复用内容的对照。",
+    "smoke": "冒烟集：全部来自开发集。主表 4 族每个数据集各 2 例，另加会话接力和对照。",
 }
 
 

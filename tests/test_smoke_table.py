@@ -224,36 +224,46 @@ class CaseSets(unittest.TestCase):
     def test_sizes(self):
         main, appendix, smoke = (self.sets[n] for n in ("main", "appendix", "smoke"))
         self.assertEqual(len(main), 208)
-        self.assertEqual(len(appendix), 347)
-        self.assertEqual(len(smoke), 36)
+        self.assertEqual(len(appendix), 36)
+        self.assertEqual(len(smoke), 26)
         sources = Counter(d for d, _ in {(c["source_dataset"], c["source_task_id"])
                                          for c in main})
         self.assertEqual(sources, {"appworld": 12, "bfcl": 20, "tau2": 20})
 
     def test_main_holds_only_the_mechanism_families(self):
         self.assertEqual({c["scenario"] for c in self.sets["main"]}, set(self.module.MAIN))
-        self.assertFalse({c["scenario"] for c in self.sets["appendix"]} & set(self.module.MAIN))
+        self.assertEqual({c["scenario"] for c in self.sets["appendix"]},
+                         {*self.module.APPENDIX, "gain_control"})
+        self.assertEqual({c["scenario"] for c in self.sets["smoke"]},
+                         {*self.module.MAIN, "gain_relay", "gain_control"})
         self.assertTrue(all(c["main"] for c in self.sets["main"]))
 
     def test_appendix_is_on_the_main_source_tasks(self):
         key = lambda c: (c["source_dataset"], c["source_task_id"])  # noqa: E731
-        self.assertLessEqual({key(c) for c in self.sets["appendix"]},
+        self.assertLessEqual({key(c) for c in self.sets["appendix"]
+                              if c["source_dataset"] != "lab"},
                              {key(c) for c in self.sets["main"]})
+        per_dataset = Counter(d for d, _ in {key(c) for c in self.sets["appendix"]
+                                             if c["source_dataset"] != "lab"})
+        self.assertTrue(all(n <= self.module.APPENDIX_SOURCES for n in per_dataset.values()))
 
     def test_no_source_task_is_shared_with_the_dev_side(self):
         held = {(c["source_dataset"], c["source_task_id"])
-                for name in ("main", "appendix") for c in self.sets[name]}
+                for name in ("main", "appendix") for c in self.sets[name]
+                if c["source_dataset"] != "lab"}
         smoke = {(c["source_dataset"], c["source_task_id"]) for c in self.sets["smoke"]
                  if c["source_dataset"] != "lab"}
         self.assertEqual(held & smoke, set())
-        self.assertEqual({c["split"] for n in ("main", "appendix") for c in self.sets[n]},
-                         {"heldout"})
+        self.assertEqual({c["split"] for n in ("main", "appendix") for c in self.sets[n]
+                          if c["source_dataset"] != "lab"}, {"heldout"})
         self.assertEqual({c["split"] for c in self.sets["smoke"]
                           if c["source_dataset"] != "lab"}, {"dev"})
 
     def test_source_tasks_seen_before_the_freeze_are_left_out(self):
         for name in ("main", "appendix"):
             for case in self.sets[name]:
+                if case["source_dataset"] == "lab":
+                    continue
                 self.assertNotIn(case["source_task_id"],
                                  self.module.TOUCHED[case["source_dataset"]])
 
@@ -267,11 +277,6 @@ class CaseSets(unittest.TestCase):
                 steps = [len(t["steps"]) for t in tasks[case["task_id"]]["gold"]]
                 self.assertLessEqual(max(steps), self.module.TURN_CAP, case["case_id"])
                 self.assertLessEqual(steps[0], self.module.FIRST_TURN_CAP, case["case_id"])
-
-    def test_the_smoke_suite_has_every_family(self):
-        families = {c["scenario"] for c in self.sets["smoke"]}
-        for name in ("main", "appendix"):
-            self.assertLessEqual({c["scenario"] for c in self.sets[name]}, families, name)
 
     def test_a_prefix_is_balanced_across_datasets(self):
         main = self.sets["main"]

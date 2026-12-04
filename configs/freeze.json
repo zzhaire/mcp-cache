@@ -1,9 +1,9 @@
 {
  "date": "2026-12-04",
- "reason": "Case sets frozen with the algorithm (docs/main-set-draft.md R1-R8). The original-task pools are extended along the same hash order (BFCL 60, AppWorld 49, tau2 60; the first 20 and the dev split unchanged); AppWorld cases now tell the model the original task's date (R8) and are rebuilt. data/select_sets.py replaces the formal set: main table 208 cases on 52 heldout source tasks (revisit, handoff, auth expiry, auth revoked), appendix overhead check 347, smoke suite 36. A case enters only if its reference solution takes at most 16 steps per turn and at most 10 in turn 1 and passes without a cache. The freeze now also records the case sets, the manifest and the rebuilt cases. The algorithm is unchanged since the previous record.",
+ "reason": "Appendix and smoke suite narrowed to what the paper claims. Appendix: external slow and external volatile on the main set's source tasks (at most 8 per dataset, one case per family per task) plus the lab no-reuse control, 36 cases (was 347). Smoke suite: the four main-table families, two per dataset, plus the relay and the control, 26 cases (was 36; all of them were in the old suite). The main table (208) and the algorithm are unchanged.",
  "files": {
   "configs/scheduler-presets.json": "8f654d5763328e5573155bd5e806593f03f277c9e936b071a0ada962ebf274e4",
-  "data/appendix-cases.json": "444bbde3651ed7d6135e07d84185d1730ef1766b673f6b92ee9710b198d7ced8",
+  "data/appendix-cases.json": "6ecd0e2427a267307fb91feb5e345a49a8c30e99311a2c12c5f67a122999dc82",
   "data/main-cases.json": "bdbea5284b5ea554c334783b9bcb423bc9b48f977f2fbcca9b4d849df18025b7",
   "data/manifest.json": "cb4c7d68769219a06b88cd61088681434da9d9962f9b83378571952ef203be43",
   "data/recon-appworld-cases.json": "f4e2d34f6326c5ca92e6d0c58a32422b6bb04d21f0494382bc4763145267f237",
@@ -12,7 +12,7 @@
   "data/recon-bfcl-tasks.json": "17a5287f5f7590146401d7a668fc1a074b64652a8856e7fd6f03dfed3998bbb8",
   "data/recon-tau2-cases.json": "e3a575223eae51c8f60e8d29dd187fa97789580ba65a77944be824dd31575410",
   "data/recon-tau2-tasks.json": "c7002679128d24ae9eaa2cbedf9d82d76be811d33c65d5dd937bcec99d0f0a22",
-  "data/smoke-cases.json": "fd99bb0eded0efde22a6739abd084be68ad223d6742a4543d0791cc6cbe28217",
+  "data/smoke-cases.json": "4f923f29edba5babd1be54ec58775e9e4d2add0eb9a13392eef93f7407c2c635",
   "exp_core/access.py": "b465da69abc2fa7e8673c3a9d137b9908c7b6b4a9cfc4e631b99ffcfe5a5afa7",
   "exp_core/contracts/access.json": "5e1d7cc8580cc34b53ca848c2c6427569189975eaf0a59ab81ff0e263e411a08",
   "exp_core/contracts/operation.schema.json": "0f61747262342d77c70271d177bf8b22578a185a3bc6a9d255b5a6a8ec674b9f",
@@ -86,6 +86,10 @@
   {
    "date": "2026-12-04",
    "reason": "prefetch.skip_seen narrowed: only reads the agent made itself count as already in its conversation; values shown only in a block do not (the block is not kept). Haiku validation 2026-12-04 showed the agent reading such values again two turns later."
+  },
+  {
+   "date": "2026-12-04",
+   "reason": "Case sets frozen with the algorithm (docs/main-set-draft.md R1-R8). The original-task pools are extended along the same hash order (BFCL 60, AppWorld 49, tau2 60; the first 20 and the dev split unchanged); AppWorld cases now tell the model the original task's date (R8) and are rebuilt. data/select_sets.py replaces the formal set: main table 208 cases on 52 heldout source tasks (revisit, handoff, auth expiry, auth revoked), appendix overhead check 347, smoke suite 36. A case enters only if its reference solution takes at most 16 steps per turn and at most 10 in turn 1 and passes without a cache. The freeze now also records the case sets, the manifest and the rebuilt cases. The algorithm is unchanged since the previous record."
   }
  ]
 }

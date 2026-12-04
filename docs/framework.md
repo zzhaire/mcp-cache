@@ -167,9 +167,9 @@ PYTHONPATH=. .venv/bin/python -m unittest discover -s tests
 |---|---|
 | 实验 1：Agent 1–3 | 框架支持三种命令行工具，但每次运行只能用一种，要分三次跑。目前真模型只跑过 Claude Haiku |
 | 实验 1：相关工作一列 | 五个方法都接进来了，但都标着「部分适配」：是用我们自己的 Host 关掉部分模块来模拟的，不是原系统的完整复现。`./run full` 现在会因此拒绝运行 |
-| 实验 1：正式集 200–500 条 | 有了：主表 `data/main-cases.json` 208 条，附录 `data/appendix-cases.json` 347 条 |
+| 实验 1：正式集 200–500 条 | 有了：主表 `data/main-cases.json` 208 条，附录 `data/appendix-cases.json` 36 条 |
 | 实验 1：一张 ±% 的总表 | 有了：`./run smoke-table` |
-| 冒烟清单 | 有了：`data/smoke-cases.json`，36 条 |
+| 冒烟清单 | 有了：`data/smoke-cases.json`，26 条 |
 | 实验 2：去掉 M1/M2/M3 | Host 能关掉任意模块，但三组设置还没定义成可以直接选的方法 |
 | 实验 3：长 case 的尾延迟 CDF | 有长 case 的结果，没有画图代码 |
 | 实验 4：跨数据集回放 | `ours/replay.py` 能把一次录下来的运行换一套规则重放，只小规模用过 |

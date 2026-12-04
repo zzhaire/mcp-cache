@@ -29,7 +29,8 @@ class ExperimentFrameworkTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder) / "results"
             plan = self.plan("--results-root", str(output))
-            self.assertEqual(plan["jobs"], 36)
+            smoke = json.loads((ROOT / "data/smoke-cases.json").read_text())["cases"]
+            self.assertEqual(plan["jobs"], len(smoke))
             self.assertFalse(output.exists())
             self.assertEqual(plan["profile"], "smoke")
 
