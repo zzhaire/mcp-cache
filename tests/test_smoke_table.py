@@ -1,5 +1,6 @@
 """The smoke suite's selection and the table that summarises its runs."""
 import json
+from collections import Counter
 import sys
 import tempfile
 import unittest
@@ -202,78 +203,83 @@ class Outcome(unittest.TestCase):
 
 
 @unittest.skipUnless(all((DATA / f"recon-{name}-cases.json").is_file()
-                         for name in ("appworld", "bfcl", "tau2")),
-                     "the rebuilt benchmark cases are not present")
-class SmokeSuite(unittest.TestCase):
-    def test_the_frozen_file_is_what_the_rules_select(self):
-        from data import select_smoke
-        frozen = json.loads(select_smoke.OUTPUT.read_text(encoding="utf-8"))["cases"]
-        self.assertEqual(frozen, select_smoke.select())
+                         for name in ("appworld", "bfcl", "tau2"))
+                     and (DATA / "main-cases.json").is_file(),
+                     "the rebuilt benchmark cases or the case sets are not present")
+class CaseSets(unittest.TestCase):
+    """data/select_sets.py: main table, appendix overhead check, smoke suite."""
 
-    def test_dev_cases_covering_every_store_in_every_dataset(self):
-        from data import select_smoke
-        cases = json.loads(select_smoke.OUTPUT.read_text(encoding="utf-8"))["cases"]
-        self.assertEqual(len(cases), 34)
-        self.assertEqual(len({c["case_id"] for c in cases}), 34)
-        self.assertEqual({c["split"] for c in cases}, {"dev"})
-        for dataset in select_smoke.DATASETS:
-            stores = {s for c in cases if c["source_dataset"] == dataset for s in c["stores"]}
-            self.assertEqual(stores, {"M1", "M2", "M3", "M4"}, dataset)
+    @classmethod
+    def setUpClass(cls):
+        from data import select_sets
+        cls.module = select_sets
+        cls.sets = {name: json.loads(path.read_text(encoding="utf-8"))["cases"]
+                    for name, path in select_sets.OUTPUTS.items()}
 
-    def test_every_dataset_has_the_cases_a_cache_can_get_wrong(self):
-        from data import select_smoke
-        cases = json.loads(select_smoke.OUTPUT.read_text(encoding="utf-8"))["cases"]
-        for dataset in select_smoke.DATASETS:
-            adverse = sorted(c["scenario"] for c in cases
-                             if c["source_dataset"] == dataset and c["adverse"])
-            self.assertEqual(adverse, sorted(select_smoke.ADVERSE), dataset)
-        self.assertEqual(sum(c["adverse"] for c in cases), 9)
+    def test_the_frozen_files_are_what_the_rules_select(self):
+        selected, _ = self.module.select()
+        for name in ("main", "appendix", "smoke"):
+            self.assertEqual(self.sets[name], selected[name], name)
 
-    def test_every_family_of_the_formal_set_is_in_the_smoke_suite(self):
-        from data import select_formal, select_smoke
-        smoke = json.loads(select_smoke.OUTPUT.read_text(encoding="utf-8"))["cases"]
-        formal = json.loads(select_formal.OUTPUT.read_text(encoding="utf-8"))["cases"]
-        self.assertLessEqual({c["scenario"] for c in formal}, {c["scenario"] for c in smoke})
+    def test_sizes(self):
+        main, appendix, smoke = (self.sets[n] for n in ("main", "appendix", "smoke"))
+        self.assertEqual(len(main), 208)
+        self.assertEqual(len(appendix), 347)
+        self.assertEqual(len(smoke), 36)
+        sources = Counter(d for d, _ in {(c["source_dataset"], c["source_task_id"])
+                                         for c in main})
+        self.assertEqual(sources, {"appworld": 12, "bfcl": 20, "tau2": 20})
 
+    def test_main_holds_only_the_mechanism_families(self):
+        self.assertEqual({c["scenario"] for c in self.sets["main"]}, set(self.module.MAIN))
+        self.assertFalse({c["scenario"] for c in self.sets["appendix"]} & set(self.module.MAIN))
+        self.assertTrue(all(c["main"] for c in self.sets["main"]))
 
-@unittest.skipUnless((DATA / "formal-cases.json").is_file(), "the formal set is not built")
-class FormalSet(unittest.TestCase):
-    def setUp(self):
-        from data import select_formal, select_smoke
-        self.formal = json.loads(select_formal.OUTPUT.read_text(encoding="utf-8"))["cases"]
-        self.smoke = json.loads(select_smoke.OUTPUT.read_text(encoding="utf-8"))["cases"]
-        self.module = select_formal
-
-    def test_the_frozen_file_is_what_the_rules_select(self):
-        self.assertEqual(self.formal, self.module.select())
+    def test_appendix_is_on_the_main_source_tasks(self):
+        key = lambda c: (c["source_dataset"], c["source_task_id"])  # noqa: E731
+        self.assertLessEqual({key(c) for c in self.sets["appendix"]},
+                             {key(c) for c in self.sets["main"]})
 
     def test_no_source_task_is_shared_with_the_dev_side(self):
-        formal = {(c["source_dataset"], c["source_task_id"]) for c in self.formal}
-        smoke = {(c["source_dataset"], c["source_task_id"]) for c in self.smoke
+        held = {(c["source_dataset"], c["source_task_id"])
+                for name in ("main", "appendix") for c in self.sets[name]}
+        smoke = {(c["source_dataset"], c["source_task_id"]) for c in self.sets["smoke"]
                  if c["source_dataset"] != "lab"}
-        self.assertEqual(formal & smoke, set())
-        self.assertEqual({c["split"] for c in self.formal}, {"heldout"})
-        for dataset in ("appworld", "bfcl", "tau2"):
-            dev = {c["source_task_id"] for c in json.loads(
-                (DATA / f"recon-{dataset}-cases.json").read_text())["cases"]
-                if c["split"] == "dev"}
-            self.assertEqual({s for d, s in formal if d == dataset} & dev, set(), dataset)
+        self.assertEqual(held & smoke, set())
+        self.assertEqual({c["split"] for n in ("main", "appendix") for c in self.sets[n]},
+                         {"heldout"})
+        self.assertEqual({c["split"] for c in self.sets["smoke"]
+                          if c["source_dataset"] != "lab"}, {"dev"})
 
     def test_source_tasks_seen_before_the_freeze_are_left_out(self):
-        for case in self.formal:
-            self.assertNotIn(case["source_task_id"],
-                             self.module.TOUCHED[case["source_dataset"]])
+        for name in ("main", "appendix"):
+            for case in self.sets[name]:
+                self.assertNotIn(case["source_task_id"],
+                                 self.module.TOUCHED[case["source_dataset"]])
+
+    def test_reference_solutions_fit_the_step_caps(self):
+        from exp_core.lab.harness import load_tasks
+        tasks = load_tasks()
+        for items in self.sets.values():
+            for case in items:
+                if case["source_dataset"] == "lab":
+                    continue
+                steps = [len(t["steps"]) for t in tasks[case["task_id"]]["gold"]]
+                self.assertLessEqual(max(steps), self.module.TURN_CAP, case["case_id"])
+                self.assertLessEqual(steps[0], self.module.FIRST_TURN_CAP, case["case_id"])
+
+    def test_the_smoke_suite_has_every_family(self):
+        families = {c["scenario"] for c in self.sets["smoke"]}
+        for name in ("main", "appendix"):
+            self.assertLessEqual({c["scenario"] for c in self.sets[name]}, families, name)
 
     def test_a_prefix_is_balanced_across_datasets(self):
-        first = [c["source_dataset"] for c in sorted(self.formal, key=lambda c: c["order"])][:60]
-        self.assertEqual({d: first.count(d) for d in set(first)},
-                         {"appworld": 20, "bfcl": 20, "tau2": 20})
-        self.assertEqual(sorted(c["order"] for c in self.formal), list(range(len(self.formal))))
+        main = self.sets["main"]
+        first = [c["source_dataset"] for c in main][:36]
+        self.assertEqual(Counter(first), {"appworld": 12, "bfcl": 12, "tau2": 12})
+        for items in self.sets.values():
+            self.assertEqual([c["order"] for c in items], list(range(len(items))))
 
-    def test_size(self):
-        self.assertEqual(len(self.formal), 259)
-        self.assertEqual(len({(c["source_dataset"], c["source_task_id"])
-                              for c in self.formal}), 26)
 
 if __name__ == "__main__":
     unittest.main()

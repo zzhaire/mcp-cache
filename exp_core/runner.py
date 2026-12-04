@@ -25,9 +25,11 @@ from exp_core.lab.factors import DeliveryAudit, degrade_contract
 from exp_core.lab.world import served_entry
 from exp_core.scheduler_policy import apply_to_arm
 from exp_core.settings import CONTRACTS, DATA, ROOT, RESULTS, SCRATCH
+from ours.publication import reasked as reasked_reads
 from ours.publication import (collect_completed_writes, collect_operations,
                               collect_references,
-                              ahead_item, choose_prefetch, clauses, collect_replacements,
+                              ahead_item, asks_recheck, choose_prefetch, clauses,
+                              collect_replacements,
                               dedupe_result, version_of,
                               reference_large_repeat, about, related)
 
@@ -186,6 +188,16 @@ RELAY_NOTE = ("" if MODEL_BACKEND != "claude" else
               "directory). They are not part of the task: never use them as today's "
               "date, as the user's identity or in a tool argument. Dates, names and "
               "addresses come only from the user's messages and from tool results. ")
+# The Codex CLI runs the model in a read-only sandbox and offers tools of its
+# own that cannot all be switched off (agents, user input). gpt-6-luna took
+# them for the task's tool list in about one run in seven of the 2026-12-04
+# smoke runs ("the available tools do not include ...", "this session is
+# read-only") and gave up a turn it could have done, in every arm alike.
+if MODEL_BACKEND == "codex":
+    RELAY_NOTE = ("The program that relays this conversation runs you in a read-only "
+                  "sandbox and may offer tools of its own. Neither limits the task: "
+                  "every tool listed below is available in every turn through the "
+                  "calls array, even when it is absent from your own tool list. ")
 
 
 # Every arm is told not to repeat a read whose result the conversation already
@@ -334,6 +346,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
         publish_match = publish_cfg.get("match", "v1")
         publish_done = publish_cfg.get("completed_writes", "none")
         prefetch_cfg = scheduler_policy["prefetch"]
+        skip_seen = prefetch_cfg.get("skip_seen", False)
         confirm_ahead = ((scheduler_policy.get("session") or {}).get("confirm_sign_in")
                          == "turn_ahead")
         full_max_bytes = publish_cfg["full_max_bytes"]
@@ -348,6 +361,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
         publish_select, publish_focus, publish_block = "current_turn", "all", "append"
         publish_match = "v1"
         prefetch_cfg = {"enabled": False}
+        skip_seen = False
         confirm_ahead = False
         failure_form = "verbatim"
     # Evaluation switch: compare every cache hit with the backend through an
@@ -366,6 +380,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
     row["prefetch_reads"] = row["prefetch_requests"] = row["prefetch_published"] = 0
     row["sign_in_confirm_reads"] = row["sign_in_confirm_requests"] = 0
     row["prefetch_recalled"] = 0
+    row["renewed_reads"] = 0
+    row["prefetch_skipped_seen"] = 0
     # Who made each write that was applied (operation id -> agent): a write is
     # in its maker's conversation, the others have to be told.
     write_makers = {}
@@ -477,6 +493,13 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
             ((scheduler_policy or {}).get("session") or {}).get("across_tasks", "none"),
             info.get("contract") if lab else None, runtime, access)
         histories, last_blocks = {}, {}
+        # Reads each decision maker made itself, and the turn it first made
+        # them: with an uncompacted history their results stay in its own
+        # conversation, so they are not fetched ahead for it again unless the
+        # user asks to check anew. A value it was only shown in a block does
+        # not count: the block is not kept in the conversation (2026-12-04,
+        # Haiku: counting it made the agent read again two turns later).
+        seen_by = {}
         shared = {"messages": messages, "last_block": last_block,
                   "visible_identities": visible_identities,
                   "visible_versions": visible_versions,
@@ -503,6 +526,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
             last_block = (("" if compact else last_blocks.get(speaker, "")) if own
                           else shared["last_block"])
             served_here = lab_served[turn_index]
+            seen = seen_by.setdefault(speaker, {})
             turn_start = len(messages)
             if compact and messages and messages[0] is not COMPACTED:
                 messages.insert(0, COMPACTED)
@@ -604,6 +628,15 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                 own_history = {key: record for key, record in read_history.items()
                                if record.get("subject") == access.subject_of(record["name"])}
                 fresh = {}
+                if (step == 0 and scheduler_policy
+                        and scheduler_policy["ttl"].get("renew_reasked")):
+                    # Asked about again in a new user turn: a slow-class value
+                    # read in an earlier turn is no longer vouched for. Reading
+                    # ahead below fetches it again within its cap; otherwise the
+                    # agent's own call goes to the server.
+                    row["renewed_reads"] += runtime.renew(reasked_reads(
+                        own_history, question[0]["content"], turn_index,
+                        match=publish_match))
                 retry_failed = signed_in and bool(ahead_failed)
                 if (prefetch_cfg["enabled"] and arm_policy["publish_read_results"]
                         and publish_select == "replaces_call"
@@ -619,6 +652,15 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                             follow=prefetch_cfg.get("follow", True),
                             match=publish_match):
                         if only_failed and identity not in ahead_failed:
+                            continue
+                        if (skip_seen and not compact
+                                and seen.get(identity, turn_index) < turn_index
+                                and not asks_recheck(question[0]["content"])):
+                            # This agent already got the value in an earlier turn
+                            # of the conversation it still holds, and the user
+                            # does not ask to check again: it answers from what
+                            # it has, as it would without the host.
+                            row["prefetch_skipped_seen"] += 1
                             continue
                         if runtime.valid_read(identity)[0]:
                             continue  # an earlier read of this round confirmed the sign-in
@@ -851,6 +893,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                         if access.readonly(name, arguments):
                             if not failed:
                                 visible_versions[identity] = version_of(result)
+                                seen.setdefault(identity, turn_index)
                                 earlier = read_history.get(identity, {})
                                 read_history[identity] = {
                                     "name": name, "arguments": arguments, "asked": turn_index,

@@ -128,7 +128,8 @@ class Scheduler:
                       "shadow_checks": 0, "shadow_stale": 0, "shadow_errors": 0,
                       "shadow_time_s": 0.0, "breaker_trips": 0,
                       "breaker_short_circuits": 0, "idempotent_retries": 0,
-                      "catalog_silent_changes": 0, "M4_repeat_holds": 0}
+                      "catalog_silent_changes": 0, "M4_repeat_holds": 0,
+                      "renewed_entries": 0}
 
     # ------------------------------------------------------------------ tags
     def _snapshot(self, tags):
@@ -1056,6 +1057,20 @@ class Scheduler:
     def hits_of(self, identity):
         """How many times agents' calls for this read were answered from M2."""
         return self.read_hits.get(identity, 0)
+
+    def renew(self, identities, classes=("slow",)):
+        """Stop vouching for the held results of these reads when their class
+        is one of ``classes``: the next access goes to the server. The host
+        cannot see a change made outside it between two user turns; a user who
+        asks about the same thing again wants its current value."""
+        dropped = 0
+        for identity in identities:
+            entry = self._entries["M2"].get(identity)
+            if entry is not None and entry.fresh_class in classes:
+                self._remove("M2", identity)
+                dropped += 1
+        self.stats["renewed_entries"] += dropped
+        return dropped
 
     def valid_read(self, identity):
         self._lapse_authorizations()

@@ -3,7 +3,9 @@
 Everything that decides what a method does during a run is listed in FILES:
 the host (scheduler, access layer, runner and its prompt), our publication
 rules, the related-work and baseline methods, the lab server, and the scheduler
-presets. ``configs/freeze.json`` holds the sha256 of each file and of every
+presets. The case sets are frozen with it (``DATA_FILES``): the three sets
+(main table, appendix, smoke suite), the original-task pool and its split, and
+the rebuilt cases they name. ``configs/freeze.json`` holds the sha256 of each file and of every
 scheduler preset as resolved. ``tests/test_freeze.py`` fails when any of them
 changes, so a change after the freeze is a decision, written down by running
 ``./run freeze`` again with a reason, not an accident.
@@ -32,10 +34,17 @@ FILES = (
     "ours/scheduler.schema.json", "configs/scheduler-presets.json",
 )
 FOLDERS = ("related_work",)
+DATA_FILES = (
+    "data/main-cases.json", "data/appendix-cases.json", "data/smoke-cases.json",
+    "data/manifest.json",
+    "data/recon-appworld-tasks.json", "data/recon-appworld-cases.json",
+    "data/recon-bfcl-tasks.json", "data/recon-bfcl-cases.json",
+    "data/recon-tau2-tasks.json", "data/recon-tau2-cases.json",
+)
 
 
 def files():
-    paths = [ROOT / name for name in FILES]
+    paths = [ROOT / name for name in (*FILES, *DATA_FILES)]
     for folder in FOLDERS:
         paths.extend(sorted((ROOT / folder).rglob("*.py")))
     return sorted({path.relative_to(ROOT).as_posix() for path in paths})

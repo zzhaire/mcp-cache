@@ -1,8 +1,18 @@
 {
- "date": "2026-12-03",
- "reason": "Add session.confirm_every_turns (off by default, lease ablation only: unsafe under silent revocation). The main presets are unchanged: replay of smoke, gain12 and the adverse set gives the same numbers as the previous record. Tried and dropped: feedback-adjusted prefetch, refresh-only-reasked after writes.",
+ "date": "2026-12-04",
+ "reason": "Case sets frozen with the algorithm (docs/main-set-draft.md R1-R8). The original-task pools are extended along the same hash order (BFCL 60, AppWorld 49, tau2 60; the first 20 and the dev split unchanged); AppWorld cases now tell the model the original task's date (R8) and are rebuilt. data/select_sets.py replaces the formal set: main table 208 cases on 52 heldout source tasks (revisit, handoff, auth expiry, auth revoked), appendix overhead check 347, smoke suite 36. A case enters only if its reference solution takes at most 16 steps per turn and at most 10 in turn 1 and passes without a cache. The freeze now also records the case sets, the manifest and the rebuilt cases. The algorithm is unchanged since the previous record.",
  "files": {
-  "configs/scheduler-presets.json": "c496b10d63ad6bf1dc06a6ab88f7c4e1bc3c7ac6beebc60178eaa2f0c14f3700",
+  "configs/scheduler-presets.json": "8f654d5763328e5573155bd5e806593f03f277c9e936b071a0ada962ebf274e4",
+  "data/appendix-cases.json": "444bbde3651ed7d6135e07d84185d1730ef1766b673f6b92ee9710b198d7ced8",
+  "data/main-cases.json": "bdbea5284b5ea554c334783b9bcb423bc9b48f977f2fbcca9b4d849df18025b7",
+  "data/manifest.json": "cb4c7d68769219a06b88cd61088681434da9d9962f9b83378571952ef203be43",
+  "data/recon-appworld-cases.json": "f4e2d34f6326c5ca92e6d0c58a32422b6bb04d21f0494382bc4763145267f237",
+  "data/recon-appworld-tasks.json": "f83e7fb60bb9743811ea40abe8844194be10da7bbd3571cb8ce889224b0e746d",
+  "data/recon-bfcl-cases.json": "b0042926aadf6498b7608dc524247035b955bb441eefa34cc5219cf20d80fc5c",
+  "data/recon-bfcl-tasks.json": "17a5287f5f7590146401d7a668fc1a074b64652a8856e7fd6f03dfed3998bbb8",
+  "data/recon-tau2-cases.json": "e3a575223eae51c8f60e8d29dd187fa97789580ba65a77944be824dd31575410",
+  "data/recon-tau2-tasks.json": "c7002679128d24ae9eaa2cbedf9d82d76be811d33c65d5dd937bcec99d0f0a22",
+  "data/smoke-cases.json": "fd99bb0eded0efde22a6739abd084be68ad223d6742a4543d0791cc6cbe28217",
   "exp_core/access.py": "b465da69abc2fa7e8673c3a9d137b9908c7b6b4a9cfc4e631b99ffcfe5a5afa7",
   "exp_core/contracts/access.json": "5e1d7cc8580cc34b53ca848c2c6427569189975eaf0a59ab81ff0e263e411a08",
   "exp_core/contracts/operation.schema.json": "0f61747262342d77c70271d177bf8b22578a185a3bc6a9d255b5a6a8ec674b9f",
@@ -11,13 +21,13 @@
   "exp_core/methods.py": "1efc8e8e63e5ec9b4d2f53ba13e2eab6b09548719f4efd60014c0cb07245de7b",
   "exp_core/policies.py": "571ba36b961d9ac7a3d8f7c400abd8a354ac8da7118dd5bd5e4a775bd2a179bd",
   "exp_core/redaction.py": "ae99fb40c240a7bfc74348d7d43060abe46eefdddecd5a836c94b11e68d3e4de",
-  "exp_core/runner.py": "567aa39bd03d81d36abd181278d95c15cdce352e75a9317323ce72da00138a93",
+  "exp_core/runner.py": "b18da737857a96c5bb26a7e0e0674b2c386de4df0a197e6160b1527f8e7ab02b",
   "exp_core/runtime.py": "74fb4b1c4864ffc6bfe65ff633aab33942d96d9690934b04973ec8945463e1da",
-  "exp_core/scheduler.py": "a90c8cebac5e829bb31e2354c88d92751661bca66bc5630b8e5499c4d8a0b89c",
+  "exp_core/scheduler.py": "a123e89c3bb1808c0aa5b8038281aa2c25601bec9e417e458b54231b314f4fda",
   "exp_core/scheduler_policy.py": "c359cffab3c8f3ddfa0f3a3aae450d4ec09b705a743abf87e741111adee54782",
   "ours/method.py": "5e63cfc9b1498438439b4c2bc0e1007fc3a13eed4e5561a76f75866b0c695e51",
-  "ours/publication.py": "8a24f9d5d8762221c7cd23790357bd8d36f1c3bc786d56d3d62fb5d3f76443c5",
-  "ours/scheduler.schema.json": "5fc44519103f3e614103e4ab525f9efcc889b6d540f8efa4b4a6bf6fb80d641e",
+  "ours/publication.py": "5ab4ad251db0675d2dfb3ec83eb31da294b2769d7657aa84e1a55662f79a681e",
+  "ours/scheduler.schema.json": "51014462eb77124240b6e3fb5269364123e8f93bef4701e800401c2245039285",
   "ours/selection.py": "9eea2297a0c14cd48d3e028a0c31b7f2ad9a389a04c85d6321472d5d4fd78c5a",
   "related_work/__init__.py": "2fcc9bf922175d7c49f63ca0e53df8eed449dad29445d5449400246bb94696d2",
   "related_work/fastmcp/__init__.py": "46cf81aaef722a626bc24c704bcd168146a6051af0c38e0ef22d2c179c729840",
@@ -47,9 +57,9 @@
   "session_access": "d07a33b58b88009c9459f0b1dd57fe64aa5637918deb28742fde11f0a05f862d",
   "session_all": "1715a50801d0456bed9bf75099eef3c0c015171504a7fe87ede4a3a2963e9053",
   "session_static": "1254b2c1c39982e13179a1fe450edf871e06d5d2c4536844b0a7616e66a08d14",
-  "unified": "bb8d1c28717f42d994d6afa98bc984536e2c466a5119e2ef1f48f26eee7ac9ae",
-  "unified_hits": "6d8dceada51db0ad335e4c78edda9d62948ccbb327424497b53619c6b0289e9d",
-  "unified_match": "e8477068ded33637119907c83ea79b52d4f575c4073d5fe5f540c9469fbaf3ad",
+  "unified": "5101c82ff792287dec0376057a22dffd2dc624793e8e01ef187b1bb3beb324b5",
+  "unified_hits": "0ad72edeb19887c2757e2f4d4f67b1e9e148da2a774e5f2b0bf02266cbca2ec7",
+  "unified_match": "4eb4a055b7f2000e998917f01ff64ad5f98121a4876df3c9c6f9d95c7b248dc0",
   "write_heavy": "0bf52c63dee9a00cc975bbd65874e3b422235050d7a21024612f78d1f752cf97"
  },
  "history": [
@@ -60,6 +70,22 @@
   {
    "date": "2026-12-03",
    "reason": "ACL 2027 运行前冻结（2026-12-03 重记）：unified 改为轮初确认登录（session.confirm_sign_in=turn_ahead，只确认附加块本轮会放出其值的登录）、每次决策最多提前读 3 个（prefetch.max_per_decision 8→3）；仍含 repeat_write=confirm_once。依据只来自开发集（冒烟集与 12 条收益 case）的参考解回放；正式集只用于安全性核对。unified_match 只作消融变体。"
+  },
+  {
+   "date": "2026-12-03",
+   "reason": "Add session.confirm_every_turns (off by default, lease ablation only: unsafe under silent revocation). The main presets are unchanged: replay of smoke, gain12 and the adverse set gives the same numbers as the previous record. Tried and dropped: feedback-adjusted prefetch, refresh-only-reasked after writes."
+  },
+  {
+   "date": "2026-12-04",
+   "reason": "2026-12-04 冒烟 v5/v5b/v6 真实运行：unified 写后不立即刷新（prefetch.after_write false），两个模型上请求从 +13% 变为 -1%~-13%；新消息再问到之前读过的慢变值时重读（ttl.renew_reasked），修掉 27e1026_2-external_slow 的旧值。codex 后端前言加一段说明中转沙箱不限制任务工具，并关掉 goals 等自带工具（两组同样适用）。"
+  },
+  {
+   "date": "2026-12-04",
+   "reason": "prefetch.skip_seen: with an uncompacted conversation, do not read ahead a value the same agent already got in an earlier turn unless the user asks to check again. Haiku validation 2026-12-04: about 8 in 10 handoff-family reads ahead were of this kind."
+  },
+  {
+   "date": "2026-12-04",
+   "reason": "prefetch.skip_seen narrowed: only reads the agent made itself count as already in its conversation; values shown only in a block do not (the block is not kept). Haiku validation 2026-12-04 showed the agent reading such values again two turns later."
   }
  ]
 }

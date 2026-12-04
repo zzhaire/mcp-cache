@@ -29,8 +29,7 @@ FUNCTIONS = {"recon-build": ("data.recon.check", "build"),
              "gain-build": ("data.lab_gain", "main"),
              "par-build": ("data.lab_par", "main"),
              "session-build": ("data.lab_session", "main"),
-             "smoke-select": ("data.select_smoke", "main"),
-             "formal-select": ("data.select_formal", "main")}
+             "sets-select": ("data.select_sets", "main")}
 
 
 def profile_parser(profile):

@@ -18,6 +18,7 @@ GENERATED_AT = "2026-11-16T00:00:00+08:00"
 DATASETS = ("appworld", "bfcl", "tau2")
 SCENARIOS = ("discovery", "read", "auth_operation")
 SPLITS = ("dev", "heldout")
+ORIGINAL_PER_SPLIT = 10
 TASK_FILES = {
     "appworld": "appworld-tasks.json",
     "bfcl": "bfcl-tasks.json",
@@ -410,8 +411,12 @@ def build_document():
     selections = {}
     for dataset in DATASETS:
         tasks = _read_json(DATA / TASK_FILES[dataset])
+        # This matrix was built on the 20 tasks of 2026-11-16 (10 dev, 10 heldout);
+        # the pool was extended on 2026-12-04 and the matrix stays as it was.
+        original = {split: manifest["datasets"][dataset][split][:ORIGINAL_PER_SPLIT]
+                    for split in SPLITS}
         by_split = {
-            split: [task for task in tasks if task["id"] in set(manifest["datasets"][dataset][split])]
+            split: [task for task in tasks if task["id"] in set(original[split])]
             for split in SPLITS
         }
         used = set()

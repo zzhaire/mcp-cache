@@ -80,9 +80,12 @@ def tunable_space(schema=None):
     return space
 
 
-def get_value(policy, path):
+def get_value(policy, path, missing=None):
+    """The value at ``path``; ``missing`` when an optional key is absent."""
     node = policy
     for part in path.split("."):
+        if not isinstance(node, dict) or part not in node:
+            return missing
         node = node[part]
     return node
 
@@ -145,7 +148,9 @@ def neighbours(policy, path, space, factors=(0.5, 2), share_slice=0.1):
     if path == SHARE_PATH:
         candidates = _share_neighbours(policy, share_slice)
     else:
-        spec, current = space[path], get_value(policy, path)
+        spec = space[path]
+        # An optional switch that is absent is off ("Absent: false" in the schema).
+        current = get_value(policy, path, False if spec["kind"] == "boolean" else None)
         if spec["kind"] == "boolean":
             values = [not current]
         elif spec["kind"] == "enum":

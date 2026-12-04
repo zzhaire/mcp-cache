@@ -7,6 +7,7 @@ reads of the same API are sent in batches, as an agent that already knows the
 ids would.
 """
 import json
+from datetime import datetime
 
 from data.recon.common import SIGN_IN
 from data.recon.overlays import overlays
@@ -69,7 +70,11 @@ def base_task(entry):
             last.append(call)
         else:
             steps.append([call])
-    task["turns"] = [PREFIX + entry["spec"]["instruction"]]
+    # The original task is set on a date of its own ("released this or last
+    # year" depends on it); AppWorld's agent is told it, so the user here says it.
+    now = datetime.fromisoformat(entry["spec"]["datetime"])
+    today = f"Today is {now:%A}, {now:%B} {now.day}, {now.year}, {now:%H:%M}. "
+    task["turns"] = [today + PREFIX + entry["spec"]["instruction"]]
     task["gold"] = [{"steps": steps, "answer": "done" if answer is None else str(answer)}]
     task["prelude"] = len(opening) + 1
     task["email"] = entry["spec"]["supervisor"]["email"]

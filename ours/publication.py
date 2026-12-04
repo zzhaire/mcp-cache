@@ -505,6 +505,16 @@ def _named(arguments, text):
                for word in words)
 
 
+_RECHECK = re.compile(r"(?<![\w-])(again|current values?|latest|re-?check)(?![\w-])", re.I)
+
+
+def asks_recheck(text):
+    """Whether the user's message asks for values to be looked up anew ("check
+    again", "the current values", "the latest"). "current" alone does not count:
+    "the current directory" names a place, not a request to read again."""
+    return _RECHECK.search(text) is not None
+
+
 def choose_prefetch(history, text, turn, is_valid, limit, follow=True, match="v1"):
     """The reads worth making before the model decides: ``[identity]``.
 
@@ -532,6 +542,30 @@ def choose_prefetch(history, text, turn, is_valid, limit, follow=True, match="v1
         if named or followed or record["asked"] == turn:
             chosen.append((not named, -record["asked"], identity))
     return [identity for _, _, identity in sorted(chosen)[:max(0, limit)]]
+
+
+def _mentioned(arguments, text):
+    """Like ``_named``, but whole numbers count too ("song 6" mentions
+    ``song_id: 6``). Looser, so it only decides what stops being vouched for,
+    where a wrong match costs one read, not what is fetched ahead."""
+    values = [value for value in arguments.values()
+              if isinstance(value, str) or (isinstance(value, int)
+                                            and not isinstance(value, bool))]
+    if not values or len(values) != len(arguments):
+        return False
+    lowered = text.lower()
+    return all(re.search(rf"(?<![\w.-]){re.escape(str(value).lower())}(?![\w-]|\.\d)", lowered)
+               for value in values)
+
+
+def reasked(history, text, turn, match="v1"):
+    """Reads of an earlier turn that the user's new message asks about again:
+    it mentions everything they read, or repeats a part of a message they were
+    asked under. ``[identity]``."""
+    return [identity for identity, record in history.items()
+            if record["asked"] < turn
+            and (_mentioned(record["arguments"], text)
+                 or recalls(record.get("asked_with", ()), text, match=match))]
 
 
 def describe_failure(record):

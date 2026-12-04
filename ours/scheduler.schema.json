@@ -221,6 +221,10 @@
               "maximum": 64
             }
           }
+        },
+        "renew_reasked": {
+          "type": "boolean",
+          "description": "At the start of a user turn, a slow-class read of an earlier turn that the new message asks about again (names what it reads, or repeats a part of the message it was asked under) is no longer vouched for: it is read ahead again within prefetch.max_per_decision, otherwise the agent's call goes to the server. The host cannot see changes made outside it between user turns. Absent: false."
         }
       }
     },
@@ -723,6 +727,10 @@
         "follow": {
           "type": "boolean",
           "description": "Also repeat a read just because the agent made it in the preceding turn. Off: only reads the user's message names, or was asked for under a part it repeats, are fetched ahead."
+        },
+        "skip_seen": {
+          "type": "boolean",
+          "description": "With an uncompacted conversation, a read the agent made itself in an earlier turn (its result is still in its own conversation; a value it was only shown in a block does not count, the block is not kept) is not fetched ahead for it again unless the user's message asks to check again (\"again\", \"current value(s)\", \"latest\", \"recheck\"): its answers draw on what it has, as they would without the host. Absent: false."
         }
       },
       "required": [

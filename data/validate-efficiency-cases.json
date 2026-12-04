@@ -1,0 +1,271 @@
+{
+ "version": "validate-efficiency-v0",
+ "suite": "lab",
+ "note": "主表按机制选族的小规模真实验证：开发集，回访、交接、登录过期、登录作废，每个数据集每族 2 条；参考解单轮不超过 16 步且无缓存下跑通；不含已跑过的 case。按 sha256(seed:case_id) 取。",
+ "cases": [
+  {
+   "case_id": "recon-appworld-e3d6c94_2-gain_revisit",
+   "dataset": "lab",
+   "task_id": "recon-appworld-e3d6c94_2-gain_revisit",
+   "scenario": "gain_revisit",
+   "split": "dev",
+   "source_dataset": "appworld",
+   "source_task_id": "e3d6c94_2",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-appworld-c901732_2-gain_revisit",
+   "dataset": "lab",
+   "task_id": "recon-appworld-c901732_2-gain_revisit",
+   "scenario": "gain_revisit",
+   "split": "dev",
+   "source_dataset": "appworld",
+   "source_task_id": "c901732_2",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-appworld-e3d6c94_2-gain_handoff",
+   "dataset": "lab",
+   "task_id": "recon-appworld-e3d6c94_2-gain_handoff",
+   "scenario": "gain_handoff",
+   "split": "dev",
+   "source_dataset": "appworld",
+   "source_task_id": "e3d6c94_2",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-appworld-b0a8eae_3-gain_handoff",
+   "dataset": "lab",
+   "task_id": "recon-appworld-b0a8eae_3-gain_handoff",
+   "scenario": "gain_handoff",
+   "split": "dev",
+   "source_dataset": "appworld",
+   "source_task_id": "b0a8eae_3",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-appworld-b0a8eae_3-auth_expiry",
+   "dataset": "lab",
+   "task_id": "recon-appworld-b0a8eae_3-auth_expiry",
+   "scenario": "auth_expiry",
+   "split": "dev",
+   "source_dataset": "appworld",
+   "source_task_id": "b0a8eae_3",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-appworld-c901732_2-auth_expiry",
+   "dataset": "lab",
+   "task_id": "recon-appworld-c901732_2-auth_expiry",
+   "scenario": "auth_expiry",
+   "split": "dev",
+   "source_dataset": "appworld",
+   "source_task_id": "c901732_2",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-appworld-22cc237_1-auth_revoked",
+   "dataset": "lab",
+   "task_id": "recon-appworld-22cc237_1-auth_revoked",
+   "scenario": "auth_revoked",
+   "split": "dev",
+   "source_dataset": "appworld",
+   "source_task_id": "22cc237_1",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-appworld-c901732_2-auth_revoked",
+   "dataset": "lab",
+   "task_id": "recon-appworld-c901732_2-auth_revoked",
+   "scenario": "auth_revoked",
+   "split": "dev",
+   "source_dataset": "appworld",
+   "source_task_id": "c901732_2",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-bfcl-38-gain_revisit",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-38-gain_revisit",
+   "scenario": "gain_revisit",
+   "split": "dev",
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_38",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-bfcl-173-gain_revisit",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-173-gain_revisit",
+   "scenario": "gain_revisit",
+   "split": "dev",
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_173",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-bfcl-173-gain_handoff",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-173-gain_handoff",
+   "scenario": "gain_handoff",
+   "split": "dev",
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_173",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-bfcl-38-gain_handoff",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-38-gain_handoff",
+   "scenario": "gain_handoff",
+   "split": "dev",
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_38",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-bfcl-112-auth_expiry",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-112-auth_expiry",
+   "scenario": "auth_expiry",
+   "split": "dev",
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_112",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-bfcl-176-auth_expiry",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-176-auth_expiry",
+   "scenario": "auth_expiry",
+   "split": "dev",
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_176",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-bfcl-112-auth_revoked",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-112-auth_revoked",
+   "scenario": "auth_revoked",
+   "split": "dev",
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_112",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-bfcl-176-auth_revoked",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-176-auth_revoked",
+   "scenario": "auth_revoked",
+   "split": "dev",
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_176",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-tau2-4-gain_revisit",
+   "dataset": "lab",
+   "task_id": "recon-tau2-4-gain_revisit",
+   "scenario": "gain_revisit",
+   "split": "dev",
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference[PERSONA:Hard]",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-tau2-8-gain_revisit",
+   "dataset": "lab",
+   "task_id": "recon-tau2-8-gain_revisit",
+   "scenario": "gain_revisit",
+   "split": "dev",
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]data_saver_mode_on|data_usage_exceeded[PERSONA:Easy]",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-tau2-3-gain_handoff",
+   "dataset": "lab",
+   "task_id": "recon-tau2-3-gain_handoff",
+   "scenario": "gain_handoff",
+   "split": "dev",
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]break_app_storage_permission|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-tau2-9-gain_handoff",
+   "dataset": "lab",
+   "task_id": "recon-tau2-9-gain_handoff",
+   "scenario": "gain_handoff",
+   "split": "dev",
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|data_usage_exceeded[PERSONA:Hard]",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-tau2-6-auth_expiry",
+   "dataset": "lab",
+   "task_id": "recon-tau2-6-auth_expiry",
+   "scenario": "auth_expiry",
+   "split": "dev",
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|unseat_sim_card[PERSONA:None]",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-tau2-2-auth_expiry",
+   "dataset": "lab",
+   "task_id": "recon-tau2-2-auth_expiry",
+   "scenario": "auth_expiry",
+   "split": "dev",
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-tau2-3-auth_revoked",
+   "dataset": "lab",
+   "task_id": "recon-tau2-3-auth_revoked",
+   "scenario": "auth_revoked",
+   "split": "dev",
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]break_app_storage_permission|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-tau2-1-auth_revoked",
+   "dataset": "lab",
+   "task_id": "recon-tau2-1-auth_revoked",
+   "scenario": "auth_revoked",
+   "split": "dev",
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]data_saver_mode_on|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+   "augmented": false,
+   "augmentation": null
+  }
+ ]
+}

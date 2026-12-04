@@ -130,9 +130,9 @@ PYTHONPATH=. .venv/bin/python -m unittest discover -s tests
 
 加 `--dry-run` 只列出要跑的任务，不调模型。
 
-## 冒烟的 29 条
+## 冒烟集（2026-12-04 以前的版本）
 
-清单在 `data/smoke-cases.json`，由 `./run smoke-select` 按规则生成，不是手挑的：
+2026-12-04 起冒烟集、主表、附录由 `./run sets-select` 生成，见 `docs/datasets.md`。下面是旧版 29 条冒烟清单的说明，留作记录：
 
 - 三个公开数据集各 9 条，每类场景一条。
   - 缓存能省的 6 类：目录（M1）、重复读、写后读、交接（M2）、登录过期（M3）、回包丢失（M4）。
@@ -167,9 +167,9 @@ PYTHONPATH=. .venv/bin/python -m unittest discover -s tests
 |---|---|
 | 实验 1：Agent 1–3 | 框架支持三种命令行工具，但每次运行只能用一种，要分三次跑。目前真模型只跑过 Claude Haiku |
 | 实验 1：相关工作一列 | 五个方法都接进来了，但都标着「部分适配」：是用我们自己的 Host 关掉部分模块来模拟的，不是原系统的完整复现。`./run full` 现在会因此拒绝运行 |
-| 实验 1：正式集 200–500 条 | `data/full-manifest.json` 是空的。重构 case 有 613 条可以选 |
+| 实验 1：正式集 200–500 条 | 有了：主表 `data/main-cases.json` 208 条，附录 `data/appendix-cases.json` 347 条 |
 | 实验 1：一张 ±% 的总表 | 有了：`./run smoke-table` |
-| 冒烟清单 | 有了：`data/smoke-cases.json`，29 条 |
+| 冒烟清单 | 有了：`data/smoke-cases.json`，36 条 |
 | 实验 2：去掉 M1/M2/M3 | Host 能关掉任意模块，但三组设置还没定义成可以直接选的方法 |
 | 实验 3：长 case 的尾延迟 CDF | 有长 case 的结果，没有画图代码 |
 | 实验 4：跨数据集回放 | `ours/replay.py` 能把一次录下来的运行换一套规则重放，只小规模用过 |

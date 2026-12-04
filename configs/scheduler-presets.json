@@ -12,7 +12,7 @@
     "session_access": "新发布规则，同一用户的连续任务之间保留：工具清单和登录。跨任务复用读取结果不在设计稿内。",
     "session_static": "新发布规则，同一用户的连续任务之间保留：工具清单、登录和不变类的读取结果。跨任务复用读取结果不在设计稿内。",
     "session_all": "新发布规则，同一用户的连续任务之间保留：工具清单、登录和全部读取结果（仍受任务内的有效性规则约束）。跨任务复用读取结果不在设计稿内。",
-    "unified": "一条规则用于所有场景：发布模型眼前没有、且与当前问题有关的有效读取（问题点名的在前，其次是问题重复了之前某次提问时读过的）；发布内容放在对话末尾、不写进历史；turn 开始和写之后，Host 提前重读问题涉及而手里已失效的值；换任务时保留登录、目录和不变的数据，其余读取视为过期，由提前重读补上。多个智能体或会话共用 Host 时，同一个任务里别人已完成的写操作也告诉当前这一个（2026-12-01 加入；只在有多个智能体的任务里生效，换任务后不再提）。登录下读到的值，每个用户轮次里要先由服务器确认过这个登录还有效才交付：该轮第一次这样的读取会发给服务器（2026-12-01 加入，服务器可能不通知就吊销登录）。同一轮里，AI 把已经成功的写原样再发一次、中间没有别的写时，Host 先不发，告诉它已经做过，再发一次才放行（recovery.repeat_write，2026-12-03 加入）。不在设计稿内。",
+    "unified": "一条规则用于所有场景：发布模型眼前没有、且与当前问题有关的有效读取（问题点名的在前，其次是问题重复了之前某次提问时读过的）；发布内容放在对话末尾、不写进历史；turn 开始时，Host 提前重读问题涉及而手里已失效的值（写之后不立即刷新：prefetch.after_write: false，2026-12-04 改，三次真实冒烟运行里写后刷新多花的请求大多用不上）；换任务时保留登录、目录和不变的数据，其余读取视为过期，由提前重读补上。多个智能体或会话共用 Host 时，同一个任务里别人已完成的写操作也告诉当前这一个（2026-12-01 加入；只在有多个智能体的任务里生效，换任务后不再提）。登录下读到的值，每个用户轮次里要先由服务器确认过这个登录还有效才交付：该轮第一次这样的读取会发给服务器（2026-12-01 加入，服务器可能不通知就吊销登录）。同一轮里，AI 把已经成功的写原样再发一次、中间没有别的写时，Host 先不发，告诉它已经做过，再发一次才放行（recovery.repeat_write，2026-12-03 加入）。新消息再次问到之前某轮读过的慢变值（参数作为整词出现，或与当时的提问重复），这个值不再由 Host 担保，重新向服务器读取（ttl.renew_reasked，2026-12-04 加入：慢变值的有效期会跨过服务器上的外部改动）。对话历史没被压缩时，同一个智能体之前某轮自己读过的值（结果还在它自己的对话里；块里给的不算，块不留在对话里），除非用户要求重查（again、current value(s)、latest、recheck），不再提前重读：它会从自己的对话里作答，和没有 Host 时一样（prefetch.skip_seen，2026-12-04 加入：Haiku 验证集上交接族的提前读八成用不上；块里给的值算进去会让智能体两轮后自己重读，已去掉）。不在设计稿内。",
     "unified_hits": "unified 加上按命中次数排序：同一相关度内，被智能体从缓存命中次数多的读排在前面（次数相同按新旧），条数或字节到上限时丢掉用得最少的。命中次数在作废、重读之后仍累计。不在设计稿内。",
     "unified_match": "unified 加上新的字面匹配（match: v2）：一个词的单复数、过去式归成同一个词干（rate/rates、currency/currencies），用户的话里出现某个读取参数名的复数（如 accounts 对应 account=…）也算相关，排在点名之后。提前读只用词干修正，不用复数规则。2026-12-02 加入，不在设计稿内。"
   },
@@ -448,7 +448,9 @@
       "prefetch": {
         "enabled": true,
         "follow": false,
-        "max_per_decision": 3
+        "max_per_decision": 3,
+        "after_write": false,
+        "skip_seen": true
       },
       "session": {
         "across_tasks": "revalidate",
@@ -456,6 +458,9 @@
       },
       "recovery": {
         "repeat_write": "confirm_once"
+      },
+      "ttl": {
+        "renew_reasked": true
       }
     },
     "unified_hits": {
@@ -469,7 +474,9 @@
       "prefetch": {
         "enabled": true,
         "follow": false,
-        "max_per_decision": 3
+        "max_per_decision": 3,
+        "after_write": false,
+        "skip_seen": true
       },
       "session": {
         "across_tasks": "revalidate",
@@ -477,6 +484,9 @@
       },
       "recovery": {
         "repeat_write": "confirm_once"
+      },
+      "ttl": {
+        "renew_reasked": true
       }
     },
     "unified_match": {
@@ -490,7 +500,9 @@
       "prefetch": {
         "enabled": true,
         "follow": false,
-        "max_per_decision": 3
+        "max_per_decision": 3,
+        "after_write": false,
+        "skip_seen": true
       },
       "session": {
         "across_tasks": "revalidate",
@@ -498,6 +510,9 @@
       },
       "recovery": {
         "repeat_write": "confirm_once"
+      },
+      "ttl": {
+        "renew_reasked": true
       }
     }
   }

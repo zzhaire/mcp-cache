@@ -20,7 +20,9 @@ BACKENDS = ("traex", "codex", "claude")
 CODEX_DISABLED_FEATURES = (
     "shell_tool", "unified_exec", "apps", "plugins", "browser_use",
     "browser_use_external", "in_app_browser", "computer_use",
-    "image_generation", "view_image", "sleep_tool", "tool_suggest")
+    "image_generation", "view_image", "sleep_tool", "tool_suggest",
+    # Goals, clock and patching tools the model mistook for the task's tools.
+    "goals", "code_mode_host", "skill_search", "hooks", "multi_agent")
 # The CLI backend rejects unbounded concurrent traffic. Eight slots keep real
 # model traffic bounded while letting independent task processes overlap; the
 # time a call spends waiting for a slot is recorded as queue wait and excluded

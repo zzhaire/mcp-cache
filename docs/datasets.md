@@ -8,10 +8,14 @@
   - 同一轮重复写先拦一次（`recovery.repeat_write: confirm_once`）；
   - 轮初确认登录（`session.confirm_sign_in: turn_ahead`）：登录状态下读到的值，只在服务器本轮接受过这个登录后才交给模型。每轮开头，Host 给"附加块本轮会放出其值"的登录各发一次读来确认，确认后其余值就能直接放进附加块；
   - 每次决策最多提前读 3 个值（`prefetch.max_per_decision: 3`，原来是 8）。
+  - 提前读只在轮初做，写之后不立即刷新（`prefetch.after_write: false`，2026-12-04 加入）；
+  - 新消息再次问到之前某轮读过的慢变值时，这个值不再由 Host 担保，改为重新读（`ttl.renew_reasked`，2026-12-04 加入）。依据见 `docs/smoke-v5-report.md`。
+  - 对话历史没被压缩时，同一个智能体之前某轮自己读过的值（结果还在它自己的对话里；块里给的不算，块不留在对话里），除非用户要求重查（again、current value(s)、latest、recheck），不再提前读（`prefetch.skip_seen`，2026-12-04 加入）。依据见 `docs/main-set-draft.md` 第 4b 节。
 - **`unified_match`**：只作为消融里的一个变体，不并进主方法。
-- **冻结记录**：`configs/freeze.json`，由 `./run freeze --reason "..."` 写入。它记下 30 个决定方法行为的文件和 17 个调度器预设的哈希：
+- **冻结记录**：`configs/freeze.json`，由 `./run freeze --reason "..."` 写入。它记下 30 个决定方法行为的文件、10 个数据文件和 17 个调度器预设的哈希：
   - 文件包括 Host（调度器、访问层、运行器和提示词）、我们的发布规则、相关工作和基线的实现、lab 服务器、预设文件；
-  - 预设哈希是解析后的完整策略。`unified` 是 `bb8d1c28717f…`，`fixed_rules` 是 `8f4e4bc4d897…`。
+  - 数据文件（2026-12-04 加入）：三套集合、`manifest.json`、三个数据集的改编 case（`data/recon-*-{tasks,cases}.json`）。改编 case 不进 git，要先 `./run prepare` 再 `./run recon-build <数据集>` 在本地重建，重建结果必须和冻结的哈希一致，否则 `tests/test_freeze.py` 失败；
+  - 预设哈希是解析后的完整策略。`unified` 是 `5101c82ff792…`（2026-12-04 加入 `skip_seen` 之前是 `c889d73616bb…`，更早是 `bb8d1c28717f…`），`fixed_rules` 是 `8f4e4bc4d897…`。
 - **故意不冻结的**：
   - 模型后端（`exp_core/model.py`）：加新模型不改变方法；
   - 判分和出表：结果可以离线重新判分；
@@ -20,65 +24,94 @@
 
 注意：`code_sha256` 覆盖所有 `.py` 文件，包括判分和模型后端。正式运行要在这些都定下来之后，同一个代码版本一次跑完，否则主表会拒绝合并。
 
-## 正式集：`data/formal-cases.json`
+## 原任务池
 
-`./run formal-select` 生成，规则在 `data/select_formal.py`。
+`./run prepare` 生成 `data/{bfcl,appworld,tau2}-tasks.json` 和 `data/manifest.json` 里的划分，规则在 `data/prepare.py`。
 
-- **来源**：三个公开数据集改编后的 case（`data/recon`），只取留出（heldout）原始任务。原始任务的划分在造 case 时就定了，每个数据集 10 个开发、10 个留出。
-- **去掉被跑过的任务**：冻结前已经被真实模型跑过的 4 个留出任务（试跑和重跑用过）去掉。分别是 AppWorld `07b42fd_2`、`e85d92a_1`，BFCL `multi_turn_base_163`，τ² 一个 mobile_data 任务。
-- **只留跑得通的 case**：脚本参考解在服务器上能通过，才算可用。回复或请求丢失类在固定规则强基线下检验，其余在无缓存下检验。这次 259 条全部通过。
-- **选取时不读任何方法的结果。**
+- **顺序**：按 `sha256("20261116:" + id)` 排序，不看任何结果。
+- **2026-12-04 按同一顺序扩充**：
+  - 前 20 个原任务和 2026-11-16 的完全一样，其中前 10 个是开发集；
+  - 新增的原任务全部进留出集，开发集和在开发集上做的所有调整都不受影响。
+- **各数据集**：
+  - BFCL：取涉及的类都被 lab 服务器支持的 multi_turn_base 任务（不含 TwitterAPI），共 60 个；
+  - AppWorld：每个生成器取 1 个任务，先取 train 的生成器（和 11 月一样），再取 dev 里没用过的生成器，共 49 个；
+  - τ² telecom：base 划分，共 60 个。
+- **AppWorld 带上日期（R8）**：原任务 `specs.json` 里的 `datetime` 在改编时被丢掉了。现在第 1 轮开头会告诉模型今天的日期，比如"今年或去年发行"这类条件才有确定答案。所有 AppWorld 改编 case 都因此重建，2026-12-04 以前的冒烟结果和现在的数据对不上。
 
-| 数据集 | 原始任务 | case |
-|---|---|---|
-| AppWorld | 8 | 67 |
-| BFCL | 9 | 71 |
-| τ² | 9 | 121 |
-| 合计 | 26 | 259 |
+## 三套集合
 
-14 类场景都有：
-- 读取复用：重复读、写后重读、重问、交接；
-- 外部变化：缓慢变化、频繁变化；
-- 登录：服务器吊销登录、登录到期；
-- 写和故障：带键/不带键写的回复丢失、请求丢失，临时故障；
-- 目录变化。
+`./run sets-select` 生成，规则在 `data/select_sets.py`，依据见 `docs/main-set-draft.md`（R1–R8）。
 
-其中外部变化和吊销登录这 3 类是缓存可能给错值的。
+**入选条件**（不读任何方法的结果）：
+- 参考解每轮不超过 16 步（协议上限），第 1 轮不超过 10 步：
+  - 第 1 轮是原任务，还没有可复用的值；
+  - 第 1 轮太长会稀释节省。
+- 参考解在服务器上能跑通：回复或请求丢失类在固定规则强基线下检验，其余在无缓存下检验。
+- 去掉冻结前被真实模型跑过的 4 个留出原任务（`TOUCHED`）：AppWorld `07b42fd_2`、`e85d92a_1`，BFCL `multi_turn_base_163`，τ² 一个 mobile_data 任务。
 
-- **不重叠**：和开发集不共用任何原始任务。冒烟集、自动定参、之前所有设计决定都只用开发集。
-- **`order` 字段**：按这个顺序跑。数据集轮流、同一数据集内原始任务轮流，所以跑到一半停下来，已跑的部分也是均衡的（前 60 条三个数据集各 20 条）。
-- **统计单位是原始任务（26 个），不是 case（259 条）。** 同一原始任务的 case 共用环境和用户的话，不独立。置信区间应按原始任务做自助法（bootstrap），结果按数据集分开报。
+### 主表：`data/main-cases.json`
+
+- **原任务**：留出集原任务按哈希顺序取，每个数据集最多 20 个，只要它有满足条件的主表族 case。
+- **场景族**（R4，按机制定）：
+  - 值不在模型眼前：回访（历史被压缩）、交接（换一个智能体）；
+  - 登录状态变化：登录过期、登录作废。
+
+| 数据集 | 原任务 | 回访 | 交接 | 登录过期 | 登录作废 | 合计 |
+|---|---|---|---|---|---|---|
+| AppWorld | 12 | 12 | 12 | 12 | 12 | 48 |
+| BFCL | 20 | 20 | 20 | 20 | 20 | 80 |
+| τ² | 20 | 20 | 20 | 20 | 20 | 80 |
+| 合计 | 52 | 52 | 52 | 52 | 52 | 208 |
+
+AppWorld 只有 12 个：37 个可用的留出原任务里，多数参考解第 1 轮超过 10 步，或者有一轮超过 16 步。
+
+### 附录开销检查集：`data/appendix-cases.json`
+
+- 和主表同一批原任务上的其余各族，共 347 条。
+- 包括重复读、写后再读、外部易变和慢变、目录、临时故障、回复或请求丢失（有键、无键）。
+- 用途：
+  - 说明没有可复用的值时，方法多花多少；
+  - 正确性底线。
+
+### 冒烟集：`data/smoke-cases.json`
+
+- **全部来自开发集**，和主表、附录不共用原任务（有测试检查）。
+- **共 36 条**：
+  - 主表 4 族，每个数据集各 2 条，尽量来自不同原任务；
+  - 其余各族各 1 条，三个数据集轮流出；
+  - 会话接力和无可复用内容的对照各 1 条。
+
+### 运行顺序和统计
+
+- **`order` 字段**：按这个顺序跑。数据集轮流、同一数据集内原任务轮流，跑到一半停下来，已跑的部分也是均衡的。
+- **统计单位是原任务，不是 case。** 同一原任务的 case 共用环境和用户的话，不独立。置信区间按原任务做成组自助法（bootstrap），结果按数据集分开报。
 
 lab 自建的 case（接力、长任务、并行等）是在看过结果后设计的，不放进主表，只作针对性分析，论文里要这样说明。
 
-## 冒烟集：`data/smoke-cases.json`
-
-`./run smoke-select` 生成，规则在 `data/select_smoke.py`。
-
-- **全部来自开发集**，和正式集不共用原始任务（有测试检查）。
-- **共 34 条**：
-  - 三个数据集各 9 类场景，共 27 条，其中缓存可能给错值的 9 条；
-  - 正式集里另有 5 类场景（重问、临时故障、三种丢失），各取 1 条，保证正式集会遇到的每类场景都先在冒烟集里走过一遍；
-  - 会话接力和无可复用内容的对照各 1 条。
-- 原来的 29 条都保留，只是新增了 5 条，并给每条记上了原始任务。
+旧的正式集（`data/formal-cases.json`，259 条，26 个原任务）在 2026-12-04 被这三套集合替代，可以在 git 历史里找到。
 
 ## 怎么跑
 
-`configs/smoke.json` 和 `configs/full.json` 的默认清单已经指向这两个文件。正式集用 `full` 配置，它只取留出数据。
+`configs/smoke.json` 指向冒烟集，`configs/full.json` 指向主表。附录用 `--manifest` 指定。
 
-冒烟集，3 种方法：
+冒烟集：
 ```bash
-./run smoke --methods bare strong ours --scheduler unified --model <模型> --workers <并行数> --results-root results/smoke-v3-<模型>
+./run smoke --methods bare strong ours --scheduler unified --model <模型> --workers <并行数> --results-root results/smoke-v6-<模型>
 ```
 
-正式集：
+主表：
 ```bash
-./run full --methods bare strong ours --scheduler unified --model <模型> --workers <并行数> --results-root results/formal-<模型>
+./run full --methods bare strong ours --scheduler unified --model <模型> --workers <并行数> --results-root results/main-<模型>
+```
+
+附录开销检查集：
+```bash
+./run full --manifest data/appendix-cases.json --methods bare strong ours --scheduler unified --model <模型> --workers <并行数> --results-root results/appendix-<模型>
 ```
 
 出表：
 ```bash
-./run smoke-table --root results/formal-<模型>
+./run smoke-table --root results/main-<模型>
 ```
 
 ## 主指标

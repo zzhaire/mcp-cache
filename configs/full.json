@@ -1,7 +1,7 @@
 {
   "profile": "full",
   "purpose": "formal_evaluation",
-  "manifest": "data/formal-cases.json",
+  "manifest": "data/main-cases.json",
   "methods": [
     "bare",
     "openai",
