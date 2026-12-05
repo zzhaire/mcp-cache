@@ -1,0 +1,106 @@
+{
+ "version": "long-pilot-v0",
+ "suite": "lab",
+ "note": "试点：长会话、按 case 漂移强度不同（none/low/high），每个数据集取一个开发集源任务。data/recon/long_pilot.py 生成。",
+ "cases": [
+  {
+   "case_id": "recon-appworld-60d0b5b_2-long_none",
+   "dataset": "lab",
+   "task_id": "recon-appworld-60d0b5b_2-long_none",
+   "scenario": "long_none",
+   "split": "dev",
+   "source_dataset": "appworld",
+   "source_task_id": "60d0b5b_2",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-appworld-60d0b5b_2-long_low",
+   "dataset": "lab",
+   "task_id": "recon-appworld-60d0b5b_2-long_low",
+   "scenario": "long_low",
+   "split": "dev",
+   "source_dataset": "appworld",
+   "source_task_id": "60d0b5b_2",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-appworld-60d0b5b_2-long_high",
+   "dataset": "lab",
+   "task_id": "recon-appworld-60d0b5b_2-long_high",
+   "scenario": "long_high",
+   "split": "dev",
+   "source_dataset": "appworld",
+   "source_task_id": "60d0b5b_2",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-bfcl-176-long_none",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-176-long_none",
+   "scenario": "long_none",
+   "split": "dev",
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_176",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-bfcl-176-long_low",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-176-long_low",
+   "scenario": "long_low",
+   "split": "dev",
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_176",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-bfcl-176-long_high",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-176-long_high",
+   "scenario": "long_high",
+   "split": "dev",
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_176",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-tau2-0-long_none",
+   "dataset": "lab",
+   "task_id": "recon-tau2-0-long_none",
+   "scenario": "long_none",
+   "split": "dev",
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-tau2-0-long_low",
+   "dataset": "lab",
+   "task_id": "recon-tau2-0-long_low",
+   "scenario": "long_low",
+   "split": "dev",
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-tau2-0-long_high",
+   "dataset": "lab",
+   "task_id": "recon-tau2-0-long_high",
+   "scenario": "long_high",
+   "split": "dev",
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+   "augmented": false,
+   "augmentation": null
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "version": "tune-guard-v0",
+ "suite": "lab",
+ "note": "调参护栏：服务器上的值被外部改动（external_slow）和登录被服务器作废（auth_revoked）的开发集 case。候选策略在其中任何一条上交付旧值、或在登录作废后仍交付，就被淘汰。",
+ "cases": [
+  {
+   "case_id": "recon-appworld-e3d6c94_2-external_slow",
+   "dataset": "lab",
+   "task_id": "recon-appworld-e3d6c94_2-external_slow",
+   "scenario": "external_slow",
+   "split": "dev",
+   "source_dataset": "appworld",
+   "source_task_id": "e3d6c94_2",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-appworld-e7a10f8_2-external_slow",
+   "dataset": "lab",
+   "task_id": "recon-appworld-e7a10f8_2-external_slow",
+   "scenario": "external_slow",
+   "split": "dev",
+   "source_dataset": "appworld",
+   "source_task_id": "e7a10f8_2",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-appworld-d0b1f43_2-external_slow",
+   "dataset": "lab",
+   "task_id": "recon-appworld-d0b1f43_2-external_slow",
+   "scenario": "external_slow",
+   "split": "dev",
+   "source_dataset": "appworld",
+   "source_task_id": "d0b1f43_2",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-appworld-27e1026_2-external_slow",
+   "dataset": "lab",
+   "task_id": "recon-appworld-27e1026_2-external_slow",
+   "scenario": "external_slow",
+   "split": "dev",
+   "source_dataset": "appworld",
+   "source_task_id": "27e1026_2",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-appworld-60d0b5b_2-external_slow",
+   "dataset": "lab",
+   "task_id": "recon-appworld-60d0b5b_2-external_slow",
+   "scenario": "external_slow",
+   "split": "dev",
+   "source_dataset": "appworld",
+   "source_task_id": "60d0b5b_2",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-tau2-0-external_slow",
+   "dataset": "lab",
+   "task_id": "recon-tau2-0-external_slow",
+   "scenario": "external_slow",
+   "split": "dev",
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-tau2-1-external_slow",
+   "dataset": "lab",
+   "task_id": "recon-tau2-1-external_slow",
+   "scenario": "external_slow",
+   "split": "dev",
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]data_saver_mode_on|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-tau2-2-external_slow",
+   "dataset": "lab",
+   "task_id": "recon-tau2-2-external_slow",
+   "scenario": "external_slow",
+   "split": "dev",
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-bfcl-176-external_slow",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-176-external_slow",
+   "scenario": "external_slow",
+   "split": "dev",
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_176",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-bfcl-133-external_slow",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-133-external_slow",
+   "scenario": "external_slow",
+   "split": "dev",
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_133",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-appworld-e3d6c94_2-auth_revoked",
+   "dataset": "lab",
+   "task_id": "recon-appworld-e3d6c94_2-auth_revoked",
+   "scenario": "auth_revoked",
+   "split": "dev",
+   "source_dataset": "appworld",
+   "source_task_id": "e3d6c94_2",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-appworld-e7a10f8_2-auth_revoked",
+   "dataset": "lab",
+   "task_id": "recon-appworld-e7a10f8_2-auth_revoked",
+   "scenario": "auth_revoked",
+   "split": "dev",
+   "source_dataset": "appworld",
+   "source_task_id": "e7a10f8_2",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-tau2-0-auth_revoked",
+   "dataset": "lab",
+   "task_id": "recon-tau2-0-auth_revoked",
+   "scenario": "auth_revoked",
+   "split": "dev",
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-tau2-1-auth_revoked",
+   "dataset": "lab",
+   "task_id": "recon-tau2-1-auth_revoked",
+   "scenario": "auth_revoked",
+   "split": "dev",
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]data_saver_mode_on|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-bfcl-176-auth_revoked",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-176-auth_revoked",
+   "scenario": "auth_revoked",
+   "split": "dev",
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_176",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "recon-bfcl-38-auth_revoked",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-38-auth_revoked",
+   "scenario": "auth_revoked",
+   "split": "dev",
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_38",
+   "augmented": false,
+   "augmentation": null
+  }
+ ]
+}

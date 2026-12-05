@@ -1,0 +1,187 @@
+{
+ "version": "lab-team-cases-v0",
+ "suite": "lab",
+ "note": "跨上下文窗口的工作：流水线接力、分工汇总、压缩长会话、跨会话接力，加一个无可复用内容的对照。每族 8 个种子，前 4 个为开发集（调参），其余留出。data/lab_team.py 生成。",
+ "cases": [
+  {
+   "case_id": "lab-team-relay-4",
+   "dataset": "lab",
+   "task_id": "lab-team-relay-4",
+   "scenario": "team_relay",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-team-relay-5",
+   "dataset": "lab",
+   "task_id": "lab-team-relay-5",
+   "scenario": "team_relay",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-team-relay-6",
+   "dataset": "lab",
+   "task_id": "lab-team-relay-6",
+   "scenario": "team_relay",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-team-relay-7",
+   "dataset": "lab",
+   "task_id": "lab-team-relay-7",
+   "scenario": "team_relay",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-team-fanout-4",
+   "dataset": "lab",
+   "task_id": "lab-team-fanout-4",
+   "scenario": "team_fanout",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-team-fanout-5",
+   "dataset": "lab",
+   "task_id": "lab-team-fanout-5",
+   "scenario": "team_fanout",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-team-fanout-6",
+   "dataset": "lab",
+   "task_id": "lab-team-fanout-6",
+   "scenario": "team_fanout",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-team-fanout-7",
+   "dataset": "lab",
+   "task_id": "lab-team-fanout-7",
+   "scenario": "team_fanout",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-team-compact-4",
+   "dataset": "lab",
+   "task_id": "lab-team-compact-4",
+   "scenario": "team_compact",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-team-compact-5",
+   "dataset": "lab",
+   "task_id": "lab-team-compact-5",
+   "scenario": "team_compact",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-team-compact-6",
+   "dataset": "lab",
+   "task_id": "lab-team-compact-6",
+   "scenario": "team_compact",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-team-compact-7",
+   "dataset": "lab",
+   "task_id": "lab-team-compact-7",
+   "scenario": "team_compact",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-team-sessions-4",
+   "dataset": "lab",
+   "task_id": "lab-team-sessions-4",
+   "scenario": "team_sessions",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-team-sessions-5",
+   "dataset": "lab",
+   "task_id": "lab-team-sessions-5",
+   "scenario": "team_sessions",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-team-sessions-6",
+   "dataset": "lab",
+   "task_id": "lab-team-sessions-6",
+   "scenario": "team_sessions",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-team-sessions-7",
+   "dataset": "lab",
+   "task_id": "lab-team-sessions-7",
+   "scenario": "team_sessions",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-team-control-4",
+   "dataset": "lab",
+   "task_id": "lab-team-control-4",
+   "scenario": "team_control",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-team-control-5",
+   "dataset": "lab",
+   "task_id": "lab-team-control-5",
+   "scenario": "team_control",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-team-control-6",
+   "dataset": "lab",
+   "task_id": "lab-team-control-6",
+   "scenario": "team_control",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  },
+  {
+   "case_id": "lab-team-control-7",
+   "dataset": "lab",
+   "task_id": "lab-team-control-7",
+   "scenario": "team_control",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null
+  }
+ ]
+}
