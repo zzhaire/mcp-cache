@@ -382,6 +382,23 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
     row["prefetch_recalled"] = 0
     row["renewed_reads"] = 0
     row["prefetch_skipped_seen"] = 0
+    # Reading ahead pays only when it spares the agent its round of reads. With
+    # ``prefetch.pause_after`` set, that many turns in a row in which the host
+    # read ahead and the agent still made reads of its own pause reading ahead:
+    # for one turn, then two, four, eight; a turn it did spare starts over.
+    pause_after = prefetch_cfg.get("pause_after", 0)
+    ahead_gate = {"misses": 0, "pause": 1, "until": -1}
+    # ``prefetch.shadow_first``: reading ahead starts as a rehearsal. The host
+    # only notes what it would have read; when every read the agent then makes
+    # in the turn was one of those, or one the host already held a current
+    # result for, reading ahead would have spared it the turn's reads, and it
+    # is switched on. ``pause_after`` misses in a row switch it back to the
+    # rehearsal (instead of a timed pause), which costs no request.
+    shadow_first = bool(prefetch_cfg.get("shadow_first", False))
+    ahead_gate["live"] = not shadow_first
+    row["prefetch_shadowed"] = row["prefetch_shadow_turns"] = 0
+    row["prefetch_switched_on"] = 0
+    row["prefetch_paused_turns"] = 0
     # Who made each write that was applied (operation id -> agent): a write is
     # in its maker's conversation, the others have to be told.
     write_makers = {}
@@ -500,6 +517,12 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
         # not count: the block is not kept in the conversation (2026-12-04,
         # Haiku: counting it made the agent read again two turns later).
         seen_by = {}
+        # Version of each read result an agent's own conversation shows, kept
+        # across its turns while its history is not compacted: a later block
+        # may then point at it ("shown_earlier") instead of restating it
+        # (2026-12-04 review: it was emptied every turn, so the block restated
+        # values the agent already had).
+        visible_by = {}
         shared = {"messages": messages, "last_block": last_block,
                   "visible_identities": visible_identities,
                   "visible_versions": visible_versions,
@@ -520,7 +543,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
             # agent has to be told. A compacted history holds no block.
             messages = histories.setdefault(speaker, []) if own else shared["messages"]
             visible_identities = set() if own else shared["visible_identities"]
-            visible_versions = {} if own else shared["visible_versions"]
+            visible_versions = (({} if compact else visible_by.setdefault(speaker, {}))
+                                if own else shared["visible_versions"])
             seen_results = set() if own else shared["seen_results"]
             seen_large = {} if own else shared["seen_large"]
             last_block = (("" if compact else last_blocks.get(speaker, "")) if own
@@ -542,6 +566,15 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
             # Reads ahead that failed in this turn, and whether a sign-in has
             # succeeded since: those are worth one more try, nothing else is.
             ahead_failed, signed_in = set(), False
+            ahead_made = agent_read_after_ahead = False
+            ahead_paused = (bool(pause_after) and not shadow_first
+                            and turn_index <= ahead_gate["until"])
+            ahead_shadow = shadow_first and not ahead_gate["live"]
+            shadow_set, shadow_reads, shadow_uncovered = set(), 0, 0
+            if ahead_shadow:
+                row["prefetch_shadow_turns"] += 1
+            if ahead_paused:
+                row["prefetch_paused_turns"] += 1
             protocol_corrections = 0
             turn_answer = ""
             for step in range(max_steps):
@@ -628,8 +661,11 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                 own_history = {key: record for key, record in read_history.items()
                                if record.get("subject") == access.subject_of(record["name"])}
                 fresh = {}
-                if (step == 0 and scheduler_policy
-                        and scheduler_policy["ttl"].get("renew_reasked")):
+                renew_mode = (scheduler_policy["ttl"].get("renew_reasked")
+                              if scheduler_policy else False)
+                if (step == 0 and renew_mode
+                        and (renew_mode != "recheck"
+                             or asks_recheck(question[0]["content"]))):
                     # Asked about again in a new user turn: a slow-class value
                     # read in an earlier turn is no longer vouched for. Reading
                     # ahead below fetches it again within its cap; otherwise the
@@ -638,7 +674,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                         own_history, question[0]["content"], turn_index,
                         match=publish_match))
                 retry_failed = signed_in and bool(ahead_failed)
-                if (prefetch_cfg["enabled"] and arm_policy["publish_read_results"]
+                if (prefetch_cfg["enabled"] and not ahead_paused
+                        and arm_policy["publish_read_results"]
                         and publish_select == "replaces_call"
                         and (step == 0 or (wrote and prefetch_cfg["after_write"])
                              or retry_failed)):
@@ -650,7 +687,11 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                             lambda key: runtime.valid_read(key)[0],
                             prefetch_cfg["max_per_decision"],
                             follow=prefetch_cfg.get("follow", True),
-                            match=publish_match):
+                            match=publish_match,
+                            # A compacted history holds none of the earlier
+                            # results: what the message repeats is fetched in full.
+                            recall_limit=(None if compact
+                                          else prefetch_cfg.get("recall_max"))):
                         if only_failed and identity not in ahead_failed:
                             continue
                         if (skip_seen and not compact
@@ -664,6 +705,10 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                             continue
                         if runtime.valid_read(identity)[0]:
                             continue  # an earlier read of this round confirmed the sign-in
+                        if ahead_shadow:
+                            shadow_set.add(identity)
+                            row["prefetch_shadowed"] += 1
+                            continue
                         record = read_history[identity]
                         before = client.metrics["mcp_requests"]
                         ahead_operation = str(uuid.uuid4())
@@ -674,6 +719,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                         except Exception as error:
                             value = failure_result(error, "")
                         row["prefetch_reads"] += 1
+                        ahead_made = True
                         row["prefetch_requests"] += client.metrics["mcp_requests"] - before
                         if isinstance(value, dict) and "error" in value:
                             ahead_failed.add(identity)
@@ -869,6 +915,11 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                                               sort_keys=True)
                         step_called.add(identity)
                         repeated_in_turn = identity in turn_identities
+                        if ahead_shadow and access.readonly(name, arguments):
+                            shadow_reads += 1
+                            if not (identity in shadow_set
+                                    or runtime.valid_read(identity)[0]):
+                                shadow_uncovered += 1
                         turn_identities.add(identity)
                         if identity in called_identities:
                             row["exact_repeat_calls"] += 1
@@ -891,6 +942,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                         ahead_identities.discard(identity)
                         failed = isinstance(result, dict) and "error" in result
                         if access.readonly(name, arguments):
+                            agent_read_after_ahead |= ahead_made
                             if not failed:
                                 visible_versions[identity] = version_of(result)
                                 seen.setdefault(identity, turn_index)
@@ -1006,6 +1058,25 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                     continue
             else:
                 row["budget_exhausted"] = True
+            if shadow_first:
+                if ahead_shadow:
+                    if shadow_reads and shadow_set and not shadow_uncovered:
+                        ahead_gate.update(live=True, misses=0)
+                        row["prefetch_switched_on"] += 1
+                elif ahead_made and agent_read_after_ahead:
+                    ahead_gate["misses"] += 1
+                    if pause_after and ahead_gate["misses"] >= pause_after:
+                        ahead_gate.update(live=False, misses=0)
+                elif ahead_made:
+                    ahead_gate["misses"] = 0
+            elif pause_after and ahead_made:
+                if agent_read_after_ahead:
+                    ahead_gate["misses"] += 1
+                    if ahead_gate["misses"] >= pause_after:
+                        ahead_gate["until"] = turn_index + ahead_gate["pause"]
+                        ahead_gate.update(misses=0, pause=min(ahead_gate["pause"] * 2, 8))
+                else:
+                    ahead_gate.update(misses=0, pause=1)
             decoded[turn_index] = turn_calls
             turn_answers[turn_index] = turn_answer
             if compact:

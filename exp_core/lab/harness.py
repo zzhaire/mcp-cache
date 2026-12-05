@@ -44,7 +44,8 @@ def load_tasks(path=TASKS_PATH):
                              *path.parent.glob("lab-long-tasks.json"),
                              *path.parent.glob("lab-gain-tasks.json"),
                              *path.parent.glob("lab-par-tasks.json"),
-                             *path.parent.glob("lab-session-tasks.json")]):
+                             *path.parent.glob("lab-session-tasks.json"),
+                             *path.parent.glob("lab-team-tasks.json")]):
             tasks.update({task["id"]: task
                           for task in json.loads(extra.read_text(encoding="utf-8"))})
     return tasks
@@ -279,4 +280,5 @@ def run_gold(task, policy, shadow_verify=False, seed=0, listing="per_turn",
         "write_attempts": copy.deepcopy(world.write_attempts),
         "fault_hits": copy.deepcopy(world.fault_hits),
         "final_state": world.final_state(),
+        "served": served,
     }

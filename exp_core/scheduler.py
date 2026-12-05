@@ -597,7 +597,11 @@ class Scheduler:
         app = meta.get("app") or server
         tool = meta.get("tool") or name
         principal = meta.get("principal")
-        contract_class = meta.get("fresh_class") or "slow"
+        # A read whose contract declares no freshness is not cached unless the
+        # policy allows it (locked.undeclared_read_cacheable, false by default):
+        # nothing says how long its value holds.
+        contract_class = meta.get("fresh_class") or (
+            "slow" if self.policy["locked"].get("undeclared_read_cacheable") else "strict")
         override = self.policy["ttl"].get("fresh_class_overrides", {}).get(tool)
         fresh = max((contract_class, override or contract_class), key=CLASS_ORDER.get)
         auth_tags = {AUTH_ALL} | ({"auth:" + principal} if principal else set())

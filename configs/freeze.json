@@ -1,8 +1,8 @@
 {
- "date": "2026-12-04",
- "reason": "Appendix and smoke suite narrowed to what the paper claims. Appendix: external slow and external volatile on the main set's source tasks (at most 8 per dataset, one case per family per task) plus the lab no-reuse control, 36 cases (was 347). Smoke suite: the four main-table families, two per dataset, plus the relay and the control, 26 cases (was 36; all of them were in the old suite). The main table (208) and the algorithm are unchanged.",
+ "date": "2026-12-05",
+ "reason": "2026-12-05：主方法定为 unified_team（d8937c）= unified 加自动调参（ours/autotune.py，lab-team 开发种子 0-3，护栏 data/tune-guard-cases.json）选出的 renew_reasked=recheck、publish.max_items 24、prefetch.after_write true、prefetch.skip_seen false、prefetch.pause_after 1，再加 prefetch.shadow_first（提前读先空跑不发请求，猜中后才真读，没用上就退回空跑；runner.py 与 schema 新增 pause_after、shadow_first）。Haiku lab-team 留出 20 例 x2：对 strong token -22.0% [-28,-15]、请求 -1.0% [-7,+6]、轮数 -26.1% [-32,-20]。unified（f34d12）不变，保留为调参前对照；unified_recheck 一并记录。",
  "files": {
-  "configs/scheduler-presets.json": "8f654d5763328e5573155bd5e806593f03f277c9e936b071a0ada962ebf274e4",
+  "configs/scheduler-presets.json": "72de9ff8ab5d4d33e162df8a6bac115c7868af01a29f986e351cbca6a18e6055",
   "data/appendix-cases.json": "6ecd0e2427a267307fb91feb5e345a49a8c30e99311a2c12c5f67a122999dc82",
   "data/main-cases.json": "bdbea5284b5ea554c334783b9bcb423bc9b48f977f2fbcca9b4d849df18025b7",
   "data/manifest.json": "cb4c7d68769219a06b88cd61088681434da9d9962f9b83378571952ef203be43",
@@ -13,7 +13,7 @@
   "data/recon-tau2-cases.json": "e3a575223eae51c8f60e8d29dd187fa97789580ba65a77944be824dd31575410",
   "data/recon-tau2-tasks.json": "c7002679128d24ae9eaa2cbedf9d82d76be811d33c65d5dd937bcec99d0f0a22",
   "data/smoke-cases.json": "4f923f29edba5babd1be54ec58775e9e4d2add0eb9a13392eef93f7407c2c635",
-  "exp_core/access.py": "b465da69abc2fa7e8673c3a9d137b9908c7b6b4a9cfc4e631b99ffcfe5a5afa7",
+  "exp_core/access.py": "bfe094dc2277f232c15c9e017db184e115da16a6f294e4f17705d775803a49d8",
   "exp_core/contracts/access.json": "5e1d7cc8580cc34b53ca848c2c6427569189975eaf0a59ab81ff0e263e411a08",
   "exp_core/contracts/operation.schema.json": "0f61747262342d77c70271d177bf8b22578a185a3bc6a9d255b5a6a8ec674b9f",
   "exp_core/contracts/scheduler.json": "83d2176a9832c9f2758e38710f5052caa561356d7cb6bc384fabbca3b07b9fdd",
@@ -21,13 +21,13 @@
   "exp_core/methods.py": "1efc8e8e63e5ec9b4d2f53ba13e2eab6b09548719f4efd60014c0cb07245de7b",
   "exp_core/policies.py": "571ba36b961d9ac7a3d8f7c400abd8a354ac8da7118dd5bd5e4a775bd2a179bd",
   "exp_core/redaction.py": "ae99fb40c240a7bfc74348d7d43060abe46eefdddecd5a836c94b11e68d3e4de",
-  "exp_core/runner.py": "b18da737857a96c5bb26a7e0e0674b2c386de4df0a197e6160b1527f8e7ab02b",
+  "exp_core/runner.py": "b42745f797fe5dc751ed626f183f990d1ae611a33834fadd11058dc3cd1b4fe7",
   "exp_core/runtime.py": "74fb4b1c4864ffc6bfe65ff633aab33942d96d9690934b04973ec8945463e1da",
-  "exp_core/scheduler.py": "a123e89c3bb1808c0aa5b8038281aa2c25601bec9e417e458b54231b314f4fda",
+  "exp_core/scheduler.py": "143f078a075fa2b0f2e140f19753001918800e715a4b80bfac8bd17a4fddf738",
   "exp_core/scheduler_policy.py": "c359cffab3c8f3ddfa0f3a3aae450d4ec09b705a743abf87e741111adee54782",
   "ours/method.py": "5e63cfc9b1498438439b4c2bc0e1007fc3a13eed4e5561a76f75866b0c695e51",
-  "ours/publication.py": "5ab4ad251db0675d2dfb3ec83eb31da294b2769d7657aa84e1a55662f79a681e",
-  "ours/scheduler.schema.json": "51014462eb77124240b6e3fb5269364123e8f93bef4701e800401c2245039285",
+  "ours/publication.py": "3eb79020ff2f5c1941c84eeae3e75058eb20b032cac821eb66c4d11c89da8638",
+  "ours/scheduler.schema.json": "781cf6486b94635e56260cc0a868cec3adb72ce48188bc8358eac0c15d4678cd",
   "ours/selection.py": "9eea2297a0c14cd48d3e028a0c31b7f2ad9a389a04c85d6321472d5d4fd78c5a",
   "related_work/__init__.py": "2fcc9bf922175d7c49f63ca0e53df8eed449dad29445d5449400246bb94696d2",
   "related_work/fastmcp/__init__.py": "46cf81aaef722a626bc24c704bcd168146a6051af0c38e0ef22d2c179c729840",
@@ -57,9 +57,11 @@
   "session_access": "d07a33b58b88009c9459f0b1dd57fe64aa5637918deb28742fde11f0a05f862d",
   "session_all": "1715a50801d0456bed9bf75099eef3c0c015171504a7fe87ede4a3a2963e9053",
   "session_static": "1254b2c1c39982e13179a1fe450edf871e06d5d2c4536844b0a7616e66a08d14",
-  "unified": "5101c82ff792287dec0376057a22dffd2dc624793e8e01ef187b1bb3beb324b5",
-  "unified_hits": "0ad72edeb19887c2757e2f4d4f67b1e9e148da2a774e5f2b0bf02266cbca2ec7",
-  "unified_match": "4eb4a055b7f2000e998917f01ff64ad5f98121a4876df3c9c6f9d95c7b248dc0",
+  "unified": "f34d12948e1c23648d38e0da010e131c4d42d7a400633e7f1cb98e9c27e2e5dc",
+  "unified_hits": "591cefbc87bc020cf3fe95f24a1778633526719a469d213445048ddde9dd009c",
+  "unified_match": "01b0c964251202501b4ef5803cc233406e6551d1c39dfbddd344d7652f079cb7",
+  "unified_recheck": "4bcf6f99113c054558d756958b4b03c0d1d3de8e0da3c1f5bdb98fb23748df45",
+  "unified_team": "d8937c12e7fb305ece07d0cc326d30bf52a2217ebae1d8517618e145d0813438",
   "write_heavy": "0bf52c63dee9a00cc975bbd65874e3b422235050d7a21024612f78d1f752cf97"
  },
  "history": [
@@ -90,6 +92,14 @@
   {
    "date": "2026-12-04",
    "reason": "Case sets frozen with the algorithm (docs/main-set-draft.md R1-R8). The original-task pools are extended along the same hash order (BFCL 60, AppWorld 49, tau2 60; the first 20 and the dev split unchanged); AppWorld cases now tell the model the original task's date (R8) and are rebuilt. data/select_sets.py replaces the formal set: main table 208 cases on 52 heldout source tasks (revisit, handoff, auth expiry, auth revoked), appendix overhead check 347, smoke suite 36. A case enters only if its reference solution takes at most 16 steps per turn and at most 10 in turn 1 and passes without a cache. The freeze now also records the case sets, the manifest and the rebuilt cases. The algorithm is unchanged since the previous record."
+  },
+  {
+   "date": "2026-12-04",
+   "reason": "Appendix and smoke suite narrowed to what the paper claims. Appendix: external slow and external volatile on the main set's source tasks (at most 8 per dataset, one case per family per task) plus the lab no-reuse control, 36 cases (was 347). Smoke suite: the four main-table families, two per dataset, plus the relay and the control, 26 cases (was 36; all of them were in the old suite). The main table (208) and the algorithm are unchanged."
+  },
+  {
+   "date": "2026-12-04",
+   "reason": "2026-12-04: prefetch.recall_max=1 (reads chosen only because the message repeats an earlier one: only when nothing is named, at most one, unless the history is compacted; reference replay: handoff requests -5.8% -> -16.4%, no stale); plus review fixes: undeclared freshness not cached (locked.undeclared_read_cacheable), nested results flattened in key_values, per-agent visible versions kept across turns (pointers on handoff)"
   }
  ]
 }

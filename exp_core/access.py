@@ -110,7 +110,8 @@ class Access:
     def _lab_meta(self, name, arguments, spec):
         return {"server": "lab", "app": spec["app"], "tool": name,
                 "principal": spec.get("principal"),
-                "fresh_class": spec.get("fresh_class") or "slow",
+                # Undeclared stays undeclared: the scheduler's lock decides.
+                "fresh_class": spec.get("fresh_class"),
                 "reads": _expand(spec.get("reads", []), arguments),
                 "affects": _expand(spec.get("affects", []), arguments),
                 "idempotency_key": bool(spec.get("idempotency_key") and self.invoke_keyed)}

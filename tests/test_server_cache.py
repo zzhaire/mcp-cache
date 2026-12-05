@@ -6,7 +6,9 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from exp_core.adapters.server import ResponseCache, build_parser, is_cacheable
+import json
+
+from exp_core.adapters.server import ResponseCache, build_parser, inflate_read, is_cacheable
 
 
 class CacheKey(unittest.TestCase):
@@ -86,6 +88,40 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(args.response_cache_ttl, 3600)
         cache = ResponseCache(args.response_cache_ttl)
         self.assertEqual(cache.stats["ttl_seconds"], 3600)
+
+
+class InflateRead(unittest.TestCase):
+    TOOLS = {"get": {"kind": "read"}, "put": {"kind": "write"}}
+
+    def size(self, payload):
+        return len(json.dumps(payload["value"]).encode())
+
+    def test_off_by_default_and_reads_only(self):
+        payload = {"ok": True, "value": {"balance": 1200}}
+        self.assertIs(inflate_read(self.TOOLS, "get", {}, payload, 0), payload)
+        self.assertIs(inflate_read(self.TOOLS, "put", {}, payload, 4096), payload)
+        failed = {"ok": False, "error_code": "unauthorized"}
+        self.assertIs(inflate_read(self.TOOLS, "get", {}, failed, 4096), failed)
+
+    def test_pads_beside_the_real_content(self):
+        for value in ({"balance": 1200}, [{"id": 1}, {"id": 2}], "Signal: none"):
+            payload = {"ok": True, "value": value}
+            padded = inflate_read(self.TOOLS, "get", {"account": "checking"}, payload, 4096)
+            self.assertGreater(self.size(padded), 3500)
+            self.assertLess(self.size(padded), 4096 * 1.2)
+            self.assertEqual(payload["value"], value)  # the input is not changed
+        dict_padded = inflate_read(self.TOOLS, "get", {}, {"ok": True, "value": {"balance": 1}}, 2048)
+        self.assertEqual(dict_padded["value"]["balance"], 1)
+        list_padded = inflate_read(self.TOOLS, "get", {}, {"ok": True, "value": [{"id": 1}]}, 2048)
+        self.assertEqual(list_padded["value"][0]["id"], 1)
+        self.assertIn("_archive", list_padded["value"][0])
+
+    def test_same_read_pads_the_same_way_and_changes_still_show(self):
+        first = inflate_read(self.TOOLS, "get", {"a": 1}, {"ok": True, "value": {"b": 1}}, 2048)
+        again = inflate_read(self.TOOLS, "get", {"a": 1}, {"ok": True, "value": {"b": 1}}, 2048)
+        changed = inflate_read(self.TOOLS, "get", {"a": 1}, {"ok": True, "value": {"b": 2}}, 2048)
+        self.assertEqual(first, again)
+        self.assertNotEqual(first, changed)
 
 
 if __name__ == "__main__":

@@ -54,5 +54,17 @@ class SkipSeen(unittest.TestCase):
         self.assertEqual(row["prefetch_skipped_seen"], 0)
 
 
+class OwnReadsShownEarlier(unittest.TestCase):
+    """2026-12-04 review: with several agents and uncompacted histories, what an
+    agent's own conversation shows was forgotten at every turn, so the block
+    restated values it already had instead of pointing at them."""
+
+    def test_an_agent_is_pointed_at_what_its_own_conversation_shows(self):
+        _, contexts = run(HANDOFF)
+        blocks = [context.rsplit("Reads the host still holds", 1)[1] for context in contexts
+                  if "Reads the host still holds" in context]
+        self.assertTrue(any('shown_earlier\\":true' in block for block in blocks))
+
+
 if __name__ == "__main__":
     unittest.main()

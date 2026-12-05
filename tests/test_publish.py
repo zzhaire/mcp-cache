@@ -362,14 +362,42 @@ class KeyValues(unittest.TestCase):
         from ours.publication import key_values
         self.assertEqual(key_values({"account": "checking", "balance": 500}, 1024),
                          {"account": "checking", "balance": 500})
+        # A short list of plain values is a value of its own (2026-12-04 review).
         self.assertEqual(key_values({"sku": "a", "history": [1, 2]}, 1024),
+                         {"sku": "a", "history": [1, 2]})
+        self.assertEqual(key_values({"sku": "a", "history": list(range(400))}, 1024),
                          {"sku": "a", "_omitted": ["history"]})
 
-    def test_list_is_given_whole_only_when_it_fits(self):
+    def test_a_long_list_keeps_the_rows_that_fit_and_names_the_rest(self):
         from ours.publication import key_values
         rows = [{"id": f"tr-{i}", "amount": i} for i in range(3)]
         self.assertEqual(key_values(rows, 1024), rows)
-        self.assertEqual(key_values(rows * 100, 1024), {"count": 300, "_omitted": ["rows"]})
+        summary = key_values(rows * 100, 1024)
+        self.assertEqual(summary["count"], 300)
+        self.assertEqual(summary["rows"], (rows * 100)[:len(summary["rows"])])
+        self.assertEqual(summary["_omitted"], [f"rows {len(summary['rows']) + 1}-300"])
+        self.assertLessEqual(len(json.dumps(summary).encode()), 1024)
+        # Not even one row fits next to the count: only the count is left.
+        self.assertEqual(key_values([{"a": "x" * 80}] * 3, 100),
+                         {"count": 3, "_omitted": ["rows"]})
+
+    def test_nested_values_are_kept_under_their_path(self):
+        from ours.publication import key_values
+        account = {"account_id": "chk-1", "balance": {"amount": 1200.5, "currency": "USD"},
+                   "owner": "alice"}
+        self.assertEqual(key_values(account, 1024),
+                         {"account_id": "chk-1", "balance.amount": 1200.5,
+                          "balance.currency": "USD", "owner": "alice"})
+        nested = {"user": "bo", "items": [{"sku": "a", "qty": 1}, {"sku": "b", "qty": 2}]}
+        self.assertEqual(key_values(nested, 1024),
+                         {"user": "bo", "items[0].sku": "a", "items[0].qty": 1,
+                          "items[1].sku": "b", "items[1].qty": 2})
+        big = {"user": "bo", "items": [{"sku": f"s{i}", "title": "t" * 40} for i in range(60)]}
+        summary = key_values(big, 1024)
+        self.assertEqual(summary["user"], "bo")
+        self.assertEqual(summary["items[0].sku"], "s0")
+        self.assertIn("items[].title", summary["_omitted"])
+        self.assertLessEqual(len(json.dumps(summary).encode()), 1024)
 
     def test_reference_in_key_value_mode_carries_values_and_version(self):
         from ours.publication import _reference

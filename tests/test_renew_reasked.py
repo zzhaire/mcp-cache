@@ -89,3 +89,16 @@ class Renew(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RenewOnRecheck(unittest.TestCase):
+    """``renew_reasked: "recheck"`` renews only in a turn that asks to look again."""
+
+    def test_preset_resolves_and_unified_is_unchanged(self):
+        self.assertEqual(resolve("unified_recheck")["ttl"]["renew_reasked"], "recheck")
+        self.assertIs(resolve("unified")["ttl"]["renew_reasked"], True)
+
+    def test_the_overlay_recheck_turn_counts_and_a_plain_reask_does_not(self):
+        from ours.publication import asks_recheck
+        self.assertTrue(asks_recheck("Check again and tell me the current values: x."))
+        self.assertFalse(asks_recheck("For the report, tell me: how many times song 2 has been played."))

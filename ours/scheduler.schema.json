@@ -223,8 +223,9 @@
           }
         },
         "renew_reasked": {
-          "type": "boolean",
-          "description": "At the start of a user turn, a slow-class read of an earlier turn that the new message asks about again (names what it reads, or repeats a part of the message it was asked under) is no longer vouched for: it is read ahead again within prefetch.max_per_decision, otherwise the agent's call goes to the server. The host cannot see changes made outside it between user turns. Absent: false."
+          "type": ["boolean", "string"],
+          "enum": [true, false, "recheck"],
+          "description": "\"recheck\": as true, but only in a turn whose message asks for values to be looked up anew (again, current value(s), latest, recheck); offline counterfactual check on bare traces, 2026-12-04: renewing on every re-ask turned cache hits into requests the agent made anyway. At the start of a user turn, a slow-class read of an earlier turn that the new message asks about again (names what it reads, or repeats a part of the message it was asked under) is no longer vouched for: it is read ahead again within prefetch.max_per_decision, otherwise the agent's call goes to the server. The host cannot see changes made outside it between user turns. Absent: false."
         }
       }
     },
@@ -731,6 +732,20 @@
         "skip_seen": {
           "type": "boolean",
           "description": "With an uncompacted conversation, a read the agent made itself in an earlier turn (its result is still in its own conversation; a value it was only shown in a block does not count, the block is not kept) is not fetched ahead for it again unless the user's message asks to check again (\"again\", \"current value(s)\", \"latest\", \"recheck\"): its answers draw on what it has, as they would without the host. Absent: false."
+        },
+        "pause_after": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Reading ahead pays only when it spares the agent its round of reads. After this many turns in a row in which the host read ahead and the agent still made reads of its own, reading ahead is paused: for one turn, then two, four, at most eight; a turn in which it did spare the agent starts over. 0 or absent: never paused."
+        },
+        "shadow_first": {
+          "type": "boolean",
+          "description": "Reading ahead starts as a rehearsal that sends nothing: the host notes what it would have read, and switches reading ahead on after a turn in which every read the agent made was one of those or one the host held a current result for. With pause_after set, that many misses in a row switch it back to the rehearsal instead of a timed pause. Absent: false."
+        },
+        "recall_max": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "With an uncompacted conversation, reads chosen ahead for any reason but the message naming their arguments (it repeats an earlier message, or the agent read them in this or the preceding turn) are fetched only when nothing is named, and then at most this many. A compacted history keeps the full choice. Absent: no such limit."
         }
       },
       "required": [

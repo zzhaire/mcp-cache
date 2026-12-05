@@ -54,7 +54,8 @@ def validate_lab_cases(cases, data_dir=DATA):
                          *Path(data_dir).glob("lab-long-tasks.json"),
                          *Path(data_dir).glob("lab-gain-tasks.json"),
                          *Path(data_dir).glob("lab-par-tasks.json"),
-                         *Path(data_dir).glob("lab-session-tasks.json")]):
+                         *Path(data_dir).glob("lab-session-tasks.json"),
+                         *Path(data_dir).glob("lab-team-tasks.json")]):
         known |= {task["id"] for task in json.loads(extra.read_text(encoding="utf-8"))}
     seen = set()
     for case in cases:

@@ -106,9 +106,13 @@ class AblationParity(unittest.TestCase):
                     raise AccessFailure("rate_limited", retryable=True,
                                         outcome="not_executed", retry_after=1)
                 return {"name": name, "clock": clock.now}
+            # The legacy Runtime caches every read under one TTL; the scheduler
+            # caches only reads whose freshness is declared, so declare it.
+            extra = ({"meta": {"fresh_class": "slow"}}
+                     if getattr(runtime, "supports_meta", False) else {})
             try:
                 value = runtime.execute(name, {"x": name}, fetch, readonly=readonly,
-                                        operation_id=op_id, scope="s")
+                                        operation_id=op_id, scope="s", **extra)
                 out.append(("ok", value, len(log)))
             except (AccessFailure, ValueError) as error:
                 out.append(("err", str(error), len(log)))
@@ -160,6 +164,41 @@ class AblationParity(unittest.TestCase):
                     expected = self.run_trace(legacy, old_clock, ops)
                 self.assertEqual(expected, self.run_trace(scheduler, new_clock, ops))
                 self.assertEqual(old_sleeps, new_sleeps)
+
+
+class UndeclaredFreshness(unittest.TestCase):
+    """locked.undeclared_read_cacheable (2026-12-04 review): a read whose
+    contract declares no freshness is not cached; it used to fall back to slow."""
+
+    def test_an_undeclared_read_always_goes_to_the_server(self):
+        runtime, log = Scheduler(policy("unified")), []
+        for _ in range(2):
+            runtime.call("r", {}, counter(log), readonly=True, scope="s",
+                         meta={**meta(), "fresh_class": None})
+        self.assertEqual(len(log), 2)
+        self.assertEqual(runtime.stats["M2_hits"], 0)
+
+    def test_a_declared_read_is_still_cached(self):
+        runtime, log = Scheduler(policy("unified")), []
+        for _ in range(2):
+            runtime.call("r", {}, counter(log), readonly=True, scope="s", meta=meta())
+        self.assertEqual(len(log), 1)
+
+    def test_the_annotations_only_contract_caches_no_read(self):
+        from exp_core.lab.factors import degrade_contract
+        full = {"bank_get_balance": {"app": "bank", "kind": "read", "fresh_class": "slow",
+                                     "reads": ["bank/balance/{account}"], "affects": [],
+                                     "principal": None, "idempotency_key": False}}
+        contract = degrade_contract(full, "annotations")
+        runtime, log = Scheduler(policy("unified")), []
+        access = Access(runtime, "lab", "s", None, lab_contract=contract)
+        info = access._lab_meta("bank_get_balance", {"account": "c"},
+                                contract["bank_get_balance"])
+        self.assertIsNone(info["fresh_class"])
+        for _ in range(2):
+            runtime.call("bank_get_balance", {"account": "c"}, counter(log), readonly=True,
+                         scope="s", meta=info)
+        self.assertEqual(len(log), 2)
 
 
 class Invalidation(unittest.TestCase):

@@ -1,6 +1,7 @@
 """Real Streamable HTTP MCP server exposing unmodified benchmark actions."""
 import argparse
 import copy
+import hashlib
 import importlib
 import inspect
 import json
@@ -13,6 +14,47 @@ from mcp.server.fastmcp import FastMCP
 
 from exp_core.settings import (
     ROOT, DATA, APPWORLD_PYTHON, APPWORLD_ROOT, TAU2_PYTHON, TAU2_ROOT)
+
+
+# Lab only, off by default: pad every successful read result to about this many
+# bytes, to mimic real MCP tools whose results run to kilobytes (lists, files,
+# pages) where the lab's are a few hundred bytes. Set by the harness through the
+# environment, which the server process inherits.
+INFLATE_ENV = "MCP_LAB_INFLATE_BYTES"
+
+
+def inflate_read(tools, name, arguments, payload, target):
+    """Return ``payload`` with its read result padded to about ``target`` bytes.
+
+    The padding is a list of archive entries that do not bear on any task, put
+    beside the real content: a dict gets an ``_archive`` key, the last dict of a
+    list gets one, a string gets extra lines. It depends only on the tool and its
+    arguments, so the same read always pads the same way and a changed value
+    still shows as changed. Writes, logins, failures and scalars are left alone.
+    """
+    if target <= 0 or not payload.get("ok") or (tools.get(name) or {}).get("kind") != "read":
+        return payload
+    value = payload["value"]
+    size = len(json.dumps(value, default=str).encode())
+    if size >= target:
+        return payload
+    tag = hashlib.sha256(json.dumps([name, arguments], sort_keys=True,
+                                    default=str).encode()).hexdigest()[:8]
+    entry = lambda i: {"ref": f"{tag}-{i:04d}", "kind": "archived",
+                       "note": f"archived entry {i} of {name}; kept for audit, "
+                               "not part of the current state"}
+    per_entry = len(json.dumps(entry(0)).encode()) + 2
+    entries = [entry(i) for i in range(max(1, (target - size) // per_entry))]
+    value = copy.deepcopy(value)
+    if isinstance(value, dict):
+        value["_archive"] = entries
+    elif isinstance(value, list) and value and isinstance(value[-1], dict):
+        value[-1]["_archive"] = entries
+    elif isinstance(value, str):
+        value += "\n" + "\n".join(json.dumps(e) for e in entries)
+    else:
+        return payload
+    return {**payload, "value": value}
 
 
 class ResponseCache:
@@ -175,6 +217,7 @@ def main():
     injected = set()
     benchmark = Benchmark()
     cache = ResponseCache(args.response_cache_ttl)
+    inflate_bytes = int(os.environ.get(INFLATE_ENV) or 0)
     server = FastMCP("mcp-benchmark-smoke", host="127.0.0.1", port=args.port,
                      stateless_http=True, json_response=True)
 
@@ -192,7 +235,9 @@ def main():
         ``shadow`` marks an unmetered measurement read that leaves no trace.
         """
         if benchmark.dataset == "lab" and shadow:
-            return benchmark.world.invoke(name, arguments, shadow=True, credentials=credentials)
+            return inflate_read(benchmark.world.tools, name, arguments,
+                                benchmark.world.invoke(name, arguments, shadow=True,
+                                                       credentials=credentials), inflate_bytes)
         # The lab world has its own virtual clock; nothing there runs on wall time.
         now = benchmark.world.now if benchmark.dataset == "lab" else time.monotonic()
         cached = cache.get(name, arguments, now)
@@ -210,8 +255,10 @@ def main():
                 time.sleep(delay / 1000)
             if benchmark.dataset == "lab":
                 # The lab world returns the adapter payload itself, faults included.
-                result = benchmark.world.invoke(name, arguments, key=key or None,
-                                                credentials=credentials)
+                result = inflate_read(benchmark.world.tools, name, arguments,
+                                      benchmark.world.invoke(name, arguments, key=key or None,
+                                                             credentials=credentials),
+                                      inflate_bytes)
                 if is_cacheable(result):
                     cache.put(name, arguments, result, benchmark.world.now)
                 return result

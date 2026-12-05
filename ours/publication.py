@@ -83,30 +83,79 @@ def key_values(value, max_bytes):
     if _scalar(value):
         return value if _json_bytes(value) <= max_bytes else {"_omitted": ["value"]}
     if isinstance(value, dict):
-        # Fields in their order, as long as they fit; a field that does not fit
-        # (a long text) is skipped and the shorter ones after it still go in.
-        kept, used = {}, 2
-        for key, item in value.items():
-            if not _scalar(item):
-                continue
-            cost = _json_bytes({key: item})  # its "key": value and a ", " in place of {}
+        # Nested records are flattened into paths ("balance.amount",
+        # "items[0].title") so the values inside them can be kept too; real
+        # tool results are rarely flat. Fields in their order, as long as they
+        # fit; a field that does not fit (a long text) is skipped and the
+        # shorter ones after it still go in.
+        kept, used, omitted = {}, 2, []
+        for path, item in _leaves(value):
+            cost = _json_bytes({path: item})  # its "key": value and a ", " in place of {}
             if used + cost <= max_bytes:
-                kept[key] = item
+                kept[path] = item
                 used += cost
-        omitted = [str(k) for k in value if k not in kept]
+            else:
+                omitted.append(path)
 
         def summary():
-            return {**kept, "_omitted": _names(omitted, max_bytes)} if omitted else kept
+            return ({**kept, "_omitted": _names(_grouped(omitted), max_bytes)}
+                    if omitted else kept)
         # The names of what is left out count against the cap too.
         while kept and _json_bytes(summary()) > max_bytes:
-            omitted.append(str(kept.popitem()[0]))
+            omitted.append(kept.popitem()[0])
         return summary()
     if isinstance(value, (list, tuple)):
         rows = [key_values(row, max_bytes) for row in value]
         if _json_bytes(rows) <= max_bytes:
             return rows
-        return {"count": len(rows), "_omitted": ["rows"]}
+        # As many whole rows as fit, in order; the rest are named as left out,
+        # so a partial list never reads as the whole one.
+        kept = []
+        for index, row in enumerate(rows):
+            trial = {"rows": kept + [row], "count": len(rows),
+                     "_omitted": [f"rows {index + 2}-{len(rows)}"]}
+            if _json_bytes(trial) > max_bytes:
+                break
+            kept.append(row)
+        if not kept:
+            return {"count": len(rows), "_omitted": ["rows"]}
+        return {"rows": kept, "count": len(rows),
+                "_omitted": [f"rows {len(kept) + 1}-{len(rows)}"]}
     return {"_omitted": ["value"]}
+
+
+def _leaves(value, prefix=""):
+    """(path, value) of every scalar in a record, and of every list of
+    scalars as a whole, in order: {"a": {"b": 1}, "c": [{"d": 2}]} gives
+    ("a.b", 1) and ("c[0].d", 2)."""
+    if isinstance(value, dict):
+        if not value and prefix:
+            yield prefix, {}
+        for key, item in value.items():
+            yield from _leaves(item, f"{prefix}.{key}" if prefix else str(key))
+    elif isinstance(value, (list, tuple)):
+        if all(_scalar(item) for item in value):
+            yield prefix or "value", list(value)
+        else:
+            for index, item in enumerate(value):
+                yield from _leaves(item, f"{prefix}[{index}]")
+    elif _scalar(value):
+        yield prefix or "value", value
+    else:
+        yield prefix or "value", str(value)
+
+
+def _grouped(paths):
+    """Omitted paths with list positions folded ("items[3].title" ->
+    "items[].title"), each once, in order: a long list left out is named by
+    its fields, not row by row."""
+    seen, out = set(), []
+    for path in paths:
+        name = re.sub(r"\[\d+\]", "[]", path)
+        if name not in seen:
+            seen.add(name)
+            out.append(name)
+    return out
 
 
 def _names(names, max_bytes):
@@ -515,7 +564,8 @@ def asks_recheck(text):
     return _RECHECK.search(text) is not None
 
 
-def choose_prefetch(history, text, turn, is_valid, limit, follow=True, match="v1"):
+def choose_prefetch(history, text, turn, is_valid, limit, follow=True, match="v1",
+                    recall_limit=None):
     """The reads worth making before the model decides: ``[identity]``.
 
     ``history`` maps a read's identity to ``{"name", "arguments", "asked",
@@ -530,6 +580,13 @@ def choose_prefetch(history, text, turn, is_valid, limit, follow=True, match="v1
     A read also counts as named when the message repeats a part of a message
     it was asked under before (``recalls``). With ``follow`` off, a read is
     not repeated just because the agent made it in the preceding turn.
+
+    With ``recall_limit`` set, the reads chosen for any reason but the message
+    naming their arguments (it repeats an earlier message, or the agent read
+    them in this or the preceding turn) are kept only when nothing is named,
+    and then at most ``recall_limit`` of them. A message that restates a
+    whole task, as one handed to another agent does, repeats many earlier
+    parts; in reference replays most of what that chose went unused.
     """
     chosen = []
     for identity, record in history.items():
@@ -541,7 +598,14 @@ def choose_prefetch(history, text, turn, is_valid, limit, follow=True, match="v1
             record["fetched"] == turn - 1 and record["asked"] == turn - 2))
         if named or followed or record["asked"] == turn:
             chosen.append((not named, -record["asked"], identity))
-    return [identity for _, _, identity in sorted(chosen)[:max(0, limit)]]
+    picked = [identity for _, _, identity in sorted(chosen)[:max(0, limit)]]
+    if recall_limit is None:
+        return picked
+    by_name = [identity for identity in picked
+               if _named(history[identity]["arguments"], text)]
+    if by_name:
+        return by_name
+    return picked[:max(0, recall_limit)]
 
 
 def _mentioned(arguments, text):
