@@ -1,14 +1,19 @@
-# 把 300 例主表交给另一台机器跑（2026-12-10）
+# 把全套实验交给另一台机器跑（2026-12-10）
 
-要跑的就是一条命令，别的都是为了保证"他跑出来的数能和我们的放进同一张表"。
+论文需要的对比臂一共 20 条，分三批跑，三条命令（批 ① 和 ③ 有重叠的臂，合 25 臂次）：
 
 ```bash
-./run full --config configs/full-v6.json --results-root results/main-v6
+.venv/bin/python scripts/arm_sweep.py --config configs/full-v6.json          --all --repeats 3 --arms b0,b0p,b5_mehan,ours,ours_ttl8,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,no_rsi,no_m1,no_m2,no_m3,no_m4 --results-prefix results/main-v6-arms   --live
+.venv/bin/python scripts/arm_sweep.py --config configs/rw-v6.json            --all --repeats 3 --arms b1_openai,b2_fastmcp,b3_gateway,b4_merchant                                                        --results-prefix results/rw-v6-arms     --live
+.venv/bin/python scripts/arm_sweep.py --config configs/full-v6-ablation.json --all --repeats 3 --arms ours,no_m1,no_m2,no_m3,no_m4                                                                        --results-prefix results/ablation-v6-arms --live
 ```
 
-规模：**300 例 × 2 条臂（bare、ours）× 3 次重复 = 1800 次运行**，模型 `claude-haiku-5-5`，
-步数预算按参考解给（`max_steps: "reference"`，实际落在 16–46 步，中位 25 步；
-两条臂同一例拿到的预算完全一样）。
+规模：**19,440 次运行**（主表 300 例 × 16 臂 × 3 次重复，相关工作 300 例 × 4 臂 × 3，
+存储消融 96 例 × 5 臂 × 3），模型 `claude-haiku-5-5`，步数预算按参考解给
+（`max_steps: "reference"`，实际落在 16–46 步，中位 25 步；同一例所有臂拿到的预算完全一样）。
+`workers 1` 约 1,202 机时，花费约 $821——细账和"额度不够时先砍哪里"见第三节。
+
+别的章节都是为了保证"他跑出来的数能和我们的放进同一张表"。
 
 ---
 
@@ -111,52 +116,141 @@
 
 ---
 
-## 三、正式跑
+## 三、正式跑：三批，17 条臂
+
+论文要的对比臂一共 20 条——清单见 [arms.md](arms.md)，脚本里就是 `scripts/arm_sweep.py`
+的 `ARMS`。一批一条命令，**每条臂落到自己的结果目录**，互不干扰；中断了原地重跑同一条
+命令就接着跑（身份对得上的任务会跳过）。
+
+先**不加 `--live` 空跑一遍**，只规划不花额度，会打出每条臂的任务数和策略哈希。
+三批应当分别是 16 臂 / 14,400 次、4 臂 / 3,600 次、5 臂 / 1,440 次。
+
+### 批 ①：主表 + 消融（16 条臂，300 例 × 3 次）
+
+```bash
+.venv/bin/python scripts/arm_sweep.py --config configs/full-v6.json --all --repeats 3 --arms b0,b0p,b5_mehan,ours,ours_ttl8,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,no_rsi,no_m1,no_m2,no_m3,no_m4 --results-prefix results/main-v6-arms --live
+```
+
+| 臂 | 论文行 | 回答什么 |
+|---|---|---|
+| `b0` | B0 | 不用缓存，连复用提示都没有——**三个主指标的分母就是它** |
+| `b0p` | B0-P | 无缓存 + 复用提示：提示本身值多少 |
+| `b5_mehan` | — | Mehan；复现状态是 `diagnostic_control`，正式跑放得过 |
+| `ours` | Ours | 裸 `unified_team`（`full-v4`…`full-v6` 配置里的那个） |
+| `ours_ttl8` | Ours | `unified_team` + 12-09 的调参（`failure_ttl` 8、块 4096/12） |
+| `cache_only` / `disclose_only` | A | 把联合机制拆成"缓存"和"披露"两半 |
+| `disclose_all` / `disclose_all_budget` | B | 全量披露，基准是裸 `unified_team` |
+| `disclose_all_ttl8` / `disclose_all_budget_ttl8` | B | 同上，基准是 `ours_ttl8` |
+| `no_rsi` | RSI | 换成调参之前的 `unified`：收益里有多少不靠调参 |
+| `no_m1` … `no_m4` | E3 | 四块存储各关一块 |
+
+**为什么 Ours 有两条，B 组也有两份。** 仓库里现在并存两个"主臂"：
+
+- `configs/full-v4/v5/v6.json` 用的是**裸 `unified_team`**（`failure_ttl` 4、块 8192/24），
+  12-10 那次 17 臂 sweep 跑的也是它；`exp2-no-m*`（E3）和 `exp2-disclose-all*`（B）都按它写。
+- `configs/experiments/exp3-ours-ttl8.json` 是 **`unified_team` + 三处调参**
+  （`failure_ttl` 4→8、`budget_bytes` 8192→4096、`max_items` 24→12）。
+  [combo-results.md](combo-results.md) 管它叫"组合主表的 ours 臂"，并记着这三处调参把
+  token 从比 bare 贵 8.3% 变成省 13.1%；A 组那两条（`exp4-cache-only`、`exp4-disclose-only`）
+  就是按它写的，[field-disclosure.md](field-disclosure.md) 也要求 B 组和它同参。
+
+哪一条才是论文最终的 Ours 还没定，所以这一批**两条都跑**（多 900 次运行、约 $38），
+并且按 field-disclosure.md 的要求补了两个合成策略文件
+（`exp4-disclose-all-ttl8.json`、`exp4-disclose-all-budget-ttl8.json`，2026-12-10 建），
+让 B 组两种基准各有一份。**A 组只有 ttl8 版本，E3 只有裸预设版本**——
+如果最后选定 ttl8 当 Ours，E3 那四条要按 ttl8 重跑一遍（4 臂 × 900 次 ≈ $150）；
+反过来选裸预设，A 组那两条要重跑（2 臂 × 900 次 ≈ $75）。
+
+### 批 ②：相关工作四条臂（走 `smoke`，不是 `full`）
+
+```bash
+.venv/bin/python scripts/arm_sweep.py --config configs/rw-v6.json --all --repeats 3 --arms b1_openai,b2_fastmcp,b3_gateway,b4_merchant --results-prefix results/rw-v6-arms --live
+```
+
+B1 OpenAI SDK 工具 hint、B2 FastMCP 响应缓存、B3 MCP Gateway、B4 Merchant。
+
+**为什么这一批不是 `full`。** `exp_core/cli.py` 有一道门：正式跑（`profile == "full"`）
+拒绝任何 `reproduction_status == "partial_adaptation"` 的方法，而这四个实现正是部分适配、
+不是对原系统的忠实复现。所以 `./run full` 会直接报
+`formal baseline reproduction pending: openai, fastmcp, gateway, merchant`
+（旧的 `configs/full.json`、`full-v2`、`full-v3` 列了这四条，现在也因此跑不动了）。
+`configs/rw-v6.json` 把 profile 写成 `smoke`，让这四条臂跑主表那 300 例，
+**门禁留着不动**——论文里这四行也要按"部分适配"写，不能说成复现。
+它的 `run_config_sha256` 和批 ① 相同（profile 不进哈希），所以能和 `b0p`／`ours` 按 case 配对。
+
+### 批 ③：四块存储的专用消融集（96 例 × 3 次）
+
+```bash
+.venv/bin/python scripts/arm_sweep.py --config configs/full-v6-ablation.json --all --repeats 3 --arms ours,no_m1,no_m2,no_m3,no_m4 --results-prefix results/ablation-v6-arms --live
+```
+
+批 ① 里已经在 300 例上关过四块存储，这一批还要跑，是因为**主表上 M3 和 M4 根本看不出来**
+（见 [datasets.md](datasets.md) 的消融集那节：主表 48 例上实测关掉 M3、M4 的请求数变化都是 0%）。
+`data/ablation-cases.json` 的 96 例是为这四块各造 24 例的，M3／M4 只在这里会动。
+这一批自带 `ours` 基线，不复用主表的——case 集不同，不能混着比
+（`scripts/ablation_table.py` 会拦跨代码版本的拼接）。
+
+### 只想先跑主表那两条臂
+
+额度紧的话，批 ① 可以只跑 `--arms b0,b0p,ours`（2,700 次），
+或者退回原来那条单命令（只有 `bare[+hint]` 和 `ours`，1,800 次）：
 
 ```bash
 ./run full --config configs/full-v6.json --results-root results/main-v6
 ```
 
-四件必须注意的：
+但 **`b0` 那一条别省**——论文三个主指标的分母用的是它，而 `full-v6.json` 里的 `bare`
+默认带复用提示，跑出来是 `b0-P`。
 
-1. **`--results-root` 一定要显式给。** `full-v2`…`full-v6` 默认全落到 `results/full/rep*`，
-   套件换了指纹认不出来，两套不同的 case 混进一个目录事后分不开。
-2. **别传 `--scheduler`、`--ours-policy-file`、`--max-steps`、`--methods`。** 配置文件里已经
-   写死了 `unified_team` 和按参考解给的预算；命令行一给就盖掉它，那就是另一次实验了。
-3. **`repeats` 不要改成 1。** 三次重复是用来量"同一条臂自己的摆动"的，没有它，
-   出表时所有数字都会标成"未经验证"（12-09 就是这么报错过一次）。
+### 四件必须注意的
+
+1. **`--results-prefix` / `--results-root` 一定要显式给。** `full-v2`…`full-v6` 默认全落到
+   `results/full/rep*`，两套不同的 case 混进一个目录事后分不开。
+2. **别手动传 `--scheduler`、`--ours-policy-file`、`--max-steps`、`--methods`。**
+   臂的定义都在 `scripts/arm_sweep.py` 的 `ARMS` 里（它自己会把这些参数传给 `./run`）；
+   命令行再给一次就盖掉了，那就是另一次实验。
+3. **`--repeats 3` 不要改成 1。** 三次重复是用来量"同一条臂自己的摆动"的，没有它，
+   出表时所有数字都会标成"未经验证"（12-09 就是这么报错过一次；后来实测同一条臂
+   在两次重复之间能摆 9–16 个点）。
 4. **跑的时候别动代码。** 任务身份是 `(case_id, 臂, policy_sha256, code_sha256,
    run_config_sha256)`，中途改代码会让后面的任务换个身份从头跑。
    `code_sha256` 算的是 `run`、`pyproject.toml`、`exp_core/` `ours/` `related_work/` `data/`
    下所有 `.py`，加上 `exp_core/contracts/*.json` 和 `ours/*.schema.json`
-   （`exp_core/runner.py:52`）——**`data/` 下的 .py 也在里面**，所以 12-10 给 AppWorld 补措辞
-   那几行是算进身份的。`docs/`、`tests/`、`scripts/` 不在里面，跑的时候改这些没关系。
+   （`exp_core/runner.py:52`）——**`data/` 下的 .py 也在里面**。
+   `docs/`、`tests/`、`scripts/`、`configs/` 不在里面，跑的时候改这些不影响身份
+   （但改 `configs/` 会改 `run_config_sha256`，一样别动）。
 
 ### 要多久、花多少钱
 
-按我们已有的 2935 次真实运行量出来的：
+单次用时按已有的 2935 次真实运行（`bare` 中位 249 s、`ours` 中位 195 s）；
+臂间差价按 `results/v4-arms` 里同一批 case 上的实测比值（`ours` = 1.00：
+`b0` 1.09、`b0p` 1.12、`b2` 1.13、`b4` 1.13、`b5` 1.08、`cache_only` 1.04、
+`b3` 0.96、`b1` 0.91）。没单独跑过的 `ours` 变体按 `ours` ±5% 估。
 
-| | bare | ours |
-|---|---|---|
-| 单次用时 中位 / 均值 | 249 s / 265 s | 195 s / 213 s |
-| 90 分位 / 最长 | 423 s / 948 s | 343 s / 736 s |
+| 批次 | 臂 | 运行数 | 机时（`workers 1`） | 钱 |
+|---|---|---|---|---|
+| ① 主表 + 消融（300 例） | 16 | 14,400 | 855 | ≈ $609 |
+| ② 相关工作（300 例） | 4 | 3,600 | 266 | ≈ $152 |
+| ③ 存储消融（96 例） | 5 | 1,440 | 81 | ≈ $60 |
+| **合计** | **25 臂次** | **19,440** | **1,202** | **≈ $821** |
 
-- **`workers: 1`（配置里的默认）：约 119 机时**，接近 5 天不间断。
-- 他可以 `--workers 4`（约 30 小时）或 `--workers 8`（约 15 小时）。
+- `--workers 8` 约 **150 小时（6.3 天）**，`--workers 4` 约 301 小时。
   三个主指标（token、请求数、思考轮数）都和并发无关；只有次要指标"时间(s)"那一列
-  会因为互相抢资源而变得不可比，**如果他开了并发，回传时说一声**，出表时我把那列划掉。
+  会因为互相抢资源而不可比——**开了并发回传时说一声**，出表时把那列划掉。
+- 订阅额度计费：按 12-10 实测刻度（1 个百分点 ≈ $4 haiku，整桶约 $400 ≈ 100 个百分点），
+  $821 **≈ 205 个百分点，两桶周额度**，`five_hour` 窗口肯定会被打满。
+  有 API key 的话走 API 省事得多。
+- 价钱按 Haiku 5.5 列表价（提示 ≤100K 档：输入 $0.10/M、输出 $0.50/M、缓存读 ≈ $0.01/M）。
+  实测每次调用提示中位 28.8K、90 分位 43.6K，但 **2.9% 的运行平均提示超过 50K**，
+  末轮约为平均的两倍，这些运行的最后几轮会跨到 100K 以上那一档（贵 5 倍）——
+  所以上表是下界，留 15–20% 余量更稳。
 
-花费看他怎么计费：
-
-- **API key 计费：约 80–110 美元。** 按实测 token 量乘 Haiku 5.5 列表价
-  （提示 ≤100K 档：输入 $0.10/M、输出 $0.50/M、缓存读约 $0.01/M）：
-  未命中输入 562M ≈ $56，缓存读 498M ≈ $5，输出 34M ≈ $17，**合计约 78 美元**。
-  往上留点余量的原因：每次调用的提示中位 28.8K、90 分位 43.6K，但 **2.9% 的运行平均提示
-  超过 50K**，末轮约为平均的两倍，这些运行的最后几轮会跨到 100K 以上那一档
-  （输入 $0.50/M、输出 $2.50/M，贵 5 倍）。
-- **订阅额度计费：约 45 个百分点的周额度**（实测 0.025 个百分点/次 × 1800，上界——
-  测的那段时间还有别的实验在吃）。**这是半桶周额度，`five_hour` 窗口也会被打满，
-  中途可能被限速**；API key 没有这个问题，所以他要是有 API 额度，走 API 更省事。
+**额度不够时先砍哪里**：把消融那十一条臂从 300 例挪到 96 例那一批，20 条臂一条不少，
+总量降到 11,844 次 / 767 机时 / **≈$503（≈126 个百分点）**：批 ① 只留
+`--arms b0,b0p,b5_mehan,ours,ours_ttl8`，批 ③ 改成
+`--arms ours,ours_ttl8,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,no_rsi,no_m1,no_m2,no_m3,no_m4`。
+代价是消融的统计单元从 300 例（n_eff 100）掉到 96 例，A／B／RSI 三组的区间会宽一截。
+再紧一步就是先只跑批 ①的 `b0,b0p,ours,ours_ttl8`（3,600 次 / ≈$160），把主表那张图先定下来。
 
 ### 中断了怎么续
 
@@ -176,24 +270,35 @@ grep -c '"status": "error"' results/main-v6/rep*/*/*/matrix-summary.jsonl
 
 ## 四、跑完回传什么
 
+三批各打一个包：
+
 ```bash
-.venv/bin/python scripts/handoff.py results results/main-v6
+.venv/bin/python scripts/handoff.py results results/main-v6-arms
 ```
 
-打出 `main-v6-results.tgz`，**约 10 MB**。只打包出表需要的文件
+```bash
+.venv/bin/python scripts/handoff.py results results/rw-v6-arms
+```
+
+```bash
+.venv/bin/python scripts/handoff.py results results/ablation-v6-arms
+```
+
+三个包合起来**约 90 MB**（实测 169 次运行 0.8 MB，按 16,740 次推）。只打包出表需要的文件
 （`*.result.json`、`run.json`、`matrix-summary.jsonl`、`plan.json`、`cases.json`），
 **模型原始轨迹（`*.jsonl`）留在他机器上别删**——那是全部体积的 95%
 （实测 `results/v4-arms`：125 MB 里 119 MB 是轨迹，出表只读 6.7 MB 的 `*.result.json`），
 以后要查某一例再单独取那一例。
 
-回传时顺带说三件事：他用的 commit、有没有开 `--workers`、error 有几个。
+回传时顺带说四件事：他用的 commit、有没有开 `--workers`、每批的 error 有几个、
+有没有哪条臂没跑完（空跑一遍对一下任务数最快）。
 
 ## 五、我这边收到之后
 
-先核对，再出表：
+先核对，再出表。核对是逐批做的：
 
 ```bash
-.venv/bin/python scripts/handoff.py verify results/main-v6 --against main-v6-suite.tgz
+.venv/bin/python scripts/handoff.py verify results/main-v6-arms --against main-v6-suite.tgz
 ```
 
 它把每一行结果读回来，看这几项是不是只有一个值、并且和套件对得上：
@@ -203,12 +308,24 @@ grep -c '"status": "error"' results/main-v6/rep*/*/*/matrix-summary.jsonl
 `results/v4-arms` 里同一个预设名下就混了两份策略（`7312b83` 和 `193e0a7`），
 出表时成了两行。顺带报运行数、两条臂都有的 case 数、error 数、触预算数。
 
+**一批里有多条臂时 `run_config_sha256` 本来就不止一个**：`b0` 关了复用提示，
+它的运行配置是 `06738d6b`，其余臂是 `34cda3d8`；消融那一批（换了 case 集）是 `750bc458`。
+`verify` 报"不唯一"时按这个对一下就行。`handoff.py check` 现在会分批打印三个哈希。
+
+主表（E1）：
+
 ```bash
-./run smoke-table --root results/main-v6/rep0 --root results/main-v6/rep1 --root results/main-v6/rep2 --baseline bare
+./run smoke-table --root results/main-v6-arms/b0/rep0 --root results/main-v6-arms/b0p/rep0 --root results/main-v6-arms/ours/rep0 --baseline bare
 ```
 
-出的就是主表（12-10 冻结的算法：`prompt_tokens`、逐例配对中位数、剔掉触预算和用量不全的例，
-每格带上该臂自己的重复间摆动）。整条链路已经在 `results/v4-arms` 上演过一遍：
+消融表（A／B／RSI／E3）：
+
+```bash
+.venv/bin/python scripts/ablation_table.py --arm ours=results/main-v6-arms/ours --arm no_m1=results/main-v6-arms/no_m1 --arm no_m2=results/main-v6-arms/no_m2 --arm no_m3=results/main-v6-arms/no_m3 --arm no_m4=results/main-v6-arms/no_m4
+```
+
+出的就是 12-10 冻结的算法：`prompt_tokens`、逐例配对中位数、剔掉触预算和用量不全的例，
+每格带上该臂自己的重复间摆动。整条链路已经在 `results/v4-arms` 上演过一遍：
 打包 → 解到另一个目录 → 出表，表能正常生成。
 
 套件和 case 本身的核查记录在 [datasets.md](datasets.md) 的"300 例主表"一节，

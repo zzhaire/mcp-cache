@@ -1,5 +1,14 @@
 # 对比臂清单：主表要跑哪些方法（2026-12-10）
 
+> **12-10 晚：臂从 17 条加到 20 条，交给另一台机器跑的三批命令见
+> [handoff-main-v6.md](handoff-main-v6.md) 第三节。** 新增的三条都是为了"消融臂和主臂同参"：
+> `ours_ttl8`（`exp3-ours-ttl8`，combo-results.md 管它叫组合主表的 ours 臂，A 组按它写）、
+> `disclose_all_ttl8` 和 `disclose_all_budget_ttl8`（field-disclosure.md 要求 B 组和它同参，
+> 这两个合成策略文件 12-10 补上）。**哪一条是论文最终的 Ours（裸 `unified_team` 还是
+> `+ttl8`）还没定**，所以那一批两条都跑；定下来之后，没跟上的那一组消融要重跑。
+> 另外相关工作那四条臂在 `./run full` 下会被复现门禁拒掉（`partial_adaptation`），
+> 要走 `configs/rw-v6.json`（profile `smoke`）。
+
 > **🛑 12-10 夜：本文件旧的 token 数字用了错的口径，已由下面「最新结果」一节取代。**
 > claude CLI 的 `[structured-output-enforce]` 会用第二个 API 请求把整份提示重发一遍，而
 > `input_tokens = 未命中 + 缓存读 + 缓存写` 把两次都算进去，整体**虚高 1.725×**；重发率跟臂相关

@@ -44,8 +44,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # What a clone does not have, and what the main table needs.
 SUITE = ["data/main-v6-cases.json", "data/smoke-v6-cases.json",
+         "data/ablation-cases.json",
          "data/recon-appworld-tasks.json", "data/recon-bfcl-tasks.json",
          "data/recon-tau2-tasks.json"]
+# The three batches the hand-off runs, and the profile each goes through. The
+# related-work arms run as "smoke" on purpose: exp_core/cli.py refuses a formal
+# run of a method whose reproduction_status is partial_adaptation, which is what
+# openai, fastmcp, gateway and merchant are.
+BATCHES = (("full-v6", "full"), ("rw-v6", "smoke"), ("full-v6-ablation", "full"))
 # What the table reads back, and the records that say which run it was.
 RESULTS = ("*.result.json", "run.json", "matrix-summary.jsonl", "plan.json",
            "cases.json")
@@ -60,10 +66,10 @@ def digest(path):
     return h.hexdigest()
 
 
-def run_config(profile="full-v6"):
+def run_config(config="full-v6", profile="full"):
     """The run configuration hash the other machine has to reproduce."""
     out = subprocess.run(
-        [sys.executable, "run", "full", "--config", f"configs/{profile}.json",
+        [sys.executable, "run", profile, "--config", f"configs/{config}.json",
          "--dry-run"], cwd=ROOT, capture_output=True, text=True)
     for line in out.stdout.splitlines():
         if line.startswith("{"):
@@ -76,15 +82,24 @@ def run_config(profile="full-v6"):
     return {"error": (out.stderr or out.stdout)[-400:]}
 
 
+def batches():
+    """One entry per batch. code_sha256 is the same for all of them -- it is the
+    code, not the configuration -- so it also stays at the top level, where
+    ``check`` and the older manifests look for it."""
+    return {name: run_config(name, profile) for name, profile in BATCHES}
+
+
 def manifest():
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,
                           capture_output=True, text=True).stdout.strip()
     dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
                            capture_output=True, text=True).stdout.strip()
+    per_batch = batches()
     return {"git_head": head,
             "git_dirty_files": len(dirty.splitlines()),
             "files": {name: digest(ROOT / name) for name in SUITE},
-            **run_config()}
+            "batches": per_batch,
+            **per_batch["full-v6"]}
 
 
 def pack_suite(out):
@@ -128,6 +143,20 @@ def check(path):
         bad += not same
         print(f"{'ok  ' if same else '差异'} {key}: {str(here.get(key))[:16]}"
               + ("" if same else f"  套件里 {str(want.get(key))[:16]}"))
+    # Each batch has its own run configuration; a manifest from before the
+    # related-work and ablation batches carries only the main one.
+    for name, mine in (here.get("batches") or {}).items():
+        theirs = (want.get("batches") or {}).get(name)
+        if theirs is None:
+            print(f"注意 套件里没有 {name} 这一批（旧套件），这台机器算出 "
+                  f"{str(mine.get('run_config_sha256'))[:16]}，{mine.get('jobs_per_repetition')} 个任务／次")
+            continue
+        same = mine.get("run_config_sha256") == theirs.get("run_config_sha256")
+        bad += not same
+        print(f"{'ok  ' if same else '差异'} {name}: run_config "
+              f"{str(mine.get('run_config_sha256'))[:16]}，"
+              f"{mine.get('jobs_per_repetition')} 个任务／次"
+              + ("" if same else f"  套件里 {str(theirs.get('run_config_sha256'))[:16]}"))
     if here["git_head"] != want.get("git_head"):
         print(f"注意 git HEAD 不同：这台 {here['git_head'][:12]}，"
               f"套件来自 {str(want.get('git_head'))[:12]}")

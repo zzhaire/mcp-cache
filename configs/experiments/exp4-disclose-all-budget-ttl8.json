@@ -1,0 +1,16 @@
+{
+ "note": "B 实验的「全量披露、同一发布预算」臂，基准同上（exp3-ours-ttl8）。只把 focus 从 related 改成 all，预算和条数仍是主臂的 4096/12，所以它和主臂的差只来自「披露哪些」而不是「披露多少字节」。对应 exp2-disclose-all-budgeted.json 的裸预设版本。",
+ "scheduler": {
+  "base": "unified_team",
+  "overrides": {
+   "recovery": {
+    "failure_ttl": 8
+   },
+   "publish": {
+    "budget_bytes": 4096,
+    "max_items": 12,
+    "focus": "all"
+   }
+  }
+ }
+}

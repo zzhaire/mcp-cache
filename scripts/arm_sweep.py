@@ -11,8 +11,15 @@ Dry by default: every arm is planned and no quota is spent. ``--live`` executes
 them one after another.
 
 usage: .venv/bin/python scripts/arm_sweep.py [--config configs/smoke-v4.json]
-           [--per-family 1] [--arms b0,ours,...] [--live]
+           [--per-family 1 | --all] [--repeats 3] [--arms b0,ours,...] [--live]
            [--results-prefix results/v4-arms] [--out docs/....md]
+
+``--per-family`` is the smoke: a handful of cases, one repetition, just to see
+every arm run. ``--all --repeats 3`` is the formal batch: every case of the
+config's manifest, three repetitions, which is what the paper's numbers need --
+with one repetition the table can only mark every cell as unverified, because
+an arm's own run-to-run spread is unknown (2026-12-09 reported changes smaller
+than the spread later measured on the same arms).
 """
 import argparse
 import json
@@ -37,11 +44,22 @@ ARMS = (
     ("b3_gateway", "B3", "MCP Gateway 核心机制", ["--methods", "gateway"]),
     ("b4_merchant", "B4", "Merchant 核心机制", ["--methods", "merchant"]),
     ("b5_mehan", "—", "Mehan（相关工作里保留，六个对照之外）", ["--methods", "mehan"]),
-    ("ours", "Ours", "主方法（配置里的 scheduler）", ["--methods", "ours"]),
+    ("ours", "Ours", "主方法（配置里的 scheduler，v4–v6 的 full 配置是裸 unified_team）",
+     ["--methods", "ours"]),
+    # 2026-12-10: the A and B arms are written against this one, not against the
+    # bare preset -- docs/combo-results.md calls it the combo table's ours arm and
+    # docs/field-disclosure.md requires the same parameters. Which of the two is
+    # the paper's Ours is still open, so the batch measures both.
+    ("ours_ttl8", "Ours", "主方法 + 12-09 的调参（failure_ttl 8、块 4096/12）：A／B 两组的基准",
+     ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp3-ours-ttl8.json"]),
     ("cache_only", "A", "只缓存不披露：联合机制里缓存那一半", ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp4-cache-only.json"]),
     ("disclose_only", "A", "只披露不替答：披露那一半", ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp4-disclose-only.json"]),
     ("disclose_all", "B", "全量披露：部分披露不是单纯少给信息", ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp2-disclose-all.json"]),
     ("disclose_all_budget", "B", "全量披露、同一发布预算", ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp2-disclose-all-budgeted.json"]),
+    ("disclose_all_ttl8", "B", "全量披露，基准是 ttl8 那条主臂（field-disclosure.md 要的同参版）",
+     ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp4-disclose-all-ttl8.json"]),
+    ("disclose_all_budget_ttl8", "B", "全量披露 + 同一发布预算，基准是 ttl8 那条主臂",
+     ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp4-disclose-all-budget-ttl8.json"]),
     ("no_rsi", "RSI", "自动调参之前的 unified：收益有多少不靠调参", ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp1-ours-no-rsi.json"]),
     ("no_m1", "E3", "关掉 M1 工具目录", ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp2-no-m1.json"]),
     ("no_m2", "E3", "关掉 M2 读取结果", ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp2-no-m2.json"]),
@@ -104,13 +122,22 @@ def plan(profile, config, extra, cases, root, live, model=None, backend=None):
     try:
         return command, done.returncode, json.loads(done.stdout)
     except ValueError:
-        return command, done.returncode or 1, None
+        # Without the reason a refused arm reads as a broken script. The most
+        # common refusal is the formal-run gate on the related-work arms
+        # (exp_core/cli.py: partial adaptations are not formal baselines).
+        said = [line for line in (done.stderr or "").splitlines() if line.strip()]
+        return command, done.returncode or 1, {"error": said[-1] if said else "无输出"}
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default="configs/smoke-v4.json")
     parser.add_argument("--per-family", type=int, default=1)
+    parser.add_argument("--all", action="store_true",
+                        help="不取子集：每条臂跑配置里整个 case 集（主表那一批用这个）")
+    parser.add_argument("--repeats", type=int,
+                        help="每条臂重复几次，默认用配置里的（主表是 3）。"
+                             "重复之间只差种子和目录，摆动要靠它才量得出来")
     parser.add_argument("--pick", choices=["cheap", "order"], default="cheap",
                         help="一族里取哪一例：cheap 取参考解最短的（默认），order 取池顺序第一个")
     parser.add_argument("--arms", help="逗号分隔的臂标签，默认全部")
@@ -127,29 +154,40 @@ def main(argv=None):
     unknown = [label for label in wanted if label not in BY_LABEL]
     if unknown:
         parser.error(f"unknown arms: {', '.join(unknown)}")
-    cases = subset(config["manifest"], args.per_family, args.pick)
-    print(f"{args.config}（{config['profile']}，{config['manifest']}，"
-          f"{args.backend or '按配置'}／{args.model or config.get('model')}）"
-          f"，每族 {args.per_family} 例（{args.pick}），共 {len(cases)} 例："
-          f" {', '.join(c['case_id'] for c in cases)}\n")
+    cases = [] if args.all else subset(config["manifest"], args.per_family, args.pick)
+    repeats = args.repeats if args.repeats is not None else config.get("repeats", 1)
+    head = (f"{args.config}（{config['profile']}，{config['manifest']}，"
+            f"{args.backend or '按配置'}／{args.model or config.get('model')}）"
+            f"，每臂重复 {repeats} 次")
+    if args.all:
+        document = json.loads((ROOT / config["manifest"]).read_text(encoding="utf-8"))
+        held = document["cases"] if isinstance(document, dict) else document
+        print(f"{head}，整个 case 集 {len(held)} 例\n")
+    else:
+        print(f"{head}，每族 {args.per_family} 例（{args.pick}），共 {len(cases)} 例："
+              f" {', '.join(c['case_id'] for c in cases)}\n")
 
     rows, failed, total = [], [], 0
     for label in wanted:
         _, paper, says, extra = BY_LABEL[label]
         root = f"{args.results_prefix}/{label}"
-        command, code, document = plan(config["profile"], args.config, extra,
+        command, code, document = plan(config["profile"], args.config,
+                                       [*extra, "--repeats", str(repeats)],
                                        cases, root, args.live, args.model,
                                        args.backend)
         jobs = (document or {}).get("jobs")
+        why = (document or {}).get("error")
         policy = sorted({i["policy_sha256"][:8] for i in (document or {}).get("identities", [])})
         # b0 and b0p share a policy and differ in the run config (reuse_hint).
         config_sha = ((document or {}).get("run_config_sha256") or "")[:8]
         state = "✓" if code == 0 else f"✗ 退出码 {code}"
-        total += jobs or 0
+        total += (jobs or 0) * repeats
         if code:
             failed.append(label)
         print(f"  {state} {label:20s} {paper:5s} jobs {str(jobs or '—'):>3s}  "
               f"policy {','.join(policy) or '—':9s} run_config {config_sha or '—':9s} {says}")
+        if why:
+            print(f"      ↳ {why}")
         rows.append({"arm": label, "paper": paper, "says": says, "jobs": jobs,
                      "policy": policy, "run_config": config_sha, "root": root,
                      "args": " ".join(extra), "command": " ".join(command)})

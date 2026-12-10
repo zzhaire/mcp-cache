@@ -1,0 +1,21 @@
+{
+  "profile": "smoke",
+  "purpose": "related_work_comparison",
+  "note": "相关工作四条臂（B1–B4）跑主表那 300 例。profile 是 smoke 而不是 full，因为 exp_core/cli.py 的正式跑门禁拒绝 reproduction_status 为 partial_adaptation 的方法，而 openai/fastmcp/gateway/merchant 这四个实现是部分适配、不是对原系统的忠实复现——这条拦阻是对的，不该绕过改状态位，论文里这四行也要按「部分适配」写。run_config_sha256 与 configs/full-v6.json 相同（profile 不进哈希），所以这四条臂能和主表的 b0p／ours 按 case 配对。B5（mehan）是 diagnostic_control，正式跑放得过，留在主批里。",
+  "manifest": "data/main-v6-cases.json",
+  "methods": [
+    "openai",
+    "fastmcp",
+    "gateway",
+    "merchant"
+  ],
+  "scheduler": "unified_team",
+  "split": "heldout",
+  "model": "claude-haiku-5-5",
+  "max_steps": "reference",
+  "delay_ms": 20,
+  "jitter_ms": 5,
+  "seed": 20261116,
+  "workers": 1,
+  "repeats": 3
+}

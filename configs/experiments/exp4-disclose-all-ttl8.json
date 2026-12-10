@@ -1,0 +1,17 @@
+{
+ "note": "B 实验的「全量披露」臂，基准是 exp3-ours-ttl8（组合主表的 ours 臂：failure_ttl 8、块 4096/12）。docs/field-disclosure.md 要求 B 组和主表 ours 臂同参，而 exp2-disclose-all.json 是按裸 unified_team 写的——那条留着给裸预设那套基准用，这条是 2026-12-10 按文档要求合成的。disclose_all 去掉相关性筛选和条数上限，回答「部分披露不是单纯少给信息」。",
+ "scheduler": {
+  "base": "unified_team",
+  "overrides": {
+   "recovery": {
+    "failure_ttl": 8
+   },
+   "publish": {
+    "budget_bytes": 4096,
+    "max_items": 12,
+    "focus": "all",
+    "disclose_all": true
+   }
+  }
+ }
+}
