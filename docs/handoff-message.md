@@ -112,5 +112,5 @@ Messages API，结果就不能和我已有的数据并排放了：我们的 toke
 
 另外两条自查，跑之前顺手看一眼都是干净的：`./run freeze --check` 应该报
 `frozen algorithm unchanged`，`PYTHONPATH=. .venv/bin/python -m unittest discover -s tests`
-应该是 629 个测试、只有 `test_scientist_adapter` 一个报错（那是 `ai_scientist` 这个包没装，
+应该是 632 个测试、只有 `test_scientist_adapter` 一个报错（那是 `ai_scientist` 这个包没装，
 和跑表无关）。
