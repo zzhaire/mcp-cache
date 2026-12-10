@@ -1088,6 +1088,24 @@ class Scheduler:
             return True, entry.value
         return False, None
 
+    def probe_read(self, identity):
+        """Would :meth:`valid_read` serve this identity? Observation only.
+
+        E2 splits total reads into "kept after dedup" and "avoidable repeat",
+        and a repeat counts as avoidable only when the result already in hand
+        is sufficient, still valid and matches the authorization. That is
+        exactly what ``valid_read`` answers -- but ``valid_read`` first calls
+        ``_lapse_authorizations``, which reads a monotonic clock, bumps
+        ``auth_epoch`` and counts ``authorization_lapses``. Calling it an extra
+        time just to count something would let a sign-in expiring in that
+        instant lapse one call earlier than it does in a run that is not
+        counting, so the measurement would change the thing measured. Every
+        path into a call lapses authorizations already (``advance_step`` and
+        ``call``), so this plain lookup gives the same answer.
+        """
+        entry = self._entries["M2"].get(identity)
+        return entry is not None and self._usable(entry)
+
     def valid_catalog(self, server):
         for entry in self._entries["M1"].values():
             if entry.extra.get("server") == server and self._valid(entry):

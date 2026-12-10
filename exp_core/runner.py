@@ -330,6 +330,13 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
            "published_results_used": 0,
            "published_only_steps": 0, "published_cache_hits": 0,
            "exact_repeat_calls": 0,
+           # E2 (the Introduction's motivation) splits total reads into
+           # "kept after dedup" and "avoidable repeat". exact_repeat_calls
+           # alone cannot do it: it counts every byte-identical call again,
+           # including the rechecks that must be kept. Kept = read_calls -
+           # avoidable_repeat_reads.
+           "read_calls": 0, "avoidable_repeat_reads": 0,
+           "necessary_repeat_reads": 0,
            "context_dedup_saved_bytes": 0, "context_dedup_events": 0,
            "catalog_expand_calls": 0, "catalog_expand_on_call": 0,
            "catalog_expanded_tools": 0, "catalog_index_bytes": 0,
@@ -1041,8 +1048,25 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                                     or runtime.valid_read(identity)[0]):
                                 shadow_uncovered += 1
                         turn_identities.add(identity)
-                        if identity in called_identities:
+                        repeat_of_earlier = identity in called_identities
+                        if repeat_of_earlier:
                             row["exact_repeat_calls"] += 1
+                        if access.readonly(name, arguments):
+                            row["read_calls"] += 1
+                            if repeat_of_earlier:
+                                # Avoidable only when the earlier result is
+                                # still servable (sufficient, valid, same
+                                # authorization) and nothing asked for a
+                                # recheck. A necessary recheck is kept, so it
+                                # lands in the other bucket instead.
+                                servable = (runtime.probe_read(identity)
+                                            if hasattr(runtime, "probe_read")
+                                            else False)
+                                if servable and not asks_recheck(
+                                        question[0]["content"]):
+                                    row["avoidable_repeat_reads"] += 1
+                                else:
+                                    row["necessary_repeat_reads"] += 1
                         called_identities.add(identity)
                         observed_read = None
                         if (read_observation and lab and

@@ -11,11 +11,15 @@ dist/
 configs/environment.local.json
 configs/environment.previous-machine.json
 
-# Run outputs, snapshots and downloaded reference code
+# Run outputs and snapshots
 results/
 archive/
 backups/
-related_work/
+# related_work/ is NOT ignored: those 13 files are our own adapters, about 80
+# lines, and exp_core/methods.py imports them at module level, so a checkout
+# without them cannot import anything. They also count towards code_sha256,
+# so a machine that rewrote them from the paper could never reproduce the
+# hash the hand-off asks it to match.
 
 # Data taken or derived from public benchmarks (BFCL, tau2-bench, AppWorld):
 # fetch the originals and regenerate with ./run recon-build
@@ -40,3 +44,7 @@ docs/survey-agent-tool-caching.md
 *-suite.tgz
 *-results.tgz
 *-handoff*.tgz
+
+# Extracted hand-off packages: build artifacts, and their MANIFEST.json goes
+# stale the moment the package is rebuilt.
+mcp-cache-handoff-*/

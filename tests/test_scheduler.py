@@ -849,3 +849,51 @@ class RunnerWiring(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReadProbe(unittest.TestCase):
+    """E2 counts avoidable repeat reads, and must not disturb the run it counts.
+
+    The split the paper's motivation needs is "kept after dedup" against
+    "avoidable repeat", where a repeat is avoidable only if the result in hand
+    is sufficient, still valid and matches the authorization -- which is the
+    question ``valid_read`` answers. ``probe_read`` answers it without lapsing
+    authorizations, so counting cannot change the outcome.
+    """
+
+    @staticmethod
+    def identity(scope="s", name="r", arguments=None):
+        return json.dumps([scope, name, arguments or {}], sort_keys=True)
+
+    def test_the_probe_agrees_with_valid_read(self):
+        runtime, log = Scheduler(policy("unified")), []
+        self.assertFalse(runtime.probe_read(self.identity()))
+        runtime.call("r", {}, counter(log), readonly=True, scope="s", meta=meta())
+        self.assertTrue(runtime.probe_read(self.identity()))
+        self.assertEqual(runtime.probe_read(self.identity()),
+                         runtime.valid_read(self.identity())[0])
+
+    def test_the_probe_does_not_lapse_an_expired_sign_in(self):
+        clock = Clock()
+        runtime, log = Scheduler(policy("unified"), clock=clock), []
+        runtime.save_credential("svc", "u", ["s"], "tok",
+                                valid_until=clock.now + 10, principal="p")
+        runtime.call("r", {}, counter(log), readonly=True, scope="s",
+                     meta=meta(principal="p"))
+        clock.now += 60  # the sign-in has run out
+        epoch = runtime.auth_epoch
+        lapses = runtime.stats.get("authorization_lapses", 0)
+        runtime.probe_read(self.identity())
+        self.assertEqual(runtime.auth_epoch, epoch)
+        self.assertEqual(runtime.stats.get("authorization_lapses", 0), lapses)
+        # valid_read is the one allowed to move it, and it does.
+        runtime.valid_read(self.identity())
+        self.assertGreater(runtime.stats.get("authorization_lapses", 0), lapses)
+
+    def test_a_revoked_authorization_makes_the_repeat_necessary(self):
+        runtime, log = Scheduler(policy("unified")), []
+        runtime.call("r", {}, counter(log), readonly=True, scope="s", meta=meta())
+        runtime.invalidate_authorization()
+        # Nothing servable is left, so a second identical read is a necessary
+        # re-read, not an avoidable repeat.
+        self.assertFalse(runtime.probe_read(self.identity()))

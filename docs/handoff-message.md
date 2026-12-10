@@ -19,7 +19,7 @@
 
 **代码**：`git@github.com:zzhaire/mcp-cache.git`，分支 `relay-and-hit-order` 的最新
 commit。拉下来之后跑一次 `.venv/bin/python scripts/handoff.py check main-v6-suite.tgz`，
-`code_sha256` 那行显示 `1731f33c2f6bc9f4` 且是 `ok` 就对了——运行记录里的 `code_sha256`
+`code_sha256` 那行显示 `6dfc0e47e66fd8d5` 且是 `ok` 就对了——运行记录里的 `code_sha256`
 是整份代码的哈希，代码不一致跑出来的数就没法和我这边的放进同一张表。
 它还会分三批打印各自的 `run_config_sha256`（`34cda3d8`、`34cda3d8`、`750bc458`）。
 

@@ -1,6 +1,6 @@
 {
- "date": "2026-12-10",
- "reason": "12-10 冻结：题库三处重建（AppWorld 三道必须翻页的题在题面里说明；tau2 与 wording 带上写后必重读的判分规则）、world.py 执行写后重读、runner.py 记 prompt_tokens；publish 新增 serve_hits / disclose_all / covered 三个选项，默认值保持原行为，serve_hits=false 是只披露不服务的消融臂。清单本身补三样：ours/disclosure.py（runner 运行时调它决定 catalog 臂披露什么，此前没被冻结覆盖）、data/main-v6-cases.json 与 data/smoke-v6-cases.json（论文要报的 300 例主表及其冒烟集）。算法与相关工作的代码今天没有改动。",
+ "date": "2026-12-11",
+ "reason": "12-10 夜：E2 的「可避免重复」只能在调用发生的地方数，所以 runner.py 加了 read_calls / avoidable_repeat_reads / necessary_repeat_reads 三个计数器，scheduler.py 加了只读的 probe_read。两处都只记录、不改行为：probe_read 不跑 _lapse_authorizations（tests/test_scheduler.py 的 ReadProbe 钉住了这一点），presets 哈希一个未动。",
  "files": {
   "configs/scheduler-presets.json": "b689ee61aa2046a2408f5ec5992fbcc52744f79fd3857a7a6cc4f01b90096b57",
   "data/ablation-cases.json": "a24d5140715b3d74411c98a51f4c0135b4a84251208e29291f77f13eeb4321b2",
@@ -32,9 +32,9 @@
   "exp_core/methods.py": "1efc8e8e63e5ec9b4d2f53ba13e2eab6b09548719f4efd60014c0cb07245de7b",
   "exp_core/policies.py": "ef23b86543a472a071391ce6648450aeaa41e3b1ea8dd9a00f77b6457b59c1c8",
   "exp_core/redaction.py": "ae99fb40c240a7bfc74348d7d43060abe46eefdddecd5a836c94b11e68d3e4de",
-  "exp_core/runner.py": "442b18041145d7d7a803c21a774698f8217f726e2f8447dc0cbd75658826f4a5",
+  "exp_core/runner.py": "38f0b72b56e5255bfa7bc3196d3053b991a98fe85e75548deb43db21d73b77eb",
   "exp_core/runtime.py": "74fb4b1c4864ffc6bfe65ff633aab33942d96d9690934b04973ec8945463e1da",
-  "exp_core/scheduler.py": "cdaa4e5c4e4694557d35ba8471859e47ab47ee148ebaf65a8f42282aa88a0493",
+  "exp_core/scheduler.py": "f7f5919a978cf78abc1319a83ed1cf684872d31e089dd8a06c9d6a4ef8e2b61b",
   "exp_core/scheduler_policy.py": "6c01f12099af832968203ef13a15dc82bd0ab3db91fd9898c9f07be4bf54a802",
   "ours/disclosure.py": "5dc4e551b7597ae9bf420dfaf940f51719954e9b933f645fe718a83f3dc3bb16",
   "ours/method.py": "5e63cfc9b1498438439b4c2bc0e1007fc3a13eed4e5561a76f75866b0c695e51",
@@ -137,6 +137,10 @@
   {
    "date": "2026-12-09",
    "reason": "publish.covered：按消息选出的读取列表后说明本步可直接作答"
+  },
+  {
+   "date": "2026-12-10",
+   "reason": "12-10 冻结：题库三处重建（AppWorld 三道必须翻页的题在题面里说明；tau2 与 wording 带上写后必重读的判分规则）、world.py 执行写后重读、runner.py 记 prompt_tokens；publish 新增 serve_hits / disclose_all / covered 三个选项，默认值保持原行为，serve_hits=false 是只披露不服务的消融臂。清单本身补三样：ours/disclosure.py（runner 运行时调它决定 catalog 臂披露什么，此前没被冻结覆盖）、data/main-v6-cases.json 与 data/smoke-v6-cases.json（论文要报的 300 例主表及其冒烟集）。算法与相关工作的代码今天没有改动。"
   }
  ]
 }

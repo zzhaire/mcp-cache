@@ -1,6 +1,6 @@
 # 这个包是干什么的
 
-这是 MCP 缓存那篇论文的实验包。要跑的是 **21,240 次运行，分三批，三条命令**。
+这是 MCP 缓存那篇论文的实验包。要跑的是 **23,040 次运行，分三批，三条命令**。
 
 不用一次跑完——三批互相独立，可以分几天；中断了原地重跑同一条命令就接着跑，
 已经跑完的会自动跳过。
@@ -28,7 +28,7 @@ cd mcp-cache && git checkout relay-and-hit-order
 .venv/bin/python scripts/handoff.py check MANIFEST.json
 ```
 
-`code_sha256` 那行显示 `1731f33c2f6bc9f4`、各行都是 `ok` 就对了。代码不一致，
+`code_sha256` 那行显示 `6dfc0e47e66fd8d5`、各行都是 `ok` 就对了。代码不一致，
 跑出来的数没法和我这边的放进同一张表。
 
 **再跑个预检**（6 次运行，约 25 分钟），确认 AppWorld 和 τ² 真的通了再跑正式的：
@@ -54,7 +54,7 @@ cd mcp-cache && git checkout relay-and-hit-order
 .venv/bin/python scripts/arm_sweep.py --config configs/full-v6-ablation.json --all --repeats 3 --arms ours,no_m1,no_m2,no_m3,no_m4 --results-prefix results/ablation-v6-arms --live
 ```
 
-四件别踩的：
+五件别踩的：
 
 - **用仓库自带的 CLI 后端。** 想按 API 计费没问题，设 `ANTHROPIC_API_KEY` 就行，
   后端还是 CLI。但别自己写脚本调 Messages API——我们算 token 时有个 CLI 专属的常数，
@@ -64,6 +64,9 @@ cd mcp-cache && git checkout relay-and-hit-order
 - **`--repeats 3` 别改成 1。** 三次重复是用来量同一条臂自己的波动的，没有它所有数字
   都要标成"未经验证"。
 - **跑的时候别改代码。** 任务身份里带代码哈希，中途改了后面的任务会换个身份从头跑。
+- **`--workers` 定了就别再改。** 它和种子、`--reuse-hint` 一起进 `run_config_sha256`，
+  而结果就落在以这个哈希命名的目录里。跑了一半把 8 改成 16，等于换了个目录，
+  续跑一条都接不上、已经跑完的全部重跑一遍。要调先想好，一次定下来。
 
 还有一件：**第二批的 profile 是 `smoke` 不是 `full`，这是故意的**，别改成 full
 （原因在 `docs/handoff-main-v6.md`，一句话：那四条相关工作的臂是部分适配，正式跑的门禁会拒掉）。
@@ -91,7 +94,7 @@ cd mcp-cache && git checkout relay-and-hit-order
 ## 规模，心里有个数
 
 - 23,040 次运行，`workers 1` 约 1,407 机时。
-- 走 API 大概 **$896**（按 Haiku 5.5 列表价和我这边实测的 token 量算）。
+- 走 API 大概 **$971**（按 Haiku 5.5 列表价和我这边实测的 token 量算）。
 - 开并发不影响三个主指标（token、请求数、思考轮数），只会污染"时间"那一列——
   **开了的话回传时说一声**，我出表时把那列划掉。
 

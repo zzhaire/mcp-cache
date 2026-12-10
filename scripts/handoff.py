@@ -43,10 +43,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 # What a clone does not have, and what the main table needs.
+# The suite the other machine cannot rebuild byte-for-byte. The three
+# recon-*-tasks.json pools are the adapted cases; the three *-tasks.json below
+# them are the original benchmark pools, which data/manifest.json freezes by
+# sha256 and exp_core/cli.py validates at the start of every run, --dry-run
+# included -- so without them nothing runs at all. They stay out of git
+# because they derive from BFCL, tau2-bench and AppWorld, and travel in this
+# package instead (512 KB).
 SUITE = ["data/main-v6-cases.json", "data/smoke-v6-cases.json",
          "data/ablation-cases.json",
          "data/recon-appworld-tasks.json", "data/recon-bfcl-tasks.json",
-         "data/recon-tau2-tasks.json"]
+         "data/recon-tau2-tasks.json",
+         "data/appworld-tasks.json", "data/bfcl-tasks.json",
+         "data/tau2-tasks.json"]
 # The three batches the hand-off runs, and the profile each goes through. The
 # related-work arms run as "smoke" on purpose: exp_core/cli.py refuses a formal
 # run of a method whose reproduction_status is partial_adaptation, which is what
@@ -65,6 +74,11 @@ PAGES = (("HANDOFF.md", "docs/handoff-readme.md"),)
 
 
 def digest(path):
+    if not Path(path).exists():
+        raise SystemExit(
+            f"{Path(path).name} 不在 {Path(path).parent}。\n"
+            "这一步要比的就是 git 里没有的那些文件，所以先按第 1 步把包里的 "
+            "data/ 拷进仓库根目录，再跑一次 check。")
     h = hashlib.sha256()
     with open(path, "rb") as handle:
         for block in iter(lambda: handle.read(1 << 20), b""):
@@ -161,6 +175,20 @@ def check(path):
         print(f"{'ok  ' if same else '差异'} {name}")
         if not same:
             print(f"       套件里 {value[:16]}  这台机器 {mine and mine[:16]}")
+    # A dry run that failed leaves every hash None, and the reason was captured
+    # into {"error": ...} and never shown -- which reads as "nothing matches"
+    # with no clue why. Say it out loud instead.
+    broken = [(name, info.get("error"))
+              for name, info in (here.get("batches") or {}).items()
+              if info.get("error")]
+    if broken:
+        print("!! 这台机器的空跑失败了，所以下面的哈希全是 None。原因：")
+        for name, why in broken:
+            tail = [ln for ln in (why or "").strip().splitlines() if ln.strip()]
+            print(f"     [{name}] {tail[-1] if tail else '(没有任何输出)'}")
+        print("     最常见的两个：related_work/ 没拉下来（git clone 应该带上它），"
+              "或者 data/ 下的\n     题库还没从包里拷进来（第 1 步）。")
+        print()
     for key in ("run_config_sha256", "code_sha256"):
         same = here.get(key) == want.get(key)
         bad += not same
@@ -227,16 +255,35 @@ def verify(root, against=None):
     print(f"  触预算: {sum(1 for r in rows if r.get('budget_exhausted'))}"
           f"  用量不全: {sum(1 for r in rows if r.get('usage_unknown_attempts'))}")
     bad = 0
+    # Two fields vary for reasons that are correct, and flagging them made the
+    # one real alarm (mixed code or mixed backend) something nobody reads:
+    #   run_config_sha256 -- exp_core/cli.py runs repetition n with seed+n and
+    #     the seed is part of the hash, so a correct --repeats 3 run has three.
+    #     Uniqueness only means anything inside one seed.
+    #   scheduler_policy_sha256 -- a sweep root holds every arm, and the arms
+    #     differ by exactly this hash. One arm's directory should have one.
+    by_seed = collections.defaultdict(list)
+    for row in rows:
+        by_seed[row.get("seed")].append(row)
     for field in ("code_sha256", "run_config_sha256", "model", "model_backend",
                   "scheduler_preset", "scheduler_policy_sha256"):
         seen = collections.Counter(str(r.get(field)) for r in rows if r.get(field))
-        one = len(seen) <= 1
+        if field == "run_config_sha256":
+            one = all(len({str(r.get(field)) for r in group if r.get(field)}) <= 1
+                      for group in by_seed.values())
+            note = (f"       {len(by_seed)} 个种子 → {len(seen)} 个哈希，"
+                    "每个种子内部唯一就对了（一个重复一个种子）")
+        elif field == "scheduler_policy_sha256":
+            one = True  # informational: a sweep root is many arms by design
+            note = ("       一个 sweep 根下每条臂一个哈希，这是对的；"
+                    "单臂目录里该只有一个")
+        else:
+            one, note = len(seen) <= 1, None
         bad += not one
         shown = ", ".join(f"{k[:40]}×{n}" for k, n in seen.most_common(4))
         print(f"{'ok  ' if one else '混了'} {field}: {shown or '（这条臂没有这项）'}")
-        if not one and field == "run_config_sha256":
-            print("       基线故意换过 reuse_hint 的目录本来就有两个；"
-                  "main-v6 只该有一个")
+        if note and len(seen) > 1:
+            print(note)
     if against:
         want = json.loads(Path(against).read_text()) if not str(against).endswith(
             (".tgz", ".gz")) else None
@@ -249,11 +296,18 @@ def verify(root, against=None):
                 want = json.loads(tar.extractfile(named[0]).read())
         for field in ("code_sha256", "run_config_sha256"):
             theirs = {str(r.get(field)) for r in rows}
-            same = theirs == {str(want.get(field))}
+            # The manifest records the first repetition's run configuration, so
+            # for that field "one of these matches" is the honest test; the
+            # others differ only by seed.
+            same = (theirs == {str(want.get(field))} if field == "code_sha256"
+                    else str(want.get(field)) in theirs)
             bad += not same
             print(f"{'ok  ' if same else '差异'} {field} 和套件一致"
                   + ("" if same else f"：他们 {sorted(theirs)[0][:16]}，"
-                                     f"套件 {str(want.get(field))[:16]}"))
+                                     f"套件 {str(want.get(field))[:16]}")
+                  + (f"（{len(theirs)} 个，套件记的是第一个重复）"
+                     if same and field == "run_config_sha256" and len(theirs) > 1
+                     else ""))
     print("\n" + ("可以出表。" if not bad else
                   f"{bad} 处不对——出表前先弄清楚，别混着算。"))
     return 1 if bad else 0
