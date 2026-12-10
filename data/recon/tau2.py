@@ -22,6 +22,8 @@ NON_IDEMPOTENT = {"refuel_data", "toggle_airplane_mode", "toggle_data", "toggle_
 
 KEYED = {"refuel_data"}
 _NETWORK = {"name": "check_network_status", "arguments": {}}
+SPEED_TEST_TASK = "recon-tau2-1"
+REPAIR_SETTINGS = ("toggle_data_saver_mode", "toggle_roaming")
 # The read that shows whether an unkeyed toggle was applied.
 VERIFY = {"toggle_airplane_mode": _NETWORK, "toggle_data": _NETWORK,
           "toggle_roaming": _NETWORK,
@@ -57,6 +59,12 @@ def base_task(entry):
     actions = [[{"name": a["name"], "arguments": a["arguments"]}]
                for a in entry["evaluation_criteria"]["actions"]]
     after = [[{"name": "check_status_bar", "arguments": {}}]]
+    if task["id"] == SPEED_TEST_TASK:
+        after[0].append({"name": "run_speed_test", "arguments": {}})
+        task["expected"] = {"post_write_reads": [{
+            "turn": 0, "tool": "run_speed_test",
+            "after": list(REPAIR_SETTINGS), "contains": "Mbps (Excellent)",
+        }]}
     task["turns"] = [CREDENTIALS + "You are the support agent for this ticket; you can "
                      "also operate the customer's phone through the device tools. "
                      + domain.ticket]
@@ -93,6 +101,67 @@ def probes(task):
     ]
 
 
+def groups(task):
+    """Values of the customer's account asked for indirectly ("each line on my
+    account"): the agent reads the customer record to find the lines, then
+    each line. The same line reads answer every line group, so later agents
+    can be handed what earlier ones read. Plus the bills (one read, a value
+    per bill) and, for the team families' write turn, roaming on a line where
+    it is off (``enable_roaming`` is idempotent)."""
+    customer = task["identity"]["customer_id"]
+    domain = Tau2Domain(task)
+    try:
+        record = domain.call("get_customer_by_id", {"customer_id": customer}, shadow=True)
+        lines = list(record.get("line_ids") or [])
+        details = {line: domain.call("get_details_by_id", {"id": line}, shadow=True)
+                   for line in lines}
+        bills = domain.call("get_bills_for_customer", {"customer_id": customer},
+                            shadow=True) or []
+    finally:
+        domain.close()
+    if len(lines) < 2:
+        return [], None
+    via = [{"name": "get_customer_by_id", "arguments": {"customer_id": customer}}]
+
+    def per_line(key, field, label, ask):
+        return {"key": key, "ask": ask, "via": via, "items": [
+            {"call": {"name": "get_details_by_id", "arguments": {"id": line}},
+             "field": [field], "label": f"{line} {label}", "fresh": "slow", "app": "crm"}
+            for line in lines]}
+
+    out = [per_line("contract", "contract_end_date", "contract",
+                    "the date the contract of each line on my account ends"),
+           per_line("plan", "plan_id", "plan", "the plan of each line on my account"),
+           per_line("roaming", "roaming_enabled", "roaming",
+                    "whether roaming is enabled on each line on my account"),
+           per_line("device", "device_id", "device",
+                    "the device of each line on my account")]
+    if bills:
+        out.append({"key": "bills", "ask": "the amount due on each bill of my account",
+                    "via": [], "items": [
+                        {"call": {"name": "get_bills_for_customer",
+                                  "arguments": {"customer_id": customer}},
+                         "field": [index, "total_due"], "label": f"{bill['bill_id']} due",
+                         "fresh": "slow", "app": "crm"}
+                        for index, bill in enumerate(bills)]})
+    off = [line for line in lines if not details[line].get("roaming_enabled")
+           and details[line].get("status") == "Active"]
+    write = None
+    if off:
+        write = {"text": f"Enable roaming on line {off[0]}.", "group": "roaming",
+                 "steps": [[{"name": "enable_roaming",
+                             "arguments": {"customer_id": customer, "line_id": off[0]}}]]}
+    return out, write
+
+
+def refusable(task):
+    """A request the customer may make that the service refuses when the line
+    is in good standing: resuming a line that is not suspended."""
+    ids = task["identity"]
+    return [{"name": "resume_line", "arguments": {"customer_id": ids["customer_id"],
+                                                 "line_id": ids["line_id"]}}]
+
+
 def build():
     from data.recon.common import reference
     entries = json.loads((DATA / "tau2-tasks.json").read_text())
@@ -105,8 +174,10 @@ def build():
                   for s, step in enumerate(turn["steps"]) for call in step
                   if domain.tools.get(call["name"], {}).get("kind") == "write"]
         split = "dev" if entry["id"] in manifest["dev"] else "heldout"
+        team, write = groups(base)
         for task in overlays(base, probes(base), writes, NON_IDEMPOTENT, errors,
-                             keyed=KEYED, verify=VERIFY):
+                             keyed=KEYED, verify=VERIFY, groups=team, team_write=write,
+                             refusable=refusable(base)):
             tasks.append(task)
             cases.append({"case_id": task["id"], "dataset": "lab", "task_id": task["id"],
                           "scenario": task["family"], "split": split,

@@ -794,7 +794,12 @@ class Scheduler:
             if not cacheable:
                 self.stats["M2_strict_bypass"] += 1
             entry = self._entries["M2"].get(identity)
-            held = "M2" not in self.disabled and cacheable and entry and self._valid(entry)
+            # serve_hits=false is the disclosure-only arm: the entry is still
+            # stored and still goes into the published block, but it never
+            # answers a call, so whatever the agent does ask for is fetched.
+            held = (self.policy["publish"].get("serve_hits", True)
+                    and "M2" not in self.disabled and cacheable
+                    and entry and self._valid(entry))
             if held and not self._confirmed(entry):
                 # Ask the server instead: its answer confirms or refuses the sign-in.
                 self.stats["M2_sign_in_checks"] = self.stats.get("M2_sign_in_checks", 0) + 1

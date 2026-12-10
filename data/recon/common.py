@@ -33,8 +33,11 @@ def finish(task, checks=()):
     answers = []
     for turn, token, label in checks:
         answers.append({"turn": turn, "contains": [token], "labels": {str(token): label}})
+    post_write_reads = task.get("expected", {}).get("post_write_reads")
     task["expected"] = {
         "final_state": run["final_state"],
         "write_log": [{"tool": w["tool"], "arguments": w["arguments"]} for w in run["writes"]],
         "answers": answers}
+    if post_write_reads:
+        task["expected"]["post_write_reads"] = post_write_reads
     return task, run

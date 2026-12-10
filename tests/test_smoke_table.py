@@ -35,6 +35,44 @@ def result(folder, name, model, method, task, **fields):
 
 
 class Table(unittest.TestCase):
+    def test_the_reuse_hint_splits_the_baseline_instead_of_averaging_it(self):
+        """``bare`` with the hint and without it are two baselines.
+
+        The hint is a run-level switch worth 5.7% of the prompt on its own, so
+        pooling the two under one ``bare`` makes the denominator their mean --
+        what the 12-10 ``v4-arms`` table did (one "bare" row, 9 cases, 18
+        runs). ``--baseline bare`` has to keep meaning the arm with nothing.
+        """
+        ours = {"scheduler_preset": "unified", "scheduler_policy_sha256": "a" * 64}
+        with tempfile.TemporaryDirectory() as temp:
+            result(temp, "rep0/x/b0.result.json", "m1", "bare", "case-a",
+                   mcp_requests=20, lab_options={"reuse_hint": False})
+            result(temp, "rep0/x/b0p.result.json", "m1", "bare", "case-a",
+                   mcp_requests=10, lab_options={"reuse_hint": True})
+            result(temp, "rep0/x/ours.result.json", "m1", "ours", "case-a",
+                   mcp_requests=10, lab_options={"reuse_hint": True}, **ours)
+            runs, _, _ = table.load([temp])
+        self.assertEqual(sorted(runs["m1"]),
+                         ["bare[+hint]", "bare[-hint]", "ours[unified]"])
+        rows = {r["method"]: r for r in table.compare(runs["m1"], "bare")}
+        # Resolved to the arm with nothing, not to the mean of the two (15).
+        self.assertEqual(rows["bare[-hint]"]["requests"], 20)
+        self.assertEqual(rows["bare[-hint]"]["runs"], 1)
+        self.assertEqual(rows["bare[+hint]"]["requests_pct"], -50)
+        # ``ours`` ran one way only, so it is not split: only the method that
+        # appears with the hint both on and off is.
+        self.assertEqual(rows["ours[unified]"]["requests_pct"], -50)
+
+    def test_one_hint_setting_keeps_the_plain_method_name(self):
+        """A suite that ran one way is not split, so old tables read the same."""
+        with tempfile.TemporaryDirectory() as temp:
+            result(temp, "rep0/x/b0p.result.json", "m1", "bare", "case-a",
+                   lab_options={"reuse_hint": True})
+            result(temp, "rep0/y/b0p.result.json", "m1", "bare", "case-b",
+                   lab_options={"reuse_hint": True})
+            runs, _, _ = table.load([temp])
+        self.assertEqual(sorted(runs["m1"]), ["bare"])
+
     def test_changes_are_against_the_baseline_on_shared_cases_per_agent(self):
         ours = {"scheduler_preset": "unified", "scheduler_policy_sha256": "a" * 64}
         with tempfile.TemporaryDirectory() as temp:
@@ -66,8 +104,11 @@ class Table(unittest.TestCase):
         self.assertEqual(second["ours[unified]"]["passed"], 0)
         self.assertEqual(errors[("m2", "ours")], 1)
         text = table.render(runs, errors)
-        self.assertIn("| m1 | ours[unified] | 1 | 1 | -50% | -50% | -50% | -50% | 1/1 | 4/4 "
-                      "| 0 | 0 | 0/0 | 0 |", text)
+        # case 数 | 计价 case | 截断 | 重复 | 运行数, then the four metrics. One
+        # repetition, so every change is marked "?": unverified, not confirmed.
+        self.assertIn("| m1 | ours[unified] | 1 | 1 | 0 | 1 | 1 | "
+                      "-50% ? | -50% ? | -50% ? | -50% ? "
+                      "| 1/1 | 4/4 | 0 | 0 | 0/0 | 0 |", text)
 
     def test_one_preset_name_with_two_policies_is_two_methods(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -270,13 +311,203 @@ class CaseSets(unittest.TestCase):
     def test_reference_solutions_fit_the_step_caps(self):
         from exp_core.lab.harness import load_tasks
         tasks = load_tasks()
-        for items in self.sets.values():
+        for name, items in self.sets.items():
+            # Every set uses FIRST_TURN_CAP; main-v4 and main-v6 have their
+            # own wider ones (12 and 14), which is what carries those tables
+            # to 210 and 300 - the first turn is the only cap that binds the
+            # AppWorld pool.
+            first_cap = {"main-v4": self.module.MAIN_V4_FIRST_TURN_CAP,
+                         "smoke-v4": self.module.MAIN_V4_FIRST_TURN_CAP,
+                         "main-v6": self.module.MAIN_V6_FIRST_TURN_CAP,
+                         "smoke-v6": self.module.MAIN_V6_FIRST_TURN_CAP,
+                         }.get(name, self.module.FIRST_TURN_CAP)
             for case in items:
                 if case["source_dataset"] == "lab":
                     continue
                 steps = [len(t["steps"]) for t in tasks[case["task_id"]]["gold"]]
                 self.assertLessEqual(max(steps), self.module.TURN_CAP, case["case_id"])
-                self.assertLessEqual(steps[0], self.module.FIRST_TURN_CAP, case["case_id"])
+                self.assertLessEqual(steps[0], first_cap, case["case_id"])
+
+    def test_the_five_family_table_gives_every_store_the_same_count(self):
+        """main-v4: a source task gives the combined case and one per store, so
+        growing the table means more source tasks, not more families."""
+        main = self.sets["main-v4"]
+        self.assertEqual(len(main), 210)
+        per_source = Counter((c["source_dataset"], c["source_task_id"]) for c in main)
+        self.assertEqual(set(per_source.values()), {1 + len(self.module.MAIN_V4)})
+        self.assertEqual(len(per_source), self.module.MAIN_V4_SOURCES * 3)
+        per_dataset = Counter(d for d, _ in per_source)
+        self.assertEqual(set(per_dataset.values()), {self.module.MAIN_V4_SOURCES})
+        combo = [c for c in main if c["scenario"] == "combo"]
+        self.assertEqual(len(combo), len(per_source))
+        self.assertTrue(all(c["stores"] == self.module.COMBO_STORES for c in combo))
+        single = Counter(c["stores"][0] for c in main if len(c["stores"]) == 1)
+        self.assertEqual(set(single), set(self.module.MAIN_V4))
+        self.assertEqual(set(single.values()), {self.module.MAIN_V4_SOURCES * 3})
+        self.assertTrue(all(c["main"] for c in main))
+        for store, families in self.module.MAIN_V4.items():
+            for case in main:
+                if case["stores"] == [store]:
+                    self.assertIn(case["scenario"], families, case["case_id"])
+
+    def test_the_five_family_smoke_suite_mirrors_it_from_the_dev_split(self):
+        smoke = self.sets["smoke-v4"]
+        self.assertEqual(len(smoke), self.module.SMOKE_V4_SOURCES * 3 * 5)
+        self.assertEqual({c["split"] for c in smoke}, {"dev"})
+        # Which family stands for M2 follows the source task, so the dev side
+        # has its own mix; what must match is the stores it covers.
+        allowed = {"combo", *(f for fs in self.module.MAIN_V4.values() for f in fs)}
+        self.assertLessEqual({c["scenario"] for c in smoke}, allowed)
+        single = Counter(c["stores"][0] for c in smoke if len(c["stores"]) == 1)
+        self.assertEqual(set(single), set(self.module.MAIN_V4))
+        self.assertEqual(set(single.values()), {self.module.SMOKE_V4_SOURCES * 3})
+        self.assertEqual(sum(1 for c in smoke if c["scenario"] == "combo"),
+                         self.module.SMOKE_V4_SOURCES * 3)
+        key = lambda c: (c["source_dataset"], c["source_task_id"])  # noqa: E731
+        self.assertEqual({key(c) for c in smoke}
+                         & {key(c) for c in self.sets["main-v4"]}, set())
+
+    def test_the_rsi_and_ablation_sets_have_the_sizes_the_docs_claim(self):
+        self.assertEqual(len(self.sets["rsi"]), 60)
+        self.assertEqual(len(self.sets["ablation"]), 96)
+        self.assertEqual(len(self.sets["rsi-smoke"]), 9)
+        self.assertEqual(len(self.sets["ablation-smoke"]), 24)
+        self.assertEqual({c["scenario"] for c in self.sets["rsi"]}, set(self.module.RSI))
+        self.assertEqual({c["scenario"] for c in self.sets["rsi-smoke"]},
+                         set(self.module.RSI))
+        self.assertLessEqual({c["scenario"] for c in self.sets["ablation"]},
+                             {f for fs in self.module.ABLATION.values() for f in fs})
+        # Each RSI source task gives one case of each family.
+        per_source = Counter((c["source_dataset"], c["source_task_id"])
+                             for c in self.sets["rsi"])
+        self.assertEqual(set(per_source.values()), {len(self.module.RSI)})
+        self.assertEqual(len(per_source), self.module.RSI_SOURCES)
+
+    def test_the_new_sets_sit_on_the_main_source_tasks_and_keep_the_split(self):
+        key = lambda c: (c["source_dataset"], c["source_task_id"])  # noqa: E731
+        main = {key(c) for c in self.sets["main"]}
+        for name in ("rsi", "ablation"):
+            self.assertLessEqual({key(c) for c in self.sets[name]}, main, name)
+            self.assertEqual({c["split"] for c in self.sets[name]}, {"heldout"}, name)
+        for name in ("rsi-smoke", "ablation-smoke"):
+            self.assertEqual({c["split"] for c in self.sets[name]}, {"dev"}, name)
+            self.assertEqual({key(c) for c in self.sets[name]} & main, set(), name)
+
+    def test_the_ablation_set_covers_one_store_per_case(self):
+        for case in self.sets["ablation"] + self.sets["ablation-smoke"]:
+            self.assertEqual(len(case["stores"]), 1, case["case_id"])
+            self.assertIn(case["stores"][0], self.module.ABLATION, case["case_id"])
+        per_store = Counter((c["source_dataset"], c["stores"][0])
+                            for c in self.sets["ablation"])
+        self.assertTrue(all(n <= self.module.ABLATION_SOURCES for n in per_store.values()))
+        # Every ablated store is covered on every dataset, M3 included: without
+        # the gain_tasks family no set starts a second task of one session.
+        self.assertEqual(set(per_store), {(d, s) for d in self.module.DATASETS
+                                          for s in self.module.ABLATION})
+
+    def test_the_m3_family_starts_a_second_task_of_one_session(self):
+        from exp_core.lab.harness import load_tasks
+        tasks = load_tasks()
+        cases = [c for c in self.sets["ablation"] if c["stores"] == ["M3"]]
+        self.assertTrue(cases)
+        for case in cases:
+            task = tasks[case["task_id"]]
+            # More than one task, and each later one opens by signing in again.
+            self.assertGreater(len(set(task["tasks"])), 1, case["case_id"])
+            for turn, which in enumerate(task["tasks"]):
+                if turn and which != task["tasks"][turn - 1]:
+                    # It signs in again, as a first turn does; in AppWorld the
+                    # sign-in follows that benchmark's own opening reads.
+                    opening = [call["name"] for step in task["gold"][turn]["steps"]
+                               for call in step]
+                    self.assertIn("auth_login", opening, case["case_id"])
+
+    def test_the_balanced_main_set_gives_every_store_the_same_cases(self):
+        """main-v2: one case of every store on every source task (2026-12-09)."""
+        stores = list(self.module.MAIN_V2)
+        for name, split, cap in (("main-v2", "heldout", self.module.MAIN_V2_SOURCES),
+                                 ("smoke-v2", "dev", self.module.SMOKE_V2_SOURCES)):
+            items = self.sets[name]
+            self.assertEqual({c["split"] for c in items}, {split}, name)
+            # One case per store per source task, no more.
+            per_source = Counter((c["source_dataset"], c["source_task_id"],
+                                  c["stores"][0]) for c in items)
+            self.assertEqual(set(per_source.values()), {1}, name)
+            # Every dataset covers every store the same number of times.
+            per_store = Counter((c["source_dataset"], c["stores"][0]) for c in items)
+            self.assertEqual(set(per_store),
+                             {(d, s) for d in self.module.DATASETS for s in stores}, name)
+            self.assertEqual(len(set(per_store.values())), 1, name)
+            self.assertLessEqual(max(per_store.values()), cap, name)
+            for case in items:
+                self.assertEqual(len(case["stores"]), 1, case["case_id"])
+                self.assertIn(case["scenario"],
+                              self.module.MAIN_V2[case["stores"][0]], case["case_id"])
+                self.assertTrue(case["main"], case["case_id"])
+            # The prefix is balanced over the datasets and the stores alike.
+            prefix = items[:len(stores) * len(self.module.DATASETS)]
+            self.assertEqual(Counter(c["source_dataset"] for c in prefix),
+                             {d: len(stores) for d in self.module.DATASETS}, name)
+            self.assertEqual(Counter(c["stores"][0] for c in prefix),
+                             {s: len(self.module.DATASETS) for s in stores}, name)
+
+    def test_the_combined_set_puts_all_four_stores_on_every_case(self):
+        """main-v3 (2026-12-09): every case is a ``combo`` case, so an ablation
+        that switches one store off is a paired comparison on the main table
+        itself. The tuning set is dev only and shares no source task with the
+        main table, which is heldout."""
+        for name, split, cap in (("main-v3", "heldout", self.module.MAIN_V3_SOURCES),
+                                 ("smoke-v3", "dev", self.module.SMOKE_V3_SOURCES),
+                                 ("tune-v3", "dev", self.module.TUNE_V3_SOURCES)):
+            items = self.sets[name]
+            self.assertTrue(items, name)
+            self.assertEqual({c["split"] for c in items}, {split}, name)
+            self.assertEqual({c["scenario"] for c in items}, {"combo"}, name)
+            for case in items:
+                self.assertEqual(case["stores"], self.module.COMBO_STORES, case["case_id"])
+                self.assertTrue(case["main"], case["case_id"])
+            # One case per source task.
+            per_source = Counter((c["source_dataset"], c["source_task_id"]) for c in items)
+            self.assertEqual(set(per_source.values()), {1}, name)
+            per_dataset = Counter(c["source_dataset"] for c in items)
+            self.assertLessEqual(max(per_dataset.values()), cap, name)
+            if name != "tune-v3":
+                # The reported sets are balanced over the datasets; the tuning
+                # set is not, so that one small dev pool cannot shrink the rest.
+                self.assertEqual(len(set(per_dataset.values())), 1, name)
+        key = lambda c: (c["source_dataset"], c["source_task_id"])  # noqa: E731
+        held = {key(c) for c in self.sets["main-v3"]}
+        for name in ("smoke-v3", "tune-v3"):
+            self.assertEqual(held & {key(c) for c in self.sets[name]}, set(), name)
+        for case in self.sets["main-v3"]:
+            self.assertNotIn(case["source_task_id"],
+                             self.module.TOUCHED[case["source_dataset"]])
+
+    def test_the_balanced_main_set_keeps_the_split_and_the_freeze(self):
+        key = lambda c: (c["source_dataset"], c["source_task_id"])  # noqa: E731
+        held = {key(c) for c in self.sets["main-v2"]}
+        self.assertEqual(held & {key(c) for c in self.sets["smoke-v2"]}, set())
+        for case in self.sets["main-v2"]:
+            self.assertNotIn(case["source_task_id"],
+                             self.module.TOUCHED[case["source_dataset"]])
+
+    def test_the_m4_family_asks_again_for_a_write_the_service_refused(self):
+        """The repeats come from later agents and nothing is applied."""
+        from exp_core.lab.harness import load_tasks
+        tasks = load_tasks()
+        cases = [c for c in self.sets["main-v2"] + self.sets["smoke-v2"]
+                 if c["stores"] == ["M4"]]
+        self.assertTrue(cases)
+        for case in cases:
+            self.assertEqual(case["scenario"], "refused_retry", case["case_id"])
+            task = tasks[case["task_id"]]
+            asked = [[(call["name"], json.dumps(call["arguments"], sort_keys=True))
+                      for step in turn["steps"] for call in step]
+                     for turn in task["gold"][-3:]]
+            self.assertEqual(asked[0], asked[1], case["case_id"])
+            self.assertEqual(asked[1], asked[2], case["case_id"])
+            # Each repeat is a different agent, so none can see the refusal.
+            self.assertEqual(len(set(task["agents"][-3:])), 3, case["case_id"])
 
     def test_a_prefix_is_balanced_across_datasets(self):
         main = self.sets["main"]

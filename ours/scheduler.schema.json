@@ -1,792 +1,812 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "scheduler-policy-v0",
-  "title": "M1–M4 调度参数（v0）",
-  "description": "x-tier: L0 安全锁定（只能由作者修改，RSI 覆盖时拒绝）；L1 结构开关；L2 数值。见 docs/m1-m4-scheduler.md §7.1。",
-  "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "version",
-    "locked",
-    "ttl",
-    "invalidation",
-    "coupling",
-    "capacity",
-    "admission",
-    "eviction",
-    "forget",
-    "tiers",
-    "retry",
-    "recovery",
-    "publish",
-    "prefetch",
-    "session"
-  ],
-  "$defs": {
-    "module_map_number": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "M1",
-        "M2",
-        "M3",
-        "M4"
-      ],
-      "properties": {
-        "M1": {
-          "type": "number",
-          "minimum": 0
-        },
-        "M2": {
-          "type": "number",
-          "minimum": 0
-        },
-        "M3": {
-          "type": "number",
-          "minimum": 0
-        },
-        "M4": {
-          "type": "number",
-          "minimum": 0
-        }
-      }
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "scheduler-policy-v0",
+ "title": "M1–M4 调度参数（v0）",
+ "description": "x-tier: L0 安全锁定（只能由作者修改，RSI 覆盖时拒绝）；L1 结构开关；L2 数值。见 docs/m1-m4-scheduler.md §7.1。",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "version",
+  "locked",
+  "ttl",
+  "invalidation",
+  "coupling",
+  "capacity",
+  "admission",
+  "eviction",
+  "forget",
+  "tiers",
+  "retry",
+  "recovery",
+  "publish",
+  "prefetch",
+  "session"
+ ],
+ "$defs": {
+  "module_map_number": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "properties": {
+    "M1": {
+     "type": "number",
+     "minimum": 0
     },
-    "tier": {
-      "enum": [
-        "task",
-        "session",
-        "host"
-      ]
+    "M2": {
+     "type": "number",
+     "minimum": 0
+    },
+    "M3": {
+     "type": "number",
+     "minimum": 0
+    },
+    "M4": {
+     "type": "number",
+     "minimum": 0
     }
+   }
   },
-  "properties": {
-    "version": {
-      "const": "scheduler-v0"
-    },
-    "preset": {
-      "type": "string",
-      "description": "来源预设名，仅用于记录"
-    },
-    "locked": {
-      "x-tier": "L0",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "retry_max_attempts",
-        "strict_never_cached",
-        "uncertain_write_never_replayed",
-        "untagged_write_min_granularity",
-        "m2_cross_task",
-        "undeclared_read_cacheable"
-      ],
-      "properties": {
-        "retry_max_attempts": {
-          "const": 2,
-          "description": "与所有方法共用的执行层重试上限"
-        },
-        "strict_never_cached": {
-          "const": true
-        },
-        "uncertain_write_never_replayed": {
-          "const": true,
-          "description": "结果未知的写不得盲目重放；只有带同一幂等键（Server 去重）或对账确认未执行后才允许再次发出"
-        },
-        "untagged_write_min_granularity": {
-          "const": "app"
-        },
-        "m2_cross_task": {
-          "const": false,
-          "description": "每个任务从同一初态开始；跨任务复用读取结果会破坏独立性"
-        },
-        "undeclared_read_cacheable": {
-          "const": false
-        }
-      }
-    },
-    "ttl": {
-      "x-tier": "L2",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "unit",
-        "static",
-        "slow",
-        "volatile",
-        "m4_completed",
-        "wall_clock_cap_s",
-        "catalog_default",
-        "adaptive"
-      ],
-      "properties": {
-        "unit": {
-          "x-tier": "L1",
-          "enum": [
-            "seconds",
-            "steps",
-            "turns"
-          ]
-        },
-        "static": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "minimum": 0,
-          "maximum": 3600,
-          "description": "static 类期限；null 表示到任务结束（仍受 wall_clock_cap_s 约束）"
-        },
-        "slow": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 3600
-        },
-        "volatile": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 600
-        },
-        "m4_completed": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 3600,
-          "description": "已完成的只读操作结果按 op_id 复用的期限"
-        },
-        "wall_clock_cap_s": {
-          "type": "number",
-          "minimum": 1,
-          "maximum": 3600,
-          "description": "unit 为 steps/turns 时的墙钟上限；unit 为 seconds 时不起作用"
-        },
-        "fresh_class_overrides": {
-          "type": "object",
-          "additionalProperties": {
-            "enum": [
-              "static",
-              "slow",
-              "volatile",
-              "strict"
-            ]
-          },
-          "description": "工具键（appworld 为 app.api）→ 级别；实际级别取 max(契约级别, 覆盖级别)，只能调严"
-        },
-        "catalog_default": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "minimum": 0,
-          "maximum": 86400,
-          "description": "M1 目录的默认新鲜期（秒）。Server 按 SEP-2549 返回 ttlMs 时以 ttlMs 为准；null 表示只按版本、内容哈希和授权判断"
-        },
-        "adaptive": {
-          "type": "object",
-          "additionalProperties": false,
-          "description": "命中时抽样回源比对，并按结果调整该工具的 TTL 倍率（随机逼近）：每次校验后 scale *= exp(step × (target_stale_rate − 是否陈旧))，陈旧命中率收敛到 target_stale_rate。校验的回源计入成本",
-          "required": [
-            "enabled",
-            "verify_sample_rate",
-            "target_stale_rate",
-            "step",
-            "min_scale",
-            "max_scale"
-          ],
-          "properties": {
-            "enabled": {
-              "x-tier": "L1",
-              "type": "boolean"
-            },
-            "verify_sample_rate": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 1
-            },
-            "target_stale_rate": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 0.5
-            },
-            "step": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 5
-            },
-            "min_scale": {
-              "type": "number",
-              "exclusiveMinimum": 0,
-              "maximum": 1
-            },
-            "max_scale": {
-              "type": "number",
-              "minimum": 1,
-              "maximum": 64
-            }
-          }
-        },
-        "renew_reasked": {
-          "type": ["boolean", "string"],
-          "enum": [true, false, "recheck"],
-          "description": "\"recheck\": as true, but only in a turn whose message asks for values to be looked up anew (again, current value(s), latest, recheck); offline counterfactual check on bare traces, 2026-12-04: renewing on every re-ask turned cache hits into requests the agent made anyway. At the start of a user turn, a slow-class read of an earlier turn that the new message asks about again (names what it reads, or repeats a part of the message it was asked under) is no longer vouched for: it is read ahead again within prefetch.max_per_decision, otherwise the agent's call goes to the server. The host cannot see changes made outside it between user turns. Absent: false."
-        }
-      }
-    },
-    "invalidation": {
-      "x-tier": "L1",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "granularity",
-        "quarantine_on_unknown_write",
-        "on_refused_write"
-      ],
-      "properties": {
-        "granularity": {
-          "enum": [
-            "global",
-            "server",
-            "app",
-            "resource"
-          ],
-          "description": "resource 粒度下，未声明 affects 的写退回 app 粒度"
-        },
-        "quarantine_on_unknown_write": {
-          "type": "boolean",
-          "description": "结果未知的写至少按 app 粒度失效（resource 粒度下才有区别）"
-        },
-        "on_refused_write": {
-          "x-tier": "L1",
-          "type": "boolean",
-          "description": "写操作被服务器以业务原因拒绝（例如库存不足）时，让它声明会影响的资源上的已缓存读取失效。拒绝往往说明 Host 手里的状态已经过时"
-        }
-      }
-    },
-    "coupling": {
-      "x-tier": "L1",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "enabled_rules",
-        "catalog_auth_scoped",
-        "partition_by_principal",
-        "refresh_margin_s"
-      ],
-      "properties": {
-        "enabled_rules": {
-          "type": "array",
-          "uniqueItems": true,
-          "description": "每条规则关闭时退回更保守的行为，不会变得不安全",
-          "items": {
-            "enum": [
-              "auth_upgrade_keeps_m2",
-              "catalog_change_scoped",
-              "credential_scope_superset",
-              "credential_refresh_ahead"
-            ]
-          }
-        },
-        "catalog_auth_scoped": {
-          "type": "boolean",
-          "description": "true：所有目录都随授权变化失效（保守，旧行为）；false：契约声明为公开的目录不随授权失效，未声明的仍失效"
-        },
-        "partition_by_principal": {
-          "type": "boolean",
-          "description": "true：撤销/登出只失效该主体的 M1/M2/M3；false：任何授权变化都全部失效（旧行为）"
-        },
-        "refresh_margin_s": {
-          "x-tier": "L2",
-          "type": "number",
-          "minimum": 0,
-          "maximum": 3600,
-          "description": "credential_refresh_ahead：剩余有效期少于该值且注册了刷新器时提前刷新"
-        }
-      }
-    },
-    "capacity": {
-      "x-tier": "L2",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "total_bytes",
-        "share",
-        "borrow",
-        "max_entries",
-        "max_entry_bytes"
-      ],
-      "properties": {
-        "total_bytes": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 268435456,
-          "description": "0 表示不限"
-        },
-        "share": {
-          "$ref": "#/$defs/module_map_number",
-          "description": "各模块份额，和为 1（加载器校验）"
-        },
-        "borrow": {
-          "x-tier": "L1",
-          "type": "boolean",
-          "description": "true：总量未满时允许某模块超出自己的份额"
-        },
-        "max_entries": {
-          "$ref": "#/$defs/module_map_number",
-          "description": "0 表示不限"
-        },
-        "max_entry_bytes": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 16777216,
-          "description": "0 表示不限"
-        }
-      }
-    },
-    "admission": {
-      "x-tier": "L2",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "min_refetch_cost_ms"
-      ],
-      "properties": {
-        "min_refetch_cost_ms": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 10000
-        }
-      }
-    },
-    "eviction": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "policy",
-        "w_lat",
-        "w_bytes",
-        "w_tok",
-        "freq_exponent"
-      ],
-      "properties": {
-        "policy": {
-          "x-tier": "L1",
-          "enum": [
-            "lru",
-            "lfu",
-            "gdsf"
-          ]
-        },
-        "w_lat": {
-          "x-tier": "L2",
-          "type": "number",
-          "minimum": 0,
-          "maximum": 10
-        },
-        "w_bytes": {
-          "x-tier": "L2",
-          "type": "number",
-          "minimum": 0,
-          "maximum": 10
-        },
-        "w_tok": {
-          "x-tier": "L2",
-          "type": "number",
-          "minimum": 0,
-          "maximum": 10
-        },
-        "freq_exponent": {
-          "x-tier": "L2",
-          "type": "number",
-          "minimum": 0,
-          "maximum": 2
-        }
-      }
-    },
-    "forget": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "idle_steps",
-        "on_turn_end"
-      ],
-      "properties": {
-        "idle_steps": {
-          "x-tier": "L2",
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 256,
-          "description": "0 表示不按空闲遗忘"
-        },
-        "on_turn_end": {
-          "x-tier": "L1",
-          "enum": [
-            "keep",
-            "drop_volatile",
-            "drop_all_M2"
-          ]
-        }
-      }
-    },
-    "tiers": {
-      "x-tier": "L1",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "M1",
-        "M2",
-        "M3",
-        "M4"
-      ],
-      "properties": {
-        "M1": {
-          "$ref": "#/$defs/tier"
-        },
-        "M2": {
-          "const": "task"
-        },
-        "M3": {
-          "$ref": "#/$defs/tier"
-        },
-        "M4": {
-          "enum": [
-            "task",
-            "session"
-          ]
-        }
-      }
-    },
-    "retry": {
-      "x-tier": "L2",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "backoff_base_ms",
-        "backoff_factor",
-        "backoff_cap_ms",
-        "honor_retry_after",
-        "jitter"
-      ],
-      "properties": {
-        "backoff_base_ms": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 5000
-        },
-        "backoff_factor": {
-          "type": "number",
-          "minimum": 1,
-          "maximum": 4
-        },
-        "backoff_cap_ms": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 30000
-        },
-        "honor_retry_after": {
-          "x-tier": "L1",
-          "type": "boolean"
-        },
-        "jitter": {
-          "x-tier": "L1",
-          "enum": [
-            "none",
-            "full"
-          ],
-          "description": "full：实际等待在 [0, 退避值] 内均匀取值；Server 给出的 retry_after 始终作为下限"
-        }
-      }
-    },
-    "recovery": {
-      "x-tier": "L1",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "auth",
-        "unknown_write",
-        "reuse_same_condition_failure",
-        "failure_index",
-        "allow_revalidate",
-        "breaker",
-        "failure_ages",
-        "failure_ttl"
-      ],
-      "properties": {
-        "auth": {
-          "enum": [
-            "refresh_then_retry_once",
-            "surface_only"
-          ],
-          "description": "前者需要注册刷新器，并占用一次共享的重试机会"
-        },
-        "unknown_write": {
-          "enum": [
-            "idempotent_retry",
-            "reconcile_read",
-            "surface_only"
-          ],
-          "description": "idempotent_retry：契约声明支持幂等键时带同一键重试，否则退回 reconcile_read；reconcile_read：需要注册对账器，否则阻断；surface_only：一律阻断并交给模型"
-        },
-        "reuse_same_condition_failure": {
-          "type": "boolean"
-        },
-        "failure_index": {
-          "enum": [
-            "operation_id",
-            "identity"
-          ],
-          "description": "identity：同一工具+参数、同一授权/数据条件下的不可重试失败可以跨调用复用（runner 每次调用都生成新 op_id）"
-        },
-        "repeat_write": {
-          "enum": [
-            "send",
-            "confirm_once"
-          ],
-          "description": "confirm_once：同一轮里，一个写已经成功，之后某一步又原样发出（工具、参数相同，中间没有别的写），先不发，告诉智能体已做过；它再发一次才放行。缺省 send"
-        },
-        "allow_revalidate": {
-          "type": "boolean",
-          "description": "v0 尚未实现：仅为 schema 预留，设为 true 时加载器拒绝"
-        },
-        "breaker": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "threshold",
-            "cooldown_steps"
-          ],
-          "description": "断路器：同一工具连续出现可重试失败达到 threshold 次后，cooldown_steps 个决策步内不再回源，直接返回失败",
-          "properties": {
-            "threshold": {
-              "x-tier": "L2",
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 32,
-              "description": "0 表示关闭"
-            },
-            "cooldown_steps": {
-              "x-tier": "L2",
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 64
-            }
-          }
-        },
-        "failure_ages": {
-          "x-tier": "L1",
-          "type": "boolean",
-          "description": "记住的业务失败（例如库存不足）是否会过期。true：保留 failure_ttl 这么久，之后同样的请求会重新发给服务器；false：只要 Host 自己看到的条件没变就一直复用。外部状态会变时应为 true"
-        },
-        "failure_ttl": {
-          "x-tier": "L2",
-          "type": "number",
-          "minimum": 0,
-          "maximum": 600,
-          "description": "failure_ages 为 true 时，记住的业务失败保留多久（单位同 ttl.unit）。到期后同样的请求会重新发给服务器"
-        }
-      }
-    },
-    "publish": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "read_results",
-        "operations",
-        "mode",
-        "budget_bytes",
-        "max_items",
-        "full_max_bytes",
-        "ops_first",
-        "context_dedup",
-        "large_repeat_min_bytes",
-        "failure_form",
-        "select",
-        "focus",
-        "block"
-      ],
-      "properties": {
-        "read_results": {
-          "x-tier": "L1",
-          "type": "boolean"
-        },
-        "operations": {
-          "x-tier": "L1",
-          "type": "boolean"
-        },
-        "mode": {
-          "x-tier": "L1",
-          "enum": [
-            "key_values",
-            "ref_only",
-            "full",
-            "hybrid"
-          ],
-          "description": "key_values：给出结果的关键值和版本依据（设计稿 4.3，默认），单条不超过 full_max_bytes；ref_only：只给有效性引用；full：附上结果；hybrid：结果不超过 full_max_bytes 时附上"
-        },
-        "budget_bytes": {
-          "x-tier": "L2",
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 65536
-        },
-        "max_items": {
-          "x-tier": "L2",
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 64,
-          "description": "读取引用最多 min(3, max_items) 条（增广确认轮只需要最近 3 条）；操作记录最多 max_items 条"
-        },
-        "full_max_bytes": {
-          "x-tier": "L2",
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 65536
-        },
-        "ops_first": {
-          "x-tier": "L1",
-          "type": "boolean",
-          "description": "true：操作记录先占用预算，剩余预算给读取引用"
-        },
-        "context_dedup": {
-          "x-tier": "L1",
-          "type": "boolean"
-        },
-        "large_repeat_min_bytes": {
-          "x-tier": "L2",
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 1048576,
-          "description": "结果不小于这个字节数、且与本次对话里更早的某个结果逐字节相同时，只给模型一个指向那次调用的引用，不再重复全文。0 表示关闭。context_dedup 打开时以它为准"
-        },
-        "failure_form": {
-          "x-tier": "L1",
-          "enum": [
-            "verbatim",
-            "described"
-          ],
-          "description": "verbatim：给出失败调用的工具名和参数；described：只给一句运行时生成的描述（工具名、发生的决策步、错误类别、条件是否变化），不重复参数"
-        },
-        "select": {
-          "enum": [
-            "current_turn",
-            "replaces_call"
-          ],
-          "description": "Which read results are offered before a decision. current_turn: the reads made in this user turn (their results are already in the conversation). replaces_call: every valid read whose result the decision maker cannot see in this turn - compacted away, read by another agent, or read in an earlier turn - so that publishing it can stand in for a call."
-        },
-        "focus": {
-          "enum": [
-            "all",
-            "question",
-            "related"
-          ],
-          "description": "With select=replaces_call. all: every such read is offered. question: only reads the current user message is about - one of their argument values appears in it as a word of its own, or they take no arguments. An agent asking about something else is not handed results it has no use for. related: also reads asked under an earlier message a part of which the current message repeats (a question that names nothing, such as 'every account that belongs to me'); reads the message names come first."
-        },
-        "completed_writes": {
-          "enum": [
-            "none",
-            "others"
-          ],
-          "description": "Whether writes that were applied are told to decision makers that did not make them. none: only failed or uncertain operations are published. others: when several agents or sessions work through one host, each is also told the writes the others completed (request only, no result), so that a session taking over from another does not make them again. Optional; none when absent."
-        },
-        "match": {
-          "enum": [
-            "v1",
-            "v2"
-          ],
-          "description": "How a user message is matched against reads with focus=related. v1: an argument value named as a word, or a part of the message sharing at least 0.6 of its content words (Jaccard) with a part of a message the read was asked under; words lose ed/es/s past four letters. v2: the same, with both forms of a word reduced to one stem (rate/rates, currency/currencies), and a message that uses the plural of one of the read's argument names (accounts for account=...) also counts as related, after named reads. Reading ahead uses only the stem change. Optional; v1 when absent."
-        },
-        "order": {
-          "enum": [
-            "recent",
-            "hits"
-          ],
-          "description": "Order of the reads offered with select=replaces_call, within the same relevance. recent: newest first. hits: the reads agents' calls were most often answered from the cache for come first (count kept across invalidation and re-read), newest first among equal counts; when max_items or budget_bytes is reached the least used are left out. Optional; recent when absent."
-        },
-        "block": {
-          "enum": [
-            "append",
-            "replace",
-            "tail"
-          ],
-          "description": "append: a new runtime message is added whenever what is published changes; earlier ones stay in the conversation. replace: the new message takes the place of the earlier ones, so a conversation holds one. tail: the block is said after the conversation at every decision and never stored in it, so what was sent before is never rewritten (prompt caches keep matching) and only the current block is ever carried."
-        }
-      }
-    },
-    "prefetch": {
-      "type": "object",
-      "additionalProperties": false,
-      "description": "Reads the host makes on its own before a decision, so that the model can answer without a round of calls. Only reads the agent made before are repeated, and only when the user's message names what they read or the agent read them in the preceding turn.",
-      "properties": {
-        "enabled": {
-          "type": "boolean"
-        },
-        "max_per_decision": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Most reads fetched ahead of one decision."
-        },
-        "after_write": {
-          "type": "boolean",
-          "description": "Also refresh after a step that wrote, not only at the start of a turn."
-        },
-        "follow": {
-          "type": "boolean",
-          "description": "Also repeat a read just because the agent made it in the preceding turn. Off: only reads the user's message names, or was asked for under a part it repeats, are fetched ahead."
-        },
-        "skip_seen": {
-          "type": "boolean",
-          "description": "With an uncompacted conversation, a read the agent made itself in an earlier turn (its result is still in its own conversation; a value it was only shown in a block does not count, the block is not kept) is not fetched ahead for it again unless the user's message asks to check again (\"again\", \"current value(s)\", \"latest\", \"recheck\"): its answers draw on what it has, as they would without the host. Absent: false."
-        },
-        "pause_after": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Reading ahead pays only when it spares the agent its round of reads. After this many turns in a row in which the host read ahead and the agent still made reads of its own, reading ahead is paused: for one turn, then two, four, at most eight; a turn in which it did spare the agent starts over. 0 or absent: never paused."
-        },
-        "shadow_first": {
-          "type": "boolean",
-          "description": "Reading ahead starts as a rehearsal that sends nothing: the host notes what it would have read, and switches reading ahead on after a turn in which every read the agent made was one of those or one the host held a current result for. With pause_after set, that many misses in a row switch it back to the rehearsal instead of a timed pause. Absent: false."
-        },
-        "recall_max": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "With an uncompacted conversation, reads chosen ahead for any reason but the message naming their arguments (it repeats an earlier message, or the agent read them in this or the preceding turn) are fetched only when nothing is named, and then at most this many. A compacted history keeps the full choice. Absent: no such limit."
-        }
-      },
-      "required": [
-        "enabled",
-        "max_per_decision",
-        "after_write",
-        "follow"
-      ]
-    },
-    "session": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "across_tasks"
-      ],
-      "description": "What the host keeps when the same user starts another task (exp_core/lab/session.py).",
-      "properties": {
-        "across_tasks": {
-          "enum": [
-            "none",
-            "access",
-            "static",
-            "all",
-            "revalidate"
-          ],
-          "description": "none: nothing, as the design sets (read results are not reused across tasks). access: the catalog and the sign-ins. static: also reads of the static class. all: every read, under the validity rules that apply within a task."
-        },
-        "confirm_sign_in": {
-          "enum": [
-            "never",
-            "turn",
-            "turn_ahead"
-          ],
-          "description": "never: a result read under a sign-in is handed over while the host believes the sign-in holds. turn: only in a turn in which the server has accepted that sign-in; the first such read of a turn goes to the server. A server can drop a sign-in without telling the host. turn_ahead: as turn, but at the start of each turn the host itself sends one read per such sign-in (one it holds a result for), so that what was read under it can be handed over from the first decision."
-        },
-        "confirm_every_turns": {
-          "type": "integer",
-          "minimum": 1,
-          "description": "With confirm_sign_in turn or turn_ahead: a sign-in the server accepted counts as confirmed for this many turns (1 = every turn). A lease: a sign-in dropped by the server can go unnoticed for up to N - 1 turns."
-        }
-      }
-    }
+  "tier": {
+   "enum": [
+    "task",
+    "session",
+    "host"
+   ]
   }
+ },
+ "properties": {
+  "version": {
+   "const": "scheduler-v0"
+  },
+  "preset": {
+   "type": "string",
+   "description": "来源预设名，仅用于记录"
+  },
+  "locked": {
+   "x-tier": "L0",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "retry_max_attempts",
+    "strict_never_cached",
+    "uncertain_write_never_replayed",
+    "untagged_write_min_granularity",
+    "m2_cross_task",
+    "undeclared_read_cacheable"
+   ],
+   "properties": {
+    "retry_max_attempts": {
+     "const": 2,
+     "description": "与所有方法共用的执行层重试上限"
+    },
+    "strict_never_cached": {
+     "const": true
+    },
+    "uncertain_write_never_replayed": {
+     "const": true,
+     "description": "结果未知的写不得盲目重放；只有带同一幂等键（Server 去重）或对账确认未执行后才允许再次发出"
+    },
+    "untagged_write_min_granularity": {
+     "const": "app"
+    },
+    "m2_cross_task": {
+     "const": false,
+     "description": "每个任务从同一初态开始；跨任务复用读取结果会破坏独立性"
+    },
+    "undeclared_read_cacheable": {
+     "const": false
+    }
+   }
+  },
+  "ttl": {
+   "x-tier": "L2",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "unit",
+    "static",
+    "slow",
+    "volatile",
+    "m4_completed",
+    "wall_clock_cap_s",
+    "catalog_default",
+    "adaptive"
+   ],
+   "properties": {
+    "unit": {
+     "x-tier": "L1",
+     "enum": [
+      "seconds",
+      "steps",
+      "turns"
+     ]
+    },
+    "static": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 3600,
+     "description": "static 类期限；null 表示到任务结束（仍受 wall_clock_cap_s 约束）"
+    },
+    "slow": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3600
+    },
+    "volatile": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 600
+    },
+    "m4_completed": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3600,
+     "description": "已完成的只读操作结果按 op_id 复用的期限"
+    },
+    "wall_clock_cap_s": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 3600,
+     "description": "unit 为 steps/turns 时的墙钟上限；unit 为 seconds 时不起作用"
+    },
+    "fresh_class_overrides": {
+     "type": "object",
+     "additionalProperties": {
+      "enum": [
+       "static",
+       "slow",
+       "volatile",
+       "strict"
+      ]
+     },
+     "description": "工具键（appworld 为 app.api）→ 级别；实际级别取 max(契约级别, 覆盖级别)，只能调严"
+    },
+    "catalog_default": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 86400,
+     "description": "M1 目录的默认新鲜期（秒）。Server 按 SEP-2549 返回 ttlMs 时以 ttlMs 为准；null 表示只按版本、内容哈希和授权判断"
+    },
+    "adaptive": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "命中时抽样回源比对，并按结果调整该工具的 TTL 倍率（随机逼近）：每次校验后 scale *= exp(step × (target_stale_rate − 是否陈旧))，陈旧命中率收敛到 target_stale_rate。校验的回源计入成本",
+     "required": [
+      "enabled",
+      "verify_sample_rate",
+      "target_stale_rate",
+      "step",
+      "min_scale",
+      "max_scale"
+     ],
+     "properties": {
+      "enabled": {
+       "x-tier": "L1",
+       "type": "boolean"
+      },
+      "verify_sample_rate": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "target_stale_rate": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 0.5
+      },
+      "step": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 5
+      },
+      "min_scale": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 1
+      },
+      "max_scale": {
+       "type": "number",
+       "minimum": 1,
+       "maximum": 64
+      }
+     }
+    },
+    "renew_reasked": {
+     "type": [
+      "boolean",
+      "string"
+     ],
+     "enum": [
+      true,
+      false,
+      "recheck"
+     ],
+     "description": "\"recheck\": as true, but only in a turn whose message asks for values to be looked up anew (again, current value(s), latest, recheck); offline counterfactual check on bare traces, 2026-12-04: renewing on every re-ask turned cache hits into requests the agent made anyway. At the start of a user turn, a slow-class read of an earlier turn that the new message asks about again (names what it reads, or repeats a part of the message it was asked under) is no longer vouched for: it is read ahead again within prefetch.max_per_decision, otherwise the agent's call goes to the server. The host cannot see changes made outside it between user turns. Absent: false."
+    }
+   }
+  },
+  "invalidation": {
+   "x-tier": "L1",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "granularity",
+    "quarantine_on_unknown_write",
+    "on_refused_write"
+   ],
+   "properties": {
+    "granularity": {
+     "enum": [
+      "global",
+      "server",
+      "app",
+      "resource"
+     ],
+     "description": "resource 粒度下，未声明 affects 的写退回 app 粒度"
+    },
+    "quarantine_on_unknown_write": {
+     "type": "boolean",
+     "description": "结果未知的写至少按 app 粒度失效（resource 粒度下才有区别）"
+    },
+    "on_refused_write": {
+     "x-tier": "L1",
+     "type": "boolean",
+     "description": "写操作被服务器以业务原因拒绝（例如库存不足）时，让它声明会影响的资源上的已缓存读取失效。拒绝往往说明 Host 手里的状态已经过时"
+    }
+   }
+  },
+  "coupling": {
+   "x-tier": "L1",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "enabled_rules",
+    "catalog_auth_scoped",
+    "partition_by_principal",
+    "refresh_margin_s"
+   ],
+   "properties": {
+    "enabled_rules": {
+     "type": "array",
+     "uniqueItems": true,
+     "description": "每条规则关闭时退回更保守的行为，不会变得不安全",
+     "items": {
+      "enum": [
+       "auth_upgrade_keeps_m2",
+       "catalog_change_scoped",
+       "credential_scope_superset",
+       "credential_refresh_ahead"
+      ]
+     }
+    },
+    "catalog_auth_scoped": {
+     "type": "boolean",
+     "description": "true：所有目录都随授权变化失效（保守，旧行为）；false：契约声明为公开的目录不随授权失效，未声明的仍失效"
+    },
+    "partition_by_principal": {
+     "type": "boolean",
+     "description": "true：撤销/登出只失效该主体的 M1/M2/M3；false：任何授权变化都全部失效（旧行为）"
+    },
+    "refresh_margin_s": {
+     "x-tier": "L2",
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3600,
+     "description": "credential_refresh_ahead：剩余有效期少于该值且注册了刷新器时提前刷新"
+    }
+   }
+  },
+  "capacity": {
+   "x-tier": "L2",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "total_bytes",
+    "share",
+    "borrow",
+    "max_entries",
+    "max_entry_bytes"
+   ],
+   "properties": {
+    "total_bytes": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 268435456,
+     "description": "0 表示不限"
+    },
+    "share": {
+     "$ref": "#/$defs/module_map_number",
+     "description": "各模块份额，和为 1（加载器校验）"
+    },
+    "borrow": {
+     "x-tier": "L1",
+     "type": "boolean",
+     "description": "true：总量未满时允许某模块超出自己的份额"
+    },
+    "max_entries": {
+     "$ref": "#/$defs/module_map_number",
+     "description": "0 表示不限"
+    },
+    "max_entry_bytes": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 16777216,
+     "description": "0 表示不限"
+    }
+   }
+  },
+  "admission": {
+   "x-tier": "L2",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "min_refetch_cost_ms"
+   ],
+   "properties": {
+    "min_refetch_cost_ms": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10000
+    }
+   }
+  },
+  "eviction": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "policy",
+    "w_lat",
+    "w_bytes",
+    "w_tok",
+    "freq_exponent"
+   ],
+   "properties": {
+    "policy": {
+     "x-tier": "L1",
+     "enum": [
+      "lru",
+      "lfu",
+      "gdsf"
+     ]
+    },
+    "w_lat": {
+     "x-tier": "L2",
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10
+    },
+    "w_bytes": {
+     "x-tier": "L2",
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10
+    },
+    "w_tok": {
+     "x-tier": "L2",
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10
+    },
+    "freq_exponent": {
+     "x-tier": "L2",
+     "type": "number",
+     "minimum": 0,
+     "maximum": 2
+    }
+   }
+  },
+  "forget": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "idle_steps",
+    "on_turn_end"
+   ],
+   "properties": {
+    "idle_steps": {
+     "x-tier": "L2",
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 256,
+     "description": "0 表示不按空闲遗忘"
+    },
+    "on_turn_end": {
+     "x-tier": "L1",
+     "enum": [
+      "keep",
+      "drop_volatile",
+      "drop_all_M2"
+     ]
+    }
+   }
+  },
+  "tiers": {
+   "x-tier": "L1",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "properties": {
+    "M1": {
+     "$ref": "#/$defs/tier"
+    },
+    "M2": {
+     "const": "task"
+    },
+    "M3": {
+     "$ref": "#/$defs/tier"
+    },
+    "M4": {
+     "enum": [
+      "task",
+      "session"
+     ]
+    }
+   }
+  },
+  "retry": {
+   "x-tier": "L2",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "backoff_base_ms",
+    "backoff_factor",
+    "backoff_cap_ms",
+    "honor_retry_after",
+    "jitter"
+   ],
+   "properties": {
+    "backoff_base_ms": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 5000
+    },
+    "backoff_factor": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 4
+    },
+    "backoff_cap_ms": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 30000
+    },
+    "honor_retry_after": {
+     "x-tier": "L1",
+     "type": "boolean"
+    },
+    "jitter": {
+     "x-tier": "L1",
+     "enum": [
+      "none",
+      "full"
+     ],
+     "description": "full：实际等待在 [0, 退避值] 内均匀取值；Server 给出的 retry_after 始终作为下限"
+    }
+   }
+  },
+  "recovery": {
+   "x-tier": "L1",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "auth",
+    "unknown_write",
+    "reuse_same_condition_failure",
+    "failure_index",
+    "allow_revalidate",
+    "breaker",
+    "failure_ages",
+    "failure_ttl"
+   ],
+   "properties": {
+    "auth": {
+     "enum": [
+      "refresh_then_retry_once",
+      "surface_only"
+     ],
+     "description": "前者需要注册刷新器，并占用一次共享的重试机会"
+    },
+    "unknown_write": {
+     "enum": [
+      "idempotent_retry",
+      "reconcile_read",
+      "surface_only"
+     ],
+     "description": "idempotent_retry：契约声明支持幂等键时带同一键重试，否则退回 reconcile_read；reconcile_read：需要注册对账器，否则阻断；surface_only：一律阻断并交给模型"
+    },
+    "reuse_same_condition_failure": {
+     "type": "boolean"
+    },
+    "failure_index": {
+     "enum": [
+      "operation_id",
+      "identity"
+     ],
+     "description": "identity：同一工具+参数、同一授权/数据条件下的不可重试失败可以跨调用复用（runner 每次调用都生成新 op_id）"
+    },
+    "repeat_write": {
+     "enum": [
+      "send",
+      "confirm_once"
+     ],
+     "description": "confirm_once：同一轮里，一个写已经成功，之后某一步又原样发出（工具、参数相同，中间没有别的写），先不发，告诉智能体已做过；它再发一次才放行。缺省 send"
+    },
+    "allow_revalidate": {
+     "type": "boolean",
+     "description": "v0 尚未实现：仅为 schema 预留，设为 true 时加载器拒绝"
+    },
+    "breaker": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "threshold",
+      "cooldown_steps"
+     ],
+     "description": "断路器：同一工具连续出现可重试失败达到 threshold 次后，cooldown_steps 个决策步内不再回源，直接返回失败",
+     "properties": {
+      "threshold": {
+       "x-tier": "L2",
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 32,
+       "description": "0 表示关闭"
+      },
+      "cooldown_steps": {
+       "x-tier": "L2",
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 64
+      }
+     }
+    },
+    "failure_ages": {
+     "x-tier": "L1",
+     "type": "boolean",
+     "description": "记住的业务失败（例如库存不足）是否会过期。true：保留 failure_ttl 这么久，之后同样的请求会重新发给服务器；false：只要 Host 自己看到的条件没变就一直复用。外部状态会变时应为 true"
+    },
+    "failure_ttl": {
+     "x-tier": "L2",
+     "type": "number",
+     "minimum": 0,
+     "maximum": 600,
+     "description": "failure_ages 为 true 时，记住的业务失败保留多久（单位同 ttl.unit）。到期后同样的请求会重新发给服务器"
+    }
+   }
+  },
+  "publish": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "read_results",
+    "operations",
+    "mode",
+    "budget_bytes",
+    "max_items",
+    "full_max_bytes",
+    "ops_first",
+    "context_dedup",
+    "large_repeat_min_bytes",
+    "failure_form",
+    "select",
+    "focus",
+    "block"
+   ],
+   "properties": {
+    "read_results": {
+     "x-tier": "L1",
+     "type": "boolean"
+    },
+    "operations": {
+     "x-tier": "L1",
+     "type": "boolean"
+    },
+    "mode": {
+     "x-tier": "L1",
+     "enum": [
+      "key_values",
+      "ref_only",
+      "full",
+      "hybrid"
+     ],
+     "description": "key_values：给出结果的关键值和版本依据（设计稿 4.3，默认），单条不超过 full_max_bytes；ref_only：只给有效性引用；full：附上结果；hybrid：结果不超过 full_max_bytes 时附上"
+    },
+    "budget_bytes": {
+     "x-tier": "L2",
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 65536
+    },
+    "max_items": {
+     "x-tier": "L2",
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 64,
+     "description": "读取引用最多 min(3, max_items) 条（增广确认轮只需要最近 3 条）；操作记录最多 max_items 条"
+    },
+    "full_max_bytes": {
+     "x-tier": "L2",
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 65536
+    },
+    "ops_first": {
+     "x-tier": "L1",
+     "type": "boolean",
+     "description": "true：操作记录先占用预算，剩余预算给读取引用"
+    },
+    "context_dedup": {
+     "x-tier": "L1",
+     "type": "boolean"
+    },
+    "large_repeat_min_bytes": {
+     "x-tier": "L2",
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1048576,
+     "description": "结果不小于这个字节数、且与本次对话里更早的某个结果逐字节相同时，只给模型一个指向那次调用的引用，不再重复全文。0 表示关闭。context_dedup 打开时以它为准"
+    },
+    "failure_form": {
+     "x-tier": "L1",
+     "enum": [
+      "verbatim",
+      "described"
+     ],
+     "description": "verbatim：给出失败调用的工具名和参数；described：只给一句运行时生成的描述（工具名、发生的决策步、错误类别、条件是否变化），不重复参数"
+    },
+    "select": {
+     "enum": [
+      "current_turn",
+      "replaces_call"
+     ],
+     "description": "Which read results are offered before a decision. current_turn: the reads made in this user turn (their results are already in the conversation). replaces_call: every valid read whose result the decision maker cannot see in this turn - compacted away, read by another agent, or read in an earlier turn - so that publishing it can stand in for a call."
+    },
+    "focus": {
+     "enum": [
+      "all",
+      "question",
+      "related"
+     ],
+     "description": "With select=replaces_call. all: every such read is offered. question: only reads the current user message is about - one of their argument values appears in it as a word of its own, or they take no arguments. An agent asking about something else is not handed results it has no use for. related: also reads asked under an earlier message a part of which the current message repeats (a question that names nothing, such as 'every account that belongs to me'); reads the message names come first."
+    },
+    "completed_writes": {
+     "enum": [
+      "none",
+      "others"
+     ],
+     "description": "Whether writes that were applied are told to decision makers that did not make them. none: only failed or uncertain operations are published. others: when several agents or sessions work through one host, each is also told the writes the others completed (request only, no result), so that a session taking over from another does not make them again. Optional; none when absent."
+    },
+    "match": {
+     "enum": [
+      "v1",
+      "v2"
+     ],
+     "description": "How a user message is matched against reads with focus=related. v1: an argument value named as a word, or a part of the message sharing at least 0.6 of its content words (Jaccard) with a part of a message the read was asked under; words lose ed/es/s past four letters. v2: the same, with both forms of a word reduced to one stem (rate/rates, currency/currencies), and a message that uses the plural of one of the read's argument names (accounts for account=...) also counts as related, after named reads. Reading ahead uses only the stem change. Optional; v1 when absent."
+    },
+    "order": {
+     "enum": [
+      "recent",
+      "hits"
+     ],
+     "description": "Order of the reads offered with select=replaces_call, within the same relevance. recent: newest first. hits: the reads agents' calls were most often answered from the cache for come first (count kept across invalidation and re-read), newest first among equal counts; when max_items or budget_bytes is reached the least used are left out. Optional; recent when absent."
+    },
+    "block": {
+     "enum": [
+      "append",
+      "replace",
+      "tail"
+     ],
+     "description": "append: a new runtime message is added whenever what is published changes; earlier ones stay in the conversation. replace: the new message takes the place of the earlier ones, so a conversation holds one. tail: the block is said after the conversation at every decision and never stored in it, so what was sent before is never rewritten (prompt caches keep matching) and only the current block is ever carried."
+    },
+    "disclose_all": {
+     "type": "boolean",
+     "description": "Opt-in ablation: disclose every valid in-scope read eligible to replace a call, with full redacted values and without item/byte/field limits. Same-turn results already visible are not duplicated. Requires focus=all and select=replaces_call."
+    },
+    "serve_hits": {
+     "type": "boolean",
+     "description": "Opt-in ablation, default true: false keeps storing and publishing read results but stops the store from answering a read from M2, so every call the agent still makes goes to the server. With read_results it gives the two halves of the mechanism on their own — read_results=false, serve_hits=true is cache only; read_results=true, serve_hits=false is disclosure only. Only M2 read hits; the tool catalog (M1), sign-ins (M3) and refused writes (M4) are unaffected."
+    },
+    "covered": {
+     "x-tier": "L1",
+     "type": "boolean",
+     "description": "true：读取引用列表后加一句说明——这条消息要用的读取都已在列表里且仍然有效，可以在本步直接作答，不必逐个去问。提示词约 93% 是固定头部（系统提示与工具目录，每步重发），省一步才是省 token 的主要来源"
+    }
+   }
+  },
+  "prefetch": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Reads the host makes on its own before a decision, so that the model can answer without a round of calls. Only reads the agent made before are repeated, and only when the user's message names what they read or the agent read them in the preceding turn.",
+   "properties": {
+    "enabled": {
+     "type": "boolean"
+    },
+    "max_per_decision": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Most reads fetched ahead of one decision."
+    },
+    "after_write": {
+     "type": "boolean",
+     "description": "Also refresh after a step that wrote, not only at the start of a turn."
+    },
+    "follow": {
+     "type": "boolean",
+     "description": "Also repeat a read just because the agent made it in the preceding turn. Off: only reads the user's message names, or was asked for under a part it repeats, are fetched ahead."
+    },
+    "skip_seen": {
+     "type": "boolean",
+     "description": "With an uncompacted conversation, a read the agent made itself in an earlier turn (its result is still in its own conversation; a value it was only shown in a block does not count, the block is not kept) is not fetched ahead for it again unless the user's message asks to check again (\"again\", \"current value(s)\", \"latest\", \"recheck\"): its answers draw on what it has, as they would without the host. Absent: false."
+    },
+    "pause_after": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Reading ahead pays only when it spares the agent its round of reads. After this many turns in a row in which the host read ahead and the agent still made reads of its own, reading ahead is paused: for one turn, then two, four, at most eight; a turn in which it did spare the agent starts over. 0 or absent: never paused."
+    },
+    "shadow_first": {
+     "type": "boolean",
+     "description": "Reading ahead starts as a rehearsal that sends nothing: the host notes what it would have read, and switches reading ahead on after a turn in which every read the agent made was one of those or one the host held a current result for. With pause_after set, that many misses in a row switch it back to the rehearsal instead of a timed pause. Absent: false."
+    },
+    "recall_max": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "With an uncompacted conversation, reads chosen ahead for any reason but the message naming their arguments (it repeats an earlier message, or the agent read them in this or the preceding turn) are fetched only when nothing is named, and then at most this many. A compacted history keeps the full choice. Absent: no such limit."
+    }
+   },
+   "required": [
+    "enabled",
+    "max_per_decision",
+    "after_write",
+    "follow"
+   ]
+  },
+  "session": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "across_tasks"
+   ],
+   "description": "What the host keeps when the same user starts another task (exp_core/lab/session.py).",
+   "properties": {
+    "across_tasks": {
+     "enum": [
+      "none",
+      "access",
+      "static",
+      "all",
+      "revalidate"
+     ],
+     "description": "none: nothing, as the design sets (read results are not reused across tasks). access: the catalog and the sign-ins. static: also reads of the static class. all: every read, under the validity rules that apply within a task."
+    },
+    "confirm_sign_in": {
+     "enum": [
+      "never",
+      "turn",
+      "turn_ahead"
+     ],
+     "description": "never: a result read under a sign-in is handed over while the host believes the sign-in holds. turn: only in a turn in which the server has accepted that sign-in; the first such read of a turn goes to the server. A server can drop a sign-in without telling the host. turn_ahead: as turn, but at the start of each turn the host itself sends one read per such sign-in (one it holds a result for), so that what was read under it can be handed over from the first decision."
+    },
+    "confirm_every_turns": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "With confirm_sign_in turn or turn_ahead: a sign-in the server accepted counts as confirmed for this many turns (1 = every turn). A lease: a sign-in dropped by the server can go unnoticed for up to N - 1 turns."
+    }
+   }
+  }
+ }
 }

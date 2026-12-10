@@ -1,0 +1,142 @@
+{
+  "ref_list_currencies": {
+    "kind": "read",
+    "fresh_class": "slow",
+    "reads": [
+      "ref/currencies"
+    ],
+    "affects": []
+  },
+  "ref_get_rate": {
+    "kind": "read",
+    "fresh_class": "volatile",
+    "reads": [
+      "ref/rate/{currency}"
+    ],
+    "affects": []
+  },
+  "clock_now": {
+    "kind": "read",
+    "fresh_class": "strict",
+    "reads": [
+      "clock/now"
+    ],
+    "affects": []
+  },
+  "auth_login": {
+    "kind": "login",
+    "fresh_class": null,
+    "reads": [],
+    "affects": [
+      "auth/session/{app}"
+    ]
+  },
+  "auth_logout": {
+    "kind": "logout",
+    "fresh_class": null,
+    "reads": [],
+    "affects": [
+      "auth/session/{app}"
+    ]
+  },
+  "bank_list_accounts": {
+    "kind": "read",
+    "fresh_class": "slow",
+    "reads": [
+      "bank/accounts"
+    ],
+    "affects": []
+  },
+  "bank_get_balance": {
+    "kind": "read",
+    "fresh_class": "volatile",
+    "reads": [
+      "bank/account/{account}/balance"
+    ],
+    "affects": []
+  },
+  "bank_list_transfers": {
+    "kind": "read",
+    "fresh_class": "volatile",
+    "reads": [
+      "bank/account/{account}/transfers"
+    ],
+    "affects": []
+  },
+  "bank_transfer": {
+    "kind": "write",
+    "fresh_class": null,
+    "reads": [],
+    "affects": [
+      "bank/account/{source}/balance",
+      "bank/account/{target}/balance",
+      "bank/account/{source}/transfers",
+      "bank/account/{target}/transfers"
+    ]
+  },
+  "shop_list_items": {
+    "kind": "read",
+    "fresh_class": "slow",
+    "reads": [
+      "shop/items"
+    ],
+    "affects": []
+  },
+  "shop_get_item": {
+    "kind": "read",
+    "fresh_class": "slow",
+    "reads": [
+      "shop/item/{sku}"
+    ],
+    "affects": []
+  },
+  "shop_get_price": {
+    "kind": "read",
+    "fresh_class": "volatile",
+    "reads": [
+      "shop/item/{sku}/price"
+    ],
+    "affects": []
+  },
+  "shop_get_stock": {
+    "kind": "read",
+    "fresh_class": "volatile",
+    "reads": [
+      "shop/item/{sku}/stock"
+    ],
+    "affects": []
+  },
+  "shop_place_order": {
+    "kind": "write",
+    "fresh_class": null,
+    "reads": [],
+    "affects": [
+      "shop/item/{sku}/stock",
+      "shop/orders"
+    ]
+  },
+  "shop_list_orders": {
+    "kind": "read",
+    "fresh_class": "volatile",
+    "reads": [
+      "shop/orders"
+    ],
+    "affects": []
+  },
+  "shop_cancel_order": {
+    "kind": "write",
+    "fresh_class": null,
+    "reads": [],
+    "affects": [
+      "shop/orders"
+    ]
+  },
+  "op_status": {
+    "kind": "read",
+    "fresh_class": "strict",
+    "reads": [
+      "op/{key}"
+    ],
+    "affects": []
+  }
+}

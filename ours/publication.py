@@ -10,7 +10,22 @@ import hashlib
 import json
 import re
 
-from exp_core.redaction import redact
+from exp_core.redaction import SECRET_KEYS, redact
+
+
+# The sentence the runner says in front of the published replacement list.
+# One copy, because the runner writes the block, the simulator and two tests
+# parse it back out, and all four have to agree: when the wording lived in
+# three places, adding a clause here silently turned off the simulator's and
+# the tests' parsing instead of failing loudly.
+REPLACEMENTS_PREFACE = (
+    "Reads the host still holds a current result for; use these instead of "
+    "calling the tool again (they do not replace any requested action). "
+    "'values' are the result's fields, without those listed under _omitted; "
+    "'shown_earlier' means the result is in this conversation and still "
+    "current. Answer from them as you would from a tool result: do not say "
+    "where a value came from, and do not explain why you did not call the "
+    "tool:\n")
 
 
 def _json_bytes(value):
@@ -32,9 +47,9 @@ def collect_results(runtime, scope, budget_bytes):
         items, identities, used = [], [], 0
         for identity, value in valid:
             result_scope, name, arguments = json.loads(identity)
-            if result_scope != scope:
+            if result_scope != scope or not publishable(value):
                 continue
-            item = {"name": name, "arguments": redact(copy.deepcopy(arguments)),
+            item = {"name": name, "arguments": _arguments(arguments),
                     "result": redact(copy.deepcopy(value))}
             size = _json_bytes(item)
             if used + size > budget_bytes:
@@ -53,9 +68,9 @@ def collect_results(runtime, scope, budget_bytes):
         if runtime.clock() >= expiry:
             continue
         result_scope, name, arguments = json.loads(identity)
-        if result_scope != scope:
+        if result_scope != scope or not publishable(value):
             continue
-        item = {"name": name, "arguments": redact(copy.deepcopy(arguments)),
+        item = {"name": name, "arguments": _arguments(arguments),
                 "result": redact(copy.deepcopy(value))}
         size = _json_bytes(item)
         if used + size > budget_bytes:
@@ -175,16 +190,76 @@ def _names(names, max_bytes):
     return listed + [f"+{len(names) - len(listed)} more"]
 
 
+def _arguments(arguments):
+    """The published form of a call's arguments.
+
+    ``redact`` turns a secret's value into ``[redacted]``. That is right for
+    the audit log, and wrong in the block: a model that reads
+    ``password: [redacted]`` concludes it holds no usable credential and stops,
+    even though the host holds the session and would answer the sign-in from
+    M3 without a request. Measured on recon-appworld-287e338_1-combo, where
+    exactly that reasoning cost the only failed case of the 12-example table -
+    the agent said it "did not call the Spotify tools without signing in"
+    while the block in front of it already carried another agent's reads.
+    So the secret arguments are dropped rather than shown as placeholders,
+    and the block says who holds them instead.
+    """
+    shown = redact(copy.deepcopy(arguments))
+    if not isinstance(shown, dict):
+        return shown
+    secret = sorted(key for key in shown if key.lower() in SECRET_KEYS)
+    if not secret:
+        return shown
+    kept = {key: value for key, value in shown.items() if key not in secret}
+    kept["_credentials"] = ("held by the host (" + ", ".join(secret)
+                            + "); make the call without them and it is authorised")
+    return kept
+
+
+def _has_secret(value):
+    """Whether a read result carries a credential anywhere inside it.
+
+    ``redact`` replaces such a value with ``[redacted]``. In the audit log that
+    is right. In the published block it is worse than publishing nothing: the
+    model reads ``password: [redacted]``, concludes it holds no usable
+    credential and stops - measured on recon-appworld-60d0b5b_2-combo, where
+    three of the five answers came back as "I couldn't get your Venmo balance
+    ... the password is shown only as [redacted]" while the plain arm, which
+    read the passwords itself, answered all five.
+
+    Handing one agent another agent's credential read would also be a second
+    cross-agent authorisation channel beside the held session, and a wider one:
+    the session store is keyed by the password the caller presented
+    (``exp_core/access.py``), so a credential the host passes on is a credential
+    the next agent can use anywhere. So these reads stay in the store - the
+    same agent re-asking is still answered from it - and are never published.
+    The later agent reads the passwords itself (one request) and its sign-in is
+    then answered from the held session.
+    """
+    if isinstance(value, dict):
+        return any(key.lower() in SECRET_KEYS or _has_secret(item)
+                   for key, item in value.items())
+    if isinstance(value, list):
+        return any(_has_secret(item) for item in value)
+    return False
+
+
+def publishable(value):
+    """Whether a read result may go into the block at all."""
+    return not _has_secret(value)
+
+
 def version_of(value):
     """A short fingerprint of a read result."""
     canonical = json.dumps(value, sort_keys=True, separators=(",", ":"), default=str)
     return hashlib.sha256(canonical.encode()).hexdigest()[:16]
 
 
-def ahead_item(name, arguments, value, full_max_bytes=1024):
+def ahead_item(name, arguments, value, full_max_bytes=1024, disclose_all=False):
     """The published record of a read the host has just made on its own."""
-    return {"call": name, "arguments": redact(copy.deepcopy(arguments)),
-            "values": redact(key_values(copy.deepcopy(value), full_max_bytes))}
+    return {"call": name, "arguments": _arguments(arguments),
+            "values": redact(copy.deepcopy(value) if disclose_all else
+                             key_values(copy.deepcopy(value), full_max_bytes))}
 
 
 def _reference(name, arguments, value, mode="ref_only", full_max_bytes=0):
@@ -194,12 +269,12 @@ def _reference(name, arguments, value, mode="ref_only", full_max_bytes=0):
     if mode == "key_values":
         # The values themselves, so the model can go on without calling again;
         # ``version`` identifies the result they were taken from.
-        return {"name": name, "arguments": redact(copy.deepcopy(arguments)),
+        return {"name": name, "arguments": _arguments(arguments),
                 "state": "valid", "version": digest[:16],
                 "values": redact(key_values(copy.deepcopy(value), full_max_bytes)),
                 "note": "current for the published state; fields under _omitted "
                         "are not included here"}
-    item = {"name": name, "arguments": redact(copy.deepcopy(arguments)),
+    item = {"name": name, "arguments": _arguments(arguments),
             "state": "valid", "result_ref": digest[:16],
             "note": "result already shown earlier in this conversation; "
                     "valid for the current state"}
@@ -226,7 +301,7 @@ def _latest_reference(runtime, scope, budget_bytes, store, identity, mode="ref_o
         if store == "result":
             found, value = runtime.valid_read(identity)
             result_scope, name, arguments = json.loads(identity)
-            if found and result_scope == scope:
+            if found and result_scope == scope and publishable(value):
                 key = identity
                 item = _reference(name, arguments, value, mode, full_max_bytes)
         elif store == "catalog":
@@ -250,7 +325,7 @@ def _latest_reference(runtime, scope, budget_bytes, store, identity, mode="ref_o
             if runtime.clock() >= expiry:
                 continue
             result_scope, name, arguments = json.loads(identity)
-            if result_scope != scope:
+            if result_scope != scope or not publishable(value):
                 continue
             key, item = identity, _reference(name, arguments, value)
             break
@@ -324,7 +399,7 @@ def collect_references(runtime, scope, budget_bytes, visible, limit=2, latest=No
             if identity not in visible:
                 continue
             result_scope, name, arguments = json.loads(identity)
-            if result_scope != scope:
+            if result_scope != scope or not publishable(value):
                 continue
             item = _reference(name, arguments, value, mode, full_max_bytes)
             size = _json_bytes(item)
@@ -346,7 +421,7 @@ def collect_references(runtime, scope, budget_bytes, visible, limit=2, latest=No
         if runtime.clock() >= expiry:
             continue
         result_scope, name, arguments = json.loads(identity)
-        if result_scope != scope:
+        if result_scope != scope or not publishable(value):
             continue
         item = _reference(name, arguments, value)
         size = _json_bytes(item)
@@ -469,7 +544,7 @@ def related(arguments, text, asked_with=(), match="v1"):
 
 def collect_replacements(runtime, scope, budget_bytes, shown_this_turn, visible, limit=12,
                          full_max_bytes=1024, question=None, history=None, order="recent",
-                         match="v1"):
+                         match="v1", disclose_all=False):
     """Publish only what can stand in for a call.
 
     A read made in the current turn has just been handed to the model as a
@@ -496,7 +571,7 @@ def collect_replacements(runtime, scope, budget_bytes, shown_this_turn, visible,
     the runtime's own (scope, authorization, data state, TTL): nothing is
     published that a repeated call would not be answered with from the cache.
     """
-    if budget_bytes <= 0 or limit <= 0 or not _scheduled(runtime):
+    if (not disclose_all and (budget_bytes <= 0 or limit <= 0)) or not _scheduled(runtime):
         return [], 0, []
     items, identities, used = [], [], 0
     candidates = []
@@ -506,10 +581,12 @@ def collect_replacements(runtime, scope, budget_bytes, shown_this_turn, visible,
         result_scope, name, arguments = json.loads(identity)
         if result_scope not in ({scope} if isinstance(scope, str) else scope):
             continue
-        rank = 0
-        if question is not None and history is None and not about(arguments, question):
+        if not publishable(value):
             continue
-        if question is not None and history is not None:
+        rank = 0
+        if not disclose_all and question is not None and history is None and not about(arguments, question):
+            continue
+        if not disclose_all and question is not None and history is not None:
             rank = related(arguments, question,
                            (history.get(identity) or {}).get("asked_with", ()), match=match)
             if rank is None:
@@ -523,22 +600,24 @@ def collect_replacements(runtime, scope, budget_bytes, shown_this_turn, visible,
     for _, identity, value, name, arguments in candidates:
         # One short record per read; what the fields mean is said once, in the
         # sentence the runner puts in front of the list.
-        item = {"call": name, "arguments": redact(copy.deepcopy(arguments))}
+        item = {"call": name, "arguments": _arguments(arguments)}
         # ``visible`` may map an identity to the version the conversation shows:
         # a pointer is right only while that is the version the host holds.
         shown = visible.get(identity) if isinstance(visible, dict) else (
             True if identity in visible else None)
-        if shown is True or (shown is not None and shown == version_of(value)):
+        if disclose_all:
+            item["values"] = redact(copy.deepcopy(value))
+        elif shown is True or (shown is not None and shown == version_of(value)):
             item["shown_earlier"] = True
         else:
             item["values"] = redact(key_values(copy.deepcopy(value), full_max_bytes))
         size = _json_bytes(item)
-        if used + size > budget_bytes:
+        if not disclose_all and used + size > budget_bytes:
             break
         items.append(item)
         identities.append(identity)
         used += size
-        if len(items) >= limit:
+        if not disclose_all and len(items) >= limit:
             break
     return items, used, identities
 
@@ -625,11 +704,21 @@ def _mentioned(arguments, text):
 def reasked(history, text, turn, match="v1"):
     """Reads of an earlier turn that the user's new message asks about again:
     it mentions everything they read, or repeats a part of a message they were
-    asked under. ``[identity]``."""
+    asked under. ``[identity]``.
+
+    An explicit recheck also invalidates reads eligible for publication under
+    this question. In particular, argument-free reads are always eligible:
+    refreshing only lexical matches would still publish their old values.
+    This may renew extra reads, but does not renew same-turn results.
+    """
+    explicit = asks_recheck(text)
     return [identity for identity, record in history.items()
             if record["asked"] < turn
             and (_mentioned(record["arguments"], text)
-                 or recalls(record.get("asked_with", ()), text, match=match))]
+                 or recalls(record.get("asked_with", ()), text, match=match)
+                 or (explicit and related(record["arguments"], text,
+                                          record.get("asked_with", ()),
+                                          match=match) is not None))]
 
 
 def describe_failure(record):

@@ -7,16 +7,24 @@ serves many tasks; ``init`` replaces the environment.
 import json
 import sys
 from contextlib import redirect_stdout
+from functools import cache
 
 with redirect_stdout(sys.stderr):
     from pydantic import BaseModel
     from tau2.data_model.tasks import Task
     from tau2.domains.telecom.environment import get_environment
 
-from exp_core.settings import DATA
+from exp_core.settings import DATA, TAU2_ROOT
 
 TASKS = {}
 env = None
+
+
+@cache
+def upstream_tasks():
+    """The installed telecom pool for tasks outside the frozen local projection."""
+    path = TAU2_ROOT / "data" / "tau2" / "domains" / "telecom" / "tasks.json"
+    return {task["id"]: task for task in json.loads(path.read_text())}
 
 
 def plain(value):
@@ -50,7 +58,9 @@ def handle(command):
     if action == "init":
         if not TASKS:
             TASKS.update({x["id"]: x for x in json.loads((DATA / "tau2-tasks.json").read_text())})
-        task = Task.model_validate(TASKS[command["id"]])
+        task_id = command["id"]
+        raw = TASKS[task_id] if task_id in TASKS else upstream_tasks()[task_id]
+        task = Task.model_validate(raw)
         env = get_environment(solo_mode=True)
         initial = task.initial_state
         env.set_state(

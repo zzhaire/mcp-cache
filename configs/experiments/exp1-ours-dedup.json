@@ -1,0 +1,3 @@
+{"scheduler": {"base": "unified_team",
+               "overrides": {"publish": {"context_dedup": true,
+                                         "large_repeat_min_bytes": 2048}}}}

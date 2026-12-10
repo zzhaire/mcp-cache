@@ -1,33 +1,42 @@
 {
- "date": "2026-12-05",
- "reason": "2026-12-05：主方法定为 unified_team（d8937c）= unified 加自动调参（ours/autotune.py，lab-team 开发种子 0-3，护栏 data/tune-guard-cases.json）选出的 renew_reasked=recheck、publish.max_items 24、prefetch.after_write true、prefetch.skip_seen false、prefetch.pause_after 1，再加 prefetch.shadow_first（提前读先空跑不发请求，猜中后才真读，没用上就退回空跑；runner.py 与 schema 新增 pause_after、shadow_first）。Haiku lab-team 留出 20 例 x2：对 strong token -22.0% [-28,-15]、请求 -1.0% [-7,+6]、轮数 -26.1% [-32,-20]。unified（f34d12）不变，保留为调参前对照；unified_recheck 一并记录。",
+ "date": "2026-12-09",
+ "reason": "publish.covered：按消息选出的读取列表后说明本步可直接作答",
  "files": {
-  "configs/scheduler-presets.json": "72de9ff8ab5d4d33e162df8a6bac115c7868af01a29f986e351cbca6a18e6055",
+  "configs/scheduler-presets.json": "b689ee61aa2046a2408f5ec5992fbcc52744f79fd3857a7a6cc4f01b90096b57",
+  "data/ablation-cases.json": "a24d5140715b3d74411c98a51f4c0135b4a84251208e29291f77f13eeb4321b2",
+  "data/ablation-smoke-cases.json": "e73501592f5868ceb79e00459a6da3d8fe1a38f5300d5a507b0036a7aa99ae1c",
   "data/appendix-cases.json": "6ecd0e2427a267307fb91feb5e345a49a8c30e99311a2c12c5f67a122999dc82",
   "data/main-cases.json": "bdbea5284b5ea554c334783b9bcb423bc9b48f977f2fbcca9b4d849df18025b7",
+  "data/main-v2-cases.json": "472352d71c7e43855de546f3bf672a78f8174efd7855857356b885680e4d6608",
   "data/manifest.json": "cb4c7d68769219a06b88cd61088681434da9d9962f9b83378571952ef203be43",
-  "data/recon-appworld-cases.json": "f4e2d34f6326c5ca92e6d0c58a32422b6bb04d21f0494382bc4763145267f237",
-  "data/recon-appworld-tasks.json": "f83e7fb60bb9743811ea40abe8844194be10da7bbd3571cb8ce889224b0e746d",
-  "data/recon-bfcl-cases.json": "b0042926aadf6498b7608dc524247035b955bb441eefa34cc5219cf20d80fc5c",
-  "data/recon-bfcl-tasks.json": "17a5287f5f7590146401d7a668fc1a074b64652a8856e7fd6f03dfed3998bbb8",
-  "data/recon-tau2-cases.json": "e3a575223eae51c8f60e8d29dd187fa97789580ba65a77944be824dd31575410",
-  "data/recon-tau2-tasks.json": "c7002679128d24ae9eaa2cbedf9d82d76be811d33c65d5dd937bcec99d0f0a22",
+  "data/recon-appworld-cases.json": "ac7866686494fe450d2f7f510d86a1e17cc21012c0ed4611ccf6ed29ae1ee7b7",
+  "data/recon-appworld-tasks.json": "be571be396ed59d6b39d9ff493f05574eb9a4661345443f47b083e52db737102",
+  "data/recon-bfcl-cases.json": "56369d0771939df0c861e34fe3e5fef33b24be2938494b346c5f528cb7a6cd12",
+  "data/recon-bfcl-tasks.json": "0d73b3c0ed17bc074cb00c691fa2428cd74f2fada9ec12a1b7df5b86dd1e084a",
+  "data/recon-tau2-cases.json": "38c7a2fd4256a957c5e5561229ac487509a3172732d1e82e7cc42564da75842e",
+  "data/recon-tau2-tasks.json": "94049d1d6ce12f2ac9422ad6635ecbe7f3ea04413b51ac97c1573b917837ea52",
+  "data/recon-wording-tasks.json": "182b62039436acd2bf54d51b45075420e22621a1a6f590cc85e6016379877fe2",
+  "data/rsi-cases.json": "fdee2a62d0177b658fff8c8dbf14d92ed0948003d6df959304af6fc2dfe699fe",
+  "data/rsi-smoke-cases.json": "b4334114f4b4290e698183d86872ffe535b84f155a9031b45224d88d4ea1974a",
   "data/smoke-cases.json": "4f923f29edba5babd1be54ec58775e9e4d2add0eb9a13392eef93f7407c2c635",
+  "data/smoke-v2-cases.json": "93fe913ec6fb0aa78995edb6d30db76c5665e8a56f3b02e4c2ecb22e15048412",
+  "data/tune-guard-cases.json": "a67ed2251ebfbc0cfc8b848eb6ebbbe94d3f1a335b57c5051d4ce5ed42bd226f",
+  "data/wording-cases.json": "fc2abebab8941c0c0ad975bb63efbd63f2b9e936c156dd3e1ae2f9d40139bcde",
   "exp_core/access.py": "bfe094dc2277f232c15c9e017db184e115da16a6f294e4f17705d775803a49d8",
   "exp_core/contracts/access.json": "5e1d7cc8580cc34b53ca848c2c6427569189975eaf0a59ab81ff0e263e411a08",
   "exp_core/contracts/operation.schema.json": "0f61747262342d77c70271d177bf8b22578a185a3bc6a9d255b5a6a8ec674b9f",
   "exp_core/contracts/scheduler.json": "83d2176a9832c9f2758e38710f5052caa561356d7cb6bc384fabbca3b07b9fdd",
   "exp_core/lab/world.py": "113415dd5e66be7a2557baedbba01dad2e709ebc47458e2acf373ceed09d9dd3",
   "exp_core/methods.py": "1efc8e8e63e5ec9b4d2f53ba13e2eab6b09548719f4efd60014c0cb07245de7b",
-  "exp_core/policies.py": "571ba36b961d9ac7a3d8f7c400abd8a354ac8da7118dd5bd5e4a775bd2a179bd",
+  "exp_core/policies.py": "ef23b86543a472a071391ce6648450aeaa41e3b1ea8dd9a00f77b6457b59c1c8",
   "exp_core/redaction.py": "ae99fb40c240a7bfc74348d7d43060abe46eefdddecd5a836c94b11e68d3e4de",
-  "exp_core/runner.py": "b42745f797fe5dc751ed626f183f990d1ae611a33834fadd11058dc3cd1b4fe7",
+  "exp_core/runner.py": "a63127274a43d23174e2eeb803eea322e1858923e5e2c5125eef0acc860a05d0",
   "exp_core/runtime.py": "74fb4b1c4864ffc6bfe65ff633aab33942d96d9690934b04973ec8945463e1da",
   "exp_core/scheduler.py": "143f078a075fa2b0f2e140f19753001918800e715a4b80bfac8bd17a4fddf738",
-  "exp_core/scheduler_policy.py": "c359cffab3c8f3ddfa0f3a3aae450d4ec09b705a743abf87e741111adee54782",
+  "exp_core/scheduler_policy.py": "6c01f12099af832968203ef13a15dc82bd0ab3db91fd9898c9f07be4bf54a802",
   "ours/method.py": "5e63cfc9b1498438439b4c2bc0e1007fc3a13eed4e5561a76f75866b0c695e51",
-  "ours/publication.py": "3eb79020ff2f5c1941c84eeae3e75058eb20b032cac821eb66c4d11c89da8638",
-  "ours/scheduler.schema.json": "781cf6486b94635e56260cc0a868cec3adb72ce48188bc8358eac0c15d4678cd",
+  "ours/publication.py": "4d5e714220dd2ea8e7d878ac9b4a6a3f3310f30bf1e76d0906c6203df657cc56",
+  "ours/scheduler.schema.json": "f787e21ac81faf3fa0b8446046ba18e51e7f00e2b5a3454845353dbccb5eed53",
   "ours/selection.py": "9eea2297a0c14cd48d3e028a0c31b7f2ad9a389a04c85d6321472d5d4fd78c5a",
   "related_work/__init__.py": "2fcc9bf922175d7c49f63ca0e53df8eed449dad29445d5449400246bb94696d2",
   "related_work/fastmcp/__init__.py": "46cf81aaef722a626bc24c704bcd168146a6051af0c38e0ef22d2c179c729840",
@@ -57,11 +66,12 @@
   "session_access": "d07a33b58b88009c9459f0b1dd57fe64aa5637918deb28742fde11f0a05f862d",
   "session_all": "1715a50801d0456bed9bf75099eef3c0c015171504a7fe87ede4a3a2963e9053",
   "session_static": "1254b2c1c39982e13179a1fe450edf871e06d5d2c4536844b0a7616e66a08d14",
-  "unified": "f34d12948e1c23648d38e0da010e131c4d42d7a400633e7f1cb98e9c27e2e5dc",
-  "unified_hits": "591cefbc87bc020cf3fe95f24a1778633526719a469d213445048ddde9dd009c",
-  "unified_match": "01b0c964251202501b4ef5803cc233406e6551d1c39dfbddd344d7652f079cb7",
-  "unified_recheck": "4bcf6f99113c054558d756958b4b03c0d1d3de8e0da3c1f5bdb98fb23748df45",
-  "unified_team": "d8937c12e7fb305ece07d0cc326d30bf52a2217ebae1d8517618e145d0813438",
+  "unified": "693b306d6708134b71f1f0b6eedcb676b57d9ecb92df0c1dce11be230bc7a3e6",
+  "unified_confirm": "612f923d3037610d165a3b5993879a601e6cc64cbb446fed934c1f7704ef0dc6",
+  "unified_hits": "7d26734c56fd4c5d10a033213ca390fa86ffa43a8b8bb3376f6399ea73c86f12",
+  "unified_match": "e94c31791f371615ef60220dec7bf38a9f5688b6abc12d098653167f0a2494cf",
+  "unified_recheck": "33810e3c863fefde18ceda4bc2b1d72a57c16a86bb83f68be2bc9298ab0e16fc",
+  "unified_team": "7312b833ca6f52cafd3f549d5824386d1a1621f50238065b15d89679d1169074",
   "write_heavy": "0bf52c63dee9a00cc975bbd65874e3b422235050d7a21024612f78d1f752cf97"
  },
  "history": [
@@ -100,6 +110,26 @@
   {
    "date": "2026-12-04",
    "reason": "2026-12-04: prefetch.recall_max=1 (reads chosen only because the message repeats an earlier one: only when nothing is named, at most one, unless the history is compacted; reference replay: handoff requests -5.8% -> -16.4%, no stale); plus review fixes: undeclared freshness not cached (locked.undeclared_read_cacheable), nested results flattened in key_values, per-agent visible versions kept across turns (pointers on handoff)"
+  },
+  {
+   "date": "2026-12-05",
+   "reason": "2026-12-05：主方法定为 unified_team（d8937c）= unified 加自动调参（ours/autotune.py，lab-team 开发种子 0-3，护栏 data/tune-guard-cases.json）选出的 renew_reasked=recheck、publish.max_items 24、prefetch.after_write true、prefetch.skip_seen false、prefetch.pause_after 1，再加 prefetch.shadow_first（提前读先空跑不发请求，猜中后才真读，没用上就退回空跑；runner.py 与 schema 新增 pause_after、shadow_first）。Haiku lab-team 留出 20 例 x2：对 strong token -22.0% [-28,-15]、请求 -1.0% [-7,+6]、轮数 -26.1% [-32,-20]。unified（f34d12）不变，保留为调参前对照；unified_recheck 一并记录。"
+  },
+  {
+   "date": "2026-12-09",
+   "reason": "组合族（combo）：一例同时用上 M1-M4；修 replaces_call 分支的 publication 计数接线；failure_ttl 进调参轴；后续 agent 明确登录以让 M3 在活跑里触发"
+  },
+  {
+   "date": "2026-12-09",
+   "reason": "发布块不再显示被打码的凭据参数：改为说明 host 持有凭据、直接发调用即可（主表里唯一一例判分失败就是模型读到 password: [redacted] 后拒绝登录）"
+  },
+  {
+   "date": "2026-12-09",
+   "reason": "不发布带凭据的读结果；块里加一句别解释取值来源"
+  },
+  {
+   "date": "2026-12-09",
+   "reason": "不发布带凭据的读结果；块的句子收到 publication 里一份；加一句别解释取值来源"
   }
  ]
 }

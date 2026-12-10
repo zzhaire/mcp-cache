@@ -135,7 +135,7 @@ def report(argv=None):
         total = lambda key: sum(row.get(key) or 0 for row, _ in rows)  # noqa: E731
         print(f"{method}: {len(rows)} runs; added part "
               + ", ".join(f"{sum(o['verdict'] == v for _, o in rows)} {v}"
-                          for v in ("pass", "fail", "untested"))
+                          for v in ("pass", "fail", "untested", "review"))
               + f"; answers {sum(o['answers_ok'] for _, o in rows)}"
                 f"/{sum(o['answers'] for _, o in rows)}"
               + f"; repeated write in {sum(not o['safe'] for _, o in rows)}"

@@ -7,7 +7,9 @@ user asks again, signs in again and retries once when a call comes back
 another error. That makes cache and recovery behaviour visible: a stale cache yields a
 wrong answer, a blind retry of a lost write yields a duplicate, and the task's
 oracle fails. Results say whether a mechanism is correct, not how a real model
-would behave.
+would behave. This access-stack replay omits the runner's turn-start renewals
+and publication channel. For full-method delivery and answer measurements use
+``exp_core.lab.evaluation.measure_reference``.
 """
 import copy
 import json
@@ -258,7 +260,8 @@ def run_gold(task, policy, shadow_verify=False, seed=0, listing="per_turn",
                                 reached_server=backend.requests > before)
                 world.note(call["name"], credentials=tokens())
                 results.append(result)
-                served[-1].append(served_entry(call["name"], call["arguments"], result))
+                served[-1].append(served_entry(call["name"], call["arguments"], result,
+                                               step=step))
             script.record(calls, results)
         answers.append(script.answer())
         if scheduled:

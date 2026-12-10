@@ -31,8 +31,9 @@ from data.lab_expect import BARE
 from exp_core import runner
 from exp_core.lab.domains import make_world
 from exp_core.lab.harness import TurnScript, load_tasks, run_gold
+from exp_core.lab.evaluation import delivery_counts, provenance, script_budget, execution_counts
 
-PREFIX = "'shown_earlier' means the result is in this conversation and still current:\n"
+from ours.publication import REPLACEMENTS_PREFACE as PREFIX
 SEED = 20261116
 
 
@@ -53,6 +54,37 @@ def block_items(context):
     except ValueError:
         return set(), messages
     return {_key(item["call"], item["arguments"]) for item in items}, messages
+
+
+FAILED_PREFIX = ("Failed or uncertain operations already attempted under the "
+                 "current authorization and data state")
+
+
+def block_failures(messages):
+    """Writes the latest block says failed and were never executed:
+    ``{(name, arguments)}``.
+
+    The block states that the state the request depends on has not changed, so
+    the same request would fail again. An agent that trusts the host does not
+    send it a second time; it reports the refusal (added 2026-12-09, for the
+    ``refused_retry`` family). Only the verbatim form names the arguments; with
+    ``failure_form: described`` nothing is skipped.
+    """
+    runtime = [m for m in messages if m["role"] == "runtime"]
+    if not runtime or FAILED_PREFIX not in runtime[-1]["content"]:
+        return set()
+    text = runtime[-1]["content"]
+    start = text.find("[", text.index(FAILED_PREFIX))
+    if start < 0:
+        return set()
+    try:
+        items, _ = json.JSONDecoder().raw_decode(text[start:])
+    except ValueError:
+        return set()
+    return {_key(item["name"], item["arguments"]) for item in items
+            if isinstance(item, dict) and item.get("state") == "failed"
+            and item.get("outcome") == "not_executed" and item.get("name")
+            and isinstance(item.get("arguments"), dict)}
 
 
 def trusting_agent(task, answers, counters):
@@ -113,6 +145,17 @@ def trusting_agent(task, answers, counters):
             else:
                 emit = calls
             if any(kind(c) == "write" for c in emit):
+                # A write the block says was refused under conditions that have
+                # not changed: sending it again would only be refused again.
+                refused = block_failures(messages)
+                if refused:
+                    emit = [c for c in emit
+                            if kind(c) != "write"
+                            or _key(c["name"], c["arguments"]) not in refused]
+                    if not emit:
+                        state["script"].record(calls, [None] * len(calls))
+                        continue
+            if any(kind(c) == "write" for c in emit):
                 for seen in state["own"].values():
                     seen.clear()  # a write: what this agent remembers may be outdated
             for c in emit:
@@ -141,20 +184,26 @@ def measure(task_id, method="ours", scheduler=None, tasks=None):
     policy = {"scheduler": scheduler} if (method == "ours" and scheduler is not None) else None
     with tempfile.TemporaryDirectory() as temp, \
             mock.patch.object(runner, "generate", agent), mock.patch("builtins.print"):
-        runner.run_task("lab", task_id, "simulated", method, Path(temp), max_steps=16,
+        runner.run_task("lab", task_id, "simulated", method, Path(temp), max_steps=script_budget(task),
                         policy=policy, case_id=task_id, case_split="dev", seed=SEED,
                         lab_options={"audit": True})
         row = json.loads(Path(glob.glob(f"{temp}/*.result.json")[0]).read_text())
     delivery = row.get("delivery") or {}
     overlay = (row.get("oracle") or {}).get("overlay") or {}
-    return {"task": task_id, "family": task["family"], "ok": row.get("status") == "completed",
-            "error": row.get("error"),
+    return {"task": task_id, "family": task["family"], **execution_counts(row),
             "rounds": counters["rounds"], "requests": row.get("mcp_requests") or 0,
             "context_bytes": counters["context_bytes"],
             "stale": len(delivery.get("stale") or []),
             "after_revocation": delivery.get("after_revocation", 0),
             "answers_ok": overlay.get("answers_ok"), "answers": overlay.get("answers"),
-            "prefetch": row.get("prefetch_requests") or 0}
+            "prefetch": row.get("prefetch_requests") or 0,
+            "execution_path": "full_runner_trusting_simulator",
+            # This simulator emits precomputed reference answers, not answers
+            # inferred from the values it received. Delivery audits are real.
+            "answer_accuracy_measured": False,
+            "delivery_events": delivery.get("stale"),
+            "sign_in_confirm_requests": row.get("sign_in_confirm_requests"),
+            **delivery_counts(row), **provenance(row, task)}
 
 
 def _job(args):

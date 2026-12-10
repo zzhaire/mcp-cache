@@ -128,6 +128,88 @@ def write_calls(task):
             if domain.tools.get(call["name"], {}).get("kind") == "write"]
 
 
+CURRENCIES = ("EUR", "GBP", "JPY", "CAD", "INR")
+DESTINATIONS = ("LAX", "ORD", "BOS", "SFO", "JFK", "CDG", "LHR", "HND")
+
+
+def groups(task):
+    """Values asked for in groups, for the team families.
+
+    BFCL's backends are small, so a group is either a list and its items
+    (every user of the messaging app; every order in the trading account) or
+    a set of values the user names together (fares to several airports,
+    exchange rates for several currencies). Later agents ask for overlapping
+    groups, so what earlier agents read can be handed over. No write: the
+    benchmark's writes are its own task's.
+    """
+    domain = BfclDomain({**task})
+    out = []
+
+    def works(name, arguments):
+        try:
+            domain.call(name, arguments, shadow=True)
+            return True
+        except Exception:  # noqa: BLE001
+            return False
+
+    try:
+        if domain.instances.get("TravelAPI"):
+            home = _argument(task["gold"], "travel_from") or "JFK"
+            date = _argument(task["gold"], "travel_date") or "2024-12-15"
+            airports = (domain.call("list_all_airports", {}, shadow=True)
+                        if "list_all_airports" in domain.tools else []) or []
+            # The routes the backend has from the home airport, in a fixed order.
+            to = [a for a in [*DESTINATIONS, *airports] if a != home and works(
+                "get_flight_cost", {"travel_from": home, "travel_to": a,
+                                    "travel_date": date, "travel_class": "economy"})]
+            to = list(dict.fromkeys(to))[:4]
+            for cls in (("economy", "business") if len(to) >= 3 else ()):
+                items = [{"call": {"name": "get_flight_cost", "arguments": {
+                    "travel_from": home, "travel_to": a, "travel_date": date,
+                    "travel_class": cls}}, "field": ["travel_cost_list", 0],
+                    "label": f"{cls} {home}-{a}", "fresh": "slow", "app": "travel"}
+                    for a in to]
+                if all(works(i["call"]["name"], i["call"]["arguments"]) for i in items):
+                    out.append({"key": f"fare-{cls}", "via": [], "items": items,
+                                "ask": f"the {cls} fare on {date} from {home} to each of "
+                                       + ", ".join(to)})
+            items = [{"call": {"name": "compute_exchange_rate", "arguments": {
+                "base_currency": "USD", "target_currency": c, "value": 100}},
+                "field": ["exchanged_value"], "label": f"100 USD in {c}", "fresh": "slow",
+                "app": "travel"} for c in CURRENCIES]
+            if all(works(i["call"]["name"], i["call"]["arguments"]) for i in items):
+                out.append({"key": "rates", "via": [], "items": items,
+                            "ask": "what 100 USD is in each of " + ", ".join(CURRENCIES)})
+        if domain.instances.get("MessageAPI"):
+            users = (domain.call("list_users", {}, shadow=True) or {}).get("user_list") or []
+            if len(users) >= 3:
+                out.append({"key": "users", "ask": "the user id of every user of the "
+                            "messaging app", "via": [{"name": "list_users", "arguments": {}}],
+                            "items": [{"call": {"name": "get_user_id",
+                                                "arguments": {"user": u}},
+                                       "field": ["user_id"], "label": f"{u} id",
+                                       "fresh": "slow", "app": "message"} for u in users]})
+        if domain.instances.get("TradingBot"):
+            history = domain.call("get_order_history", {}, shadow=True)
+            # An unauthenticated TradingBot returns a list of errors.
+            order_ids = history.get("history") if isinstance(history, dict) else None
+            orders = [o for o in order_ids or [] if isinstance(o, int)]
+            if len(orders) >= 2:
+                via = [{"name": "get_order_history", "arguments": {}}]
+                for field in ("price", "num_shares"):
+                    out.append({"key": f"orders-{field}", "via": via,
+                                "ask": f"the {field.replace('_', ' ')} of every order in my "
+                                       "trading account",
+                                "items": [{"call": {"name": "get_order_details",
+                                                    "arguments": {"order_id": o}},
+                                           "field": [field], "label": f"order {o} {field}",
+                                           "fresh": "slow", "app": "trading"}
+                                          for o in orders]})
+    finally:
+        domain.close()
+    return (out, None) if len(out) >= 2 else ([], None)
+
+
 def build():
     from data.recon.common import reference
     entries = json.loads((DATA / "bfcl-tasks.json").read_text())
@@ -138,8 +220,9 @@ def build():
         base = base_task(entry, oracle[entry["id"]]["ground_truth"])
         errors = len(reference({**base, "events": []})["errors"])  # the original's own
         split = "dev" if entry["id"] in manifest["dev"] else "heldout"
+        team, write = groups(base)
         for task in overlays(base, probes(base), write_calls(base), NON_IDEMPOTENT, errors,
-                             keyed=KEYED, verify=VERIFY):
+                             keyed=KEYED, verify=VERIFY, groups=team, team_write=write):
             tasks.append(task)
             cases.append({"case_id": task["id"], "dataset": "lab", "task_id": task["id"],
                           "scenario": task["family"], "split": split,

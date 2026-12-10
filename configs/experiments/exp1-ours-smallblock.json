@@ -1,0 +1,2 @@
+{"scheduler": {"base": "unified_team",
+               "overrides": {"publish": {"budget_bytes": 3072, "max_items": 8}}}}

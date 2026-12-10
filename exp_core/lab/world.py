@@ -21,7 +21,7 @@ import json
 import math
 import re
 
-from exp_core.lab.judge import judge, judge_overlay, served_entry  # noqa: F401
+from exp_core.lab.judge import judge, judge_overlay, post_write_read_checks, served_entry
 
 OK_USERS = "users"
 
@@ -183,6 +183,9 @@ class LabWorld:
         # and whether it was applied. A key it has never seen is "unknown".
         self.operations = {}
         self.writes = []
+        self.post_write_reads = self.task.get("expected", {}).get("post_write_reads", [])
+        self.checked_read_tools = {rule["tool"] for rule in self.post_write_reads}
+        self.backend_reads = {}
         self.truth = {}  # probe index -> the value the server held that turn
         # Every write request that passed validation and authorization, with
         # its outcome: committed, refused (and why) or answered from a key.
@@ -469,6 +472,10 @@ class LabWorld:
                 return {"ok": True, "value": copy.deepcopy(known["result"]), "replayed": True}
         payload = self._run(name, arguments)
         if not is_write:
+            if payload["ok"] and name in self.checked_read_tools:
+                entry = served_entry(name, arguments, payload["value"])
+                # Calls in one agent step can execute on either side of a write.
+                self.backend_reads[self.step, name] = (len(self.writes), entry["text"])
             if payload["ok"] and spec["kind"] == "login":
                 payload["credential_contract"] = {
                     "subject": f"{arguments['app']}+{arguments['username']}",
@@ -732,11 +739,13 @@ class LabWorld:
         writes, what the agent was handed, and what each answer states. A
         rebuilt benchmark task is also judged on its added part alone."""
         self._note_truth()
+        required = post_write_read_checks(
+            self.post_write_reads, self.writes, served, self.backend_reads)
         verdict = judge(self.task.get("expected", {}), self.final_state(), self.writes,
-                        answers, served, lookup=self._lookup)
+                        answers, served, lookup=self._lookup, required_checks=required)
         if self.task.get("overlay"):
             verdict["overlay"] = judge_overlay(
                 self.task, self.truth, self.write_attempts, self.fault_hits,
-                self.calls, answers)
+                self.calls, answers, required_checks=required)
             verdict["overlay"]["original_matches_reference"] = verdict["success"]
         return verdict

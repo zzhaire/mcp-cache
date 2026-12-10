@@ -1,0 +1,10 @@
+{
+  "scheduler": {
+    "base": "unified_team",
+    "overrides": {
+      "publish": {
+        "focus": "all"
+      }
+    }
+  }
+}

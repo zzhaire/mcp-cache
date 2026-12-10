@@ -406,3 +406,41 @@ class KeyValues(unittest.TestCase):
         self.assertEqual(item["values"], {"account": "checking", "balance": 500})
         self.assertEqual(len(item["version"]), 16)
         self.assertNotIn("result_ref", item)
+
+
+class CredentialsAreNeverPublished(unittest.TestCase):
+    """A read whose result carries a credential stays in the store and out of
+    the block.
+
+    ``redact`` would publish it as ``password: [redacted]``, and a model that
+    reads that concludes it holds no usable credential and gives up: measured
+    on recon-appworld-60d0b5b_2-combo, three of five answers came back as
+    "I couldn't get your Venmo balance ... the password is shown only as
+    [redacted]" while the plain arm answered all five. See
+    ``ours.publication.publishable``.
+    """
+
+    def test_a_read_that_returns_passwords_is_not_published(self):
+        runtime = Runtime(clock=lambda: 0.0, ttl=10)
+        read(runtime, "show_account_passwords", {},
+             {"passwords": [{"account_name": "venmo", "password": "hunter2"}]})
+        read(runtime, "show_venmo_balance", {}, {"balance": 0.0})
+        items, _, identities = collect_results(runtime, SCOPE, 4096)
+        self.assertEqual([item["name"] for item in items], ["show_venmo_balance"])
+        self.assertEqual(len(identities), 1)
+        self.assertNotIn("redacted", json.dumps(items))
+
+    def test_the_same_agent_is_still_answered_from_the_store(self):
+        runtime = Runtime(clock=lambda: 0.0, ttl=10)
+        value = {"passwords": [{"account_name": "venmo", "password": "hunter2"}]}
+        read(runtime, "show_account_passwords", {}, value)
+        again = read(runtime, "show_account_passwords", {}, value)  # hits the store
+        self.assertEqual(again, value)
+        self.assertEqual(runtime.stats["M2_hits"], 1)
+
+    def test_a_reference_for_such_a_read_is_not_published_either(self):
+        runtime = Runtime(clock=lambda: 0.0, ttl=10)
+        read(runtime, "login_tokens", {}, {"access_token": "eyJhbGciOi.AAA.BBB"})
+        identity = json.dumps([SCOPE, "login_tokens", {}], sort_keys=True)
+        items, _, _ = collect_references(runtime, SCOPE, 4096, {identity}, limit=3)
+        self.assertEqual(items, [])

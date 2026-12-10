@@ -1,0 +1,10 @@
+{
+ "note": "A 实验的「只披露」臂（2026-12-09 评审要的 Disclose-only）。和主表的 ours 臂 exp3-ours-ttl8 同参，只加 publish.serve_hits=false：读结果照常存、照常进附加块，但存储不再替任何一次调用作答，所以智能体真发出来的调用全都打到服务器。省下来的只能来自「块里已经有值，模型就不问了」这一半。M1 的工具清单、M3 的登录、M4 的拒绝记录不受影响（serve_hits 只管 M2 的读取命中）。",
+ "scheduler": {
+  "base": "unified_team",
+  "overrides": {
+   "recovery": {"failure_ttl": 8},
+   "publish": {"budget_bytes": 4096, "max_items": 12, "serve_hits": false}
+  }
+ }
+}

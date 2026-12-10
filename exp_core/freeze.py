@@ -36,10 +36,19 @@ FILES = (
 FOLDERS = ("related_work",)
 DATA_FILES = (
     "data/main-cases.json", "data/appendix-cases.json", "data/smoke-cases.json",
+    # Added 2026-12-07/08: the RSI set, the M1-M4 ablation set, their smoke
+    # suites, the wording 2 x 2 and the tuner's guard rail.
+    "data/rsi-cases.json", "data/rsi-smoke-cases.json",
+    "data/ablation-cases.json", "data/ablation-smoke-cases.json",
+    "data/wording-cases.json", "data/tune-guard-cases.json",
+    # Added 2026-12-09: the balanced main table (one case per store per source
+    # task) and its smoke suite.
+    "data/main-v2-cases.json", "data/smoke-v2-cases.json",
     "data/manifest.json",
     "data/recon-appworld-tasks.json", "data/recon-appworld-cases.json",
     "data/recon-bfcl-tasks.json", "data/recon-bfcl-cases.json",
     "data/recon-tau2-tasks.json", "data/recon-tau2-cases.json",
+    "data/recon-wording-tasks.json",
 )
 
 

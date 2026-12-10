@@ -14,6 +14,7 @@ import tempfile
 from unittest import mock
 
 from exp_core.settings import DATA
+from exp_core.lab.budget import turn_step_budget
 from exp_core.lab.factors import CONTRACT_LEVELS, LISTINGS
 from exp_core.lab.harness import TurnScript, load_tasks, run_gold
 from exp_core.lab.domains import make_world
@@ -126,7 +127,8 @@ def main(argv=None):
                             mock.patch("builtins.print"):
                         row = runner.run_task(
                             "lab", tid, "scripted", method, Path(temp) / tid / label,
-                            max_steps=16, policy={**(override or {}), "eval_shadow_verify": True},
+                            max_steps=turn_step_budget(task),
+                            policy={**(override or {}), "eval_shadow_verify": True},
                             case_id=tid, case_split="dev", seed=SEED,
                             lab_options={"listing": args.listing, "contract": args.contract,
                                          "audit": True})

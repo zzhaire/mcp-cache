@@ -1,0 +1,261 @@
+{
+ "version": "smoke-v3-2026-12-09",
+ "suite": "lab",
+ "seed": 20261116,
+ "rules": "data/select_sets.py; docs/main-set-draft.md R1-R8",
+ "note": "相关工作对比用的开发集：smoke-v3 的 6 例加 tune-v3 的 6 例，共 12 例 dev。正式 profile 的门拦下 partial_adaptation 的 4 个相关工作臂，所以这类对比只能在开发集上做。",
+ "cases": [
+  {
+   "case_id": "recon-appworld-60d0b5b_2-combo",
+   "dataset": "lab",
+   "task_id": "recon-appworld-60d0b5b_2-combo",
+   "scenario": "combo",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "60d0b5b_2",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 0
+  },
+  {
+   "case_id": "recon-bfcl-176-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-176-combo",
+   "scenario": "combo",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_176",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 1
+  },
+  {
+   "case_id": "recon-tau2-1-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-1-combo",
+   "scenario": "combo",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]data_saver_mode_on|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 2
+  },
+  {
+   "case_id": "recon-appworld-c901732_2-combo",
+   "dataset": "lab",
+   "task_id": "recon-appworld-c901732_2-combo",
+   "scenario": "combo",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "c901732_2",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 3
+  },
+  {
+   "case_id": "recon-bfcl-38-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-38-combo",
+   "scenario": "combo",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_38",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 4
+  },
+  {
+   "case_id": "recon-tau2-3-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-3-combo",
+   "scenario": "combo",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]break_app_storage_permission|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 5
+  },
+  {
+   "case_id": "recon-bfcl-10-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-10-combo",
+   "scenario": "combo",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_10",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 6
+  },
+  {
+   "case_id": "recon-tau2-4-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-4-combo",
+   "scenario": "combo",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 7
+  },
+  {
+   "case_id": "recon-bfcl-173-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-173-combo",
+   "scenario": "combo",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_173",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 8
+  },
+  {
+   "case_id": "recon-tau2-6-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-6-combo",
+   "scenario": "combo",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|unseat_sim_card[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 9
+  },
+  {
+   "case_id": "recon-tau2-8-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-8-combo",
+   "scenario": "combo",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]data_saver_mode_on|data_usage_exceeded[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 10
+  },
+  {
+   "case_id": "recon-tau2-9-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-9-combo",
+   "scenario": "combo",
+   "split": "dev",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|data_usage_exceeded[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 11
+  }
+ ]
+}

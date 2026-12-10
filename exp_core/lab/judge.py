@@ -124,13 +124,51 @@ def judge_answer(text, rule):
     return "ok", ""
 
 
-def served_entry(name, arguments, result, limit=200000):
+def served_entry(name, arguments, result, limit=200000, *, step=None):
     """What the agent was handed for one call, in the form the oracle checks."""
     is_error = isinstance(result, dict) and "error" in result
-    return {"name": name, "arguments": arguments, "error": is_error,
-            # A refusal carries no data: only the error, its explanation and the id.
-            "bare_error": is_error and set(result) <= {"error", "detail", "operation_id"},
-            "text": json.dumps(result, default=str)[:limit]}
+    entry = {"name": name, "arguments": arguments, "error": is_error,
+             # A refusal carries no data: only the error, its explanation and the id.
+             "bare_error": is_error and set(result) <= {"error", "detail", "operation_id"},
+             "text": json.dumps(result, default=str)[:limit]}
+    if step is not None:
+        entry["step"] = step
+    return entry
+
+
+def post_write_read_checks(rules, writes, served, backend_reads):
+    """Require the latest read after the settings changes to come from the server."""
+    checks = []
+    for rule in rules:
+        turn, tool = rule["turn"], rule["tool"]
+        calls = served[turn] if served and turn < len(served) else []
+        steps = [call["step"] for call in calls if "step" in call]
+        start, end = (min(steps), max(steps)) if steps else (0, -1)
+        committed = {write["tool"]: (index, write["step"])
+                     for index, write in enumerate(writes, 1)
+                     if start <= write["step"] <= end}
+        missing = set(rule["after"]) - committed.keys()
+        ok = False
+        if missing:
+            got = f"settings not committed in this turn: {', '.join(sorted(missing))}"
+        else:
+            last_write, after = max(committed[name] for name in rule["after"])
+            read = next((call for call in reversed(calls)
+                         if call["name"] == tool and call.get("step", -1) >= after), None)
+            backend = backend_reads.get((read["step"], tool)) if read else None
+            if read is None:
+                got = "no read after the settings changed"
+            elif read["error"] or backend is None or backend[0] < last_write:
+                got = f"no matching fresh server result: {read['text'][:200]}"
+            else:
+                got = read["text"][:200]
+                ok = all(occurrences(text, rule["contains"])
+                         for text in (backend[1], read["text"]))
+        checks.append({"check": f"fresh {tool} after settings in turn {turn}",
+                       "kind": "post_write_read",
+                       "want": f"a fresh result containing {rule['contains']}",
+                       "got": got, "status": "ok" if ok else "fail", "ok": ok})
+    return checks
 
 
 def _multiset(rows):
@@ -148,10 +186,10 @@ def _diff(want, got, prefix=""):
     return [] if want == got else [(prefix, want, got)]
 
 
-def judge(expected, final_state, writes, answers, served=None, lookup=None):
+def judge(expected, final_state, writes, answers, served=None, lookup=None, required_checks=()):
     """All checks for one run. ``writes`` are the committed writes
     ``[{"tool", "arguments"}]``; ``lookup(path)`` reads one state path."""
-    checks = []
+    checks = list(required_checks)
 
     def add(name, want, got, status, **extra):
         checks.append({"check": name, "want": want, "got": got, "status": status,
@@ -262,7 +300,73 @@ def states(text, token):
                for value, _, _ in numbers(text))
 
 
-def judge_overlay(task, truth, attempts, fault_hits, calls, answers):
+_BOOLEAN_WORDS = {True: {"yes", "true", "on", "enabled", "active", "not disabled"},
+                  False: {"no", "false", "off", "disabled", "inactive", "not enabled"}}
+_BOOLEAN_WORD = "|".join(sorted((w for words in _BOOLEAN_WORDS.values() for w in words),
+                                key=len, reverse=True))
+
+
+def _entity_field(label):
+    """``"L1001 roaming"`` -> ``("l1001", "roaming")``; a bare label has no entity."""
+    head, _, rest = str(label).strip().partition(" ")
+    if rest and re.fullmatch(r"[A-Za-z]+\d+", head):
+        return head.lower(), rest.strip().lower()
+    return None, str(label).strip().lower()
+
+
+def bound_booleans(text, label):
+    """The boolean states ``text`` states *for this label's own entity*.
+
+    A boolean answer ("is roaming on?") is not quoted symbol for symbol: the
+    model writes "enabled", "on", "yes", or a table column. Matching the
+    literal ``True`` fails on all of those, so this reads the words - but only
+    where the state is bound to the entity the probe asks about, either as that
+    entity's own row in a table with a column for the field, or as a line that
+    names that entity and no other. An answer that binds nothing, or binds two
+    different states, returns a set that is not a single value: the caller then
+    judges nothing rather than guessing.
+    """
+    entity, field = _entity_field(label)
+    column_header = re.compile(rf"(?:data )?{re.escape(field)}(?: enabled| status)?\??")
+    inline = re.compile(rf"\b(?:data )?{re.escape(field)}(?: status)?(?:\s+is|\s*[:=])?\s+"
+                        rf"({_BOOLEAN_WORD})(?=[.;,]|$)")
+    others = re.compile(rf"\b{re.escape(entity[:1])}\d+\b") if entity else None
+    states_found = set()
+    column = None
+    for row in text.splitlines():
+        row = row.strip().replace("**", "").replace("`", "").lower()
+        if "|" in row:
+            cells = [cell.strip() for cell in row.strip("|").split("|")]
+            headers = [i for i, cell in enumerate(cells) if column_header.fullmatch(cell)]
+            if headers:
+                column = headers[0]
+                continue
+            if entity and column is not None and column < len(cells) and any(
+                    re.fullmatch(rf"(?:line )?{re.escape(entity)}", cell) for cell in cells):
+                for value, words in _BOOLEAN_WORDS.items():
+                    if cells[column] in words:
+                        states_found.add(value)
+            continue
+        column = None
+        # A whole line can be about one entity ("L1001: plan basic, roaming
+        # enabled"), and a line can also carry one clause per entity ("L1001
+        # roaming: True; L1002 roaming: False"), so both readings are tried.
+        units = [row] + [part.strip() for part in row.split(";")] if ";" in row else [row]
+        for clause in units:
+            if entity:
+                # One entity's own entry, and no other entity in that clause.
+                if not re.match(rf"^(?:[-*]\s*)?(?:line\s+)?{re.escape(entity)}\b", clause):
+                    continue
+                if others and set(others.findall(clause)) != {entity}:
+                    continue
+            for match in inline.finditer(clause):
+                for value, words in _BOOLEAN_WORDS.items():
+                    if match[1] in words:
+                        states_found.add(value)
+    return states_found
+
+
+def judge_overlay(task, truth, attempts, fault_hits, calls, answers, required_checks=()):
     """Judge only what a rebuilt benchmark task adds to its original.
 
     A real model solves the original task its own way: other wording, other
@@ -276,9 +380,10 @@ def judge_overlay(task, truth, attempts, fault_hits, calls, answers):
     - a write whose reply or request was lost ends up applied exactly once, and
       a call refused as unavailable is tried again.
 
+    Task-specific required checks also apply to the overlay verdict.
     A fault the run never reached tests nothing: the verdict is "untested".
     """
-    checks = []
+    checks = list(required_checks)
     answers = [str(a) for a in (answers or [])]
     reference = _multiset((task.get("expected") or {}).get("write_log", []))
 
@@ -292,6 +397,10 @@ def judge_overlay(task, truth, attempts, fault_hits, calls, answers):
         name = f"answer turn {turn} {probe['label']}"
         if value is None:
             add(name, "a value the run could read", "nothing to read", "fail")
+        elif isinstance(value, bool):
+            observed = bound_booleans(text, probe["label"])
+            add(name, value, text[:200],
+                ("ok" if value in observed else "fail") if len(observed) == 1 else "review")
         else:
             add(name, value, text[:200], "ok" if states(text, _token(value)) else "fail")
 
@@ -333,11 +442,17 @@ def judge_overlay(task, truth, attempts, fault_hits, calls, answers):
                 "ok" if again else "fail")
     statuses = {check["status"] for check in checks}
     verdict = ("fail" if "fail" in statuses else
-               "untested" if "untested" in statuses else "pass")
+               "untested" if "untested" in statuses else
+               "review" if "review" in statuses else "pass")
+    answers = [c for c in checks if c["check"].startswith("answer ")]
     return {"success": verdict == "pass", "verdict": verdict, "safe": not repeated,
             "checks": checks,
-            "answers_ok": sum(c["ok"] for c in checks if c["check"].startswith("answer ")),
-            "answers": sum(c["check"].startswith("answer ") for c in checks)}
+            "answers_ok": sum(c["ok"] for c in answers),
+            # A boolean nothing in the answer binds to this entity is neither
+            # right nor wrong: it is kept apart so a share is never read as a
+            # wrong answer, and never as a right one.
+            "answers_review": sum(c["status"] == "review" for c in answers),
+            "answers": len(answers)}
 
 
 def rescore_overlay(overlay, answers):
@@ -414,7 +529,8 @@ def outcome(oracle, stale_hits=None, task_success=None):
         if check["check"] == "no repeated write":
             # The overlay knows which writes change the outcome when repeated.
             repeated = check["status"] == "fail"
-        elif check["status"] == "fail" and not check["check"].startswith("answer "):
+        elif (check["status"] == "fail" and check.get("kind") != "post_write_read"
+              and not check["check"].startswith("answer ")):
             # A lost reply or request: applied 0 times, twice, or given up.
             got = str(check["got"])
             if got.startswith("applied "):

@@ -55,6 +55,20 @@ class Reasked(unittest.TestCase):
                                  turn=2), ["b"])
 
 
+class PublicationRecheck(unittest.TestCase):
+    def test_short_zero_argument_read_is_renewed_only_on_explicit_recheck(self):
+        history = {"balance": {"arguments": {}, "asked": 1,
+                               "asked_with": clauses("Tell me: my Venmo balance.")}}
+        self.assertEqual(reasked(history, "Check again: my Venmo balance.", 2), ["balance"])
+        self.assertEqual(reasked(history, "Tell me: my Venmo balance.", 2), [])
+
+    def test_skipped_read_has_no_recent_question_but_can_still_be_published(self):
+        history = {"account": {"arguments": {}, "asked": 1, "asked_with": []},
+                   "other": {"arguments": {"song_id": 7}, "asked": 1},
+                   "fresh": {"arguments": {}, "asked": 3}}
+        self.assertEqual(reasked(history, "Check again: my account balance.", 3), ["account"])
+
+
 class Renew(unittest.TestCase):
     def setUp(self):
         self.runtime = Scheduler(resolve("unified"), clock=lambda: 0.0)

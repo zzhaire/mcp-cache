@@ -50,6 +50,10 @@ class Fixture:
             "active_time_s": active,
             "task_time_s": None if active is None else active + 1.0,
             "harness_queue_wait_s": None if active is None else 1.0,
+            # A run records the prompt it sent; ``input_tokens`` is the
+            # provider's own count, which double-counts a re-sent prompt and is
+            # kept only for comparability with results from before 12-10.
+            "prompt_tokens": input_tokens,
             "input_tokens": input_tokens, "output_tokens": output_tokens,
             "cached_input_tokens": 0, "logical_tool_calls": 1,
             "mcp_requests": mcp, "request_body_bytes": 10,
@@ -298,6 +302,25 @@ class SplitsAndFailures(unittest.TestCase):
             self.assertIn("budget-run", failures)
             self.assertIn("boom", failures)
             self.assertIn("error 1 行", failures)
+
+    def test_a_case_either_arm_ran_out_of_steps_on_leaves_the_pair(self):
+        """A truncated run stopped before the task ended, so its cost is
+        censored: counted, it would make the arm that stopped look cheaper."""
+        with tempfile.TemporaryDirectory() as temp:
+            fixture = Fixture(temp)
+            fixture.write("appworld-discovery-dev-1", "bare", input_tokens=120)
+            fixture.write("appworld-discovery-dev-1", "ours", input_tokens=50,
+                          budget_exhausted=True)
+            fixture.write("bfcl-read-dev-2", "bare", input_tokens=100)
+            fixture.write("bfcl-read-dev-2", "ours", input_tokens=90)
+            report = fixture.report(
+                cases=["appworld-discovery-dev-1", "bfcl-read-dev-2"],
+                arms=["bare", "ours"])
+            pair = report_matrix.paired(report.rows, "ours", "bare")
+            self.assertEqual(pair["n"], 1)
+            self.assertEqual(pair["case_ids"], ["bfcl-read-dev-2"])
+            self.assertEqual(pair["truncated"], ["appworld-discovery-dev-1"])
+            self.assertEqual(pair["delta_input_pct"], -10.0)
 
     def test_mean_and_median_ignore_missing_active_time(self):
         with tempfile.TemporaryDirectory() as temp:

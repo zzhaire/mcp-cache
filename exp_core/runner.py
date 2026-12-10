@@ -18,19 +18,26 @@ from exp_core.settings import MODEL_BACKEND
 from exp_core.runtime import Runtime, failure_result
 from exp_core.access import Access
 from exp_core.redaction import redact
+from exp_core.read_observation import ReadObservation, fingerprint
 from exp_core.methods import ARM_NAMES, METHOD_INFO, policy_sha256, resolve_arm
 from exp_core.scheduler import Scheduler
+from exp_core.lab.budget import FLOOR as STEP_FLOOR
+from exp_core.lab.budget import resolve as resolve_step_budget
+from exp_core.lab.budget import setting as step_budget_setting
 from exp_core.lab.session import TaskScopes
 from exp_core.lab.factors import DeliveryAudit, degrade_contract
 from exp_core.lab.world import served_entry
 from exp_core.scheduler_policy import apply_to_arm
 from exp_core.settings import CONTRACTS, DATA, ROOT, RESULTS, SCRATCH
+from ours.disclosure import (EXPAND, disclose, expand_result, signature,
+                             filtered, signature_result, warm)
 from ours.publication import reasked as reasked_reads
 from ours.publication import (collect_completed_writes, collect_operations,
                               collect_references,
                               ahead_item, asks_recheck, choose_prefetch, clauses,
                               collect_replacements,
-                              dedupe_result, version_of,
+                              REPLACEMENTS_PREFACE,
+                              dedupe_result, publishable, version_of,
                               reference_large_repeat, about, related)
 
 def note_ahead_recall(row):
@@ -201,13 +208,22 @@ if MODEL_BACKEND == "codex":
 
 
 # Every arm is told not to repeat a read whose result the conversation already
-# shows. MCP_NO_REUSE_HINT=1 leaves that sentence out, to see how much of an
-# agent's reuse of a value it read earlier comes from being told so.
-REUSE_HINT = ("" if os.environ.get("MCP_NO_REUSE_HINT") == "1" else
-              "If a tool result for the same tool and arguments is already present "
+# shows, the baseline included, so the baseline reuses a value because it was
+# told to as much as because it chose to. Leaving the sentence out separates
+# the two: in the vocabulary of the 2026-12-09 review the ordinary baseline,
+# which carries the sentence, is B0-P, and the arm without it is B0. The option
+# ``reuse_hint`` does it per run and is recorded in the row and in the run
+# configuration hash, so use that; MCP_NO_REUSE_HINT=1 only moves the default
+# and leaves no trace in the result, which is how the 11-30 runs were made.
+REUSE_HINT = ("If a tool result for the same tool and arguments is already present "
               "in this conversation, do not call it again unless you have evidence "
               "the state changed or the user explicitly asks you to re-confirm that "
               "exact read. ")
+REUSE_HINT_DEFAULT = os.environ.get("MCP_NO_REUSE_HINT") != "1"
+# The cache read at the head of every prompt, the same in every turn of a run.
+# Used to rebuild the prompt a turn actually sent from a usage record that
+# double-counts it; see where ``prompt_tokens`` is written.
+PROMPT_CACHE_FLOOR = 1180
 COMPACTED = {"role": "system", "content":
              "Earlier turns are kept as question and answer only; their tool results "
              "are no longer in this conversation."}
@@ -275,12 +291,21 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
              delay_ms=0, jitter_ms=0, seed=20261116, case_id=None, scenario=None,
              augmented=False, case_split=None, augmentation=None,
              run_config_sha256=None, dataset_sha256=None, suite_sha256=None,
-             lab_options=None):
+             task_sha256=None, lab_options=None):
+    # One budget per user turn: the configured count, or this task's own
+    # reference solution. It reads the task, never the method, so both arms of
+    # a case get the same number (exp_core.lab.budget).
+    step_budget = max_steps
+    max_steps = resolve_step_budget(max_steps, dataset, task_id)
     # Lab experiment factors, identical for every method: how often the agent
     # framework asks for the tool list, how much of the contract hosts are
-    # given, and whether deliveries are audited against the server.
+    # given, whether the agent is told not to repeat a read the conversation
+    # already shows, and whether deliveries are audited against the server.
     lab_options = {"listing": "per_turn", "contract": "full", "audit": False,
-                   **(lab_options or {})}
+                   "reuse_hint": REUSE_HINT_DEFAULT, **(lab_options or {})}
+    read_observation = ReadObservation() if lab_options.get("observe_reads") else None
+    if read_observation:
+        lab_options["audit"] = True
     virtual = {"now": 0}  # the lab world's clock, refreshed at every decision step
     lab_clock = {"clock": lambda: virtual["now"]} if dataset == "lab" else {}
     run_id = uuid.uuid4().hex
@@ -295,7 +320,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
            "cached_input_tokens": 0, "reasoning_output_tokens": 0,
            "task_success": None, "transport": "localhost Streamable HTTP",
            "model_backend": f"{MODEL_BACKEND} subprocess (includes CLI system context)",
-           "max_steps_per_turn": max_steps, "policy": arm_policy,
+           "max_steps_per_turn": max_steps, "step_budget": step_budget,
+           "policy": arm_policy,
            "delay_ms": delay_ms, "jitter_ms": jitter_ms, "seed": seed,
            "logical_tool_calls": 0,
            "publish_events": 0, "publish_bytes": 0, "publish_results_count": 0,
@@ -305,6 +331,9 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
            "published_only_steps": 0, "published_cache_hits": 0,
            "exact_repeat_calls": 0,
            "context_dedup_saved_bytes": 0, "context_dedup_events": 0,
+           "catalog_expand_calls": 0, "catalog_expand_on_call": 0,
+           "catalog_expanded_tools": 0, "catalog_index_bytes": 0,
+           "catalog_hidden_tools": 0,
            "large_repeat_saved_bytes": 0, "large_repeat_events": 0,
            "task_time_s": None, "active_time_s": None,
            "api_inference_requests": None,
@@ -312,6 +341,10 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
     row["run_config_sha256"] = run_config_sha256
     row["dataset_sha256"] = dataset_sha256
     row["suite_sha256"] = suite_sha256
+    # This case's own task definition. The suite fingerprint covers the whole
+    # selection; this one says which world *this* row ran against, so a
+    # rebuilt task cannot pass for the version a table was built on.
+    row["task_sha256"] = task_sha256
     row["method_info"] = METHOD_INFO.get(arm_policy["arm"], {
         "reproduction_status": "development_candidate"})
     row["policy_sha256"] = policy_sha256(arm_policy)
@@ -326,6 +359,18 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
     else:
         manifest = json.loads((DATA / "manifest.json").read_text())
         row["split"] = "dev" if task_id in manifest["datasets"][dataset]["dev"] else "heldout"
+    # Two-stage disclosure state. The catalog is a host store (that is what M1
+    # is), so one set serves every agent of a task, like the listing itself.
+    disclosure_mode = arm_policy.get("catalog_disclosure")
+    two_stage = disclosure_mode in {"two_stage", "two_stage_warm"}
+    warm_start = disclosure_mode == "two_stage_warm"
+    # Pure partial disclosure: a narrower listing in the preamble, and no way
+    # to ask for the rest, so it spends no extra step. Calls are still checked
+    # against the whole catalog -- the host does know every tool -- so a tool
+    # left out costs a wrong-argument retry at worst, never the task.
+    relevance = disclosure_mode == "relevance"
+    expanded_tools = set()
+    called_tool_names = set()
     scheduler_policy = arm_policy.get("scheduler")
     if scheduler_policy:
         runtime = Scheduler(scheduler_policy, disabled=arm_policy["disabled_modules"],
@@ -341,10 +386,12 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
         publish_mode = publish_cfg["mode"]
         publish_select = publish_cfg["select"]
         publish_focus = publish_cfg.get("focus", "all")
+        disclose_all = publish_cfg.get("disclose_all", False)
         publish_block = publish_cfg.get("block", "append")
         publish_order = publish_cfg.get("order", "recent")
         publish_match = publish_cfg.get("match", "v1")
         publish_done = publish_cfg.get("completed_writes", "none")
+        publish_covered = publish_cfg.get("covered", False)
         prefetch_cfg = scheduler_policy["prefetch"]
         skip_seen = prefetch_cfg.get("skip_seen", False)
         confirm_ahead = ((scheduler_policy.get("session") or {}).get("confirm_sign_in")
@@ -359,7 +406,9 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
         reference_limit, operation_limit = 3, 20
         publish_mode, full_max_bytes, ops_first = "ref_only", 0, False
         publish_select, publish_focus, publish_block = "current_turn", "all", "append"
+        disclose_all = False
         publish_match = "v1"
+        publish_covered = False
         prefetch_cfg = {"enabled": False}
         skip_seen = False
         confirm_ahead = False
@@ -599,6 +648,21 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                         tools = [{"name": tool["name"], "description": tool["description"],
                                   "parameters": tool["parameters"]}
                                  for tool in listing["tools"]]
+                if two_stage:
+                    if warm_start:
+                        warm(tools, question[0]["content"], expanded_tools)
+                        row["catalog_expanded_tools"] = len(expanded_tools)
+                    tool_section, row["catalog_index_bytes"] = disclose(
+                        tools, expanded_tools)
+                elif relevance:
+                    shown, how = filtered(tools, question[0]["content"],
+                                          called_tool_names)
+                    body = json.dumps(shown)
+                    tool_section = how + body
+                    row["catalog_index_bytes"] = len(body)
+                    row["catalog_hidden_tools"] = len(tools) - len(shown)
+                else:
+                    tool_section = "Available tools:\n" + json.dumps(tools)
                 preamble = (
                     "You are a task agent. Choose only tools described below. "
                     "Never use any built-in CLI tools, Shell, filesystem or web. "
@@ -611,15 +675,15 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                     "assume a tool failed unless its own result reports an error. "
                     "Every call uses literal JSON arguments. You may call several tools "
                     "only when their arguments are already known. Do not invent results. "
-                    + REUSE_HINT +
+                    + (REUSE_HINT if lab_options["reuse_hint"] else "") +
                     "Messages with role 'runtime' come from the host, not from "
                     "the user: the latest one replaces all earlier ones. Read results listed "
                     "there are current for the published state; use their values instead of "
                     "calling again when they answer the question, and call the tool when a "
                     "value you need is not included. Still perform every action the user "
                     "requested. " + RELAY_NOTE +
-                    "Mark done after completing this user turn. Available tools:\n" +
-                    json.dumps(tools) + protocol + "\nConversation:\n")
+                    "Mark done after completing this user turn. " + tool_section
+                    + protocol + "\nConversation:\n")
                 block = ""
                 published = []
                 step_published = set()
@@ -773,13 +837,18 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                         record["fetched"] = turn_index
                         ahead_identities.add(key)
                 wrote = signed_in = False
+                # A read whose result carries a credential stays in the store -
+                # the agent that made it is still answered from there - but is
+                # never published: see ``publishable``.
+                fresh = {key: value for key, value in fresh.items() if publishable(value)}
                 if arm_policy["publish_read_results"]:
                     # Scope, auth and data validity and TTL are re-checked here.
                     if publish_select == "replaces_call":
                         # Only reads the model cannot see in this turn: a
                         # published value has to be able to save a call.
                         ahead = [ahead_item(read_history[key]["name"],
-                                            read_history[key]["arguments"], value, full_max_bytes)
+                                            read_history[key]["arguments"], value, full_max_bytes,
+                                            disclose_all=disclose_all)
                                  for key, value in fresh.items()]
                         ahead_bytes = sum(len(json.dumps(item, default=str).encode())
                                           for item in ahead)
@@ -791,7 +860,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                             question=(question[0]["content"]
                                       if publish_focus != "all" else None),
                             history=own_history if publish_focus == "related" else None,
-                            order=publish_order, match=publish_match)
+                            order=publish_order, match=publish_match,
+                            disclose_all=disclose_all)
                         if audit:
                             for key, value in fresh.items():
                                 audit.referenced(read_history[key]["name"],
@@ -817,13 +887,30 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                     if publish_select == "replaces_call":
                         identities = fresh_keys + list(identities)
                     if published and publish_select == "replaces_call":
-                        block += ("Reads the host still holds a current result for; use "
-                                  "these instead of calling the tool again (they do not "
-                                  "replace any requested action). 'values' are the result's "
-                                  "fields, without those listed under _omitted; "
-                                  "'shown_earlier' means the result is in this conversation "
-                                  "and still current:\n"
+                        block += (REPLACEMENTS_PREFACE
                                   + json.dumps(published, default=str, separators=(",", ":")))
+                        if publish_covered and publish_focus == "related":
+                            # The host selected this list by what the current
+                            # message is about, so it can say what the list
+                            # means for the step: with the values in hand the
+                            # model can answer in this step instead of asking
+                            # for them one at a time. The prompt is ~93% fixed
+                            # head (system prompt and tool catalog, re-sent
+                            # every step), so a step saved is the only large
+                            # token saving there is - measured in
+                            # docs/combo-results.md section 3.2.
+                            block += ("\nEvery read the host holds for this message is in "
+                                      "that list and is current; calling those tools again "
+                                      "returns the same values. If what the message asks for "
+                                      "is there, answer it in this step.")
+                        # Same bookkeeping as the references branch below. It
+                        # used to be set only there, so for a method whose
+                        # publish.select is "replaces_call" -- the frozen
+                        # unified_team -- published_results_used,
+                        # published_only_steps and published_cache_hits were
+                        # structurally 0 however much the block was used.
+                        step_published = set(identities)
+                        published_identities.update(step_published)
                     elif published:
                         block += ("Runtime-validated read results for this decision "
                                   "(they do not replace any requested action):\n"
@@ -833,7 +920,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                 empty_state = False
                 if arm_policy["publish_operations"]:
                     if not ops_first:
-                        operations = gather_operations(budget - published_bytes)
+                        operations = gather_operations(budget if disclose_all else budget - published_bytes)
                     if operations:
                         block += (
                             "\nFailed or uncertain operations already attempted under the "
@@ -892,7 +979,20 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                     row["publish_completed_writes_count"] += len(done_elsewhere)
                     row["publish_empty_state_events"] += bool(empty_state)
                 context = preamble + json.dumps(messages + tail)
-                response, usage = generate(model, context, trace)
+                observation_context = None
+                if read_observation:
+                    observation_context = read_observation.decision(
+                        turn=turn_index, step=step, speaker=speaker,
+                        task=task_scopes.current, compact=compact,
+                        recheck=asks_recheck(question[0]["content"]),
+                        published=dict(zip(identities, published)) if published else {},
+                        cache_versions={key: fingerprint(value) for key, value in
+                                        runtime.iter_valid_reads()}
+                        if hasattr(runtime, "iter_valid_reads") else {})
+                model_options = {}
+                if lab and lab_options.get("repair_cli_arguments") and MODEL_BACKEND == "claude":
+                    model_options["tool_schemas"] = {tool["name"]: tool["parameters"] for tool in tools}
+                response, usage = generate(model, context, trace, **model_options)
                 row["model_calls"] += 1
                 for key in ("input_tokens", "output_tokens", "cached_input_tokens", "reasoning_output_tokens"):
                     row[key] += usage.get(key, 0)
@@ -901,14 +1001,34 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                 calls = response["calls"]
                 step_called, literals = set(), []
                 for call in calls:
-                    row["logical_tool_calls"] += 1
                     name, arguments = call["name"], call["arguments"]
                     if not all(k.isidentifier() and not keyword.iskeyword(k) for k in arguments):
                         raise ValueError("Tool parameter name is not a valid literal keyword")
-                    if name not in {tool["name"] for tool in tools}:
+                    # A two-stage disclosure answer is the host talking about its
+                    # own catalog: it runs nothing, so it reaches neither the
+                    # world nor the audit and counts as no read.
+                    host_only, no_news = False, False
+                    if two_stage and name == EXPAND:
+                        host_only = True
+                        # Served from the listing the host already holds: no
+                        # server request, and the agent pays only this step.
+                        result = expand_result(tools, expanded_tools,
+                                               arguments.get("names"))
+                        row["catalog_expand_calls"] += 1
+                        row["catalog_expanded_tools"] = len(expanded_tools)
+                    elif (two_stage and name not in expanded_tools
+                          and signature(tools, name) is not None):
+                        host_only = True
+                        result = signature_result(tools, expanded_tools, name)
+                        row["catalog_expand_on_call"] += 1
+                        row["catalog_expanded_tools"] = len(expanded_tools)
+                    elif name not in {tool["name"] for tool in tools}:
+                        row["logical_tool_calls"] += 1
                         result = unknown_tool_result(name, tools)
                         unknown_attempts.add(name)
                     else:
+                        row["logical_tool_calls"] += 1
+                        called_tool_names.add(name)
                         # Host generates UUID v4; internal retries keep this identity.
                         operation_id = str(uuid.uuid4())
                         identity = json.dumps([access.scope_for(name), name, arguments],
@@ -924,6 +1044,14 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                         if identity in called_identities:
                             row["exact_repeat_calls"] += 1
                         called_identities.add(identity)
+                        observed_read = None
+                        if (read_observation and lab and
+                                access.lab_contract.get(name, {}).get("kind") == "read"):
+                            observed_read = read_observation.before(
+                                observation_context, identity=identity,
+                                subject=access.subject_of(name), name=name, arguments=arguments,
+                                truth=audit.truth if audit else None)
+                        m2_before = runtime.stats.get("M2_hits", 0)
                         hits_before = sum(runtime.stats[key]
                                           for key in ("M1_hits", "M2_hits", "M4_hits"))
                         requests_before = client.metrics["mcp_requests"]
@@ -931,6 +1059,11 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                             result = access.call(name, arguments, operation_id)
                         except Exception as error:
                             result = failure_result(error, operation_id)
+                        if observed_read is not None:
+                            read_observation.after(
+                                observed_read, result,
+                                server_requests=client.metrics["mcp_requests"] - requests_before,
+                                m2_hit=runtime.stats.get("M2_hits", 0) > m2_before)
                         if isinstance(result, dict) and "error" in result:
                             executed_failed.add(name)
                         else:
@@ -1001,12 +1134,12 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                         payload["note"] = ("same call as earlier in this turn and the state "
                                            "it reads has not changed: no new information")
                         row["repeat_notices"] = row.get("repeat_notices", 0) + 1
-                    if lab:
-                        served_here.append(served_entry(name, arguments, result))
-                    if audit and name in {tool["name"] for tool in tools}:
+                    if lab and not host_only:
+                        served_here.append(served_entry(name, arguments, result, step=lab_step))
+                    if audit and not host_only and name in {tool["name"] for tool in tools}:
                         audit.delivered(name, arguments, result, reached_server=(
                             client.metrics["mcp_requests"] > requests_before))
-                    if lab:
+                    if lab and not host_only:
                         # Tell the world the call is over, cached or not, so that
                         # events tied to it fire at the same point for every method.
                         client.tool("lab_note", {"name": name, **presented()}, control=True)
@@ -1122,6 +1255,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
         row["error"] = str(error)
         row["traceback"] = traceback.format_exc()
     finally:
+        if read_observation:
+            row["read_observation"] = read_observation.result()
         try:
             row["server_cache"] = client.tool("server_cache_stats", {}, control=True)
         except Exception as error:
@@ -1152,6 +1287,26 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
         row["usage_unknown_attempts"] = len(model_records) - len(usages)
         for key in ("input_tokens", "output_tokens", "cached_input_tokens", "reasoning_output_tokens"):
             row[key] = sum(usage.get(key, 0) for usage in usages)
+        # The prompt as it was actually sent once. ``input_tokens`` is not that:
+        # it adds misses, cache reads and cache writes at 1:1:1, and when the
+        # CLI enforces structured output it sends the whole prompt a second
+        # time inside the same turn, whose cache read is the first prompt
+        # again -- so the turn's prompt is counted twice. Misses plus cache
+        # writes is the new text of the turn either way; the head of every
+        # prompt is a cache read of a fixed size. Measured on 12-09/12-10:
+        # ``input_tokens`` runs 1.38x-2.13x of this, and the factor is itself
+        # correlated with the arm, so it is not a uniform rescale.
+        row["prompt_tokens"] = (row["input_tokens"] - row["cached_input_tokens"]
+                                + PROMPT_CACHE_FLOOR * len(usages))
+        row["prompt_cache_floor"] = PROMPT_CACHE_FLOOR
+        # The sentence that tells an arm not to repeat a read the conversation
+        # already shows. It sets what the baseline is (B0 vs B0-P), so it is
+        # the denominator of every saving this row takes part in -- and the
+        # 12-09 rows do not carry it, which makes theirs undecidable now.
+        row["reuse_hint"] = bool(lab_options["reuse_hint"])
+        # If a CLI version changes that head, this is where it shows.
+        row["prompt_cache_floor_observed"] = min(
+            (usage.get("cached_input_tokens", 0) for usage in usages), default=None)
         row["harness_queue_wait_s"] = sum(record.get("queue_wait_s", 0) for record in model_records)
         row["published_cache_hits"] = len(used_published)
         # Shadow checks are measurement, not method work: exclude their time.
@@ -1195,7 +1350,7 @@ def main(argv=None):
     parser.add_argument("--task", required=True)
     parser.add_argument("--model", default="DeepSeek-V4.1-Flash")
     parser.add_argument("--method", choices=[*ARM_NAMES, "fixed"], default="bare")
-    parser.add_argument("--max-steps", type=int, default=16)
+    parser.add_argument("--max-steps", type=step_budget_setting, default=STEP_FLOOR)
     parser.add_argument("--output", type=Path, default=RESULTS / "tasks")
     parser.add_argument("--delay-ms", type=float, default=0)
     parser.add_argument("--jitter-ms", type=float, default=0)

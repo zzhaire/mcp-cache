@@ -1,11 +1,12 @@
 """Public benchmarks rebuilt on the lab server layer."""
+import collections
 import copy
 import json
 import unittest
 
 from data.lab_expect import BARE
 from data.recon import bfcl as recon_bfcl
-from data.recon.overlays import _retry, probe_turn
+from data.recon.overlays import _group_plans, _retry, _team_plans, probe_turn, team_turn
 from exp_core import runner
 from exp_core.lab.domains import DomainWorld, make_world
 from exp_core.lab.harness import load_tasks, run_gold
@@ -120,6 +121,88 @@ class Overlays(unittest.TestCase):
         self.assertEqual(gold["answer"], "one: {p0[x]}; two: {p1}")
         self.assertEqual([c["as"] for c in gold["steps"][0]], ["p0", "p1"])
 
+    def test_every_later_agent_of_a_team_family_asks_for_values_read_before(self):
+        def probe(name, fresh):
+            return {"call": {"name": name, "arguments": {}}, "field": [], "label": name,
+                    "ask": name, "fresh": fresh}
+        slow = [probe("a", "slow"), probe("b", "slow"), probe("c", "slow")]
+        volatile = [probe("v", "volatile")]
+        plans = _team_plans(slow + volatile, slow, volatile)
+        self.assertEqual([family for family, _, _ in plans],
+                         ["gain_pipeline", "gain_fanout", "gain_sessions"])
+        for family, plan, note in plans:
+            self.assertEqual(plan[0][0], "worker", family)
+            asked = {p["label"] for p in plan[0][1]}
+            for agent, group, _ in plan[1:]:
+                self.assertNotEqual(agent, "worker", family)
+                # Something a slow value someone read before; nothing new.
+                self.assertTrue({p["label"] for p in group} & {"a", "b", "c"}, family)
+                self.assertLessEqual({p["label"] for p in group}, asked, family)
+            self.assertIn("new session" if family == "gain_sessions" else "another agent",
+                          note)
+        # Overlapping halves when there are several slow values; all of it with one.
+        fanout = dict((f, p) for f, p, _ in plans)["gain_fanout"]
+        self.assertEqual([p["label"] for p in fanout[1][1]], ["a", "b"])
+        self.assertEqual([p["label"] for p in fanout[2][1]], ["b", "c", "v"])
+        one = dict((f, p) for f, p, _ in _team_plans(slow[:1], slow[:1], []))["gain_fanout"]
+        self.assertEqual([p["label"] for p in one[1][1]], ["a"])
+        self.assertEqual([p["label"] for p in one[2][1]], ["a"])
+
+    def test_the_catalog_family_asks_one_new_value_per_turn(self):
+        # M1 only pays off over several turns (the host lists the tools once a
+        # turn), and a repeated read would let the read store take the credit,
+        # so every turn of this family asks for a different value.
+        tasks = load_tasks(DATA / "lab-tasks.json")
+        catalog = [task for task in tasks.values()
+                   if task.get("family") == "catalog" and task["id"].startswith("recon-")]
+        self.assertTrue(catalog)
+        for task in catalog:
+            probes = task["overlay"]["probes"]
+            # One turn per probe value on top of the original task's own turns.
+            # A source task with a single probe stays at two turns: there is
+            # only one value to ask for, so M1 has little to reuse there.
+            self.assertGreaterEqual(len(task["turns"]), 1 + len(probes), task["id"])
+            # One probe per turn, and no read asked for twice.
+            asked = [json.dumps(probe["call"], sort_keys=True) for probe in probes]
+            self.assertEqual(len(asked), len(set(asked)), task["id"])
+            turns = [probe["turn"] for probe in probes]
+            self.assertEqual(len(turns), len(set(turns)), task["id"])
+            # The announced catalog change lands in the middle, not before the
+            # second turn, so there are turns left that can reuse the new list.
+            at = [event["at_turn"] for event in task["events"]
+                  if event["kind"] == "catalog_update"]
+            self.assertEqual(len(at), 1, task["id"])
+            # It lands where the original task's own turns end, so every turn
+            # that asks for a probe value comes after it and all but the first
+            # of them can be served the new list from the store.
+            self.assertEqual(at[0], len(task["turns"]) - len(probes), task["id"])
+
+    def test_a_group_is_asked_indirectly_and_read_after_its_list(self):
+        listing = {"name": "list_lines", "arguments": {"customer": "C1"}}
+        def item(line, field):
+            return {"call": {"name": "line", "arguments": {"id": line}}, "field": [field],
+                    "label": f"{line} {field}", "fresh": "slow"}
+        contract = {"key": "contract", "ask": "the contract end of each line", "via": [listing],
+                    "items": [item("L1", "end"), item("L2", "end")]}
+        plan = {"key": "plan", "ask": "the plan of each line", "via": [listing],
+                "items": [item("L1", "plan"), item("L2", "plan")]}
+        text, gold, asked = team_turn([contract, plan], "Tell me")
+        self.assertEqual(text, "Tell me: the contract end of each line; the plan of each line.")
+        # The list first, then each line read once for both groups.
+        self.assertEqual(gold["steps"][0], [listing])
+        self.assertEqual([c["arguments"]["id"] for c in gold["steps"][1]], ["L1", "L2"])
+        self.assertEqual(gold["answer"], "L1 end: {p0[end]}; L2 end: {p1[end]}; "
+                                         "L1 plan: {p0[plan]}; L2 plan: {p1[plan]}")
+        self.assertTrue(all(p["via"] == [listing] for p in asked))
+        write = {"text": "Change it.", "group": "plan", "steps": [[{"name": "w", "arguments": {}}]]}
+        for family, plan_, _ in _group_plans([contract, plan], [], write):
+            agents = [agent for agent, _, _, _ in plan_]
+            self.assertEqual(agents[0], "worker", family)
+            self.assertGreater(len(set(agents)), 1, family)
+            # One turn writes, and asks afterwards for the group the write changes.
+            writes = [parts for _, parts, _, w in plan_ if w]
+            self.assertEqual([[g["key"] for g in parts] for parts in writes], [["plan"]], family)
+
     def test_a_keyed_write_is_resent_and_an_unkeyed_one_is_checked_first(self):
         gold = [{"steps": [[{"name": "login", "arguments": {}}],
                            [{"name": "pay", "arguments": {"n": 1}}]], "answer": "done"}]
@@ -187,6 +270,125 @@ class AppWorldRoutes(unittest.TestCase):
         self.assertFalse(spec_of("spotify", docs["show_song"])[1]["auth"])
         self.assertTrue(spec_of("spotify", docs["show_volume"])[1]["auth"])
         self.assertNotIn("access_token", spec_of("spotify", docs["show_volume"])[1]["parameters"])
+
+    def test_payment_request_prompt_points_to_the_approved_paginated_list(self):
+        from data.recon.appworld import base_task
+
+        entries = json.loads((DATA / "appworld-tasks.json").read_text())
+        entry = next(entry for entry in entries if entry["id"] == "60d0b5b_2")
+        task, domain = base_task(entry)
+        self.addCleanup(domain.close)
+        self.assertIn("approved sent payment requests", task["turns"][0])
+        self.assertIn("subsequent pages", task["turns"][0])
+        calls = [call for step in task["gold"][0]["steps"] for call in step]
+        for call in calls:
+            if call["name"] == "auth_login":
+                domain.login(**call["arguments"])
+        payment = next(c["arguments"] for c in calls
+                       if c["name"] == "venmo__create_transaction")
+        listing = "venmo__show_sent_payment_requests"
+
+        def amounts(rows):
+            return [row["amount"] for row in rows
+                    if row["receiver"]["email"] == payment["receiver_email"]]
+
+        self.assertNotIn(payment["amount"], amounts(domain.call(listing, {})))
+        self.assertIn(payment["amount"], amounts(domain.call(listing, {"status": "approved"})))
+
+    def test_every_find_one_task_that_has_to_page_says_so(self):
+        """The three sentences in PAGING, and nothing silently lost.
+
+        Each one goes to a task whose reference solution reads past the first
+        page to find one record. Without it, whether the model pages is a coin
+        flip, and the coin lands in the token and turn counts (2026-12-10).
+        The sentence has to say the listing runs over pages; the audit leaves
+        these tasks alone because they are in this list, not because of any
+        word in them (keyword matching passed 60d0b5b_2 before it was fixed,
+        whose own sentence says "they approved it").
+        """
+        import sys
+
+        from data.recon.appworld import PAGING, base_task
+        from exp_core.settings import ROOT
+
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from audit_cases import PAGED
+
+        entries = json.loads((DATA / "appworld-tasks.json").read_text())
+        by_id = {entry["id"]: entry for entry in entries}
+        self.assertEqual(sorted(PAGING), ["302c169_3", "530b157_2", "60d0b5b_2"])
+        for task_id, sentence in PAGING.items():
+            with self.subTest(task_id):
+                self.assertIn(task_id, by_id)
+                task, domain = base_task(by_id[task_id])
+                self.addCleanup(domain.close)
+                opening = task["turns"][0]
+                self.assertIn(sentence.strip(), opening)
+                self.assertIn("page", sentence.lower(),
+                              f"{task_id}: the sentence has to say the listing has pages")
+                calls = [call for turn in task["gold"] for step in turn["steps"]
+                         for call in step]
+                pages = [(call.get("arguments") or {}).get("page_index") or 0
+                         for call in calls]
+                # Either the reference pages itself, or it reads a listing that
+                # pages and narrows the query instead - 60d0b5b_2 filters by
+                # status, so its own trace never leaves page 0 while a model
+                # that does not filter has to page.
+                self.assertTrue(
+                    max(pages) >= 1 or any(p in call["name"] for call in calls for p in PAGED),
+                    f"{task_id}: nothing here pages, so it needs no sentence")
+
+
+class PostRepairSpeedJudge(unittest.TestCase):
+    def test_only_a_fresh_excellent_measurement_after_both_writes_passes(self):
+        from exp_core.lab.judge import post_write_read_checks, served_entry
+
+        tool = "run_speed_test"
+        rules = [{"turn": 0, "tool": tool, "contains": "Mbps (Excellent)",
+                  "after": ["toggle_roaming", "toggle_data_saver_mode"]}]
+        roaming = served_entry("toggle_roaming", {}, "On", step=2)
+        # The write committed even though the reply was lost.
+        data_saver = served_entry("toggle_data_saver_mode", {}, {"error": "response_lost"},
+                                  step=3)
+        writes = [{"tool": roaming["name"], "step": 2},
+                  {"tool": data_saver["name"], "step": 3}]
+        excellent = served_entry(tool, {}, "275.00 Mbps (Excellent)", step=4)
+        good = served_entry(tool, {}, "55.00 Mbps (Good). Target: Excellent.", step=4)
+        too_early = {**excellent, "step": 1}
+        same_step = {**excellent, "step": 3}
+
+        cases = [
+            ("fresh excellent", [roaming, data_saver, excellent],
+             {(4, tool): (2, excellent["text"])}, writes, True),
+            ("no test after writes", [too_early, roaming, data_saver],
+             {(1, tool): (0, too_early["text"])}, writes, False),
+            ("read after writes in one batch", [roaming, data_saver, same_step],
+             {(3, tool): (2, same_step["text"])}, writes, True),
+            ("read before a write in one batch", [roaming, same_step, data_saver],
+             {(3, tool): (1, same_step["text"])}, writes, False),
+            ("cached excellent", [roaming, data_saver, excellent], {}, writes, False),
+            ("fresh but only good", [roaming, data_saver, good],
+             {(4, tool): (2, good["text"])}, writes, False),
+            ("reported excellent but backend measured good", [roaming, data_saver, excellent],
+             {(4, tool): (2, good["text"])}, writes, False),
+            ("settings did not finish", [roaming, data_saver, excellent],
+             {(4, tool): (1, excellent["text"])}, writes[:1], False),
+        ]
+        for label, calls, backend, committed, ok in cases:
+            with self.subTest(label=label):
+                check, = post_write_read_checks(rules, committed, [calls], backend)
+                self.assertEqual(check["ok"], ok, check)
+
+    def test_a_failed_speed_check_fails_the_overlay_without_reporting_a_missing_write(self):
+        from exp_core.lab.judge import judge_overlay, outcome
+
+        task = {"overlay": {"probes": []}}
+        required = [{"check": "fresh run_speed_test after settings in turn 0",
+                     "kind": "post_write_read", "want": "Excellent",
+                     "got": "no read after the settings changed", "status": "fail", "ok": False}]
+        overlay = judge_overlay(task, {}, [], [], {}, [], required_checks=required)
+        self.assertEqual(overlay["verdict"], "fail")
+        self.assertEqual(outcome({"overlay": overlay})["missing"], 0)
 
 
 class OverlayJudge(unittest.TestCase):
@@ -774,3 +976,103 @@ class ChangedBetweenTasks(unittest.TestCase):
             run = run_gold(task, runner.resolve_policy("ours", {"scheduler": preset}))
             self.assertEqual(run["oracle"]["overlay"]["verdict"], "pass", preset)
             self.assertEqual(run["delivery"]["stale"], 0, preset)
+
+
+class RefusedRetry(unittest.TestCase):
+    """The M4 family (2026-12-09): a write the service refuses, asked for
+    again by two later agents. The host answers the repeats from M4, and a
+    trusting agent shown that in the block does not send them at all."""
+
+    def test_the_block_tells_a_later_agent_the_same_request_would_fail_again(self):
+        from ours.sim import block_failures
+        items = [{"name": "resume_line", "arguments": {"line_id": "L1"},
+                  "state": "failed", "outcome": "not_executed"},
+                 {"name": "pay_bill", "arguments": {"bill_id": "B1"},
+                  "state": "failed", "outcome": "executed"},
+                 {"name": "send", "arguments": {"to": "a"}, "state": "uncertain",
+                  "outcome": "unknown"}]
+        block = ("Failed or uncertain operations already attempted under the current "
+                 "authorization and data state (do not repeat them without new "
+                 "evidence):\n" + json.dumps(items))
+        failures = block_failures([{"role": "runtime", "content": block}])
+        self.assertEqual(failures, {("resume_line", json.dumps({"line_id": "L1"}))})
+        # An exhaustive empty list, and a block without the section: nothing.
+        empty = ("Failed or uncertain operations already attempted under the current "
+                 "authorization and data state: [] (none).")
+        self.assertEqual(block_failures([{"role": "runtime", "content": empty}]), set())
+        self.assertEqual(block_failures([{"role": "user", "content": block}]), set())
+
+
+class Combined(unittest.TestCase):
+    """The combined family (``combo``, 2026-12-09): one case that puts all four
+    stores to work, so an ablation that switches one store off is paired on the
+    main table itself. The single-store families measure one store each and
+    measure M1, M3 and M4 badly: M1's saving is the per-turn tool listing, so a
+    short case caps it; M3 and M4 only pay off when the agent repeats itself,
+    which a real model does far less often than the reference solution
+    (docs/smoke-v2-report.md section 12)."""
+
+    @staticmethod
+    def combos():
+        return [task for task in load_tasks().values() if task.get("family") == "combo"]
+
+    def test_every_combined_case_has_what_each_store_needs(self):
+        tasks = self.combos()
+        self.assertTrue(tasks, "no combo tasks: run ./run recon-build")
+        for task in tasks:
+            with self.subTest(task["id"]):
+                turns, agents = task["turns"], task["agents"]
+                # M1: the saving is one tool listing per user turn, and the
+                # announced change costs one back, so the case has to be long.
+                self.assertGreaterEqual(len(turns), 8)
+                self.assertEqual(len(agents), len(turns))
+                self.assertEqual([e["kind"] for e in task["events"]], ["catalog_update"])
+                self.assertEqual(task["catalog_padding"], 8)
+                # M3: later agents have their own conversations, so each one
+                # has to sign in and the host is the only place its token is.
+                self.assertGreaterEqual(len(set(agents)), 4)
+                # M2: turns that ask for values an earlier agent has read, and
+                # at least one of them of the slow class - a volatile value is
+                # re-read every time by design, so a case with only those
+                # measures three stores, not four.
+                self.assertGreaterEqual(len(task["overlay"]["probes"]), 4)
+                asked = collections.Counter(
+                    json.dumps(p["call"], sort_keys=True) for p in task["overlay"]["probes"])
+                self.assertGreaterEqual(max(asked.values()), 3,
+                                        "no value is asked for three times over")
+
+    def test_the_repeats_of_a_refused_write_are_turns_in_a_row(self):
+        """The host keeps a refusal for recovery.failure_ttl steps (4 in
+        unified_team), counted from when it was recorded and not renewed by a
+        replay. A read turn between the write turns puts the repeat out of
+        reach and M4 never fires - measured, so the order is pinned here."""
+        for task in self.combos():
+            with self.subTest(task["id"]):
+                writes = [index for index, turn in enumerate(task["gold"])
+                          if turn["answer"] == "Not applied: the service refused it."]
+                self.assertEqual(len(writes), 3)
+                self.assertEqual(writes, list(range(writes[0], writes[0] + 3)))
+                # One request per turn: a refusal invalidates the records of its
+                # siblings in the same step, and then none of them can be
+                # replayed (recon-bfcl-38 against recon-bfcl-176).
+                for index in writes:
+                    self.assertEqual([len(step) for step in task["gold"][index]["steps"]][-1], 1)
+                # Each repeat is a different agent, so it cannot see the refusal
+                # in its own conversation.
+                self.assertEqual(len({task["agents"][index] for index in writes}), 3)
+
+    def test_the_reference_passes_and_every_store_saves_requests(self):
+        """On the reference solution, switching one store off costs requests -
+        for all four, on the same case."""
+        task = next(t for t in self.combos() if t["id"].startswith("recon-bfcl"))
+        ours = runner.resolve_policy("ours", {"scheduler": "unified_team"})
+        full = run_gold(copy.deepcopy(task), ours, seed=1)
+        self.assertEqual(len(full["answers"]), len(task["turns"]))
+        self.assertGreaterEqual(full["hits"]["M1_hits"], 5)
+        self.assertGreaterEqual(full["hits"]["M3_hits"], 5)
+        self.assertGreaterEqual(full["hits"]["M4_failure_hits"], 1)
+        for store in ("M1", "M3", "M4"):
+            without = runner.resolve_policy("ours", {"scheduler": "unified_team",
+                                                     "disabled_modules": [store]})
+            off = run_gold(copy.deepcopy(task), without, seed=1)
+            self.assertGreater(off["requests"], full["requests"], store)

@@ -1,0 +1,16 @@
+{
+ "note": "ours 加服务端响应缓存（2026-12-09 晚）。rw_fastmcp 的 token 优势（12 例 dev 上 −10.7%，只算它自己通过的 10 例也是 −10.7%）来自它在提示词里什么都不加、而且世界一致所以重试少；我们的块每轮要付钱。两个机制正交：服务端缓存省的是同一 name+args 的往返开销，host 存储省的是调用本身。这一臂测它们是否叠加，和 bare / rw_fastmcp / ours 构成 2×2。",
+ "scheduler": {
+  "base": "unified_team",
+  "overrides": {
+   "recovery": {
+    "failure_ttl": 8
+   },
+   "publish": {
+    "budget_bytes": 4096,
+    "max_items": 12
+   }
+  }
+ },
+ "server_cache_ttl": 3600
+}

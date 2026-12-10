@@ -1,0 +1,11 @@
+{
+  "scheduler": {
+    "base": "unified_team",
+    "overrides": {
+      "publish": {
+        "focus": "all",
+        "disclose_all": true
+      }
+    }
+  }
+}

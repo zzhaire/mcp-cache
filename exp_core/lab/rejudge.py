@@ -44,7 +44,8 @@ def rebuild(trace_path, task):
             while len(served) <= record["turn"]:
                 served.append([])
             served[record["turn"]].append(
-                served_entry(record["name"], record["arguments"], record["result"]))
+                served_entry(record["name"], record["arguments"], record["result"],
+                             step=world.step))
         if kind != "mcp" or record.get("method") != "tools/call":
             continue
         params = record["request"].get("params", {})

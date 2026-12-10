@@ -28,6 +28,7 @@ import sys
 import threading
 
 from exp_core import runner
+from exp_core.lab import budget as step_budget
 from exp_core.methods import policy_sha256, resolve_arm
 from exp_core.scheduler_policy import apply_to_arm, resolve as resolve_scheduler
 from exp_core.settings import CONFIGS, ROOT, DATA, RESULTS as RESULTS_ROOT
@@ -563,7 +564,8 @@ def build_parser():
                         help="scheduler space with --shadow-verify: candidates whose "
                              "stale-hit rate exceeds this are never selected")
     parser.add_argument("--model", default="DeepSeek-V4.1-Flash")
-    parser.add_argument("--max-steps", type=int, default=16)
+    parser.add_argument("--max-steps", type=step_budget.setting,
+                        default=step_budget.FLOOR)
     parser.add_argument("--delay-ms", type=float, default=20)
     parser.add_argument("--jitter-ms", type=float, default=5)
     parser.add_argument("--seed", type=int, default=20261116)

@@ -1,0 +1,10 @@
+{
+ "note": "组合主表的 ours 臂（2026-12-09）。unified_team 加三处：failure_ttl 4→8 步（拒绝记录要活过三轮连续重复，4 步时 M4 一次都不触发）；publish 的块砍一半（budget_bytes 8192→4096、max_items 24→12），离线上 12 例的轮数和请求不变、上下文 −16.4% 略优于 −16.1%，而块的字节减半，针对主表里 5 例轮数没省却 token 更贵的情况。",
+ "scheduler": {
+  "base": "unified_team",
+  "overrides": {
+   "recovery": {"failure_ttl": 8},
+   "publish": {"budget_bytes": 4096, "max_items": 12}
+  }
+ }
+}

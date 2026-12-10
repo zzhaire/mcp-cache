@@ -51,9 +51,15 @@ class ExperimentFrameworkTests(unittest.TestCase):
         self.assertEqual(len(methods), 7)
 
     def test_formal_profile_does_not_relabel_observed_smoke_data(self):
+        """A formal run has to be refused before it executes. Which guard
+        refuses it moved on 2026-12-08: the main manifest is registered now, so
+        the one that fires is the baseline-reproduction gate rather than the
+        unregistered-manifest check. Either is a refusal; what this pins is
+        that one of them stops the run."""
         result = self.invoke("full", "--dry-run")
         self.assertEqual(result.returncode, 2)
-        self.assertIn("unregistered", result.stderr)
+        self.assertTrue(any(reason in result.stderr for reason in
+                            ("unregistered", "reproduction pending")), result.stderr)
 
     def test_modified_dataset_is_rejected_before_execution(self):
         self.assertTrue((ROOT / "data" / "bfcl-tasks.json").is_file(),

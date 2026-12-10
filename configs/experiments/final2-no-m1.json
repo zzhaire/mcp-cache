@@ -1,0 +1,18 @@
+{
+ "note": "消融臂：和主表 ours 臂完全同参，只关掉 M1。",
+ "scheduler": {
+  "base": "unified_team",
+  "overrides": {
+   "recovery": {
+    "failure_ttl": 8
+   },
+   "publish": {
+    "budget_bytes": 4096,
+    "max_items": 12
+   }
+  }
+ },
+ "disabled_modules": [
+  "M1"
+ ]
+}

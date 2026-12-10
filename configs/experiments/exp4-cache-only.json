@@ -1,0 +1,11 @@
+{
+ "note": "A 实验的「只缓存」臂（2026-12-09 评审要的 Cache-only）。和主表的 ours 臂 exp3-ours-ttl8 同参，只去掉附加块：存储照常答读取命中（M2）、照常握着登录（M3）和工具清单（M1），但不再把任何读结果或写状态附进上下文。和 exp4-disclose-only 配成一对，把「缓存」和「披露」两半拆开，回答联合机制里哪一半在出力。注意这一臂连写状态的披露（M4 的那一半）也一起关了，所以 ours 减去它是「披露的全部贡献」，不是只有读结果那一份；单块的拆分看 exp3-no-m* 的消融表。",
+ "scheduler": {
+  "base": "unified_team",
+  "overrides": {
+   "recovery": {"failure_ttl": 8},
+   "publish": {"budget_bytes": 4096, "max_items": 12,
+               "read_results": false, "operations": false}
+  }
+ }
+}

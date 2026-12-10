@@ -1,0 +1,23 @@
+{
+  "profile": "smoke",
+  "purpose": "development_diagnostics",
+  "manifest": "data/smoke-v3-cases.json",
+  "methods": [
+    "bare",
+    "openai",
+    "fastmcp",
+    "gateway",
+    "mehan",
+    "merchant",
+    "ours"
+  ],
+  "scheduler": "unified_team",
+  "split": "dev",
+  "model": "claude-haiku-5-5",
+  "max_steps": "reference",
+  "delay_ms": 20,
+  "jitter_ms": 5,
+  "seed": 20261116,
+  "workers": 1,
+  "repeats": 3
+}

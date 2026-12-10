@@ -51,6 +51,11 @@ def validate(policy):
     share = sum(policy["capacity"]["share"].values())
     if abs(share - 1) > 1e-6:
         raise ValueError(f"scheduler policy invalid: capacity.share sums to {share}, not 1")
+    publish = policy["publish"]
+    if publish.get("disclose_all") and (publish["focus"] != "all" or
+                                       publish["select"] != "replaces_call" or
+                                       not publish["read_results"]):
+        raise ValueError("disclose_all requires focus=all, select=replaces_call, read_results=true")
     if policy["recovery"]["allow_revalidate"]:
         raise ValueError("scheduler policy invalid: recovery.allow_revalidate is not "
                          "implemented in scheduler-v0")

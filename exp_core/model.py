@@ -110,7 +110,7 @@ def mask_foreign_emails(value, context):
     return clean(value), count
 
 
-def generate(model, context, trace_path, schema=SCHEMA, attempts=2):
+def generate(model, context, trace_path, schema=SCHEMA, attempts=2, *, tool_schemas=None):
     """Call the backend, retrying one transient model-interface failure.
 
     Only failures before any tool execution are retried (empty process exit,
@@ -119,7 +119,8 @@ def generate(model, context, trace_path, schema=SCHEMA, attempts=2):
     """
     for attempt in range(attempts):
         try:
-            return _generate_once(model, context, trace_path, schema)
+            options = {"tool_schemas": tool_schemas} if tool_schemas is not None else {}
+            return _generate_once(model, context, trace_path, schema, **options)
         except RuntimeError as error:
             transient = ("model process exit" in str(error)
                          or "no structured final output" in str(error)
@@ -206,7 +207,44 @@ def build_command(backend, model, path, schema):
     return command, None
 
 
-def normalize_claude(raw_events, schema=None):
+def repaired_native_calls(native, final, tool_schemas):
+    """Accept only an exact unwrap confirmed by the final call and tool schema."""
+    if not tool_schemas or not isinstance(final, dict) or final.get("done") is not False:
+        return None
+    calls = final.get("calls")
+    if not isinstance(calls, list) or len(calls) != len(native):
+        return None
+    import jsonschema
+    changed = False
+    for first, last in zip(native, calls):
+        name, args = first["name"], first["arguments"]
+        if not isinstance(last, dict) or last.get("name") != name or name not in tool_schemas:
+            return None
+        spec = tool_schemas[name]
+        if not isinstance(spec, dict) or not isinstance(spec.get("properties"), dict):
+            return None
+        try:
+            strict = {**spec, "additionalProperties": False}
+            validator = jsonschema.Draft202012Validator
+            validator.check_schema(strict)
+            check = validator(strict)
+            if not check.is_valid(last.get("arguments")):
+                return None
+            if args == last["arguments"]:
+                continue
+            if (not isinstance(args, dict) or not set(args) <= {"name", "arguments"}
+                    or args.get("name", name) != name or check.is_valid(args)):
+                return None
+            decoded = json.loads(args["arguments"])
+            if not isinstance(decoded, dict) or decoded != last["arguments"]:
+                return None
+        except (KeyError, TypeError, ValueError, jsonschema.exceptions.SchemaError):
+            return None
+        changed = True
+    return calls if changed else None
+
+
+def normalize_claude(raw_events, schema=None, tool_schemas=None):
     """Map Claude stream-json to the Codex-style events the runner aggregates.
 
     ``input_tokens`` keeps the experiment's meaning (all prompt tokens the model
@@ -242,10 +280,12 @@ def normalize_claude(raw_events, schema=None):
                 native.append({"name": block.get("name"),
                                "arguments": block.get("input") or {}})
     structured = result.get("structured_output")
+    corrected = None
     if native:
         if schema is not SCHEMA or answered:
             raise RuntimeError("Unexpected CLI tool use; this run cannot count as one model turn")
-        structured = {"calls": native, "done": False, "answer": ""}
+        corrected = repaired_native_calls(native, structured, tool_schemas)
+        structured = {"calls": corrected or native, "done": False, "answer": ""}
     raw = result.get("usage") or {}
     cache_read = raw.get("cache_read_input_tokens", 0)
     cache_write = raw.get("cache_creation_input_tokens", 0)
@@ -263,12 +303,14 @@ def normalize_claude(raw_events, schema=None):
             "type": "agent_message", "text": json.dumps(structured)}})
     if native:
         events.append({"type": "native_calls_converted", "count": len(native)})
+    if corrected:
+        events.append({"type": "native_arguments_repaired", "rule": "same_order_exact_unwrap_v1"})
     events.append({"type": "turn.completed", "usage": usage})
     quota = [e["rate_limit_info"] for e in raw_events if e.get("type") == "rate_limit_event"]
     return events, usage, (quota[-1] if quota else None)
 
 
-def _generate_once(model, context, trace_path, schema=SCHEMA, backend=None):
+def _generate_once(model, context, trace_path, schema=SCHEMA, backend=None, *, tool_schemas=None):
     backend = backend or MODEL_BACKEND
     if backend not in BACKENDS:
         raise ValueError(f"unknown model backend: {backend}")
@@ -334,7 +376,7 @@ def _generate_once(model, context, trace_path, schema=SCHEMA, backend=None):
         if backend == "claude":
             raw_events = events
             try:
-                events, _, quota = normalize_claude(raw_events, schema)
+                events, _, quota = normalize_claude(raw_events, schema, tool_schemas)
             except RuntimeError as error:
                 record.update(events=[], error=str(error), raw_events=redact(
                     mask_foreign_emails(raw_events, context)[0]))

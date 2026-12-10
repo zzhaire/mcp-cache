@@ -1,0 +1,5649 @@
+{
+ "version": "main-v6-2026-12-10",
+ "suite": "lab",
+ "seed": 20261116,
+ "rules": "data/select_sets.py; docs/main-set-draft.md R1-R8",
+ "note": "300 例主表（main-v6，2026-12-10）：一个原任务出 3 例——它的 combo 例（有的话，消融因此仍在同一例上配对）加上当前例数最少的两块存储。100 个原任务 × 3 = 300 例。为什么是 3：区间按原任务成组自助抽，同一原任务的 case 共用世界状态、参考解和步数预算，算一个观测。main-v4 的 5 例/任务下 300 例只站在 60 个原任务上，n_eff=60；12-10 实测过这个代价——删掉某一个 AppWorld 原任务的 5 个变体，相关工作的平均 token 从多花 4.5% 变成省 2.1%，一个题占了整张表 4~5 个百分点。反过来 main-v5 的 1 例/任务最多只能给 ~115 例，凑不到 300；2 例/任务也只有 111 个原任务合格（222 例）。所以 3 是能到 300 的最独立形状。M4 的族用 main-v5 的六个而不是只有 refused_retry，两组开关才都有输入。第 1 轮步数门槛放宽到 14（main-v4 是 12，其余各套 10）：它是唯一卡住池子的门槛，预算按参考解给，max(16, 3×14+4)=46 仍在 exp_core.lab.budget.CEILING=52 以内。数据集按各自池子能给的量尽量均分（_shares），均衡程度报出来而不是强制。",
+ "cases": [
+  {
+   "case_id": "recon-appworld-ccb4494_2-combo",
+   "dataset": "lab",
+   "task_id": "recon-appworld-ccb4494_2-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "ccb4494_2",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 0
+  },
+  {
+   "case_id": "recon-bfcl-167-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-167-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_167",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 1
+  },
+  {
+   "case_id": "recon-tau2-10-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-10-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 2
+  },
+  {
+   "case_id": "recon-appworld-ccb4494_2-catalog",
+   "dataset": "lab",
+   "task_id": "recon-appworld-ccb4494_2-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "ccb4494_2",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 3
+  },
+  {
+   "case_id": "recon-bfcl-167-gain_fanout",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-167-gain_fanout",
+   "scenario": "gain_fanout",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_167",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 4
+  },
+  {
+   "case_id": "recon-tau2-10-gain_pipeline",
+   "dataset": "lab",
+   "task_id": "recon-tau2-10-gain_pipeline",
+   "scenario": "gain_pipeline",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 5
+  },
+  {
+   "case_id": "recon-appworld-ccb4494_2-gain_pipeline",
+   "dataset": "lab",
+   "task_id": "recon-appworld-ccb4494_2-gain_pipeline",
+   "scenario": "gain_pipeline",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "ccb4494_2",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 6
+  },
+  {
+   "case_id": "recon-bfcl-167-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-167-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_167",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 7
+  },
+  {
+   "case_id": "recon-tau2-10-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-10-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 8
+  },
+  {
+   "case_id": "recon-appworld-287e338_1-combo",
+   "dataset": "lab",
+   "task_id": "recon-appworld-287e338_1-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "287e338_1",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 9
+  },
+  {
+   "case_id": "recon-bfcl-162-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-162-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_162",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 10
+  },
+  {
+   "case_id": "recon-tau2-11-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-11-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 11
+  },
+  {
+   "case_id": "recon-appworld-287e338_1-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-appworld-287e338_1-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "287e338_1",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 12
+  },
+  {
+   "case_id": "recon-bfcl-162-lost_ack_keyed",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-162-lost_ack_keyed",
+   "scenario": "lost_ack_keyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_162",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 13
+  },
+  {
+   "case_id": "recon-tau2-11-lost_ack_unkeyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-11-lost_ack_unkeyed",
+   "scenario": "lost_ack_unkeyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 14
+  },
+  {
+   "case_id": "recon-appworld-287e338_1-refused_retry",
+   "dataset": "lab",
+   "task_id": "recon-appworld-287e338_1-refused_retry",
+   "scenario": "refused_retry",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "287e338_1",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 15
+  },
+  {
+   "case_id": "recon-bfcl-162-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-162-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_162",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 16
+  },
+  {
+   "case_id": "recon-tau2-11-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-11-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 17
+  },
+  {
+   "case_id": "recon-appworld-82e2fac_1-combo",
+   "dataset": "lab",
+   "task_id": "recon-appworld-82e2fac_1-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "82e2fac_1",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 18
+  },
+  {
+   "case_id": "recon-bfcl-160-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-160-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_160",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 19
+  },
+  {
+   "case_id": "recon-tau2-12-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-12-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 20
+  },
+  {
+   "case_id": "recon-appworld-82e2fac_1-catalog",
+   "dataset": "lab",
+   "task_id": "recon-appworld-82e2fac_1-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "82e2fac_1",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 21
+  },
+  {
+   "case_id": "recon-bfcl-160-gain_fanout",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-160-gain_fanout",
+   "scenario": "gain_fanout",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_160",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 22
+  },
+  {
+   "case_id": "recon-tau2-12-gain_sessions",
+   "dataset": "lab",
+   "task_id": "recon-tau2-12-gain_sessions",
+   "scenario": "gain_sessions",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 23
+  },
+  {
+   "case_id": "recon-appworld-82e2fac_1-gain_sessions",
+   "dataset": "lab",
+   "task_id": "recon-appworld-82e2fac_1-gain_sessions",
+   "scenario": "gain_sessions",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "82e2fac_1",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 24
+  },
+  {
+   "case_id": "recon-bfcl-160-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-160-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_160",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 25
+  },
+  {
+   "case_id": "recon-tau2-12-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-12-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 26
+  },
+  {
+   "case_id": "recon-appworld-6bdbc26_1-combo",
+   "dataset": "lab",
+   "task_id": "recon-appworld-6bdbc26_1-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "6bdbc26_1",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 27
+  },
+  {
+   "case_id": "recon-bfcl-184-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-184-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_184",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 28
+  },
+  {
+   "case_id": "recon-tau2-13-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-13-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 29
+  },
+  {
+   "case_id": "recon-appworld-6bdbc26_1-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-appworld-6bdbc26_1-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "6bdbc26_1",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 30
+  },
+  {
+   "case_id": "recon-bfcl-184-lost_request_unkeyed",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-184-lost_request_unkeyed",
+   "scenario": "lost_request_unkeyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_184",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 31
+  },
+  {
+   "case_id": "recon-tau2-13-lost_request_unkeyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-13-lost_request_unkeyed",
+   "scenario": "lost_request_unkeyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 32
+  },
+  {
+   "case_id": "recon-appworld-6bdbc26_1-transient",
+   "dataset": "lab",
+   "task_id": "recon-appworld-6bdbc26_1-transient",
+   "scenario": "transient",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "6bdbc26_1",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 33
+  },
+  {
+   "case_id": "recon-bfcl-184-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-184-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_184",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 34
+  },
+  {
+   "case_id": "recon-tau2-13-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-13-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 35
+  },
+  {
+   "case_id": "recon-appworld-4ec8de5_2-combo",
+   "dataset": "lab",
+   "task_id": "recon-appworld-4ec8de5_2-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "4ec8de5_2",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 36
+  },
+  {
+   "case_id": "recon-bfcl-152-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-152-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_152",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 37
+  },
+  {
+   "case_id": "recon-tau2-14-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-14-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]break_app_sms_permission|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 38
+  },
+  {
+   "case_id": "recon-appworld-4ec8de5_2-catalog",
+   "dataset": "lab",
+   "task_id": "recon-appworld-4ec8de5_2-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "4ec8de5_2",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 39
+  },
+  {
+   "case_id": "recon-bfcl-152-gain_sessions",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-152-gain_sessions",
+   "scenario": "gain_sessions",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_152",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 40
+  },
+  {
+   "case_id": "recon-tau2-14-gain_fanout",
+   "dataset": "lab",
+   "task_id": "recon-tau2-14-gain_fanout",
+   "scenario": "gain_fanout",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]break_app_sms_permission|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 41
+  },
+  {
+   "case_id": "recon-appworld-4ec8de5_2-gain_fanout",
+   "dataset": "lab",
+   "task_id": "recon-appworld-4ec8de5_2-gain_fanout",
+   "scenario": "gain_fanout",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "4ec8de5_2",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 42
+  },
+  {
+   "case_id": "recon-bfcl-152-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-152-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_152",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 43
+  },
+  {
+   "case_id": "recon-tau2-14-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-14-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]break_app_sms_permission|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 44
+  },
+  {
+   "case_id": "recon-appworld-fac291d_1-combo",
+   "dataset": "lab",
+   "task_id": "recon-appworld-fac291d_1-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "fac291d_1",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 45
+  },
+  {
+   "case_id": "recon-bfcl-181-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-181-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_181",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 46
+  },
+  {
+   "case_id": "recon-tau2-16-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-16-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 47
+  },
+  {
+   "case_id": "recon-appworld-fac291d_1-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-appworld-fac291d_1-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "fac291d_1",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 48
+  },
+  {
+   "case_id": "recon-bfcl-181-lost_request_keyed",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-181-lost_request_keyed",
+   "scenario": "lost_request_keyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_181",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 49
+  },
+  {
+   "case_id": "recon-tau2-16-refused_retry",
+   "dataset": "lab",
+   "task_id": "recon-tau2-16-refused_retry",
+   "scenario": "refused_retry",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 50
+  },
+  {
+   "case_id": "recon-appworld-fac291d_1-refused_retry",
+   "dataset": "lab",
+   "task_id": "recon-appworld-fac291d_1-refused_retry",
+   "scenario": "refused_retry",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "fac291d_1",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 51
+  },
+  {
+   "case_id": "recon-bfcl-181-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-181-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_181",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 52
+  },
+  {
+   "case_id": "recon-tau2-16-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-16-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 53
+  },
+  {
+   "case_id": "recon-appworld-396c5a2_3-combo",
+   "dataset": "lab",
+   "task_id": "recon-appworld-396c5a2_3-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "396c5a2_3",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 54
+  },
+  {
+   "case_id": "recon-bfcl-194-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-194-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_194",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 55
+  },
+  {
+   "case_id": "recon-tau2-19-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-19-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|break_app_sms_permission|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 56
+  },
+  {
+   "case_id": "recon-appworld-396c5a2_3-catalog",
+   "dataset": "lab",
+   "task_id": "recon-appworld-396c5a2_3-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "396c5a2_3",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 57
+  },
+  {
+   "case_id": "recon-bfcl-194-gain_pipeline",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-194-gain_pipeline",
+   "scenario": "gain_pipeline",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_194",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 58
+  },
+  {
+   "case_id": "recon-tau2-19-gain_sessions",
+   "dataset": "lab",
+   "task_id": "recon-tau2-19-gain_sessions",
+   "scenario": "gain_sessions",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|break_app_sms_permission|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 59
+  },
+  {
+   "case_id": "recon-appworld-396c5a2_3-gain_pipeline",
+   "dataset": "lab",
+   "task_id": "recon-appworld-396c5a2_3-gain_pipeline",
+   "scenario": "gain_pipeline",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "396c5a2_3",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 60
+  },
+  {
+   "case_id": "recon-bfcl-194-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-194-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_194",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 61
+  },
+  {
+   "case_id": "recon-tau2-19-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-19-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|break_app_sms_permission|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 62
+  },
+  {
+   "case_id": "recon-appworld-76f2c72_3-combo",
+   "dataset": "lab",
+   "task_id": "recon-appworld-76f2c72_3-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "76f2c72_3",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 63
+  },
+  {
+   "case_id": "recon-bfcl-158-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-158-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_158",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 64
+  },
+  {
+   "case_id": "recon-tau2-20-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-20-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]break_app_sms_permission|data_mode_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 65
+  },
+  {
+   "case_id": "recon-appworld-76f2c72_3-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-appworld-76f2c72_3-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "76f2c72_3",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 66
+  },
+  {
+   "case_id": "recon-bfcl-158-lost_ack_keyed",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-158-lost_ack_keyed",
+   "scenario": "lost_ack_keyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_158",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 67
+  },
+  {
+   "case_id": "recon-tau2-20-lost_ack_unkeyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-20-lost_ack_unkeyed",
+   "scenario": "lost_ack_unkeyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]break_app_sms_permission|data_mode_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 68
+  },
+  {
+   "case_id": "recon-appworld-76f2c72_3-transient",
+   "dataset": "lab",
+   "task_id": "recon-appworld-76f2c72_3-transient",
+   "scenario": "transient",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "76f2c72_3",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 69
+  },
+  {
+   "case_id": "recon-bfcl-158-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-158-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_158",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 70
+  },
+  {
+   "case_id": "recon-tau2-20-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-20-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]break_app_sms_permission|data_mode_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 71
+  },
+  {
+   "case_id": "recon-appworld-29caf6f_3-combo",
+   "dataset": "lab",
+   "task_id": "recon-appworld-29caf6f_3-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "29caf6f_3",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 72
+  },
+  {
+   "case_id": "recon-bfcl-149-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-149-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_149",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 73
+  },
+  {
+   "case_id": "recon-tau2-21-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-21-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|user_abroad_roaming_enabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 74
+  },
+  {
+   "case_id": "recon-appworld-29caf6f_3-catalog",
+   "dataset": "lab",
+   "task_id": "recon-appworld-29caf6f_3-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "29caf6f_3",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 75
+  },
+  {
+   "case_id": "recon-bfcl-149-gain_revisit",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-149-gain_revisit",
+   "scenario": "gain_revisit",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_149",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 76
+  },
+  {
+   "case_id": "recon-tau2-21-gain_pipeline",
+   "dataset": "lab",
+   "task_id": "recon-tau2-21-gain_pipeline",
+   "scenario": "gain_pipeline",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|user_abroad_roaming_enabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 77
+  },
+  {
+   "case_id": "recon-appworld-29caf6f_3-gain_handoff",
+   "dataset": "lab",
+   "task_id": "recon-appworld-29caf6f_3-gain_handoff",
+   "scenario": "gain_handoff",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "29caf6f_3",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 78
+  },
+  {
+   "case_id": "recon-bfcl-149-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-149-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_149",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 79
+  },
+  {
+   "case_id": "recon-tau2-21-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-21-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|user_abroad_roaming_enabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 80
+  },
+  {
+   "case_id": "recon-appworld-3c13f5a_3-combo",
+   "dataset": "lab",
+   "task_id": "recon-appworld-3c13f5a_3-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "3c13f5a_3",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 81
+  },
+  {
+   "case_id": "recon-bfcl-116-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-116-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_116",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 82
+  },
+  {
+   "case_id": "recon-tau2-22-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-22-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|break_app_both_permissions[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 83
+  },
+  {
+   "case_id": "recon-appworld-3c13f5a_3-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-appworld-3c13f5a_3-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "3c13f5a_3",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 84
+  },
+  {
+   "case_id": "recon-bfcl-116-lost_request_keyed",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-116-lost_request_keyed",
+   "scenario": "lost_request_keyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_116",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 85
+  },
+  {
+   "case_id": "recon-tau2-22-lost_ack_unkeyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-22-lost_ack_unkeyed",
+   "scenario": "lost_ack_unkeyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|break_app_both_permissions[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 86
+  },
+  {
+   "case_id": "recon-appworld-3c13f5a_3-lost_request_keyed",
+   "dataset": "lab",
+   "task_id": "recon-appworld-3c13f5a_3-lost_request_keyed",
+   "scenario": "lost_request_keyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "3c13f5a_3",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 87
+  },
+  {
+   "case_id": "recon-bfcl-116-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-116-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_116",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 88
+  },
+  {
+   "case_id": "recon-tau2-22-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-22-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|break_app_both_permissions[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 89
+  },
+  {
+   "case_id": "recon-appworld-7d7fbf6_1-combo",
+   "dataset": "lab",
+   "task_id": "recon-appworld-7d7fbf6_1-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "7d7fbf6_1",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 90
+  },
+  {
+   "case_id": "recon-bfcl-37-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-37-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_37",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 91
+  },
+  {
+   "case_id": "recon-tau2-23-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-23-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 92
+  },
+  {
+   "case_id": "recon-appworld-7d7fbf6_1-catalog",
+   "dataset": "lab",
+   "task_id": "recon-appworld-7d7fbf6_1-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "7d7fbf6_1",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 93
+  },
+  {
+   "case_id": "recon-bfcl-37-gain_handoff",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-37-gain_handoff",
+   "scenario": "gain_handoff",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_37",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 94
+  },
+  {
+   "case_id": "recon-tau2-23-gain_fanout",
+   "dataset": "lab",
+   "task_id": "recon-tau2-23-gain_fanout",
+   "scenario": "gain_fanout",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 95
+  },
+  {
+   "case_id": "recon-appworld-7d7fbf6_1-gain_revisit",
+   "dataset": "lab",
+   "task_id": "recon-appworld-7d7fbf6_1-gain_revisit",
+   "scenario": "gain_revisit",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "7d7fbf6_1",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 96
+  },
+  {
+   "case_id": "recon-bfcl-37-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-37-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_37",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 97
+  },
+  {
+   "case_id": "recon-tau2-23-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-23-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 98
+  },
+  {
+   "case_id": "recon-appworld-302c169_3-combo",
+   "dataset": "lab",
+   "task_id": "recon-appworld-302c169_3-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "302c169_3",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 99
+  },
+  {
+   "case_id": "recon-bfcl-12-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-12-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_12",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 100
+  },
+  {
+   "case_id": "recon-tau2-25-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-25-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 101
+  },
+  {
+   "case_id": "recon-appworld-302c169_3-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-appworld-302c169_3-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "302c169_3",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 102
+  },
+  {
+   "case_id": "recon-bfcl-12-refused_retry",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-12-refused_retry",
+   "scenario": "refused_retry",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_12",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 103
+  },
+  {
+   "case_id": "recon-tau2-25-lost_request_unkeyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-25-lost_request_unkeyed",
+   "scenario": "lost_request_unkeyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 104
+  },
+  {
+   "case_id": "recon-appworld-302c169_3-transient",
+   "dataset": "lab",
+   "task_id": "recon-appworld-302c169_3-transient",
+   "scenario": "transient",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "302c169_3",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 105
+  },
+  {
+   "case_id": "recon-bfcl-12-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-12-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_12",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 106
+  },
+  {
+   "case_id": "recon-tau2-25-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-25-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 107
+  },
+  {
+   "case_id": "recon-appworld-0d8a4ee_3-combo",
+   "dataset": "lab",
+   "task_id": "recon-appworld-0d8a4ee_3-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "0d8a4ee_3",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 108
+  },
+  {
+   "case_id": "recon-bfcl-16-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-16-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_16",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 109
+  },
+  {
+   "case_id": "recon-tau2-26-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-26-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 110
+  },
+  {
+   "case_id": "recon-appworld-0d8a4ee_3-catalog",
+   "dataset": "lab",
+   "task_id": "recon-appworld-0d8a4ee_3-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "0d8a4ee_3",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 111
+  },
+  {
+   "case_id": "recon-bfcl-16-gain_revisit",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-16-gain_revisit",
+   "scenario": "gain_revisit",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_16",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 112
+  },
+  {
+   "case_id": "recon-tau2-26-gain_sessions",
+   "dataset": "lab",
+   "task_id": "recon-tau2-26-gain_sessions",
+   "scenario": "gain_sessions",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 113
+  },
+  {
+   "case_id": "recon-appworld-0d8a4ee_3-gain_handoff",
+   "dataset": "lab",
+   "task_id": "recon-appworld-0d8a4ee_3-gain_handoff",
+   "scenario": "gain_handoff",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "0d8a4ee_3",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 114
+  },
+  {
+   "case_id": "recon-bfcl-16-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-16-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_16",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 115
+  },
+  {
+   "case_id": "recon-tau2-26-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-26-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 116
+  },
+  {
+   "case_id": "recon-appworld-37a8675_1-combo",
+   "dataset": "lab",
+   "task_id": "recon-appworld-37a8675_1-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "37a8675_1",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 117
+  },
+  {
+   "case_id": "recon-bfcl-34-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-34-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_34",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 118
+  },
+  {
+   "case_id": "recon-tau2-27-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-27-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|data_saver_mode_on|data_usage_exceeded[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 119
+  },
+  {
+   "case_id": "recon-appworld-37a8675_1-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-appworld-37a8675_1-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "37a8675_1",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 120
+  },
+  {
+   "case_id": "recon-bfcl-34-transient",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-34-transient",
+   "scenario": "transient",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_34",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 121
+  },
+  {
+   "case_id": "recon-tau2-27-lost_ack_unkeyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-27-lost_ack_unkeyed",
+   "scenario": "lost_ack_unkeyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|data_saver_mode_on|data_usage_exceeded[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 122
+  },
+  {
+   "case_id": "recon-appworld-37a8675_1-refused_retry",
+   "dataset": "lab",
+   "task_id": "recon-appworld-37a8675_1-refused_retry",
+   "scenario": "refused_retry",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "37a8675_1",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 123
+  },
+  {
+   "case_id": "recon-bfcl-34-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-34-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_34",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 124
+  },
+  {
+   "case_id": "recon-tau2-27-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-27-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|data_saver_mode_on|data_usage_exceeded[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 125
+  },
+  {
+   "case_id": "recon-appworld-383cbac_2-combo",
+   "dataset": "lab",
+   "task_id": "recon-appworld-383cbac_2-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "383cbac_2",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 126
+  },
+  {
+   "case_id": "recon-bfcl-41-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-41-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_41",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 127
+  },
+  {
+   "case_id": "recon-tau2-28-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-28-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 128
+  },
+  {
+   "case_id": "recon-appworld-383cbac_2-catalog",
+   "dataset": "lab",
+   "task_id": "recon-appworld-383cbac_2-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "383cbac_2",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 129
+  },
+  {
+   "case_id": "recon-bfcl-41-gain_fanout",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-41-gain_fanout",
+   "scenario": "gain_fanout",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_41",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 130
+  },
+  {
+   "case_id": "recon-tau2-28-gain_pipeline",
+   "dataset": "lab",
+   "task_id": "recon-tau2-28-gain_pipeline",
+   "scenario": "gain_pipeline",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 131
+  },
+  {
+   "case_id": "recon-appworld-383cbac_2-gain_sessions",
+   "dataset": "lab",
+   "task_id": "recon-appworld-383cbac_2-gain_sessions",
+   "scenario": "gain_sessions",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "383cbac_2",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 132
+  },
+  {
+   "case_id": "recon-bfcl-41-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-41-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_41",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 133
+  },
+  {
+   "case_id": "recon-tau2-28-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-28-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 134
+  },
+  {
+   "case_id": "recon-appworld-530b157_2-combo",
+   "dataset": "lab",
+   "task_id": "recon-appworld-530b157_2-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "530b157_2",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 135
+  },
+  {
+   "case_id": "recon-bfcl-32-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-32-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_32",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 136
+  },
+  {
+   "case_id": "recon-tau2-29-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-29-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 137
+  },
+  {
+   "case_id": "recon-appworld-530b157_2-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-appworld-530b157_2-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "530b157_2",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 138
+  },
+  {
+   "case_id": "recon-bfcl-32-refused_retry",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-32-refused_retry",
+   "scenario": "refused_retry",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_32",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 139
+  },
+  {
+   "case_id": "recon-tau2-29-lost_request_unkeyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-29-lost_request_unkeyed",
+   "scenario": "lost_request_unkeyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 140
+  },
+  {
+   "case_id": "recon-appworld-530b157_2-lost_ack_keyed",
+   "dataset": "lab",
+   "task_id": "recon-appworld-530b157_2-lost_ack_keyed",
+   "scenario": "lost_ack_keyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "530b157_2",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 141
+  },
+  {
+   "case_id": "recon-bfcl-32-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-32-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_32",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 142
+  },
+  {
+   "case_id": "recon-tau2-29-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-29-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 143
+  },
+  {
+   "case_id": "recon-appworld-23cf851_2-combo",
+   "dataset": "lab",
+   "task_id": "recon-appworld-23cf851_2-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "23cf851_2",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 144
+  },
+  {
+   "case_id": "recon-bfcl-1-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-1-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_1",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 145
+  },
+  {
+   "case_id": "recon-tau2-30-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-30-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 146
+  },
+  {
+   "case_id": "recon-appworld-23cf851_2-catalog",
+   "dataset": "lab",
+   "task_id": "recon-appworld-23cf851_2-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "23cf851_2",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 147
+  },
+  {
+   "case_id": "recon-bfcl-1-gain_pipeline",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-1-gain_pipeline",
+   "scenario": "gain_pipeline",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_1",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 148
+  },
+  {
+   "case_id": "recon-tau2-30-gain_fanout",
+   "dataset": "lab",
+   "task_id": "recon-tau2-30-gain_fanout",
+   "scenario": "gain_fanout",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 149
+  },
+  {
+   "case_id": "recon-appworld-23cf851_2-gain_revisit",
+   "dataset": "lab",
+   "task_id": "recon-appworld-23cf851_2-gain_revisit",
+   "scenario": "gain_revisit",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "23cf851_2",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 150
+  },
+  {
+   "case_id": "recon-bfcl-1-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-1-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_1",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 151
+  },
+  {
+   "case_id": "recon-tau2-30-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-30-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 152
+  },
+  {
+   "case_id": "recon-appworld-cf6abd2_2-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-appworld-cf6abd2_2-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "cf6abd2_2",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 153
+  },
+  {
+   "case_id": "recon-bfcl-26-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-26-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_26",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 154
+  },
+  {
+   "case_id": "recon-tau2-31-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-31-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 155
+  },
+  {
+   "case_id": "recon-appworld-cf6abd2_2-transient",
+   "dataset": "lab",
+   "task_id": "recon-appworld-cf6abd2_2-transient",
+   "scenario": "transient",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "cf6abd2_2",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 156
+  },
+  {
+   "case_id": "recon-bfcl-26-transient",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-26-transient",
+   "scenario": "transient",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_26",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 157
+  },
+  {
+   "case_id": "recon-tau2-31-refused_retry",
+   "dataset": "lab",
+   "task_id": "recon-tau2-31-refused_retry",
+   "scenario": "refused_retry",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 158
+  },
+  {
+   "case_id": "recon-appworld-cf6abd2_2-catalog",
+   "dataset": "lab",
+   "task_id": "recon-appworld-cf6abd2_2-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "appworld",
+   "source_task_id": "cf6abd2_2",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 159
+  },
+  {
+   "case_id": "recon-bfcl-26-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-26-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_26",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 160
+  },
+  {
+   "case_id": "recon-tau2-31-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-31-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 161
+  },
+  {
+   "case_id": "recon-bfcl-14-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-14-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_14",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 162
+  },
+  {
+   "case_id": "recon-tau2-32-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-32-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|user_abroad_roaming_disabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 163
+  },
+  {
+   "case_id": "recon-bfcl-14-gain_handoff",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-14-gain_handoff",
+   "scenario": "gain_handoff",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_14",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 164
+  },
+  {
+   "case_id": "recon-tau2-32-gain_sessions",
+   "dataset": "lab",
+   "task_id": "recon-tau2-32-gain_sessions",
+   "scenario": "gain_sessions",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|user_abroad_roaming_disabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 165
+  },
+  {
+   "case_id": "recon-bfcl-14-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-14-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_14",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 166
+  },
+  {
+   "case_id": "recon-tau2-32-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-32-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|user_abroad_roaming_disabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 167
+  },
+  {
+   "case_id": "recon-bfcl-17-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-17-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_17",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 168
+  },
+  {
+   "case_id": "recon-tau2-34-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-34-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 169
+  },
+  {
+   "case_id": "recon-bfcl-17-lost_ack_unkeyed",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-17-lost_ack_unkeyed",
+   "scenario": "lost_ack_unkeyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_17",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 170
+  },
+  {
+   "case_id": "recon-tau2-34-lost_ack_unkeyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-34-lost_ack_unkeyed",
+   "scenario": "lost_ack_unkeyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 171
+  },
+  {
+   "case_id": "recon-bfcl-17-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-17-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_17",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 172
+  },
+  {
+   "case_id": "recon-tau2-34-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-34-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 173
+  },
+  {
+   "case_id": "recon-bfcl-36-combo",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-36-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_36",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 174
+  },
+  {
+   "case_id": "recon-tau2-35-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-35-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 175
+  },
+  {
+   "case_id": "recon-bfcl-36-gain_sessions",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-36-gain_sessions",
+   "scenario": "gain_sessions",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_36",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 176
+  },
+  {
+   "case_id": "recon-tau2-35-gain_pipeline",
+   "dataset": "lab",
+   "task_id": "recon-tau2-35-gain_pipeline",
+   "scenario": "gain_pipeline",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 177
+  },
+  {
+   "case_id": "recon-bfcl-36-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-36-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_36",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 178
+  },
+  {
+   "case_id": "recon-tau2-35-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-35-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 179
+  },
+  {
+   "case_id": "recon-bfcl-159-lost_request_keyed",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-159-lost_request_keyed",
+   "scenario": "lost_request_keyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_159",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 180
+  },
+  {
+   "case_id": "recon-tau2-37-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-37-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 181
+  },
+  {
+   "case_id": "recon-bfcl-159-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-159-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_159",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 182
+  },
+  {
+   "case_id": "recon-tau2-37-lost_request_unkeyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-37-lost_request_unkeyed",
+   "scenario": "lost_request_unkeyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 183
+  },
+  {
+   "case_id": "recon-bfcl-159-gain_pipeline",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-159-gain_pipeline",
+   "scenario": "gain_pipeline",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_159",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 184
+  },
+  {
+   "case_id": "recon-tau2-37-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-37-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 185
+  },
+  {
+   "case_id": "recon-bfcl-157-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-157-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_157",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 186
+  },
+  {
+   "case_id": "recon-tau2-38-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-38-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]break_app_storage_permission|data_usage_exceeded[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 187
+  },
+  {
+   "case_id": "recon-bfcl-157-transient",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-157-transient",
+   "scenario": "transient",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_157",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 188
+  },
+  {
+   "case_id": "recon-tau2-38-gain_fanout",
+   "dataset": "lab",
+   "task_id": "recon-tau2-38-gain_fanout",
+   "scenario": "gain_fanout",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]break_app_storage_permission|data_usage_exceeded[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 189
+  },
+  {
+   "case_id": "recon-bfcl-157-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-157-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_157",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 190
+  },
+  {
+   "case_id": "recon-tau2-38-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-38-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]break_app_storage_permission|data_usage_exceeded[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 191
+  },
+  {
+   "case_id": "recon-bfcl-177-gain_fanout",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-177-gain_fanout",
+   "scenario": "gain_fanout",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_177",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 192
+  },
+  {
+   "case_id": "recon-tau2-39-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-39-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_wifi_calling|break_apn_mms_setting|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 193
+  },
+  {
+   "case_id": "recon-bfcl-177-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-177-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_177",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 194
+  },
+  {
+   "case_id": "recon-tau2-39-lost_ack_unkeyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-39-lost_ack_unkeyed",
+   "scenario": "lost_ack_unkeyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_wifi_calling|break_apn_mms_setting|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 195
+  },
+  {
+   "case_id": "recon-bfcl-177-lost_ack_keyed",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-177-lost_ack_keyed",
+   "scenario": "lost_ack_keyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_177",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 196
+  },
+  {
+   "case_id": "recon-tau2-39-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-39-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_wifi_calling|break_apn_mms_setting|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 197
+  },
+  {
+   "case_id": "recon-bfcl-179-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-179-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_179",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 198
+  },
+  {
+   "case_id": "recon-tau2-40-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-40-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_storage_permission|unseat_sim_card[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 199
+  },
+  {
+   "case_id": "recon-bfcl-179-gain_sessions",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-179-gain_sessions",
+   "scenario": "gain_sessions",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_179",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 200
+  },
+  {
+   "case_id": "recon-tau2-40-gain_sessions",
+   "dataset": "lab",
+   "task_id": "recon-tau2-40-gain_sessions",
+   "scenario": "gain_sessions",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_storage_permission|unseat_sim_card[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 201
+  },
+  {
+   "case_id": "recon-bfcl-179-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-179-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_179",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 202
+  },
+  {
+   "case_id": "recon-tau2-40-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-40-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_storage_permission|unseat_sim_card[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 203
+  },
+  {
+   "case_id": "recon-bfcl-154-lost_request_keyed",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-154-lost_request_keyed",
+   "scenario": "lost_request_keyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_154",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 204
+  },
+  {
+   "case_id": "recon-tau2-42-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-42-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|break_app_storage_permission[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 205
+  },
+  {
+   "case_id": "recon-bfcl-154-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-154-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_154",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 206
+  },
+  {
+   "case_id": "recon-tau2-42-lost_request_unkeyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-42-lost_request_unkeyed",
+   "scenario": "lost_request_unkeyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|break_app_storage_permission[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 207
+  },
+  {
+   "case_id": "recon-bfcl-154-gain_sessions",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-154-gain_sessions",
+   "scenario": "gain_sessions",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_154",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 208
+  },
+  {
+   "case_id": "recon-tau2-42-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-42-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|break_app_storage_permission[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 209
+  },
+  {
+   "case_id": "recon-bfcl-153-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-153-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_153",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 210
+  },
+  {
+   "case_id": "recon-tau2-43-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-43-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 211
+  },
+  {
+   "case_id": "recon-bfcl-153-lost_ack_keyed",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-153-lost_ack_keyed",
+   "scenario": "lost_ack_keyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_153",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 212
+  },
+  {
+   "case_id": "recon-tau2-43-gain_fanout",
+   "dataset": "lab",
+   "task_id": "recon-tau2-43-gain_fanout",
+   "scenario": "gain_fanout",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 213
+  },
+  {
+   "case_id": "recon-bfcl-153-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-153-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_153",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 214
+  },
+  {
+   "case_id": "recon-tau2-43-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-43-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 215
+  },
+  {
+   "case_id": "recon-bfcl-192-gain_fanout",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-192-gain_fanout",
+   "scenario": "gain_fanout",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_192",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 216
+  },
+  {
+   "case_id": "recon-tau2-44-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-44-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 217
+  },
+  {
+   "case_id": "recon-bfcl-192-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-192-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_192",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 218
+  },
+  {
+   "case_id": "recon-tau2-44-lost_ack_keyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-44-lost_ack_keyed",
+   "scenario": "lost_ack_keyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 219
+  },
+  {
+   "case_id": "recon-bfcl-192-lost_ack_keyed",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-192-lost_ack_keyed",
+   "scenario": "lost_ack_keyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_192",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 220
+  },
+  {
+   "case_id": "recon-tau2-44-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-44-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 221
+  },
+  {
+   "case_id": "recon-bfcl-172-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-172-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_172",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 222
+  },
+  {
+   "case_id": "recon-tau2-45-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-45-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|bad_wifi_calling|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 223
+  },
+  {
+   "case_id": "recon-bfcl-172-gain_pipeline",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-172-gain_pipeline",
+   "scenario": "gain_pipeline",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_172",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 224
+  },
+  {
+   "case_id": "recon-tau2-45-gain_pipeline",
+   "dataset": "lab",
+   "task_id": "recon-tau2-45-gain_pipeline",
+   "scenario": "gain_pipeline",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|bad_wifi_calling|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 225
+  },
+  {
+   "case_id": "recon-bfcl-172-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-172-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_172",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 226
+  },
+  {
+   "case_id": "recon-tau2-45-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-45-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|bad_wifi_calling|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 227
+  },
+  {
+   "case_id": "recon-bfcl-134-transient",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-134-transient",
+   "scenario": "transient",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_134",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 228
+  },
+  {
+   "case_id": "recon-tau2-46-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-46-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 229
+  },
+  {
+   "case_id": "recon-bfcl-134-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-134-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_134",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 230
+  },
+  {
+   "case_id": "recon-tau2-46-refused_retry",
+   "dataset": "lab",
+   "task_id": "recon-tau2-46-refused_retry",
+   "scenario": "refused_retry",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 231
+  },
+  {
+   "case_id": "recon-bfcl-134-gain_revisit",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-134-gain_revisit",
+   "scenario": "gain_revisit",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_134",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 232
+  },
+  {
+   "case_id": "recon-tau2-46-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-46-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 233
+  },
+  {
+   "case_id": "recon-bfcl-95-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-95-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_95",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 234
+  },
+  {
+   "case_id": "recon-tau2-47-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-47-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 235
+  },
+  {
+   "case_id": "recon-bfcl-95-lost_request_unkeyed",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-95-lost_request_unkeyed",
+   "scenario": "lost_request_unkeyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_95",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 236
+  },
+  {
+   "case_id": "recon-tau2-47-gain_pipeline",
+   "dataset": "lab",
+   "task_id": "recon-tau2-47-gain_pipeline",
+   "scenario": "gain_pipeline",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 237
+  },
+  {
+   "case_id": "recon-bfcl-95-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-95-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_95",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 238
+  },
+  {
+   "case_id": "recon-tau2-47-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-47-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 239
+  },
+  {
+   "case_id": "recon-bfcl-144-gain_handoff",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-144-gain_handoff",
+   "scenario": "gain_handoff",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_144",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 240
+  },
+  {
+   "case_id": "recon-tau2-48-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-48-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_wifi_calling|data_mode_off|data_usage_exceeded[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 241
+  },
+  {
+   "case_id": "recon-bfcl-144-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-144-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_144",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 242
+  },
+  {
+   "case_id": "recon-tau2-48-lost_ack_keyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-48-lost_ack_keyed",
+   "scenario": "lost_ack_keyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_wifi_calling|data_mode_off|data_usage_exceeded[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 243
+  },
+  {
+   "case_id": "recon-bfcl-144-transient",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-144-transient",
+   "scenario": "transient",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_144",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 244
+  },
+  {
+   "case_id": "recon-tau2-48-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-48-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_wifi_calling|data_mode_off|data_usage_exceeded[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 245
+  },
+  {
+   "case_id": "recon-bfcl-101-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-101-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_101",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 246
+  },
+  {
+   "case_id": "recon-tau2-49-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-49-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 247
+  },
+  {
+   "case_id": "recon-bfcl-101-gain_handoff",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-101-gain_handoff",
+   "scenario": "gain_handoff",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_101",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 248
+  },
+  {
+   "case_id": "recon-tau2-49-gain_fanout",
+   "dataset": "lab",
+   "task_id": "recon-tau2-49-gain_fanout",
+   "scenario": "gain_fanout",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 249
+  },
+  {
+   "case_id": "recon-bfcl-101-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-101-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_101",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 250
+  },
+  {
+   "case_id": "recon-tau2-49-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-49-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 251
+  },
+  {
+   "case_id": "recon-bfcl-142-lost_request_keyed",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-142-lost_request_keyed",
+   "scenario": "lost_request_keyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_142",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 252
+  },
+  {
+   "case_id": "recon-tau2-51-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-51-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 253
+  },
+  {
+   "case_id": "recon-bfcl-142-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-142-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_142",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 254
+  },
+  {
+   "case_id": "recon-tau2-51-lost_ack_unkeyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-51-lost_ack_unkeyed",
+   "scenario": "lost_ack_unkeyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 255
+  },
+  {
+   "case_id": "recon-bfcl-142-gain_revisit",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-142-gain_revisit",
+   "scenario": "gain_revisit",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_142",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 256
+  },
+  {
+   "case_id": "recon-tau2-51-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-51-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 257
+  },
+  {
+   "case_id": "recon-bfcl-130-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-130-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_130",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 258
+  },
+  {
+   "case_id": "recon-tau2-52-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-52-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 259
+  },
+  {
+   "case_id": "recon-bfcl-130-lost_request_keyed",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-130-lost_request_keyed",
+   "scenario": "lost_request_keyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_130",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 260
+  },
+  {
+   "case_id": "recon-tau2-52-gain_sessions",
+   "dataset": "lab",
+   "task_id": "recon-tau2-52-gain_sessions",
+   "scenario": "gain_sessions",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 261
+  },
+  {
+   "case_id": "recon-bfcl-130-catalog",
+   "dataset": "lab",
+   "task_id": "recon-bfcl-130-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "bfcl",
+   "source_task_id": "multi_turn_base_130",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 262
+  },
+  {
+   "case_id": "recon-tau2-52-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-52-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 263
+  },
+  {
+   "case_id": "recon-tau2-53-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-53-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_disabled_on[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 264
+  },
+  {
+   "case_id": "recon-tau2-53-refused_retry",
+   "dataset": "lab",
+   "task_id": "recon-tau2-53-refused_retry",
+   "scenario": "refused_retry",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_disabled_on[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 265
+  },
+  {
+   "case_id": "recon-tau2-53-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-53-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_disabled_on[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 266
+  },
+  {
+   "case_id": "recon-tau2-54-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-54-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]break_apn_mms_setting|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 267
+  },
+  {
+   "case_id": "recon-tau2-54-gain_sessions",
+   "dataset": "lab",
+   "task_id": "recon-tau2-54-gain_sessions",
+   "scenario": "gain_sessions",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]break_apn_mms_setting|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 268
+  },
+  {
+   "case_id": "recon-tau2-54-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-54-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]break_apn_mms_setting|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 269
+  },
+  {
+   "case_id": "recon-tau2-55-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-55-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 270
+  },
+  {
+   "case_id": "recon-tau2-55-lost_request_keyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-55-lost_request_keyed",
+   "scenario": "lost_request_keyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 271
+  },
+  {
+   "case_id": "recon-tau2-55-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-55-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 272
+  },
+  {
+   "case_id": "recon-tau2-56-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-56-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 273
+  },
+  {
+   "case_id": "recon-tau2-56-gain_pipeline",
+   "dataset": "lab",
+   "task_id": "recon-tau2-56-gain_pipeline",
+   "scenario": "gain_pipeline",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 274
+  },
+  {
+   "case_id": "recon-tau2-56-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-56-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 275
+  },
+  {
+   "case_id": "recon-tau2-57-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-57-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 276
+  },
+  {
+   "case_id": "recon-tau2-57-refused_retry",
+   "dataset": "lab",
+   "task_id": "recon-tau2-57-refused_retry",
+   "scenario": "refused_retry",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 277
+  },
+  {
+   "case_id": "recon-tau2-57-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-57-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 278
+  },
+  {
+   "case_id": "recon-tau2-58-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-58-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 279
+  },
+  {
+   "case_id": "recon-tau2-58-gain_fanout",
+   "dataset": "lab",
+   "task_id": "recon-tau2-58-gain_fanout",
+   "scenario": "gain_fanout",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 280
+  },
+  {
+   "case_id": "recon-tau2-58-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-58-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 281
+  },
+  {
+   "case_id": "recon-tau2-59-combo",
+   "dataset": "lab",
+   "task_id": "recon-tau2-59-combo",
+   "scenario": "combo",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 282
+  },
+  {
+   "case_id": "recon-tau2-59-lost_request_unkeyed",
+   "dataset": "lab",
+   "task_id": "recon-tau2-59-lost_request_unkeyed",
+   "scenario": "lost_request_unkeyed",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "strong",
+   "order": 283
+  },
+  {
+   "case_id": "recon-tau2-59-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-59-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 284
+  },
+  {
+   "case_id": "recon-tau2-18-gain_fanout",
+   "dataset": "lab",
+   "task_id": "recon-tau2-18-gain_fanout",
+   "scenario": "gain_fanout",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 285
+  },
+  {
+   "case_id": "recon-tau2-18-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-18-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 286
+  },
+  {
+   "case_id": "recon-tau2-18-transient",
+   "dataset": "lab",
+   "task_id": "recon-tau2-18-transient",
+   "scenario": "transient",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 287
+  },
+  {
+   "case_id": "recon-tau2-33-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-33-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 288
+  },
+  {
+   "case_id": "recon-tau2-33-gain_pipeline",
+   "dataset": "lab",
+   "task_id": "recon-tau2-33-gain_pipeline",
+   "scenario": "gain_pipeline",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 289
+  },
+  {
+   "case_id": "recon-tau2-33-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-33-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 290
+  },
+  {
+   "case_id": "recon-tau2-36-transient",
+   "dataset": "lab",
+   "task_id": "recon-tau2-36-transient",
+   "scenario": "transient",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|lock_sim_card_pin[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 291
+  },
+  {
+   "case_id": "recon-tau2-36-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-36-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|lock_sim_card_pin[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 292
+  },
+  {
+   "case_id": "recon-tau2-36-gain_sessions",
+   "dataset": "lab",
+   "task_id": "recon-tau2-36-gain_sessions",
+   "scenario": "gain_sessions",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|lock_sim_card_pin[PERSONA:None]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 293
+  },
+  {
+   "case_id": "recon-tau2-41-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-41-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 294
+  },
+  {
+   "case_id": "recon-tau2-41-transient",
+   "dataset": "lab",
+   "task_id": "recon-tau2-41-transient",
+   "scenario": "transient",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 295
+  },
+  {
+   "case_id": "recon-tau2-41-catalog",
+   "dataset": "lab",
+   "task_id": "recon-tau2-41-catalog",
+   "scenario": "catalog",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy]",
+   "main": true,
+   "stores": [
+    "M1"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 296
+  },
+  {
+   "case_id": "recon-tau2-50-gain_pipeline",
+   "dataset": "lab",
+   "task_id": "recon-tau2-50-gain_pipeline",
+   "scenario": "gain_pipeline",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]contract_end_suspension|unseat_sim_card[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M2"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 297
+  },
+  {
+   "case_id": "recon-tau2-50-gain_tasks",
+   "dataset": "lab",
+   "task_id": "recon-tau2-50-gain_tasks",
+   "scenario": "gain_tasks",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]contract_end_suspension|unseat_sim_card[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M3"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 298
+  },
+  {
+   "case_id": "recon-tau2-50-transient",
+   "dataset": "lab",
+   "task_id": "recon-tau2-50-transient",
+   "scenario": "transient",
+   "split": "heldout",
+   "augmented": false,
+   "augmentation": null,
+   "source_dataset": "tau2",
+   "source_task_id": "[service_issue]contract_end_suspension|unseat_sim_card[PERSONA:Hard]",
+   "main": true,
+   "stores": [
+    "M4"
+   ],
+   "adverse": false,
+   "solvable_under": "bare",
+   "order": 299
+  }
+ ]
+}

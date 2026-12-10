@@ -26,7 +26,7 @@ TERMINAL = ("completed", "error")
 CSV_COLUMNS = (
     "case_id", "dataset", "task_id", "scenario", "split", "augmented", "arm",
     "method", "status", "task_success", "active_time_s", "task_time_s",
-    "harness_queue_wait_s", "input_tokens", "output_tokens",
+    "harness_queue_wait_s", "prompt_tokens", "input_tokens", "output_tokens",
     "cached_input_tokens", "logical_tool_calls", "mcp_requests",
     "request_body_bytes", "response_body_bytes", "M1_hits", "M1_lookups",
     "M2_hits", "M2_eligible", "M3_hits", "M3_lookups", "M4_hits",
@@ -36,7 +36,7 @@ CSV_COLUMNS = (
     "run_id", "error", "budget_exhausted", "policy_sha256")
 RUNTIME_METRICS = ("M1_hits", "M1_lookups", "M2_hits", "M2_eligible", "M3_hits",
                    "M3_lookups", "M4_hits", "M4_failure_hits", "retries")
-SUM_METRICS = ("input_tokens", "output_tokens", "mcp_requests",
+SUM_METRICS = ("prompt_tokens", "input_tokens", "output_tokens", "mcp_requests",
                "logical_tool_calls", "M1_hits", "M2_hits", "M3_hits",
                "M4_hits", "publish_bytes")
 
@@ -101,6 +101,13 @@ def row_arm(row):
 
 def metric(row, key):
     """Read one metric, resolving the nested runtime/server-cache locations."""
+    if key == "prompt_tokens":
+        # The prompt as actually sent. ``input_tokens`` adds misses, cache
+        # reads and cache writes at 1:1:1 and counts a turn's prompt twice
+        # whenever the CLI re-sent it inside the turn, which overstates it by
+        # 1.38x-2.13x by an arm-dependent factor; see exp_core.lab.table.
+        from exp_core.lab.table import prompt_tokens
+        return prompt_tokens(row)
     if key in RUNTIME_METRICS:
         runtime = row.get("runtime")
         return runtime.get(key) if isinstance(runtime, dict) else None
@@ -151,11 +158,21 @@ def _delta_pct(ours, other):
 
 
 def paired(rows, arm, other):
-    """Paired comparison on case_ids both arms completed."""
+    """Paired comparison on case_ids both arms completed and finished.
+
+    A case either arm ran out of steps on is left out of the pair: that run
+    stopped before the task ended, so what it cost is censored, and the arm
+    that stopped earlier would read as the cheaper one. ``truncated`` says
+    which cases went (see ``exp_core.lab.budget``).
+    """
+    truncated = {row.get("case_id") for row in rows
+                 if row_arm(row) in (arm, other) and row.get("budget_exhausted")}
+
     def completed_by(name):
         table = {}
         for row in rows:
-            if row_arm(row) != name or row.get("status") != "completed":
+            if (row_arm(row) != name or row.get("status") != "completed"
+                    or row.get("case_id") in truncated):
                 continue
             table.setdefault(row.get("case_id"), row)
         return table
@@ -170,7 +187,8 @@ def paired(rows, arm, other):
         return _numbers(metric(table[case_id], key) for case_id in shared)
 
     left_active, right_active = active(left), active(right)
-    left_input, right_input = values(left, "input_tokens"), values(right, "input_tokens")
+    left_input, right_input = (values(left, "prompt_tokens"),
+                               values(right, "prompt_tokens"))
     left_mcp, right_mcp = values(left, "mcp_requests"), values(right, "mcp_requests")
     ours_input, other_input = sum(left_input), sum(right_input)
     ours_mcp, other_mcp = sum(left_mcp), sum(right_mcp)
@@ -180,6 +198,7 @@ def paired(rows, arm, other):
         "arm": other,
         "n": len(shared),
         "case_ids": shared,
+        "truncated": sorted(truncated, key=str),
         "ours_mean_active": ours_mean,
         "other_mean_active": other_mean,
         "delta_active": (ours_mean - other_mean
@@ -322,7 +341,7 @@ class Report:
         labels = {
             "a": "正确率不低于最强对照 arm",
             "b": "配对 case 上 active_time_s 均值更低",
-            "c": "相同配对 case 上 input_tokens 合计更低",
+            "c": "相同配对 case 上 prompt_tokens 合计更低",
             "d": "相同配对 case 上 MCP 请求合计更少",
         }
         ours = aggregate(self.rows_for("ours"))
@@ -366,7 +385,7 @@ class Report:
                           and pairs["n_input_ours"] == pairs["n"]
                           and pairs["n_input_other"] == pairs["n"])
         if not input_complete:
-            met_c, observed_c = False, "配对 case 缺少 input_tokens"
+            met_c, observed_c = False, "配对 case 缺少 prompt_tokens"
         else:
             met_c = pairs["ours_input"] < pairs["other_input"]
             observed_c = (f"Ours {_int(pairs['ours_input'])}"
@@ -494,7 +513,7 @@ class Report:
 
     def _arm_table(self, pool):
         headers = ["arm", "n", "完成", "错误", "成功", "成功率（全部尝试）",
-                   "active_time 均值 s", "active_time 中位数 s", "input_tokens",
+                   "active_time 均值 s", "active_time 中位数 s", "prompt_tokens",
                    "output_tokens", "MCP 请求", "logical 调用", "M1 命中",
                    "M2 命中", "M3 命中", "M4 命中", "publish_bytes"]
         records = []
@@ -505,7 +524,7 @@ class Report:
                 summary["success"], _rate_cell(summary),
                 _mean_cell(summary, "mean_active"),
                 _mean_cell(summary, "median_active"),
-                _sum_cell(summary, "input_tokens"),
+                _sum_cell(summary, "prompt_tokens"),
                 _sum_cell(summary, "output_tokens"),
                 _sum_cell(summary, "mcp_requests"),
                 _sum_cell(summary, "logical_tool_calls"),
@@ -518,7 +537,7 @@ class Report:
         return _table(headers, records)
 
     def _paired_table(self):
-        headers = ["对照 arm", "配对数", "Ours 均值 s", "对照均值 s", "Δ 均值 s",
+        headers = ["对照 arm", "配对数", "截断剔除", "Ours 均值 s", "对照均值 s", "Δ 均值 s",
                    "Ours input tokens", "对照 input tokens", "Δ input %",
                    "Ours MCP 请求", "对照 MCP 请求", "Δ MCP %",
                    "Ours 成功", "对照 成功"]
@@ -528,7 +547,7 @@ class Report:
                 continue
             pair = paired(self.rows, "ours", arm)
             records.append([
-                arm, pair["n"],
+                arm, pair["n"], len(pair["truncated"]),
                 f"{_num(pair['ours_mean_active'])} (n={pair['n_active_ours']})",
                 f"{_num(pair['other_mean_active'])} (n={pair['n_active_other']})",
                 _num(pair["delta_active"], 2),
@@ -546,7 +565,7 @@ class Report:
 
     def _cell_table(self):
         headers = ["dataset", "scenario", "arm", "n", "成功", "成功率",
-                   "active_time 均值 s", "input_tokens", "MCP 请求"]
+                   "active_time 均值 s", "prompt_tokens", "MCP 请求"]
         cells = []
         for case in self.cases:
             key = (case["dataset"], case["scenario"])
@@ -563,7 +582,7 @@ class Report:
                 records.append([
                     dataset, scenario, arm, summary["n"], summary["success"],
                     _rate_cell(summary), _mean_cell(summary, "mean_active"),
-                    _sum_cell(summary, "input_tokens"),
+                    _sum_cell(summary, "prompt_tokens"),
                     _sum_cell(summary, "mcp_requests"),
                 ])
         return _table(headers, records)
@@ -609,7 +628,7 @@ class Report:
         if not self.rows:
             return ["无当前结果行。"]
         headers = ["case_id", "dataset", "scenario", "split", "augmented", "arm",
-                   "success", "active_time_s", "input_tokens", "output_tokens",
+                   "success", "active_time_s", "prompt_tokens", "output_tokens",
                    "mcp_requests", "M1_hits", "M2_hits", "M3_hits", "M4_hits",
                    "status", "run_id"]
         records = []
@@ -623,7 +642,7 @@ class Report:
                 else ("是" if meta["augmented"] else "否"),
                 row_arm(row),
                 "-" if success is None else ("是" if success else "否"),
-                _num(row.get("active_time_s")), _int(metric(row, "input_tokens")),
+                _num(row.get("active_time_s")), _int(metric(row, "prompt_tokens")),
                 _int(metric(row, "output_tokens")),
                 _int(metric(row, "mcp_requests")),
                 _int(metric(row, "M1_hits")), _int(metric(row, "M2_hits")),
@@ -661,13 +680,13 @@ class Report:
             lines.append("- 无 Ours 与 rw_merchant 都完成的配对 case。")
             return lines
         if pair["delta_input_pct"] is not None:
-            input_line = (f"- input_tokens 合计：Ours {_int(pair['ours_input'])}"
+            input_line = (f"- prompt_tokens 合计：Ours {_int(pair['ours_input'])}"
                           f"（n={pair['n_input_ours']}） vs rw_merchant "
                           f"{_int(pair['other_input'])}"
                           f"（n={pair['n_input_other']}），Δ "
                           f"{pair['delta_input_pct']:+.1f}%")
         else:
-            input_line = "- input_tokens 合计：-"
+            input_line = "- prompt_tokens 合计：-"
         if pair["delta_mcp_pct"] is not None:
             mcp_line = (f"- MCP 请求合计：Ours {_int(pair['ours_mcp'])}"
                         f"（n={pair['n_mcp_ours']}） vs rw_merchant "

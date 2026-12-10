@@ -1,0 +1,10 @@
+{
+ "note": "组合主表的 ours 臂候选（2026-12-09 下午）。在 exp3-ours-ttl8 之上开 publish.covered：读取列表后加一句——这条消息要用的读取都在列表里且仍有效，可以本步直接作答。依据见 docs/combo-results.md 3.2：提示词约 93% 是每步重发的固定头部（系统提示+工具目录），块只占 5%，所以 token 几乎正比于轮数，省一步才是省 token。",
+ "scheduler": {
+  "base": "unified_team",
+  "overrides": {
+   "recovery": {"failure_ttl": 8},
+   "publish": {"budget_bytes": 4096, "max_items": 12, "covered": true}
+  }
+ }
+}

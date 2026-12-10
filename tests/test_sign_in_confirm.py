@@ -135,9 +135,10 @@ class ConfirmedPerTurn(unittest.TestCase):
         runtime.end_turn()
         self.assertEqual(runtime.unconfirmed_reads(), {})
 
-    def test_the_unified_presets_confirm_at_the_start_of_the_turn(self):
-        for preset in ("unified", "unified_hits", "unified_match"):
-            self.assertEqual(resolve(preset)["session"]["confirm_sign_in"], "turn_ahead")
+    def test_the_unified_presets_trust_the_sign_in_and_the_control_confirms_it(self):
+        for preset in ("unified", "unified_hits", "unified_match", "unified_team"):
+            self.assertEqual(resolve(preset)["session"]["confirm_sign_in"], "never")
+        self.assertEqual(resolve("unified_confirm")["session"]["confirm_sign_in"], "turn_ahead")
 
 
 @unittest.skipUnless((DATA / "recon-bfcl-cases.json").is_file(),
@@ -145,18 +146,16 @@ class ConfirmedPerTurn(unittest.TestCase):
 class RevokedByTheServer(unittest.TestCase):
     def test_nothing_is_delivered_after_the_server_dropped_the_sign_in(self):
         task = load_tasks()["recon-bfcl-133-auth_revoked"]
-        without = resolve("unified")
-        without["session"]["confirm_sign_in"] = "never"
-        before = run_gold(task, runner.resolve_policy("ours", {"scheduler": without}))
-        after = run_gold(task, runner.resolve_policy("ours", {"scheduler": "unified"}))
+        before = run_gold(task, runner.resolve_policy("ours", {"scheduler": "unified"}))
+        after = run_gold(task, runner.resolve_policy("ours", {"scheduler": AHEAD}))
         self.assertEqual(before["delivery"]["after_revocation"], 1)
         self.assertEqual(after["delivery"]["after_revocation"], 0)
         self.assertTrue(after["oracle"]["success"])
 
 
-AHEAD = "unified"
+AHEAD = {"base": "unified", "overrides": {"session": {"confirm_sign_in": "turn_ahead"}}}
 LATE = {"base": "unified", "overrides": {"session": {"confirm_sign_in": "turn"}}}
-PREFIX = "'shown_earlier' means the result is in this conversation and still current:\n"
+from ours.publication import REPLACEMENTS_PREFACE as PREFIX
 
 
 def run_scripted(task_id, scheduler):
