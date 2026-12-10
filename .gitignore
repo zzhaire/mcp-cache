@@ -35,3 +35,7 @@ docs/summary.md
 docs/recon.md
 docs/adapt.md
 docs/survey-agent-tool-caching.md
+
+# 交接用的打包（scripts/handoff.py）
+*-suite.tgz
+*-results.tgz
