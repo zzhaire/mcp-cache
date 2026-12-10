@@ -67,6 +67,13 @@ ARMS = (
      ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp4-disclose-all-ttl8.json"]),
     ("disclose_all_budget_ttl8", "B", "全量披露 + 同一发布预算，基准是 ttl8 那条主臂",
      ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp4-disclose-all-budget-ttl8.json"]),
+    # 2026-12-10: both were in configs/experiments/ with a conclusion from 6 and
+    # 12 cases on the old code, and neither was in this list, so the hand-off
+    # batch went out without them. They are re-measured on the 300 cases.
+    ("covered", "B", "块里加一句「本步可直接作答」：省一步才是省 token",
+     ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp4-covered-plain.json"]),
+    ("srvcache", "2x2", "ours + 服务端响应缓存：传输层和上下文层叠不叠加",
+     ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp4-srvcache-plain.json"]),
     ("no_rsi", "RSI", "自动调参之前的 unified：收益有多少不靠调参", ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp1-ours-no-rsi.json"]),
     ("no_m1", "E3", "关掉 M1 工具目录", ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp2-no-m1.json"]),
     ("no_m2", "E3", "关掉 M2 读取结果", ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp2-no-m2.json"]),

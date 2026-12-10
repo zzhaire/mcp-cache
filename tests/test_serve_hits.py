@@ -120,6 +120,20 @@ class ServeHits(unittest.TestCase):
                       (("exp4-disclose-only-plain", {"serve_hits"}),
                        ("exp4-cache-only-plain", {"read_results", "operations"})))
 
+    def test_the_covered_arm_differs_in_covered_alone(self):
+        self.one_knob(resolve("unified_team"),
+                      (("exp4-covered-plain", {"covered"}),))
+
+    def test_the_server_cache_arm_leaves_the_scheduler_alone(self):
+        """The 2x2 asks whether a server-side response cache adds to the host
+        store. If that arm also moved a scheduler knob, the cell would answer
+        two questions at once, so its policy has to be the main arm's, word for
+        word; the only difference is ``server_cache_ttl``, which is arm-level.
+        """
+        spec = json.loads((ARMS / "exp4-srvcache-plain.json").read_text())
+        self.assertEqual(resolve(spec["scheduler"]), resolve("unified_team"))
+        self.assertEqual(spec["server_cache_ttl"], 3600)
+
     def test_the_two_pairs_do_not_share_a_reference(self):
         """A regression guard: 2026-12-10 the ttl8 pair was briefly rewritten
         against the bare preset, which silently moved what the combo table's A

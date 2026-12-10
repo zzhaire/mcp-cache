@@ -39,11 +39,11 @@ cd mcp-cache && git checkout relay-and-hit-order
 
 ## 二、跑
 
-**先去掉 `--live` 空跑一遍**，只排计划不花额度，三批应当分别是 18 臂 / 16,200 次、
+**先去掉 `--live` 空跑一遍**，只排计划不花额度，三批应当分别是 20 臂 / 18,000 次、
 4 臂 / 3,600 次、5 臂 / 1,440 次。数对上了再加 `--live` 真跑。
 
 ```bash
-.venv/bin/python scripts/arm_sweep.py --config configs/full-v6.json --all --repeats 3 --arms b0,b0p,b5_mehan,ours,ours_ttl8,cache_only_plain,disclose_only_plain,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,no_rsi,no_m1,no_m2,no_m3,no_m4 --results-prefix results/main-v6-arms --live
+.venv/bin/python scripts/arm_sweep.py --config configs/full-v6.json --all --repeats 3 --arms b0,b0p,b5_mehan,ours,ours_ttl8,cache_only_plain,disclose_only_plain,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,covered,srvcache,no_rsi,no_m1,no_m2,no_m3,no_m4 --results-prefix results/main-v6-arms --live
 ```
 
 ```bash
@@ -90,7 +90,7 @@ cd mcp-cache && git checkout relay-and-hit-order
 
 ## 规模，心里有个数
 
-- 21,240 次运行，`workers 1` 约 1,305 机时。
+- 23,040 次运行，`workers 1` 约 1,407 机时。
 - 走 API 大概 **$896**（按 Haiku 5.5 列表价和我这边实测的 token 量算）。
 - 开并发不影响三个主指标（token、请求数、思考轮数），只会污染"时间"那一列——
   **开了的话回传时说一声**，我出表时把那列划掉。
@@ -102,12 +102,12 @@ cd mcp-cache && git checkout relay-and-hit-order
 
 | 配法 | 墙上时间 |
 |---|---|
-| 一台 `--workers 8`（默认） | ≈ 163 h（6.8 天） |
-| 一台 `model_concurrency 16` + `--workers 16` | ≈ 82 h |
-| 两台各 8 | ≈ 82 h |
-| 四台各 8，或两台各 16 | ≈ 41 h（1.7 天） |
+| 一台 `--workers 8`（默认） | ≈ 176 h（7.3 天） |
+| 一台 `model_concurrency 16` + `--workers 16` | ≈ 88 h |
+| 两台各 8 | ≈ 88 h |
+| 四台各 8，或两台各 16 | ≈ 44 h（1.8 天） |
 
-多台机器就按臂切：批 ① 的 18 条臂拆成几份 `--arms`，每台一份，
+多台机器就按臂切：批 ① 的 20 条臂拆成几份 `--arms`，每台一份，
 `--results-prefix` 用同一个名字也没事（每条臂自己一个子目录，回传时合起来）。
 每台机器有自己的锁池，所以台数是线性的。
 

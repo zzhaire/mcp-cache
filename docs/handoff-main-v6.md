@@ -1,17 +1,17 @@
 # 把全套实验交给另一台机器跑（2026-12-10）
 
-论文需要的对比臂一共 22 条，分三批跑，三条命令（批 ① 和 ③ 有重叠的臂，合 27 臂次）：
+论文需要的对比臂一共 24 条，分三批跑，三条命令（批 ① 和 ③ 有重叠的臂，合 29 臂次）：
 
 ```bash
-.venv/bin/python scripts/arm_sweep.py --config configs/full-v6.json          --all --repeats 3 --arms b0,b0p,b5_mehan,ours,ours_ttl8,cache_only_plain,disclose_only_plain,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,no_rsi,no_m1,no_m2,no_m3,no_m4 --results-prefix results/main-v6-arms   --live
+.venv/bin/python scripts/arm_sweep.py --config configs/full-v6.json          --all --repeats 3 --arms b0,b0p,b5_mehan,ours,ours_ttl8,cache_only_plain,disclose_only_plain,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,covered,srvcache,no_rsi,no_m1,no_m2,no_m3,no_m4 --results-prefix results/main-v6-arms   --live
 .venv/bin/python scripts/arm_sweep.py --config configs/rw-v6.json            --all --repeats 3 --arms b1_openai,b2_fastmcp,b3_gateway,b4_merchant                                                        --results-prefix results/rw-v6-arms     --live
 .venv/bin/python scripts/arm_sweep.py --config configs/full-v6-ablation.json --all --repeats 3 --arms ours,no_m1,no_m2,no_m3,no_m4                                                                        --results-prefix results/ablation-v6-arms --live
 ```
 
-规模：**21,240 次运行**（主表 300 例 × 18 臂 × 3 次重复，相关工作 300 例 × 4 臂 × 3，
+规模：**23,040 次运行**（主表 300 例 × 20 臂 × 3 次重复，相关工作 300 例 × 4 臂 × 3，
 存储消融 96 例 × 5 臂 × 3），模型 `claude-haiku-5-5`，步数预算按参考解给
 （`max_steps: "reference"`，实际落在 16–46 步，中位 25 步；同一例所有臂拿到的预算完全一样）。
-`workers 1` 约 1,305 机时，花费约 $896——细账和"额度不够时先砍哪里"见第三节。
+`workers 1` 约 1,407 机时，花费约 $971——细账和"额度不够时先砍哪里"见第三节。
 
 别的章节都是为了保证"他跑出来的数能和我们的放进同一张表"。
 
@@ -132,17 +132,17 @@
 
 ## 三、正式跑：三批，17 条臂
 
-论文要的对比臂一共 22 条——清单见 [arms.md](arms.md)，脚本里就是 `scripts/arm_sweep.py`
+论文要的对比臂一共 24 条——清单见 [arms.md](arms.md)，脚本里就是 `scripts/arm_sweep.py`
 的 `ARMS`。一批一条命令，**每条臂落到自己的结果目录**，互不干扰；中断了原地重跑同一条
 命令就接着跑（身份对得上的任务会跳过）。
 
 先**不加 `--live` 空跑一遍**，只规划不花额度，会打出每条臂的任务数和策略哈希。
-三批应当分别是 18 臂 / 16,200 次、4 臂 / 3,600 次、5 臂 / 1,440 次。
+三批应当分别是 20 臂 / 18,000 次、4 臂 / 3,600 次、5 臂 / 1,440 次。
 
-### 批 ①：主表 + 消融（18 条臂，300 例 × 3 次）
+### 批 ①：主表 + 消融（20 条臂，300 例 × 3 次）
 
 ```bash
-.venv/bin/python scripts/arm_sweep.py --config configs/full-v6.json --all --repeats 3 --arms b0,b0p,b5_mehan,ours,ours_ttl8,cache_only_plain,disclose_only_plain,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,no_rsi,no_m1,no_m2,no_m3,no_m4 --results-prefix results/main-v6-arms --live
+.venv/bin/python scripts/arm_sweep.py --config configs/full-v6.json --all --repeats 3 --arms b0,b0p,b5_mehan,ours,ours_ttl8,cache_only_plain,disclose_only_plain,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,covered,srvcache,no_rsi,no_m1,no_m2,no_m3,no_m4 --results-prefix results/main-v6-arms --live
 ```
 
 | 臂 | 论文行 | 回答什么 |
@@ -156,6 +156,8 @@
 | `cache_only` / `disclose_only` | A | 同上，基准是 `ours_ttl8` |
 | `disclose_all` / `disclose_all_budget` | B | 全量披露，基准是裸 `unified_team` |
 | `disclose_all_ttl8` / `disclose_all_budget_ttl8` | B | 同上，基准是 `ours_ttl8` |
+| `covered` | B | 块里加一句"本步可直接作答"：省一步才是省 token |
+| `srvcache` | 2×2 | ours + 服务端响应缓存：传输层和上下文层叠不叠加 |
 | `no_rsi` | RSI | 换成调参之前的 `unified`：收益里有多少不靠调参 |
 | `no_m1` … `no_m4` | E3 | 四块存储各关一块 |
 
@@ -255,25 +257,25 @@ B1 OpenAI SDK 工具 hint、B2 FastMCP 响应缓存、B3 MCP Gateway、B4 Mercha
 
 | 批次 | 臂 | 运行数 | 机时（`workers 1`） | 钱 |
 |---|---|---|---|---|
-| ① 主表 + 消融（300 例） | 18 | 16,200 | 958 | ≈ $684 |
+| ① 主表 + 消融（300 例） | 20 | 18,000 | 1,060 | ≈ $759 |
 | ② 相关工作（300 例） | 4 | 3,600 | 266 | ≈ $152 |
 | ③ 存储消融（96 例） | 5 | 1,440 | 81 | ≈ $60 |
-| **合计** | **27 臂次** | **21,240** | **1,305** | **≈ $896** |
+| **合计** | **29 臂次** | **23,040** | **1,407** | **≈ $971** |
 
 - 并行怎么配、能压到多快，见下面"赶时间就并行"那节。一句话：`--workers` 不是天花板，
   `model_concurrency`（默认 8，按整台机器算）才是。
 - 订阅额度计费：按 12-10 实测刻度（1 个百分点 ≈ $4 haiku，整桶约 $400 ≈ 100 个百分点），
-  $896 **≈ 224 个百分点，两桶多周额度**，`five_hour` 窗口肯定会被打满。
+  $971 **≈ 243 个百分点，两桶半周额度**，`five_hour` 窗口肯定会被打满。
   有 API key 的话走 API 省事得多。
 - 价钱按 Haiku 5.5 列表价（提示 ≤100K 档：输入 $0.10/M、输出 $0.50/M、缓存读 ≈ $0.01/M）。
   实测每次调用提示中位 28.8K、90 分位 43.6K，但 **2.9% 的运行平均提示超过 50K**，
   末轮约为平均的两倍，这些运行的最后几轮会跨到 100K 以上那一档（贵 5 倍）——
   所以上表是下界，留 15–20% 余量更稳。
 
-**额度不够时先砍哪里**：把消融那十三条臂从 300 例挪到 96 例那一批，22 条臂一条不少，
-总量降到 12,420 次 / 799 机时 / **≈$527（≈132 个百分点）**：批 ① 只留
+**额度不够时先砍哪里**：把消融那十五条臂从 300 例挪到 96 例那一批，24 条臂一条不少，
+总量降到 12,996 次 / 832 机时 / **≈$551（≈138 个百分点）**：批 ① 只留
 `--arms b0,b0p,b5_mehan,ours,ours_ttl8`，批 ③ 改成
-`--arms ours,ours_ttl8,cache_only_plain,disclose_only_plain,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,no_rsi,no_m1,no_m2,no_m3,no_m4`。
+`--arms ours,ours_ttl8,cache_only_plain,disclose_only_plain,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,covered,srvcache,no_rsi,no_m1,no_m2,no_m3,no_m4`。
 代价是消融的统计单元从 300 例（n_eff 100）掉到 96 例，A／B／RSI 三组的区间会宽一截。
 再紧一步就是先只跑批 ① 的 `b0,b0p,ours,ours_ttl8`（3,600 次 / ≈$160），把主表那张图先定下来；
 A／B 两组里 ttl8 那一份（`cache_only`、`disclose_only`、两条 `disclose_all_*_ttl8`）
@@ -290,18 +292,18 @@ A／B 两组里 ttl8 那一份（`cache_only`、`disclose_only`、两条 `disclo
    **按整台机器算、跨进程共享**：`--workers 16` 或者三批同时开三个终端，
    在飞的模型调用仍然只有 8 个。要更快就把这个值调大，`--workers` 跟着调大。
 3. **三批同时跑**。三条命令写的是不同的 `--results-prefix`，互不干扰；
-   批 ① 里 18 条臂也可以按 `--arms` 切开，分给几台机器。
+   批 ① 里 20 条臂也可以按 `--arms` 切开，分给几台机器。
 
-1,305 机时按不同配法大概是：
+1,407 机时按不同配法大概是：
 
 | 配法 | 墙上时间 |
 |---|---|
-| 一台，`--workers 8`（默认 `model_concurrency`） | ≈ 163 h（6.8 天） |
-| 一台，`model_concurrency 16` + `--workers 16` | ≈ 82 h（3.4 天） |
-| 两台，各 `--workers 8` | ≈ 82 h |
-| 四台各 8，或两台各 16 | ≈ 41 h（1.7 天） |
+| 一台，`--workers 8`（默认 `model_concurrency`） | ≈ 176 h（7.3 天） |
+| 一台，`model_concurrency 16` + `--workers 16` | ≈ 88 h（3.7 天） |
+| 两台，各 `--workers 8` | ≈ 88 h |
+| 四台各 8，或两台各 16 | ≈ 44 h（1.8 天） |
 
-多台机器最省事的切法是按臂切：批 ① 的 18 条臂拆成几份 `--arms`，每台一份，
+多台机器最省事的切法是按臂切：批 ① 的 20 条臂拆成几份 `--arms`，每台一份，
 各自 `--results-prefix results/main-v6-arms`（目录名一样没关系，每条臂自己一个子目录，
 回传时合起来就行）。**每台机器都有自己的锁池**，所以台数是线性的，`model_concurrency` 不是。
 

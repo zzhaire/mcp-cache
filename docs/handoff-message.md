@@ -1,16 +1,16 @@
 # 可以直接转给师兄的一段话
 
 > 下面这段照发就行；附件是 `main-v6-suite.tgz`（2.1 MB）。
-> 按全量发（22 条臂、21,240 次）。最后一节仍留着两档缩减方案，
+> 按全量发（24 条臂、23,040 次）。最后一节仍留着两档缩减方案，
 > 是给他那边实在排不开时用的退路，不是让他先挑。
 
 ---
 
 师兄，麻烦你帮跑的那套实验，东西都齐了，想请你跑全量。先把规模说清：
 
-**21,240 次运行**（论文要的 22 条对比臂：主表 + 相关工作对比 + 四组消融，分三批），
-`workers 1` 约 1,305 机时，开 `--workers 8` 约 163 小时；走 API 大概 **$896**，
-走订阅额度约两桶多周额度。
+**23,040 次运行**（论文要的 24 条对比臂：主表 + 相关工作对比 + 六组消融，分三批），
+`workers 1` 约 1,407 机时；**并行能压到 44 小时左右**（怎么配见下面"时间和钱"那节）；
+走 API 大概 **$971**，走订阅额度约两桶半周额度。
 
 **不用一次跑完**，三批是独立的三条命令，可以分几天、按批来；
 断了原地重跑同一条命令就接着跑。要是你那边实在排不开这个量，最后一节有两档缩减方案
@@ -34,7 +34,7 @@ commit。拉下来之后跑一次 `.venv/bin/python scripts/handoff.py check mai
 ## 三条命令（一批一条，顺序无所谓）
 
 ```
-.venv/bin/python scripts/arm_sweep.py --config configs/full-v6.json --all --repeats 3 --arms b0,b0p,b5_mehan,ours,ours_ttl8,cache_only_plain,disclose_only_plain,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,no_rsi,no_m1,no_m2,no_m3,no_m4 --results-prefix results/main-v6-arms --live
+.venv/bin/python scripts/arm_sweep.py --config configs/full-v6.json --all --repeats 3 --arms b0,b0p,b5_mehan,ours,ours_ttl8,cache_only_plain,disclose_only_plain,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,covered,srvcache,no_rsi,no_m1,no_m2,no_m3,no_m4 --results-prefix results/main-v6-arms --live
 ```
 
 ```
@@ -46,7 +46,7 @@ commit。拉下来之后跑一次 `.venv/bin/python scripts/handoff.py check mai
 ```
 
 **去掉 `--live` 就是空跑**，只排计划不花额度，会打出每条臂的任务数和策略哈希。
-三批应当分别是 18 臂 / 16,200 次、4 臂 / 3,600 次、5 臂 / 1,440 次——**先空跑对一遍数**。
+三批应当分别是 20 臂 / 18,000 次、4 臂 / 3,600 次、5 臂 / 1,440 次——**先空跑对一遍数**。
 
 ## 四件最容易踩的事
 
@@ -77,11 +77,14 @@ Messages API，结果就不能和我已有的数据并排放了：我们的 toke
 
 | | 运行数 | 机时（`workers 1`） | 走 API | 周额度 |
 |---|---|---|---|---|
-| **全套三批（想请你跑这个）** | **21,240** | **1,305** | **≈ $896** | ≈ 2.2 桶 |
-| 消融挪到 96 例集（臂一条不少） | 12,420 | 799 | ≈ $527 | ≈ 1.3 桶 |
+| **全套三批（想请你跑这个）** | **23,040** | **1,407** | **≈ $971** | ≈ 2.4 桶 |
+| 消融挪到 96 例集（臂一条不少） | 12,996 | 832 | ≈ $551 | ≈ 1.4 桶 |
 | 只先跑主表四条臂 | 3,600 | 236 | ≈ $160 | ≈ 0.4 桶 |
 
-- 可以 `--workers 8`（全套约 163 小时）或 `--workers 4`（约 326 小时）。
+- **赶时间就并行。** `--workers` 不是天花板，真上限是 `configs/environment.local.json` 里的
+  `model_concurrency`（默认 8，按整台机器算、跨进程共享）。一台 `--workers 8` 约 176 小时；
+  把 `model_concurrency` 调到 16 再 `--workers 16`，或者换两台，约 88 小时；四台各 8 约 44 小时。
+  多台就按 `--arms` 把批 ① 的 20 条臂切开，每台一份。
   三个主指标（token、请求数、思考轮数）和并发无关，只有"时间"那一列会被污染——
   **你要是开了并发，回传时说一声**，我出表时把那列划掉。
 - 钱是按 Haiku 5.5 列表价和我这边实测的 token 量算的，提示超 100K 的那部分会贵 5 倍，

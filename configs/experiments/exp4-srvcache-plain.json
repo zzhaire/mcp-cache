@@ -1,0 +1,5 @@
+{
+ "note": "2×2 的第四角：ours + 服务端响应缓存（server_cache_ttl=3600）。和 bare、rw_fastmcp、ours 一起回答「传输层缓存和上下文层缓存叠不叠加」。两边省的是不同的东西——服务端缓存省同一 name+args 的往返开销，host 存储省调用本身。已知的旧结论（12 例 dev、旧代码、ttl8 基准，docs/combo-results.md 0.3）是**不叠加**：三个主指标全比 ours 差，而且判分通过从 12/12 掉到 9/12、答对 96 掉到 89，服务端缓存那边的 token 优势是用过时数据换的。12-10 决定在 300 例上重测。注意这一臂只动 server_cache_ttl（臂级开关），调度器策略必须和主臂逐字相同，否则 2×2 就不是 2×2 了。2026-12-10 建：论文的 Ours 是裸 unified_team，而 exp3-ours-{covered,srvcache}.json 是按 exp3-ours-ttl8 写的（failure_ttl 8、块 4096/12），差值里会混进参数差异。那两个文件留着不动——docs/combo-results.md 的 3.2 和 0.3 两节靠它们复现。",
+ "scheduler": "unified_team",
+ "server_cache_ttl": 3600
+}

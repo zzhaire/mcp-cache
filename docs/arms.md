@@ -1,6 +1,6 @@
 # 对比臂清单：主表要跑哪些方法（2026-12-10）
 
-> **12-10 晚：臂从 17 条加到 22 条，交给另一台机器跑的三批命令见
+> **12-10 晚：臂从 17 条加到 24 条，交给另一台机器跑的三批命令见
 > [handoff-main-v6.md](handoff-main-v6.md) 第三节。** 新增的三条都是为了"消融臂和主臂同参"：
 > `ours_ttl8`（`exp3-ours-ttl8`，combo-results.md 管它叫组合主表的 ours 臂，A 组按它写）、
 > `disclose_all_ttl8` 和 `disclose_all_budget_ttl8`（field-disclosure.md 要求 B 组和它同参，
@@ -11,6 +11,13 @@
 > 请求 +14%、token +18%，虽然都在漂移量级内，方向却一致）。所以 A／B 两组各有两份基准：
 > `*_plain` 配裸预设（论文报这一份），另一份配 `ours_ttl8`（combo-results.md 的组合表靠它
 > 复现）。`ours_ttl8` 继续跑，300 例的数回来若方向翻过来，改主意只是换一行表。
+>
+> 还补了 `covered` 和 `srvcache` 两条（`exp4-covered-plain.json`、`exp4-srvcache-plain.json`）。
+> 这两组此前只在 6 例探针和 12 例 dev 上跑过、都在旧代码和 ttl8 基准上，结论分别是
+> "不进主臂"（combo-results.md 3.2）和"不叠加、而且服务端缓存的 token 优势是用过时数据换的"
+> （0.3 节的 2×2，判分通过 12/12 → 9/12）。两条结论都值得留在论文里，但那个证据等级进不了
+> 正文表格，所以在 300 例上重测。`srvcache` 那一臂的调度器策略和主臂逐字相同，
+> 只动臂级的 `server_cache_ttl`——否则 2×2 就不是 2×2 了（`tests/test_serve_hits.py` 守着）。
 > 另外相关工作那四条臂在 `./run full` 下会被复现门禁拒掉（`partial_adaptation`），
 > 要走 `configs/rw-v6.json`（profile `smoke`）。
 

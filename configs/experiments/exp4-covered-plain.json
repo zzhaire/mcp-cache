@@ -1,0 +1,11 @@
+{
+ "note": "B 组：读取列表后加一句——这条消息要用的读取都在列表里且仍有效，可以本步直接作答。问的是「部分披露之外，能不能让模型少走一步」。依据见 docs/combo-results.md 3.2：提示词约 93% 是每步重发的固定头部（系统提示 + 工具目录），块只占 5%，所以 token 几乎正比于轮数，省一步才是省 token。已知的旧结论（6 例探针、旧代码）是「不进主臂」：请求好 1.3 个点，token 和轮数更差，分例 2 胜 4 负没方向——而 6 例分不出几个百分点，所以 12-10 决定在 300 例上重测。2026-12-10 建：论文的 Ours 是裸 unified_team，而 exp3-ours-{covered,srvcache}.json 是按 exp3-ours-ttl8 写的（failure_ttl 8、块 4096/12），差值里会混进参数差异。那两个文件留着不动——docs/combo-results.md 的 3.2 和 0.3 两节靠它们复现。",
+ "scheduler": {
+  "base": "unified_team",
+  "overrides": {
+   "publish": {
+    "covered": true
+   }
+  }
+ }
+}
