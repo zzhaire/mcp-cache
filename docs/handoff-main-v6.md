@@ -298,7 +298,7 @@ grep -c '"status": "error"' results/main-v6/rep*/*/*/matrix-summary.jsonl
 .venv/bin/python scripts/handoff.py results results/ablation-v6-arms
 ```
 
-三个包合起来**约 90 MB**（实测 169 次运行 0.8 MB，按 16,740 次推）。只打包出表需要的文件
+三个包合起来**约 100 MB**（实测 169 次运行 0.8 MB，按 21,240 次推）。只打包出表需要的文件
 （`*.result.json`、`run.json`、`matrix-summary.jsonl`、`plan.json`、`cases.json`），
 **模型原始轨迹（`*.jsonl`）留在他机器上别删**——那是全部体积的 95%
 （实测 `results/v4-arms`：125 MB 里 119 MB 是轨迹，出表只读 6.7 MB 的 `*.result.json`），
