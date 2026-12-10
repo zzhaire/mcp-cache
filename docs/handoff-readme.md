@@ -14,18 +14,31 @@ git clone git@github.com:zzhaire/mcp-cache.git
 cd mcp-cache && git checkout relay-and-hit-order
 ```
 
-然后四件事：
+然后五件事：
 
-1. **把这个包里的 `data/` 复制进仓库的 `data/`。** git 里没带这 52 MB 题库。
-   你自己重建也能生成，但重建读的是你那份 benchmark，版本差一点 case 就不一样了，
-   所以直接给你打包好的。
-2. **装 AppWorld 和 tau2-bench**，真装上，不只是建题用——跑的时候要读它们的数据、
-   用它们各自的 Python 起 worker。新机器最容易卡在这一步。
-3. **写 `configs/environment.local.json`**，模板在 `docs/handoff-main-v6.md` 第一节。
-4. **核对一下**，确认你手上和我手上是同一份东西：
+1. **建 venv 装依赖，Python 要 3.11。** 下面所有命令都写成 `.venv/bin/python`，就是指它。
+   少了这步最先炸在 `No module named 'requests'`，报错里看不出是环境问题。
+   用系统自带的旧 python（比如 3.9）会先炸在
+   `File "setup.py" or "setup.cfg" not found`——所以别用 `-e .`，直接装 requirements：
 
 ```bash
-.venv/bin/python scripts/handoff.py check MANIFEST.json
+python3.11 -m venv .venv && .venv/bin/pip install -U pip && .venv/bin/pip install -r requirements.txt
+```
+
+2. **把这个包里的 `data/` 复制进仓库的 `data/`**（在仓库根目录
+   `tar -xzf` 这个包就行，九个文件会自己落位）。git 里没带这 52 MB。
+   其中三个 `*-tasks.json` 是原始 benchmark 任务池，**每次 `./run` 开头都要验它们的
+   sha256**（空跑也验），少了连 `--dry-run` 都起不来；你自己重建的字节不可能一样，
+   所以只能用这份。
+3. **装 AppWorld 和 tau2-bench**，真装上，不只是建题用——跑的时候要读它们的数据、
+   用它们各自的 Python 起 worker。新机器最容易卡在这一步。
+4. **写 `configs/environment.local.json`**，模板在 `docs/handoff-main-v6.md` 第一节。
+   里面 `model_backend` 要是 `"claude"`——示例文件默认的是 `"traex"`，而我们算 token
+   用的那个常数是按 Claude CLI 实测的，后端不对数就偏。
+5. **核对一下**，确认你手上和我手上是同一份东西（直接读包，不用先解开）：
+
+```bash
+.venv/bin/python scripts/handoff.py check mcp-cache-handoff-20261210.tgz
 ```
 
 `code_sha256` 那行显示 `a4846132bcd24f19`、各行都是 `ok` 就对了。代码不一致，

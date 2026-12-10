@@ -120,7 +120,13 @@ def subset(manifest, per_family, pick="cheap"):
 
 
 def plan(profile, config, extra, cases, root, live, model=None, backend=None):
-    command = ["./run", profile, "--config", config, *extra,
+    # sys.executable, not "./run": that script's shebang is `env python3`, so
+    # it would pick up whatever python is on PATH rather than the interpreter
+    # this sweep was launched with. On a machine where the virtualenv is not
+    # activated -- and the hand-off tells people to call .venv/bin/python
+    # directly, not to activate it -- every arm died with "No module named
+    # 'requests'" while the virtualenv had it installed all along.
+    command = [sys.executable, "run", profile, "--config", config, *extra,
                "--results-root", root]
     if model:
         command += ["--model", model]
