@@ -3,6 +3,7 @@ import unittest
 from exp_core.read_observation import ReadObservation
 from ours.publication import collect_replacements
 from exp_core.scheduler_policy import resolve
+from exp_core.runner import avoidable_repeat
 
 
 class Observation(unittest.TestCase):
@@ -112,3 +113,40 @@ class FullDisclosure(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class AvoidableRepeat(unittest.TestCase):
+    """E2 splits total reads into kept-after-dedup and avoidable repeat.
+
+    The rule has to give a number on ``bare`` above all -- that is the arm the
+    motivation is measured on -- so it cannot be "would this arm's cache have
+    served it": bare keeps no read store, and the answer would be a flat zero
+    on exactly the two arms that matter.
+    """
+
+    LEDGER = {"read-a": (0, 0)}
+
+    def test_a_plain_repeat_under_the_same_conditions_is_avoidable(self):
+        self.assertTrue(avoidable_repeat(self.LEDGER, "read-a", 0, 0, False))
+
+    def test_a_first_read_is_not_a_repeat(self):
+        self.assertFalse(avoidable_repeat(self.LEDGER, "read-b", 0, 0, False))
+
+    def test_a_requested_recheck_is_kept(self):
+        self.assertFalse(avoidable_repeat(self.LEDGER, "read-a", 0, 0, True))
+
+    def test_a_changed_authorization_is_kept(self):
+        self.assertFalse(avoidable_repeat(self.LEDGER, "read-a", 1, 0, False))
+
+    def test_a_changed_world_is_kept(self):
+        self.assertFalse(avoidable_repeat(self.LEDGER, "read-a", 0, 1, False))
+
+    def test_both_runtimes_carry_the_epochs_the_rule_reads(self):
+        """Neither epoch may quietly become a default of 0 on some arm."""
+        from exp_core.runtime import Runtime
+        from exp_core.scheduler import Scheduler
+        from exp_core.scheduler_policy import resolve
+        for runtime in (Runtime(), Scheduler(resolve("unified_team"))):
+            for field in ("auth_epoch", "data_epoch"):
+                self.assertIsInstance(getattr(runtime, field), int,
+                                      f"{type(runtime).__name__}.{field}")

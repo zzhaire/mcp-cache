@@ -28,7 +28,7 @@ cd mcp-cache && git checkout relay-and-hit-order
 .venv/bin/python scripts/handoff.py check MANIFEST.json
 ```
 
-`code_sha256` 那行显示 `6dfc0e47e66fd8d5`、各行都是 `ok` 就对了。代码不一致，
+`code_sha256` 那行显示 `a4846132bcd24f19`、各行都是 `ok` 就对了。代码不一致，
 跑出来的数没法和我这边的放进同一张表。
 
 **再跑个预检**（6 次运行，约 25 分钟），确认 AppWorld 和 τ² 真的通了再跑正式的：

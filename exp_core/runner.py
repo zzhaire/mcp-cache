@@ -150,6 +150,31 @@ def wait_server(process, port):
     raise RuntimeError("MCP server startup timed out")
 
 
+def avoidable_repeat(ledger, identity, auth_epoch, data_epoch, recheck):
+    """E2: was this repeated read one a cache could have spared?
+
+    The Introduction's motivation splits total reads into "kept after dedup"
+    and "avoidable repeat", and the review fixed when a repeat counts: only
+    when the result already in hand is sufficient, still valid, matches the
+    authorization and nothing asked for a recheck -- a necessary recheck is
+    kept.
+
+    So the test is: this exact request was already answered in this run, and
+    neither the data it reads nor the authorization has moved since (both
+    runtimes count those as epochs, and either one stepping means the earlier
+    answer no longer stands), and this turn did not ask for a recheck.
+
+    Deliberately not "would this arm's cache have had it". ``bare`` writes no
+    read store at all (``exp_core/runtime.py`` keeps results only while M2 is
+    on), so asking the store would report zero avoidable repeats on exactly
+    the two arms E2 is measured on. The question is how much of the workload
+    repeats itself, which is a property of the run, not of one arm's cache --
+    which is also what makes the number comparable across arms.
+    """
+    seen = ledger.get(identity)
+    return seen is not None and seen == (auth_epoch, data_epoch) and not recheck
+
+
 def readonly(dataset, name, arguments):
     if dataset == "bfcl":
         return name in READS
@@ -430,6 +455,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
     large_repeat_min_bytes = ((arm_policy.get("scheduler") or {}).get("publish") or {}).get(
         "large_repeat_min_bytes", 0)
     visible_identities, called_identities = set(), set()
+    # identity -> (auth_epoch, data_epoch) at its last successful read, for E2.
+    read_ledger = {}
     # Version of each read result the conversation shows, and every read the
     # agent has made (for reading ahead): identity -> name, arguments, turns.
     visible_versions, read_history = {}, {}
@@ -1048,25 +1075,20 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                                     or runtime.valid_read(identity)[0]):
                                 shadow_uncovered += 1
                         turn_identities.add(identity)
-                        repeat_of_earlier = identity in called_identities
-                        if repeat_of_earlier:
+                        if identity in called_identities:
                             row["exact_repeat_calls"] += 1
                         if access.readonly(name, arguments):
                             row["read_calls"] += 1
-                            if repeat_of_earlier:
-                                # Avoidable only when the earlier result is
-                                # still servable (sufficient, valid, same
-                                # authorization) and nothing asked for a
-                                # recheck. A necessary recheck is kept, so it
-                                # lands in the other bucket instead.
-                                servable = (runtime.probe_read(identity)
-                                            if hasattr(runtime, "probe_read")
-                                            else False)
-                                if servable and not asks_recheck(
-                                        question[0]["content"]):
+                            epochs = (getattr(runtime, "auth_epoch", 0),
+                                      getattr(runtime, "data_epoch", 0))
+                            if identity in read_ledger:
+                                if avoidable_repeat(
+                                        read_ledger, identity, *epochs,
+                                        asks_recheck(question[0]["content"])):
                                     row["avoidable_repeat_reads"] += 1
                                 else:
                                     row["necessary_repeat_reads"] += 1
+                            read_ledger[identity] = epochs
                         called_identities.add(identity)
                         observed_read = None
                         if (read_observation and lab and
