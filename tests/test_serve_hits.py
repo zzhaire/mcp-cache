@@ -13,6 +13,13 @@ and takes the block away (``publish.read_results``/``operations``).
 Only M2 read hits are affected; the tool catalog (M1), sign-ins (M3) and
 refused writes (M4) keep working, so the two arms differ from the main arm in
 one knob each and nothing else.
+
+There are two such pairs (2026-12-10). The ``_plain`` one is written against
+the bare ``unified_team`` that ``configs/full-v6.json`` runs, and that is the
+pair the paper reports; the one named above is written against
+``exp3-ours-ttl8``, and docs/combo-results.md reproduces its combo table from
+it. A pair only splits the arm it was written against: measured against the
+other reference it carries three extra parameters.
 """
 import json
 import sys
@@ -81,10 +88,8 @@ class ServeHits(unittest.TestCase):
                              operation_id="op", meta=meta(fresh=None))
         self.assertEqual(len(log), 1)
 
-    def test_each_arm_differs_from_the_main_arm_in_its_own_knob(self):
-        main = arm("exp3-ours-ttl8")
-        for name, keys in (("exp4-disclose-only", {"serve_hits"}),
-                           ("exp4-cache-only", {"read_results", "operations"})):
+    def one_knob(self, main, pairs):
+        for name, keys in pairs:
             with self.subTest(arm=name):
                 other = arm(name)
                 differ = {key for key in set(main) | set(other)
@@ -93,6 +98,39 @@ class ServeHits(unittest.TestCase):
                 changed = {key for key in set(main["publish"]) | set(other["publish"])
                            if main["publish"].get(key) != other["publish"].get(key)}
                 self.assertEqual(changed, keys)
+
+    def test_each_arm_differs_from_the_main_arm_in_its_own_knob(self):
+        """The ttl8 pair, which docs/combo-results.md reports its combo table from."""
+        self.one_knob(arm("exp3-ours-ttl8"),
+                      (("exp4-disclose-only", {"serve_hits"}),
+                       ("exp4-cache-only", {"read_results", "operations"})))
+
+    def test_the_plain_pair_differs_from_the_bare_preset_in_one_knob(self):
+        """The pair the paper reports (2026-12-10).
+
+        The Ours arm is the bare ``unified_team`` that ``configs/full-v6.json``
+        runs, not ``exp3-ours-ttl8``, so A needs a pair written against it: the
+        ttl8 pair above differs from the bare preset in three parameters as
+        well (``failure_ttl`` 8, block 4096/12), which would land in the split
+        between the caching half and the disclosing half. Both pairs stay -
+        each is the one-knob split of its own reference arm.
+        """
+        main = resolve("unified_team")
+        self.one_knob(main,
+                      (("exp4-disclose-only-plain", {"serve_hits"}),
+                       ("exp4-cache-only-plain", {"read_results", "operations"})))
+
+    def test_the_two_pairs_do_not_share_a_reference(self):
+        """A regression guard: 2026-12-10 the ttl8 pair was briefly rewritten
+        against the bare preset, which silently moved what the combo table's A
+        rows measure. The two references differ in exactly these three."""
+        bare, tuned = resolve("unified_team"), arm("exp3-ours-ttl8")
+        self.assertEqual(bare["recovery"]["failure_ttl"], 4)
+        self.assertEqual(tuned["recovery"]["failure_ttl"], 8)
+        self.assertEqual((bare["publish"]["budget_bytes"], bare["publish"]["max_items"]),
+                         (8192, 24))
+        self.assertEqual((tuned["publish"]["budget_bytes"], tuned["publish"]["max_items"]),
+                         (4096, 12))
 
 
 if __name__ == "__main__":

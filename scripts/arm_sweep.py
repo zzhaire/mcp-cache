@@ -52,8 +52,15 @@ ARMS = (
     # the paper's Ours is still open, so the batch measures both.
     ("ours_ttl8", "Ours", "主方法 + 12-09 的调参（failure_ttl 8、块 4096/12）：A／B 两组的基准",
      ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp3-ours-ttl8.json"]),
-    ("cache_only", "A", "只缓存不披露：联合机制里缓存那一半", ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp4-cache-only.json"]),
-    ("disclose_only", "A", "只披露不替答：披露那一半", ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp4-disclose-only.json"]),
+    # 2026-12-10: the Ours arm is the bare unified_team, so the A pair the paper
+    # reports is the _plain one. The ttl8 pair below stays: docs/combo-results.md
+    # reproduces its combo table from it.
+    ("cache_only_plain", "A", "只缓存不披露（基准：裸 unified_team，论文报这一条）",
+     ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp4-cache-only-plain.json"]),
+    ("disclose_only_plain", "A", "只披露不替答（基准：裸 unified_team，论文报这一条）",
+     ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp4-disclose-only-plain.json"]),
+    ("cache_only", "A", "只缓存不披露：联合机制里缓存那一半（基准：ttl8 那条主臂）", ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp4-cache-only.json"]),
+    ("disclose_only", "A", "只披露不替答：披露那一半（基准：ttl8 那条主臂）", ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp4-disclose-only.json"]),
     ("disclose_all", "B", "全量披露：部分披露不是单纯少给信息", ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp2-disclose-all.json"]),
     ("disclose_all_budget", "B", "全量披露、同一发布预算", ["--methods", "ours", "--ours-policy-file", f"{EXP}/exp2-disclose-all-budgeted.json"]),
     ("disclose_all_ttl8", "B", "全量披露，基准是 ttl8 那条主臂（field-disclosure.md 要的同参版）",

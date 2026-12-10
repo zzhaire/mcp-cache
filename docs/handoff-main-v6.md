@@ -1,17 +1,17 @@
 # 把全套实验交给另一台机器跑（2026-12-10）
 
-论文需要的对比臂一共 20 条，分三批跑，三条命令（批 ① 和 ③ 有重叠的臂，合 25 臂次）：
+论文需要的对比臂一共 22 条，分三批跑，三条命令（批 ① 和 ③ 有重叠的臂，合 27 臂次）：
 
 ```bash
-.venv/bin/python scripts/arm_sweep.py --config configs/full-v6.json          --all --repeats 3 --arms b0,b0p,b5_mehan,ours,ours_ttl8,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,no_rsi,no_m1,no_m2,no_m3,no_m4 --results-prefix results/main-v6-arms   --live
+.venv/bin/python scripts/arm_sweep.py --config configs/full-v6.json          --all --repeats 3 --arms b0,b0p,b5_mehan,ours,ours_ttl8,cache_only_plain,disclose_only_plain,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,no_rsi,no_m1,no_m2,no_m3,no_m4 --results-prefix results/main-v6-arms   --live
 .venv/bin/python scripts/arm_sweep.py --config configs/rw-v6.json            --all --repeats 3 --arms b1_openai,b2_fastmcp,b3_gateway,b4_merchant                                                        --results-prefix results/rw-v6-arms     --live
 .venv/bin/python scripts/arm_sweep.py --config configs/full-v6-ablation.json --all --repeats 3 --arms ours,no_m1,no_m2,no_m3,no_m4                                                                        --results-prefix results/ablation-v6-arms --live
 ```
 
-规模：**19,440 次运行**（主表 300 例 × 16 臂 × 3 次重复，相关工作 300 例 × 4 臂 × 3，
+规模：**21,240 次运行**（主表 300 例 × 18 臂 × 3 次重复，相关工作 300 例 × 4 臂 × 3，
 存储消融 96 例 × 5 臂 × 3），模型 `claude-haiku-5-5`，步数预算按参考解给
 （`max_steps: "reference"`，实际落在 16–46 步，中位 25 步；同一例所有臂拿到的预算完全一样）。
-`workers 1` 约 1,202 机时，花费约 $821——细账和"额度不够时先砍哪里"见第三节。
+`workers 1` 约 1,305 机时，花费约 $896——细账和"额度不够时先砍哪里"见第三节。
 
 别的章节都是为了保证"他跑出来的数能和我们的放进同一张表"。
 
@@ -118,17 +118,17 @@
 
 ## 三、正式跑：三批，17 条臂
 
-论文要的对比臂一共 20 条——清单见 [arms.md](arms.md)，脚本里就是 `scripts/arm_sweep.py`
+论文要的对比臂一共 22 条——清单见 [arms.md](arms.md)，脚本里就是 `scripts/arm_sweep.py`
 的 `ARMS`。一批一条命令，**每条臂落到自己的结果目录**，互不干扰；中断了原地重跑同一条
 命令就接着跑（身份对得上的任务会跳过）。
 
 先**不加 `--live` 空跑一遍**，只规划不花额度，会打出每条臂的任务数和策略哈希。
-三批应当分别是 16 臂 / 14,400 次、4 臂 / 3,600 次、5 臂 / 1,440 次。
+三批应当分别是 18 臂 / 16,200 次、4 臂 / 3,600 次、5 臂 / 1,440 次。
 
-### 批 ①：主表 + 消融（16 条臂，300 例 × 3 次）
+### 批 ①：主表 + 消融（18 条臂，300 例 × 3 次）
 
 ```bash
-.venv/bin/python scripts/arm_sweep.py --config configs/full-v6.json --all --repeats 3 --arms b0,b0p,b5_mehan,ours,ours_ttl8,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,no_rsi,no_m1,no_m2,no_m3,no_m4 --results-prefix results/main-v6-arms --live
+.venv/bin/python scripts/arm_sweep.py --config configs/full-v6.json --all --repeats 3 --arms b0,b0p,b5_mehan,ours,ours_ttl8,cache_only_plain,disclose_only_plain,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,no_rsi,no_m1,no_m2,no_m3,no_m4 --results-prefix results/main-v6-arms --live
 ```
 
 | 臂 | 论文行 | 回答什么 |
@@ -138,7 +138,8 @@
 | `b5_mehan` | — | Mehan；复现状态是 `diagnostic_control`，正式跑放得过 |
 | `ours` | Ours | 裸 `unified_team`（`full-v4`…`full-v6` 配置里的那个） |
 | `ours_ttl8` | Ours | `unified_team` + 12-09 的调参（`failure_ttl` 8、块 4096/12） |
-| `cache_only` / `disclose_only` | A | 把联合机制拆成"缓存"和"披露"两半 |
+| `cache_only_plain` / `disclose_only_plain` | A | 把联合机制拆成"缓存"和"披露"两半，基准是 `ours` |
+| `cache_only` / `disclose_only` | A | 同上，基准是 `ours_ttl8` |
 | `disclose_all` / `disclose_all_budget` | B | 全量披露，基准是裸 `unified_team` |
 | `disclose_all_ttl8` / `disclose_all_budget_ttl8` | B | 同上，基准是 `ours_ttl8` |
 | `no_rsi` | RSI | 换成调参之前的 `unified`：收益里有多少不靠调参 |
@@ -154,12 +155,23 @@
   token 从比 bare 贵 8.3% 变成省 13.1%；A 组那两条（`exp4-cache-only`、`exp4-disclose-only`）
   就是按它写的，[field-disclosure.md](field-disclosure.md) 也要求 B 组和它同参。
 
-哪一条才是论文最终的 Ours 还没定，所以这一批**两条都跑**（多 900 次运行、约 $38），
-并且按 field-disclosure.md 的要求补了两个合成策略文件
-（`exp4-disclose-all-ttl8.json`、`exp4-disclose-all-budget-ttl8.json`，2026-12-10 建），
-让 B 组两种基准各有一份。**A 组只有 ttl8 版本，E3 只有裸预设版本**——
-如果最后选定 ttl8 当 Ours，E3 那四条要按 ttl8 重跑一遍（4 臂 × 900 次 ≈ $150）；
-反过来选裸预设，A 组那两条要重跑（2 臂 × 900 次 ≈ $75）。
+**2026-12-10 定了：论文的 Ours 是裸 `unified_team`。** 判据是 main-v6 自己的构成——
+55 个只用 M4 的 case 里只有 10 例是 `refused_retry`（吃 `failure_ttl`），
+另外 45 例（`transient` 13、四个 `lost_*` 各 8）走的是重试／幂等那组开关、
+和 `failure_ttl` 无关，所以"不用 ttl8 则 M4 消融读成 0"在这张表上不成立；
+而唯一干净的配对（`results/ttl8-paired-20261210`，7 例 × bare／ttl4／ttl8，同代码同预算）
+里 ttl8 三个主指标全更贵（剔掉触预算的例后只剩 2 例可用：轮数 +15%、请求 +14%、
+token +18%，都在漂移量级内；7 例原始方向是 4/7 例轮数更差）。ttl8 确实让 M4 的失败记忆
+从 0 次命中变成 3 次（全在 combo 例上），机制是真的——但代价落在要省的那三个指标上。
+
+所以 **A／B 两组各有两份基准，都跑**：`*_plain` 那一份配裸预设主臂（论文报这一份），
+原来那一份配 `ours_ttl8`（[combo-results.md](combo-results.md) 的组合表靠它复现）。
+`exp4-cache-only-plain.json`、`exp4-disclose-only-plain.json`、
+`exp4-disclose-all-ttl8.json`、`exp4-disclose-all-budget-ttl8.json` 都是 12-10 建的；
+`tests/test_serve_hits.py` 现在守着"每一对只和自己的基准差一个开关"，
+以及"两对不共用基准"。E3（`exp2-no-m*`）本来就是裸预设版本，不用动。
+`ours_ttl8` 继续跑（多 900 次 ≈ $38）：300 例 × 3 次重复回来之后若方向翻过来，
+改主意只是换一行表。
 
 ### 批 ②：相关工作四条臂（走 `smoke`，不是 `full`）
 
@@ -229,28 +241,30 @@ B1 OpenAI SDK 工具 hint、B2 FastMCP 响应缓存、B3 MCP Gateway、B4 Mercha
 
 | 批次 | 臂 | 运行数 | 机时（`workers 1`） | 钱 |
 |---|---|---|---|---|
-| ① 主表 + 消融（300 例） | 16 | 14,400 | 855 | ≈ $609 |
+| ① 主表 + 消融（300 例） | 18 | 16,200 | 958 | ≈ $684 |
 | ② 相关工作（300 例） | 4 | 3,600 | 266 | ≈ $152 |
 | ③ 存储消融（96 例） | 5 | 1,440 | 81 | ≈ $60 |
-| **合计** | **25 臂次** | **19,440** | **1,202** | **≈ $821** |
+| **合计** | **27 臂次** | **21,240** | **1,305** | **≈ $896** |
 
-- `--workers 8` 约 **150 小时（6.3 天）**，`--workers 4` 约 301 小时。
+- `--workers 8` 约 **163 小时（6.8 天）**，`--workers 4` 约 326 小时。
   三个主指标（token、请求数、思考轮数）都和并发无关；只有次要指标"时间(s)"那一列
   会因为互相抢资源而不可比——**开了并发回传时说一声**，出表时把那列划掉。
 - 订阅额度计费：按 12-10 实测刻度（1 个百分点 ≈ $4 haiku，整桶约 $400 ≈ 100 个百分点），
-  $821 **≈ 205 个百分点，两桶周额度**，`five_hour` 窗口肯定会被打满。
+  $896 **≈ 224 个百分点，两桶多周额度**，`five_hour` 窗口肯定会被打满。
   有 API key 的话走 API 省事得多。
 - 价钱按 Haiku 5.5 列表价（提示 ≤100K 档：输入 $0.10/M、输出 $0.50/M、缓存读 ≈ $0.01/M）。
   实测每次调用提示中位 28.8K、90 分位 43.6K，但 **2.9% 的运行平均提示超过 50K**，
   末轮约为平均的两倍，这些运行的最后几轮会跨到 100K 以上那一档（贵 5 倍）——
   所以上表是下界，留 15–20% 余量更稳。
 
-**额度不够时先砍哪里**：把消融那十一条臂从 300 例挪到 96 例那一批，20 条臂一条不少，
-总量降到 11,844 次 / 767 机时 / **≈$503（≈126 个百分点）**：批 ① 只留
+**额度不够时先砍哪里**：把消融那十三条臂从 300 例挪到 96 例那一批，22 条臂一条不少，
+总量降到 12,420 次 / 799 机时 / **≈$527（≈132 个百分点）**：批 ① 只留
 `--arms b0,b0p,b5_mehan,ours,ours_ttl8`，批 ③ 改成
-`--arms ours,ours_ttl8,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,no_rsi,no_m1,no_m2,no_m3,no_m4`。
+`--arms ours,ours_ttl8,cache_only_plain,disclose_only_plain,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,no_rsi,no_m1,no_m2,no_m3,no_m4`。
 代价是消融的统计单元从 300 例（n_eff 100）掉到 96 例，A／B／RSI 三组的区间会宽一截。
-再紧一步就是先只跑批 ①的 `b0,b0p,ours,ours_ttl8`（3,600 次 / ≈$160），把主表那张图先定下来。
+再紧一步就是先只跑批 ① 的 `b0,b0p,ours,ours_ttl8`（3,600 次 / ≈$160），把主表那张图先定下来；
+A／B 两组里 ttl8 那一份（`cache_only`、`disclose_only`、两条 `disclose_all_*_ttl8`）
+只有复现组合表时才要，缺额度可以最先砍它们。
 
 ### 中断了怎么续
 

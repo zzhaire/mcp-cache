@@ -1,11 +1,16 @@
 # 对比臂清单：主表要跑哪些方法（2026-12-10）
 
-> **12-10 晚：臂从 17 条加到 20 条，交给另一台机器跑的三批命令见
+> **12-10 晚：臂从 17 条加到 22 条，交给另一台机器跑的三批命令见
 > [handoff-main-v6.md](handoff-main-v6.md) 第三节。** 新增的三条都是为了"消融臂和主臂同参"：
 > `ours_ttl8`（`exp3-ours-ttl8`，combo-results.md 管它叫组合主表的 ours 臂，A 组按它写）、
 > `disclose_all_ttl8` 和 `disclose_all_budget_ttl8`（field-disclosure.md 要求 B 组和它同参，
-> 这两个合成策略文件 12-10 补上）。**哪一条是论文最终的 Ours（裸 `unified_team` 还是
-> `+ttl8`）还没定**，所以那一批两条都跑；定下来之后，没跟上的那一组消融要重跑。
+> 这两个合成策略文件 12-10 补上）、以及 `cache_only_plain` 和 `disclose_only_plain`。
+> **12-10 定：论文的 Ours 是裸 `unified_team`**（判据：main-v6 的 55 个 M4 例里 45 例走
+> 重试／幂等那组开关、和 `failure_ttl` 无关，所以 M4 消融不会读成 0；而唯一干净的配对
+> `results/ttl8-paired-20261210` 里 ttl8 三个主指标全更贵——2 例可用时轮数 +15%、
+> 请求 +14%、token +18%，虽然都在漂移量级内，方向却一致）。所以 A／B 两组各有两份基准：
+> `*_plain` 配裸预设（论文报这一份），另一份配 `ours_ttl8`（combo-results.md 的组合表靠它
+> 复现）。`ours_ttl8` 继续跑，300 例的数回来若方向翻过来，改主意只是换一行表。
 > 另外相关工作那四条臂在 `./run full` 下会被复现门禁拒掉（`partial_adaptation`），
 > 要走 `configs/rw-v6.json`（profile `smoke`）。
 

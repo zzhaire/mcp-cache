@@ -1,0 +1,12 @@
+{
+ "note": "A 实验的「只缓存」臂，基准是裸 unified_team。存储照常答读取命中（M2）、照常握着登录（M3）和工具清单（M1），但不再把任何读结果或写状态附进上下文。和 exp4-disclose-only-plain 配成一对，把「缓存」和「披露」两半拆开。注意这一臂连写状态的披露（M4 的那一半）也一起关了，所以 ours 减去它是「披露的全部贡献」，不是只有读结果那一份；单块的拆分看 exp2-no-m* 的消融表。2026-12-10 建：论文的 Ours 臂定为裸 unified_team（见 docs/arms.md 顶部那段），而 exp4-cache-only／exp4-disclose-only 是按 exp3-ours-ttl8 写的（failure_ttl 8、块 4096/12），和裸预设主臂差三处参数，差值里会混进参数差异。那两个文件留着不动——docs/combo-results.md 那张组合表要靠它们复现，tests/test_serve_hits.py 也把它们钉在 ttl8 上。这一条是裸预设版本，配 configs/full-v6.json 的 ours 臂用。",
+ "scheduler": {
+  "base": "unified_team",
+  "overrides": {
+   "publish": {
+    "read_results": false,
+    "operations": false
+   }
+  }
+ }
+}
