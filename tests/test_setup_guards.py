@@ -315,16 +315,34 @@ class HandoffPackage(unittest.TestCase):
     without it and the run over there is not the run over here.
     """
 
-    def test_the_package_lists_files_that_exist(self):
+    @staticmethod
+    def handoff():
         import importlib.util
         spec = importlib.util.spec_from_file_location(
             "handoff", ROOT / "scripts" / "handoff.py")
-        handoff = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(handoff)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_the_package_lists_files_that_exist(self):
+        handoff = self.handoff()
         for name in handoff.SUITE:
             with self.subTest(name):
                 self.assertTrue((ROOT / name).is_file(), f"{name} 不在了")
         self.assertIn("data/main-v6-cases.json", handoff.SUITE)
+
+    def test_the_package_pages_exist(self):
+        """``handoff.py package`` ships two pages; a missing one is a tar error
+        in the middle of a 2 MB build, long after the useful moment."""
+        module = self.handoff()
+        for arcname, source in module.PAGES:
+            with self.subTest(page=arcname):
+                self.assertTrue((ROOT / source).is_file(), source)
+        self.assertEqual({arcname for arcname, _ in module.PAGES},
+                         {"HANDOFF.md", "HANDOFF-full.md"})
+        # The archive extracts at the repository root, which has its own
+        # README.md; a page named that would overwrite it.
+        self.assertNotIn("README.md", [arcname for arcname, _ in module.PAGES])
 
     def test_the_handoff_doc_points_at_configs_that_exist(self):
         """A command in the hand-off doc has to run on the other machine."""

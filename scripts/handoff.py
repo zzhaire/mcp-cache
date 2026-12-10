@@ -56,6 +56,11 @@ BATCHES = (("full-v6", "full"), ("rw-v6", "smoke"), ("full-v6-ablation", "full")
 RESULTS = ("*.result.json", "run.json", "matrix-summary.jsonl", "plan.json",
            "cases.json")
 MANIFEST = "MANIFEST.json"
+# The one-package hand-off: the suite, plus the two pages that say what to do
+# with it. Deliberately not named README.md -- the archive is meant to be
+# extracted at the repository root, where that name is already taken.
+PAGES = (("HANDOFF.md", "docs/handoff-readme.md"),
+         ("HANDOFF-full.md", "docs/handoff-main-v6.md"))
 
 
 def digest(path):
@@ -102,17 +107,29 @@ def manifest():
             **per_batch["full-v6"]}
 
 
-def pack_suite(out):
+def add_text(tar, arcname, text):
+    import io
+    raw = text.encode()
+    info = tarfile.TarInfo(arcname)
+    info.size = len(raw)
+    tar.addfile(info, io.BytesIO(raw))
+
+
+def pack_suite(out, pages=()):
     record = manifest()
     with tarfile.open(out, "w:gz") as tar:
         for name in SUITE:
             tar.add(ROOT / name, arcname=name)
-        text = json.dumps(record, indent=1, ensure_ascii=False).encode()
-        info = tarfile.TarInfo(MANIFEST)
-        info.size = len(text)
-        import io
-        tar.addfile(info, io.BytesIO(text))
+        for arcname, source in pages:
+            tar.add(ROOT / source, arcname=arcname)
+        add_text(tar, MANIFEST, json.dumps(record, indent=1, ensure_ascii=False))
     print(f"{out}  ({out.stat().st_size / 1e6:.1f} MB)")
+    if pages:
+        with tarfile.open(out) as tar:
+            print("里面是：")
+            for name in tar.getnames():
+                print(f"  {name}")
+        print()
     print(json.dumps(record, indent=1, ensure_ascii=False))
     if record["git_dirty_files"]:
         print(f"\n!! {record['git_dirty_files']} 个文件还没提交。对方的 code_sha256 "
@@ -126,7 +143,12 @@ def check(path):
     path = Path(path)
     if path.suffix in (".tgz", ".gz"):
         with tarfile.open(path) as tar:
-            want = json.loads(tar.extractfile(MANIFEST).read())
+            named = [name for name in tar.getnames()
+                     if Path(name).name == MANIFEST]
+            if not named:
+                print(f"{path} 里没有 {MANIFEST}")
+                return 1
+            want = json.loads(tar.extractfile(named[0]).read())
     else:
         want = json.loads(path.read_text())
     here = manifest()
@@ -237,6 +259,8 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="what", required=True)
     one = sub.add_parser("suite", help="打包要发给对方的套件")
     one.add_argument("--out", type=Path, default=ROOT / "main-v6-suite.tgz")
+    full = sub.add_parser("package", help="打一个完整交接包（套件 + 两页说明）")
+    full.add_argument("--out", type=Path, default=ROOT / "mcp-cache-handoff.tgz")
     two = sub.add_parser("check", help="核对这台机器的套件是否一致")
     two.add_argument("manifest", nargs="?", default=str(ROOT / "main-v6-suite.tgz"))
     three = sub.add_parser("results", help="打包跑完的结果（不含轨迹）")
@@ -251,6 +275,8 @@ def main(argv=None):
         return verify(args.root, args.against)
     if args.what == "suite":
         return pack_suite(args.out)
+    if args.what == "package":
+        return pack_suite(args.out, PAGES)
     if args.what == "check":
         return check(args.manifest)
     out = args.out or ROOT / f"{Path(args.root).name}-results.tgz"

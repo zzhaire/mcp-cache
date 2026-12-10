@@ -86,6 +86,20 @@
 
 ---
 
+### 一个包搞定
+
+不想分开发代码和套件的话，打一个完整交接包：
+
+```bash
+.venv/bin/python scripts/handoff.py package --out mcp-cache-handoff-20261210.tgz
+```
+
+里面是六个题库／case 文件（`data/` 下，解包就落到位）、`MANIFEST.json`、
+一页简明说明 `HANDOFF.md`（源文件 [handoff-readme.md](handoff-readme.md)）和本文的副本
+`HANDOFF-full.md`。2.1 MB，解开 51 MB。**不叫 README.md**——包是按在仓库根目录解开设计的，
+那个名字已经被仓库自己的 README 占了。对方核对时 `handoff.py check` 直接读包就行，
+不用先解开。
+
 ## 二、开跑前的三步核对（都不花额度）
 
 ```bash
