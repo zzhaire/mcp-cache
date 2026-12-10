@@ -59,8 +59,9 @@ MANIFEST = "MANIFEST.json"
 # The one-package hand-off: the suite, plus the two pages that say what to do
 # with it. Deliberately not named README.md -- the archive is meant to be
 # extracted at the repository root, where that name is already taken.
-PAGES = (("HANDOFF.md", "docs/handoff-readme.md"),
-         ("HANDOFF-full.md", "docs/handoff-main-v6.md"))
+# 包里只放这一页。详细版留在 git 里（docs/handoff-main-v6.md）——第一步就是 clone，
+# 到了需要翻细节的时候他手上已经有了，没必要让包里多出一份厚的。
+PAGES = (("HANDOFF.md", "docs/handoff-readme.md"),)
 
 
 def digest(path):
@@ -241,7 +242,11 @@ def verify(root, against=None):
             (".tgz", ".gz")) else None
         if want is None:
             with tarfile.open(against) as tar:
-                want = json.loads(tar.extractfile(MANIFEST).read())
+                named = [name for name in tar.getnames()
+                         if Path(name).name == MANIFEST]
+                if not named:
+                    raise SystemExit(f"{against} 里没有 {MANIFEST}")
+                want = json.loads(tar.extractfile(named[0]).read())
         for field in ("code_sha256", "run_config_sha256"):
             theirs = {str(r.get(field)) for r in rows}
             same = theirs == {str(want.get(field))}

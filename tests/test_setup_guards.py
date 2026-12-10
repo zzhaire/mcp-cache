@@ -339,7 +339,7 @@ class HandoffPackage(unittest.TestCase):
             with self.subTest(page=arcname):
                 self.assertTrue((ROOT / source).is_file(), source)
         self.assertEqual({arcname for arcname, _ in module.PAGES},
-                         {"HANDOFF.md", "HANDOFF-full.md"})
+                         {"HANDOFF.md"})
         # The archive extracts at the repository root, which has its own
         # README.md; a page named that would overwrite it.
         self.assertNotIn("README.md", [arcname for arcname, _ in module.PAGES])

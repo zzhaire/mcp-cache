@@ -5,7 +5,7 @@
 不用一次跑完——三批互相独立，可以分几天；中断了原地重跑同一条命令就接着跑，
 已经跑完的会自动跳过。
 
-详细版在 `HANDOFF-full.md`，下面这页够你开跑。
+下面这页够你开跑。要翻细节看仓库里的 `docs/handoff-main-v6.md`。
 
 ## 一、准备
 
@@ -21,7 +21,7 @@ cd mcp-cache && git checkout relay-and-hit-order
    所以直接给你打包好的。
 2. **装 AppWorld 和 tau2-bench**，真装上，不只是建题用——跑的时候要读它们的数据、
    用它们各自的 Python 起 worker。新机器最容易卡在这一步。
-3. **写 `configs/environment.local.json`**，模板在 `HANDOFF-full.md` 第一节。
+3. **写 `configs/environment.local.json`**，模板在 `docs/handoff-main-v6.md` 第一节。
 4. **核对一下**，确认你手上和我手上是同一份东西：
 
 ```bash
@@ -66,7 +66,7 @@ cd mcp-cache && git checkout relay-and-hit-order
 - **跑的时候别改代码。** 任务身份里带代码哈希，中途改了后面的任务会换个身份从头跑。
 
 还有一件：**第二批的 profile 是 `smoke` 不是 `full`，这是故意的**，别改成 full
-（原因在 `HANDOFF-full.md`，一句话：那四条相关工作的臂是部分适配，正式跑的门禁会拒掉）。
+（原因在 `docs/handoff-main-v6.md`，一句话：那四条相关工作的臂是部分适配，正式跑的门禁会拒掉）。
 
 ## 三、跑完给我
 
@@ -111,7 +111,7 @@ cd mcp-cache && git checkout relay-and-hit-order
 `--results-prefix` 用同一个名字也没事（每条臂自己一个子目录，回传时合起来）。
 每台机器有自己的锁池，所以台数是线性的。
 
-实在排不开这个量，`HANDOFF-full.md` 第三节最后给了两档缩减方案。真要砍，
+实在排不开这个量，`docs/handoff-main-v6.md` 第三节最后给了两档缩减方案。真要砍，
 先砍 A／B 两组里带 `ttl8` 的那四条臂，它们只有复现我们 12-09 那张组合表时才要。
 
 有问题随时问我。
