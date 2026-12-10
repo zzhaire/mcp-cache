@@ -31,6 +31,10 @@ FILES = (
     "exp_core/contracts/scheduler.json",
     "exp_core/lab/world.py",
     "ours/method.py", "ours/publication.py", "ours/selection.py",
+    # Added 2026-12-10: the runner imports it at run time, and it decides what
+    # the catalog arms disclose (two_stage, two_stage_warm, relevance - the
+    # three configs/experiments/exp1-ours-* arms).
+    "ours/disclosure.py",
     "ours/scheduler.schema.json", "configs/scheduler-presets.json",
 )
 FOLDERS = ("related_work",)
@@ -44,6 +48,10 @@ DATA_FILES = (
     # Added 2026-12-09: the balanced main table (one case per store per source
     # task) and its smoke suite.
     "data/main-v2-cases.json", "data/smoke-v2-cases.json",
+    # Added 2026-12-10: the 300-case main table the paper reports and its
+    # smoke suite. The sets between (v3-v5) were steps on the way and are not
+    # frozen; v6 is the one a run has to be able to reproduce.
+    "data/main-v6-cases.json", "data/smoke-v6-cases.json",
     "data/manifest.json",
     "data/recon-appworld-tasks.json", "data/recon-appworld-cases.json",
     "data/recon-bfcl-tasks.json", "data/recon-bfcl-cases.json",

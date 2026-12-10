@@ -8,7 +8,7 @@
 
 **代码**：`git@github.com:zzhaire/mcp-cache.git`，分支 `relay-and-hit-order` 的最新
 commit。拉下来之后跑一次 `.venv/bin/python scripts/handoff.py check main-v6-suite.tgz`，
-`code_sha256` 那行显示 `82ebd1aeed66cb3c` 且是 `ok` 就对了——运行记录里的 `code_sha256`
+`code_sha256` 那行显示 `1731f33c2f6bc9f4` 且是 `ok` 就对了——运行记录里的 `code_sha256`
 是整份代码的哈希，代码不一致跑出来的数就没法和我这边的放进同一张表。
 
 **附件 `main-v6-suite.tgz`**（2.0 MB）在仓库根目录解开（`tar -xzf main-v6-suite.tgz`）。
@@ -65,5 +65,7 @@ Messages API，结果就不能和我已有的数据并排放了：我们的 toke
 
 回传时顺便告我三件事：你用的 commit、有没有开 `--workers`、error 有几个。
 
-另外：`./run freeze --check` 会报 7 个文件和冻结清单不符，**这个不用管**，
-运行路径不读那份清单，不影响跑表（我这边还没重记）。
+另外两条自查，跑之前顺手看一眼都是干净的：`./run freeze --check` 应该报
+`frozen algorithm unchanged`（冻结清单 12-10 重记过，这 300 例和你要跑的那套代码都在里面了），
+`PYTHONPATH=. .venv/bin/python -m unittest discover -s tests` 应该是 627 个测试、
+只有 `test_scientist_adapter` 一个报错（那是 `ai_scientist` 这个包没装，和跑表无关）。
