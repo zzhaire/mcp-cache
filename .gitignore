@@ -44,6 +44,10 @@ docs/survey-agent-tool-caching.md
 *-suite.tgz
 *-results.tgz
 *-handoff*.tgz
+# The smoke packages are named mcp-cache-smoke-*.tgz, which none of the
+# patterns above catch -- so one of them was tracked, and every repack put
+# another 2 MB of binary in a commit.
+*-smoke*.tgz
 
 # Extracted hand-off packages: build artifacts, and their MANIFEST.json goes
 # stale the moment the package is rebuilt.

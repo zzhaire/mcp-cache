@@ -68,6 +68,38 @@ python3.11 -m venv .venv && .venv/bin/pip install -U pip && .venv/bin/pip instal
 就行，我照它对齐。`code_sha256` 和题库照常是核过的，所以这条路不比菜单里的差，
 只是多一步回传。
 
+## 一点五、要跑 DeepSeek 的话
+
+DeepSeek-V4.1-Flash 走的是 `traex` 后端，而 `traex` 不是每台机器上都有。
+**没有它也能跑**：`scripts/deepseek_cli.py` 就是站在它位置上的那个程序——框架从来不调
+模型 API，它是起一个 CLI 子进程，所以只要有程序按那套参数应答就行。
+
+```bash
+export DEEPSEEK_API_KEY=...            # 必填
+export DEEPSEEK_BASE_URL=https://api.deepseek.com   # 默认就是这个，可不填
+export DEEPSEEK_MODEL_ID=deepseek-chat # 端点自己的模型 id 和我们的标签不一样时才填
+```
+
+然后把 `configs/environment.local.json` 里的 `model_cli` 指到它的**绝对路径**：
+
+```json
+"model_cli": "/你的/路径/mcp-cache/scripts/deepseek_cli.py"
+```
+
+`model_backend` **不用改**——`arm_sweep.py --backend traex` 会按次用环境变量指定，
+所以你那边本来跑 claude 的配置不受影响。
+
+两件要知道的：
+
+- **它不改 `code_sha256`。** 那个哈希只盖 `run`、`pyproject.toml` 和
+  `exp_core`／`related_work`／`ours`／`data` 下的 `.py`，不含 `scripts/`。所以这个脚本
+  和 `traex` 一样是"外部程序"，哈希、冻结、口径全不动——这也是我没把它写成第四个后端的
+  原因，那样会动 `code_sha256`，已有的结果就全不能互比了。
+- **它的缓存前缀不等于 `traex` 的。** 量出来的那个常数是这个脚本的。冒烟本来就是来量这个
+  常数的，所以没问题，但**回传时说一句数据是走这个脚本跑的**——因为 `backend` 不进
+  `run_config_sha256`（DeepSeek 走三个后端算出来都是 `6188c9a7`），哈希区分不出来，
+  只有结果行里的 `model_backend` 记着。
+
 ## 二、跑
 
 一条命令，24 条臂都在里面。`--model` 和 `--backend` 填你上一步选定、
