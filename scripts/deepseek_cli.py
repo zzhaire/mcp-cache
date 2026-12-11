@@ -51,6 +51,11 @@ from pathlib import Path
 # The framework kills the process group at 300 s, so give up first and let its
 # own retry decide: a kill leaves no usage event and loses the reason.
 TIMEOUT_S = 280
+
+
+class Unusable(Exception):
+    """Configuration this program cannot act on, stated in the user's terms."""
+
 # Flags that carry a value, so a bare "--sandbox read-only" does not leave
 # "read-only" to be mistaken for a positional argument.
 WITH_VALUE = {"-C", "-m", "-o", "--output-schema", "--sandbox",
@@ -76,12 +81,33 @@ def event(obj):
     sys.stdout.flush()
 
 
+def fail(reason):
+    """Report a failure the framework will actually show.
+
+    It joins the stdout events of type "error" with the stderr lines beginning
+    with "Error:" (``exp_core/model.py``) into the exception the result row
+    records. Both channels at once means the same sentence twice, so the
+    reason goes out as an event and stderr carries it unprefixed: still in the
+    trace for a person to read, not collected a second time. A reason in
+    neither shape is dropped, and the runs then read "model process exit 1"
+    with nothing to go on -- which is how an invalid key first looked.
+    """
+    event({"type": "error", "message": reason})
+    print(reason, file=sys.stderr)
+    return 1
+
+
 def call_model(prompt, model, schema):
     base = os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com").rstrip("/")
-    key = os.environ.get("DEEPSEEK_API_KEY")
+    key = (os.environ.get("DEEPSEEK_API_KEY") or "").strip()
     if not key:
-        raise SystemExit("DEEPSEEK_API_KEY 没设。这个脚本不碰 key 以外的认证方式，"
-                         "把 key 放进环境变量再跑。")
+        raise Unusable("DEEPSEEK_API_KEY 没设（或是空的）。在跑实验那个 shell 里 "
+                       "source configs/deepseek.env 再跑。")
+    # The placeholder is the likeliest wrong value, and the endpoint's reply to
+    # it ("api key is invalid") does not say which mistake was made.
+    if any(ord(ch) > 127 for ch in key):
+        raise Unusable("DEEPSEEK_API_KEY 里有非 ASCII 字符——占位符大概没换掉，"
+                       "或者粘贴时带进了中文引号。")
     # JSON mode needs the shape stated in the conversation, not just in a
     # response_format flag, and the word "json" present. The schema is the
     # experiment's own, so every backend is asked for the same object.
@@ -135,13 +161,13 @@ def main(argv=None):
 
     try:
         reply = call_model(prompt, model, schema)
+    except Unusable as problem:
+        return fail(str(problem))
     except urllib.error.HTTPError as problem:
         detail = problem.read().decode("utf-8", "replace")[:400]
-        print(f"HTTP {problem.code} from the endpoint: {detail}", file=sys.stderr)
-        return 1
+        return fail(f"端点返回 HTTP {problem.code}：{detail}")
     except (urllib.error.URLError, TimeoutError) as problem:
-        print(f"endpoint unreachable: {problem}", file=sys.stderr)
-        return 1
+        return fail(f"连不上端点：{problem}")
 
     choices = reply.get("choices") or [{}]
     text = ((choices[0].get("message") or {}).get("content") or "").strip()
@@ -157,4 +183,11 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except SystemExit:
+        raise
+    except BaseException as unexpected:  # noqa: BLE001 - last resort
+        # An uncaught traceback goes to stderr in a shape the framework drops,
+        # so every failure path ends with exactly one collected reason.
+        raise SystemExit(fail(f"{type(unexpected).__name__}: {unexpected}"))

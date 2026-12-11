@@ -115,9 +115,46 @@ class Contract(unittest.TestCase):
                          (500, 0))
 
     def test_a_missing_key_says_which_variable(self):
-        with self.assertRaises(SystemExit) as caught:
-            run_shim(env={"DEEPSEEK_API_KEY": ""})
-        self.assertIn("DEEPSEEK_API_KEY", str(caught.exception))
+        code, events, _, _ = run_shim(env={"DEEPSEEK_API_KEY": ""})
+        self.assertEqual(code, 1)
+        self.assertIn("DEEPSEEK_API_KEY", self.only_error(events))
+
+    def test_the_placeholder_is_named_rather_than_sent(self):
+        """The endpoint's answer to a placeholder is "api key is invalid",
+        which does not say which mistake was made."""
+        code, events, _, opened = run_shim(env={"DEEPSEEK_API_KEY": "在这里粘贴你的key"})
+        self.assertEqual(code, 1)
+        self.assertIn("非 ASCII", self.only_error(events))
+        opened.assert_not_called()
+
+    def only_error(self, events):
+        """The framework keeps stdout events of type "error" and stderr lines
+        starting with "Error:"; anything else is dropped, so a reason in any
+        other shape never reaches the result row."""
+        errors = [e for e in events if e.get("type") == "error"]
+        self.assertEqual(len(errors), 1, "失败时应当恰好有一条 error 事件")
+        # A failed call must not also claim a turn: that would be read as usage.
+        self.assertEqual(
+            [e for e in events if e.get("type") == "turn.completed"], [])
+        return errors[0]["message"]
+
+    def test_an_http_failure_reaches_the_result_row(self):
+        import urllib.error
+        problem = urllib.error.HTTPError(
+            "u", 401, "Unauthorized", {},
+            io.BytesIO(b'{"error":{"message":"api key is invalid"}}'))
+        with mock.patch.dict("os.environ", {"DEEPSEEK_API_KEY": "k"}, clear=False), \
+                mock.patch.object(deepseek_cli.urllib.request, "urlopen",
+                                  side_effect=problem), \
+                mock.patch.object(sys, "stdin", io.StringIO("hi")):
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = deepseek_cli.main(["-m", "X", "-o", "/dev/null"])
+        self.assertEqual(code, 1)
+        events = [json.loads(l) for l in out.getvalue().splitlines()
+                  if l.startswith("{")]
+        self.assertIn("401", self.only_error(events))
+        self.assertIn("api key is invalid", self.only_error(events))
 
     def test_the_provider_id_can_differ_from_our_label(self):
         """Our label is DeepSeek-V4.1-Flash; the endpoint may want its own."""
