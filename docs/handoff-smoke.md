@@ -16,8 +16,13 @@
 按 Haiku 的价不到 $20；换成 Opus 这类贵的模型要按比例往上算，先跑一条臂看看单价
 再决定要不要铺满也行（`--arms ours`，18 次运行）。
 
-**跑哪个模型你定**，包里六个候选都算好了哈希（第一步会列出来）。要是跑得顺、额度也
-够，多跑一个更好——我这边正好能看出同一批臂在不同模型上一不一致。
+**跑哪个模型你定，而且可以等装好环境之后再定。** 包里九个候选都算好了哈希
+（第一步会列出来）：Claude 五个（opus 5.5 / sonnet 5.5 / haiku 5.5 / haiku 4.5 /
+fable 5.2）、Codex 三个（gpt-6-sol / luna / astra）、还有 `traex` 那边的
+DeepSeek-V4.1-Flash——我们 v1、v2 那批就是跑在它上面的，留着是为了跟原来的数直接比。
+列表外的也能跑，见下面第 4 步。
+
+要是跑得顺、额度也够，多跑一个更好——我这边正好能看出同一批臂在不同模型上一不一致。
 
 ## 一、准备
 
@@ -48,7 +53,7 @@ python3.11 -m venv .venv && .venv/bin/pip install -U pip && .venv/bin/pip instal
 ```
 
 **模型由你选**——哪个账号额度宽裕、哪个 CLI 你装好了就用哪个。选定之后再核一次，
-这次带上模型（`gpt-*` 那两个要加 `--backend codex`）：
+这次带上模型（`gpt-*` 的要加 `--backend codex`，DeepSeek 要加 `--backend traex`）：
 
 ```bash
 .venv/bin/python scripts/handoff.py check mcp-cache-smoke.tgz --model claude-opus-5-5 --backend claude
@@ -58,9 +63,10 @@ python3.11 -m venv .venv && .venv/bin/pip install -U pip && .venv/bin/pip instal
 `run_config_sha256`**。模型名进那个哈希，所以每个模型一个值，包里六个都算好了。
 第二次打出 `套件一致，可以开跑。` 才继续——第一次那句只说了一半。
 
-要是你想跑的模型不在列表里，告我一声，我把它加进去重打一个包（对我来说是一条
-命令的事），**别自己改 `--model` 硬跑**：那样跑出来的 `run_config` 我这边没有对照，
-核不了。
+**列表外的模型也能跑**，不用等我重打包：照样 `--model` 传进来，它会说"这个模型我这边
+没预先算过哈希"，然后把这台机器算出的 `run_config` 打出来。**把那一行连结果一起发回来**
+就行，我照它对齐。`code_sha256` 和题库照常是核过的，所以这条路不比菜单里的差，
+只是多一步回传。
 
 ## 二、跑
 

@@ -135,8 +135,14 @@ SMOKE_MODELS = (("claude-opus-5-5", "claude"),
                 ("claude-sonnet-5-5", "claude"),
                 ("claude-haiku-5-5", "claude"),
                 ("claude-haiku-4-5", "claude"),
+                ("claude-fable-5-2", "claude"),
                 ("gpt-6-sol", "codex"),
-                ("gpt-6-luna", "codex"))
+                ("gpt-6-luna", "codex"),
+                ("gpt-6-astra", "codex"),
+                # The model the v1 and v2 configs ran on, through the backend
+                # those runs used. Still priced here so a comparison against
+                # the original numbers does not need a new package.
+                ("DeepSeek-V4.1-Flash", "traex"))
 
 
 def menu_key(model, backend):
@@ -223,16 +229,32 @@ def check(path, model=None, backend=None):
     # chosen row becomes the expected batch, so everything below compares the
     # same way it does for the full package.
     menu = want.get("menu") or {}
+    unpriced = False
     if menu:
         want.pop("run_config_sha256", None)
         chosen = menu_key(model, backend) if model else None
-        if chosen is None or chosen not in menu:
-            if chosen is not None:
-                print(f"!! 这个包里没有 {chosen} 这一行。\n")
-            print("冒烟包。这个包支持下面这些模型，选一个，"
+        if chosen is not None and chosen not in menu:
+            # A model we never priced is not an error. code_sha256 and the
+            # data files are checked on their own, and run_config_sha256 is
+            # derived from this machine's own plan -- so compute it, print it,
+            # and let it travel back with the results instead of blocking.
+            mine = run_config(*SMOKE, model=model, backend=backend)
+            print(f"冒烟包：{chosen.replace('|', '，backend ')}"
+                  f"——这个模型我这边没预先算过哈希。\n")
+            print(f"     这台机器算出 run_config "
+                  f"{str(mine.get('run_config_sha256'))[:16]}，"
+                  f"{mine.get('jobs_per_repetition')} 个任务／次")
+            print("     把这一行连结果一起发回来，我这边照它对齐就行；"
+                  "下面照常核题库和代码。\n")
+            want["batches"] = {}
+            unpriced = True
+        elif chosen is None:
+            print("冒烟包。这个包预先算好了下面这些模型的哈希，"
                   "用 --model（codex 的还要 --backend codex）再核一次：")
             for key in menu:
                 print(f"     {key.replace('|', '  --backend ')}")
+            print("     要跑别的模型也行——照样 --model 传进来，"
+                  "它会把算出的哈希打出来让你回传。")
             print("\n下面只核和模型无关的部分（题库和代码）。\n")
             want["batches"] = {}
         else:
@@ -244,7 +266,8 @@ def check(path, model=None, backend=None):
         # code_sha256 and the data files do not depend on the model, so even
         # before a choice is made this machine can be checked on both -- using
         # any candidate's dry run to get there.
-        pick = (model, backend) if want["batches"] else SMOKE_MODELS[0]
+        pick = (model, backend) if want["batches"] else (
+            (model, backend) if model else SMOKE_MODELS[0])
         here = manifest(smoke_batches(*pick))
         if not want["batches"]:
             here["batches"] = {}
@@ -300,6 +323,8 @@ def check(path, model=None, backend=None):
     # Without a model there is nothing to say about the run configuration yet,
     # so do not call it ready to run -- half of what matters is unchecked.
     print("\n" + (f"{bad} 处不一致——先对齐，不然跑出来的数没法和我们的比。" if bad
+                  else "题库和代码都对，run_config 也打在上面了——"
+                  "连结果一起发回来就行，可以开跑。" if unpriced
                   else "题库和代码都对。选好模型再核一次，确认那一行的 run_config。"
                   if menu and not want.get("batches") else "套件一致，可以开跑。"))
     return 1 if bad else 0
