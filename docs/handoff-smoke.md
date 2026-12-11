@@ -16,6 +16,9 @@
 按 Haiku 的价不到 $20；换成 Opus 这类贵的模型要按比例往上算，先跑一条臂看看单价
 再决定要不要铺满也行（`--arms ours`，18 次运行）。
 
+**跑哪个模型你定**，包里六个候选都算好了哈希（第一步会列出来）。要是跑得顺、额度也
+够，多跑一个更好——我这边正好能看出同一批臂在不同模型上一不一致。
+
 ## 一、准备
 
 和全量那批完全一样，而且**如果你已经按全量那个包准备过，这一步整个可以跳过**——
@@ -37,20 +40,32 @@ python3.11 -m venv .venv && .venv/bin/pip install -U pip && .venv/bin/pip instal
 3. **写 `configs/environment.local.json`**，模板在 `docs/handoff-main-v6.md` 第一节。
    这一批要紧的是 CLI 那几行：`claude_cli`、`codex_cli`、`model_cli` 各指向对应的
    可执行文件，`model_backend` 写你这次要用的那个。
-4. **核对**（直接读包，不用先解开）：
+4. **核对**（直接读包，不用先解开）。先不带模型跑一次，它会把这个包支持的模型
+   列出来：
 
 ```bash
-.venv/bin/python scripts/handoff.py check <这个包的文件名>
+.venv/bin/python scripts/handoff.py check mcp-cache-smoke.tgz
 ```
 
-它会先打一行 `冒烟包：model …，backend …`，确认你手上这个包对的是哪个模型；
-然后 `code_sha256` 和 `smoke-v6` 那一批的 `run_config_sha256` 都是 `ok` 才继续。
-**模型名进 run_config**，所以每个冒烟包的这个哈希都不一样——对不上通常就是
-`--model` 写错了或者包拿错了。
+**模型由你选**——哪个账号额度宽裕、哪个 CLI 你装好了就用哪个。选定之后再核一次，
+这次带上模型（`gpt-*` 那两个要加 `--backend codex`）：
+
+```bash
+.venv/bin/python scripts/handoff.py check mcp-cache-smoke.tgz --model claude-opus-5-5 --backend claude
+```
+
+两次都要跑：**第一次核的是题库和代码**（和模型无关），**第二次核的是
+`run_config_sha256`**。模型名进那个哈希，所以每个模型一个值，包里六个都算好了。
+第二次打出 `套件一致，可以开跑。` 才继续——第一次那句只说了一半。
+
+要是你想跑的模型不在列表里，告我一声，我把它加进去重打一个包（对我来说是一条
+命令的事），**别自己改 `--model` 硬跑**：那样跑出来的 `run_config` 我这边没有对照，
+核不了。
 
 ## 二、跑
 
-一条命令，24 条臂都在里面（模型和后端已经写在命令里，别再改）：
+一条命令，24 条臂都在里面。`--model` 和 `--backend` 填你上一步选定、
+**而且 `check` 核过**的那一对，`results-prefix` 里也带上模型名，方便以后分辨：
 
 ```bash
 .venv/bin/python scripts/arm_sweep.py --config configs/smoke-v6.json --all --repeats 1 --arms b0,b0p,b1_openai,b2_fastmcp,b3_gateway,b4_merchant,b5_mehan,ours,ours_ttl8,cache_only_plain,disclose_only_plain,cache_only,disclose_only,disclose_all,disclose_all_budget,disclose_all_ttl8,disclose_all_budget_ttl8,covered,srvcache,no_rsi,no_m1,no_m2,no_m3,no_m4 --model <模型名> --backend <后端> --results-prefix results/smoke-<模型名> --live
@@ -62,8 +77,9 @@ python3.11 -m venv .venv && .venv/bin/pip install -U pip && .venv/bin/pip instal
 几件别踩的：
 
 - **`--repeats 1` 就够。** 冒烟不量波动，量的是"能不能跑"和那个前缀常数。
-- **`--model` 和 `--backend` 照抄，别改。** 它们进 `run_config`，改了就不是这个包
-  对应的那次冒烟了。
+- **`--model` 和 `--backend` 一旦开跑就别再换。** 它们进 `run_config`，中途换等于
+  另一次冒烟，两半数据接不起来。要跑第二个模型就重新开一个 `--results-prefix`，
+  从 `check --model` 那一步重走。
 - **`--workers` 定了别再改**（它也进任务身份，中途改等于换个结果目录，续跑接不上）。
   要快就调 `configs/environment.local.json` 里的 `model_concurrency`，
   `--workers` 跟着调，一次定下来。

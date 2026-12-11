@@ -126,6 +126,32 @@ def batches():
 
 
 SMOKE = ("smoke-v6", "smoke")
+# The candidates a smoke package offers. The model is part of
+# run_config_sha256, so a package cannot pin one hash and still let the other
+# machine choose -- it carries the hash of every candidate instead, and
+# `check --model X` picks the row. Adding a name here costs one dry run at
+# packing time and nothing at run time.
+SMOKE_MODELS = (("claude-opus-5-5", "claude"),
+                ("claude-sonnet-5-5", "claude"),
+                ("claude-haiku-5-5", "claude"),
+                ("claude-haiku-4-5", "claude"),
+                ("gpt-6-sol", "codex"),
+                ("gpt-6-luna", "codex"))
+
+
+def menu_key(model, backend):
+    """How one candidate is named in the manifest and on the command line."""
+    return f"{model}|{backend}" if backend else model
+
+
+def smoke_menu(candidates=SMOKE_MODELS):
+    """Every candidate's run configuration hash, computed once at packing."""
+    menu = {}
+    for model, backend in candidates:
+        print(f"  算 {menu_key(model, backend)} …", flush=True)
+        menu[menu_key(model, backend)] = run_config(
+            *SMOKE, model=model, backend=backend)
+    return menu
 
 
 def smoke_batches(model=None, backend=None):
@@ -179,7 +205,7 @@ def pack_suite(out, pages=(), record=None):
     return 0
 
 
-def check(path):
+def check(path, model=None, backend=None):
     """Compare this machine against a manifest (the file, or inside the tgz)."""
     path = Path(path)
     if path.suffix in (".tgz", ".gz"):
@@ -192,16 +218,41 @@ def check(path):
             want = json.loads(tar.extractfile(named[0]).read())
     else:
         want = json.loads(path.read_text())
-    # A smoke manifest pins one batch under one model, so this machine has to
-    # be asked the same question -- otherwise every hash below is compared
-    # against the three full batches and nothing lines up.
-    here = (manifest(smoke_batches(want.get("model"), want.get("backend")),
-                     {"model": want.get("model"), "backend": want.get("backend")})
-            if SMOKE[0] in (want.get("batches") or {}) else manifest())
-    if want.get("model"):
-        print(f"冒烟包：model {want['model']}"
-              + (f"，backend {want['backend']}" if want.get("backend") else "")
-              + f"，{SMOKE[0]} 一批\n")
+    # A smoke package carries a menu rather than one model, because the model
+    # is part of run_config_sha256 and the choice is the other machine's. The
+    # chosen row becomes the expected batch, so everything below compares the
+    # same way it does for the full package.
+    menu = want.get("menu") or {}
+    if menu:
+        want.pop("run_config_sha256", None)
+        chosen = menu_key(model, backend) if model else None
+        if chosen is None or chosen not in menu:
+            if chosen is not None:
+                print(f"!! 这个包里没有 {chosen} 这一行。\n")
+            print("冒烟包。这个包支持下面这些模型，选一个，"
+                  "用 --model（codex 的还要 --backend codex）再核一次：")
+            for key in menu:
+                print(f"     {key.replace('|', '  --backend ')}")
+            print("\n下面只核和模型无关的部分（题库和代码）。\n")
+            want["batches"] = {}
+        else:
+            print(f"冒烟包：{chosen.replace('|', '，backend ')}，"
+                  f"{SMOKE[0]} 一批\n")
+            want["batches"] = {SMOKE[0]: menu[chosen]}
+            want["run_config_sha256"] = menu[chosen].get("run_config_sha256")
+    if menu:
+        # code_sha256 and the data files do not depend on the model, so even
+        # before a choice is made this machine can be checked on both -- using
+        # any candidate's dry run to get there.
+        pick = (model, backend) if want["batches"] else SMOKE_MODELS[0]
+        here = manifest(smoke_batches(*pick))
+        if not want["batches"]:
+            here["batches"] = {}
+            here.pop("run_config_sha256", None)
+    else:
+        here = manifest()
+    compared = (("run_config_sha256", "code_sha256") if want.get("batches")
+                else ("code_sha256",))
     bad = 0
     for name, value in want["files"].items():
         mine = here["files"].get(name)
@@ -224,7 +275,7 @@ def check(path):
         print("     最常见的两个：related_work/ 没拉下来（git clone 应该带上它），"
               "或者 data/ 下的\n     题库还没从包里拷进来（第 1 步）。")
         print()
-    for key in ("run_config_sha256", "code_sha256"):
+    for key in compared:
         same = here.get(key) == want.get(key)
         bad += not same
         print(f"{'ok  ' if same else '差异'} {key}: {str(here.get(key))[:16]}"
@@ -246,8 +297,11 @@ def check(path):
     if here["git_head"] != want.get("git_head"):
         print(f"注意 git HEAD 不同：这台 {here['git_head'][:12]}，"
               f"套件来自 {str(want.get('git_head'))[:12]}")
-    print("\n" + ("套件一致，可以开跑。" if not bad else
-                  f"{bad} 处不一致——先对齐，不然跑出来的数没法和我们的比。"))
+    # Without a model there is nothing to say about the run configuration yet,
+    # so do not call it ready to run -- half of what matters is unchecked.
+    print("\n" + (f"{bad} 处不一致——先对齐，不然跑出来的数没法和我们的比。" if bad
+                  else "题库和代码都对。选好模型再核一次，确认那一行的 run_config。"
+                  if menu and not want.get("batches") else "套件一致，可以开跑。"))
     return 1 if bad else 0
 
 
@@ -355,14 +409,17 @@ def main(argv=None):
     one.add_argument("--out", type=Path, default=ROOT / "main-v6-suite.tgz")
     full = sub.add_parser("package", help="打一个完整交接包（套件 + 两页说明）")
     full.add_argument("--out", type=Path, default=ROOT / "mcp-cache-handoff.tgz")
-    smoke = sub.add_parser("smoke", help="打一个冒烟包（换模型／后端，全部臂跑 18 例）")
-    smoke.add_argument("--model", required=True, help="例如 claude-opus-5-5")
-    smoke.add_argument("--backend", default=None,
-                       choices=("claude", "codex", "traex"),
-                       help="哪个 CLI 答；不给就用对方 environment 里的")
+    smoke = sub.add_parser("smoke", help="打一个冒烟包（全部臂跑 18 例，模型由对方选）")
+    smoke.add_argument("--model", action="append", default=None,
+                       metavar="模型[:后端]",
+                       help="候选模型，可给多次；不给就用默认那一组")
     smoke.add_argument("--out", type=Path, default=None)
     two = sub.add_parser("check", help="核对这台机器的套件是否一致")
     two.add_argument("manifest", nargs="?", default=str(ROOT / "main-v6-suite.tgz"))
+    two.add_argument("--model", default=None, help="冒烟包：要跑哪个模型")
+    two.add_argument("--backend", default=None,
+                     choices=("claude", "codex", "traex"),
+                     help="冒烟包：哪个 CLI 答")
     three = sub.add_parser("results", help="打包跑完的结果（不含轨迹）")
     three.add_argument("root", help="例如 results/main-v6")
     three.add_argument("--out", type=Path, default=None)
@@ -371,6 +428,8 @@ def main(argv=None):
     four.add_argument("--against", default=None,
                       help="套件包或 MANIFEST.json：比对代码和配置哈希")
     args = parser.parse_args(argv)
+    if args.what == "check":
+        return check(args.manifest, args.model, args.backend)
     if args.what == "verify":
         return verify(args.root, args.against)
     if args.what == "suite":
@@ -378,12 +437,18 @@ def main(argv=None):
     if args.what == "package":
         return pack_suite(args.out, PAGES)
     if args.what == "smoke":
-        out = args.out or ROOT / f"mcp-cache-smoke-{args.model}.tgz"
-        record = manifest(smoke_batches(args.model, args.backend),
-                          {"model": args.model, "backend": args.backend})
+        candidates = SMOKE_MODELS
+        if args.model:
+            candidates = tuple(
+                (spec.split(":", 1)[0],
+                 spec.split(":", 1)[1] if ":" in spec else None)
+                for spec in args.model)
+        menu = smoke_menu(candidates)
+        record = manifest(smoke_batches(*candidates[0]))
+        record.pop("run_config_sha256", None)
+        record["menu"] = menu
+        out = args.out or ROOT / "mcp-cache-smoke.tgz"
         return pack_suite(out, PAGES_SMOKE, record)
-    if args.what == "check":
-        return check(args.manifest)
     out = args.out or ROOT / f"{Path(args.root).name}-results.tgz"
     return pack_results(args.root, out)
 

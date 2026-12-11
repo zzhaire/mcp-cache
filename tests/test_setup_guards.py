@@ -349,17 +349,25 @@ class HandoffPackage(unittest.TestCase):
         # README.md; a page named that would overwrite it.
         self.assertNotIn("README.md", [arcname for arcname, _ in module.PAGES])
 
-    def test_a_smoke_package_pins_its_own_model(self):
-        """The model is part of run_config_sha256, so each smoke package has a
-        different one -- which is the whole point: it is the check that tells
-        the other machine it unpacked the package for the model it is about to
-        run, and not one of the others."""
+    def test_a_smoke_package_offers_a_menu_of_models(self):
+        """The model is part of run_config_sha256, so a package cannot pin one
+        hash and still let the other machine choose. It carries every
+        candidate's hash instead, and check --model picks the row -- which is
+        what makes "you pick" and "I can verify it" both true at once."""
         module = self.handoff()
         self.assertEqual(module.SMOKE, ("smoke-v6", "smoke"))
         import inspect
         source = inspect.getsource(module.run_config)
         for needed in ("--model", "MCP_MODEL_BACKEND"):
             self.assertIn(needed, source, needed)
+        # Every candidate names a backend this repository actually has; a typo
+        # here ships a menu row that cannot be run.
+        self.assertTrue(module.SMOKE_MODELS)
+        for model, backend in module.SMOKE_MODELS:
+            with self.subTest(model=model):
+                self.assertIn(backend, ("claude", "codex", "traex"))
+        keys = [module.menu_key(m, b) for m, b in module.SMOKE_MODELS]
+        self.assertEqual(len(keys), len(set(keys)), "候选里有重复")
 
     def test_the_handoff_doc_points_at_configs_that_exist(self):
         """A command in the hand-off doc has to run on the other machine."""
