@@ -9,6 +9,10 @@ dist/
 
 # Machine-specific settings
 configs/environment.local.json
+# Secrets the model CLIs need. Kept beside the config they belong to so the
+# app's file pane can open them (it only reaches into the session's folders),
+# which is exactly why they must be unstageable: `git add -A` would take them.
+configs/*.env
 configs/environment.previous-machine.json
 
 # Run outputs and snapshots
