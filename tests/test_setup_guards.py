@@ -332,17 +332,34 @@ class HandoffPackage(unittest.TestCase):
         self.assertIn("data/main-v6-cases.json", handoff.SUITE)
 
     def test_the_package_pages_exist(self):
-        """``handoff.py package`` ships two pages; a missing one is a tar error
-        in the middle of a 2 MB build, long after the useful moment."""
+        """Each package ships one page; a missing one is a tar error in the
+        middle of a 2 MB build, long after the useful moment."""
         module = self.handoff()
-        for arcname, source in module.PAGES:
-            with self.subTest(page=arcname):
-                self.assertTrue((ROOT / source).is_file(), source)
-        self.assertEqual({arcname for arcname, _ in module.PAGES},
-                         {"HANDOFF.md"})
+        for pages in (module.PAGES, module.PAGES_SMOKE):
+            for arcname, source in pages:
+                with self.subTest(page=arcname, source=source):
+                    self.assertTrue((ROOT / source).is_file(), source)
+            # Both kinds of package extract at the repository root and both
+            # name their page HANDOFF.md, so whichever one someone unpacked is
+            # the one they read.
+            self.assertEqual({arcname for arcname, _ in pages}, {"HANDOFF.md"})
+        self.assertNotEqual(module.PAGES, module.PAGES_SMOKE,
+                            "冒烟和全量的说明不是同一页")
         # The archive extracts at the repository root, which has its own
         # README.md; a page named that would overwrite it.
         self.assertNotIn("README.md", [arcname for arcname, _ in module.PAGES])
+
+    def test_a_smoke_package_pins_its_own_model(self):
+        """The model is part of run_config_sha256, so each smoke package has a
+        different one -- which is the whole point: it is the check that tells
+        the other machine it unpacked the package for the model it is about to
+        run, and not one of the others."""
+        module = self.handoff()
+        self.assertEqual(module.SMOKE, ("smoke-v6", "smoke"))
+        import inspect
+        source = inspect.getsource(module.run_config)
+        for needed in ("--model", "MCP_MODEL_BACKEND"):
+            self.assertIn(needed, source, needed)
 
     def test_the_handoff_doc_points_at_configs_that_exist(self):
         """A command in the hand-off doc has to run on the other machine."""

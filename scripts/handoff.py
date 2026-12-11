@@ -35,6 +35,7 @@ Why each of the three exists:
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tarfile
@@ -71,6 +72,10 @@ MANIFEST = "MANIFEST.json"
 # 包里只放这一页。详细版留在 git 里（docs/handoff-main-v6.md）——第一步就是 clone，
 # 到了需要翻细节的时候他手上已经有了，没必要让包里多出一份厚的。
 PAGES = (("HANDOFF.md", "docs/handoff-readme.md"),)
+# The smoke packages carry their own page: one command, not three, and the
+# point of the exercise is different -- see every arm run under a model we
+# have not used, and measure what that model's CLI re-sends every turn.
+PAGES_SMOKE = (("HANDOFF.md", "docs/handoff-smoke.md"),)
 
 
 def digest(path):
@@ -86,11 +91,22 @@ def digest(path):
     return h.hexdigest()
 
 
-def run_config(config="full-v6", profile="full"):
-    """The run configuration hash the other machine has to reproduce."""
-    out = subprocess.run(
-        [sys.executable, "run", profile, "--config", f"configs/{config}.json",
-         "--dry-run"], cwd=ROOT, capture_output=True, text=True)
+def run_config(config="full-v6", profile="full", model=None, backend=None):
+    """The run configuration hash the other machine has to reproduce.
+
+    The model is part of that hash, and the smoke packages exist to run the
+    same arms under a different one, so each of them carries its own value --
+    on the smoke set, claude-haiku-5-5 is 83938c90 where claude-opus-5-5 is
+    d20cbb7f. The backend travels in the environment, the way arm_sweep passes
+    it, because it decides which CLI (and so which account) answers.
+    """
+    command = [sys.executable, "run", profile, "--config",
+               f"configs/{config}.json", "--dry-run"]
+    if model:
+        command += ["--model", model]
+    env = {**os.environ, "MCP_MODEL_BACKEND": backend} if backend else None
+    out = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
+                         env=env)
     for line in out.stdout.splitlines():
         if line.startswith("{"):
             plan = json.loads(line)
@@ -109,17 +125,27 @@ def batches():
     return {name: run_config(name, profile) for name, profile in BATCHES}
 
 
-def manifest():
+SMOKE = ("smoke-v6", "smoke")
+
+
+def smoke_batches(model=None, backend=None):
+    """The one batch a smoke package runs: every arm over the 18 smoke cases."""
+    return {SMOKE[0]: run_config(*SMOKE, model=model, backend=backend)}
+
+
+def manifest(per_batch=None, extra=None):
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,
                           capture_output=True, text=True).stdout.strip()
     dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
                            capture_output=True, text=True).stdout.strip()
-    per_batch = batches()
+    per_batch = per_batch if per_batch is not None else batches()
+    first = next(iter(per_batch.values()))
     return {"git_head": head,
             "git_dirty_files": len(dirty.splitlines()),
             "files": {name: digest(ROOT / name) for name in SUITE},
             "batches": per_batch,
-            **per_batch["full-v6"]}
+            **(extra or {}),
+            **first}
 
 
 def add_text(tar, arcname, text):
@@ -130,8 +156,8 @@ def add_text(tar, arcname, text):
     tar.addfile(info, io.BytesIO(raw))
 
 
-def pack_suite(out, pages=()):
-    record = manifest()
+def pack_suite(out, pages=(), record=None):
+    record = record if record is not None else manifest()
     with tarfile.open(out, "w:gz") as tar:
         for name in SUITE:
             tar.add(ROOT / name, arcname=name)
@@ -166,7 +192,16 @@ def check(path):
             want = json.loads(tar.extractfile(named[0]).read())
     else:
         want = json.loads(path.read_text())
-    here = manifest()
+    # A smoke manifest pins one batch under one model, so this machine has to
+    # be asked the same question -- otherwise every hash below is compared
+    # against the three full batches and nothing lines up.
+    here = (manifest(smoke_batches(want.get("model"), want.get("backend")),
+                     {"model": want.get("model"), "backend": want.get("backend")})
+            if SMOKE[0] in (want.get("batches") or {}) else manifest())
+    if want.get("model"):
+        print(f"冒烟包：model {want['model']}"
+              + (f"，backend {want['backend']}" if want.get("backend") else "")
+              + f"，{SMOKE[0]} 一批\n")
     bad = 0
     for name, value in want["files"].items():
         mine = here["files"].get(name)
@@ -320,6 +355,12 @@ def main(argv=None):
     one.add_argument("--out", type=Path, default=ROOT / "main-v6-suite.tgz")
     full = sub.add_parser("package", help="打一个完整交接包（套件 + 两页说明）")
     full.add_argument("--out", type=Path, default=ROOT / "mcp-cache-handoff.tgz")
+    smoke = sub.add_parser("smoke", help="打一个冒烟包（换模型／后端，全部臂跑 18 例）")
+    smoke.add_argument("--model", required=True, help="例如 claude-opus-5-5")
+    smoke.add_argument("--backend", default=None,
+                       choices=("claude", "codex", "traex"),
+                       help="哪个 CLI 答；不给就用对方 environment 里的")
+    smoke.add_argument("--out", type=Path, default=None)
     two = sub.add_parser("check", help="核对这台机器的套件是否一致")
     two.add_argument("manifest", nargs="?", default=str(ROOT / "main-v6-suite.tgz"))
     three = sub.add_parser("results", help="打包跑完的结果（不含轨迹）")
@@ -336,6 +377,11 @@ def main(argv=None):
         return pack_suite(args.out)
     if args.what == "package":
         return pack_suite(args.out, PAGES)
+    if args.what == "smoke":
+        out = args.out or ROOT / f"mcp-cache-smoke-{args.model}.tgz"
+        record = manifest(smoke_batches(args.model, args.backend),
+                          {"model": args.model, "backend": args.backend})
+        return pack_suite(out, PAGES_SMOKE, record)
     if args.what == "check":
         return check(args.manifest)
     out = args.out or ROOT / f"{Path(args.root).name}-results.tgz"
