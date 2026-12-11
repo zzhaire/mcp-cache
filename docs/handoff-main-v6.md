@@ -91,7 +91,7 @@
 不想分开发代码和套件的话，打一个完整交接包：
 
 ```bash
-.venv/bin/python scripts/handoff.py package --out mcp-cache-handoff-20261210.tgz
+.venv/bin/python scripts/handoff.py package --out mcp-cache-handoff-20261211.tgz
 ```
 
 里面是九个 `data/` 下的文件（解包就落到位）、`MANIFEST.json`，和一页简明说明

@@ -38,7 +38,7 @@ python3.11 -m venv .venv && .venv/bin/pip install -U pip && .venv/bin/pip instal
 5. **核对一下**，确认你手上和我手上是同一份东西（直接读包，不用先解开）：
 
 ```bash
-.venv/bin/python scripts/handoff.py check mcp-cache-handoff-20261210.tgz
+.venv/bin/python scripts/handoff.py check mcp-cache-handoff-20261211.tgz
 ```
 
 `code_sha256` 那行显示 `a4846132bcd24f19`、各行都是 `ok` 就对了。代码不一致，

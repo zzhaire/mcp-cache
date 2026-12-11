@@ -1,6 +1,6 @@
 # 可以直接转给师兄的一段话
 
-> 下面这段照发就行，附件是 `mcp-cache-handoff-20261210.tgz`（2.1 MB）。
+> 下面这段照发就行，附件是 `mcp-cache-handoff-20261211.tgz`（2.1 MB）。
 > 按全量发：24 条臂、23,040 次运行。包里的 `HANDOFF.md` 是给他照着做的一页，
 > 这段话只说清"要他做什么、要多久、跑完给我什么"。
 
@@ -13,7 +13,7 @@
 走 API 按 Haiku 5.5 的价大概 $971。**不用一次跑完**，三批互相独立，分几天都行。
 
 **代码**：`git@github.com:zzhaire/mcp-cache.git`，分支 `relay-and-hit-order`，
-commit `d9298bd`。
+commit `2a62a08`。
 
 **附件**那个包，在仓库根目录 `tar -xzf` 一下，九个文件会自己落位。里面是 git 没带的
 52 MB 题库——三个改编池、300 例主表的 case 文件、96 例消融集，外加三个原始 benchmark
@@ -29,7 +29,7 @@ commit `d9298bd`。
    示例文件默认是 `"traex"`。我们算 token 用的那个常数是按 Claude CLI 实测的，
    后端不对数就偏，而 token 是三个主指标之一。所以也别自己写脚本调 Messages API。
 3. **开跑前核一次**：
-   `.venv/bin/python scripts/handoff.py check mcp-cache-handoff-20261210.tgz`，
+   `.venv/bin/python scripts/handoff.py check mcp-cache-handoff-20261211.tgz`，
    `code_sha256` 那行显示 `a4846132bcd24f19`、各行都是 `ok` 就对了。
    代码不一致，跑出来的数没法和我这边的放进同一张表。
 4. **再跑个预检**（6 次运行，约 25 分钟），确认 AppWorld 和 τ² 真的通了再开正式的。
