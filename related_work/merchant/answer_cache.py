@@ -63,8 +63,19 @@ UNITS = {"day": 1, "days": 1, "week": 7, "weeks": 7, "month": 30, "months": 30,
 COUNTS = {"a": 1, "one": 1, "two": 2, "three": 3}
 
 
+_CLOCK_HEADER = re.compile(
+    r"^\s*Today is \w+, \w+ \d{1,2}, \d{4}, \d{1,2}:\d{2}\.\s+", re.I)
+
+
+def temporal_text(text):
+    # A leading clock supplied by the environment is not a requested time
+    # interval. Only ignore it for temporal parsing, never edit the prompt.
+    return _CLOCK_HEADER.sub("", text or "", count=1)
+
+
 def classify(text):
-    if VOLATILE.search(text or ""):
+    text = temporal_text(text)
+    if VOLATILE.search(text):
         return "volatile"
     if RELATIVE.search(text or ""):
         return "relative"
@@ -81,7 +92,7 @@ def window(text, now):
     Relative phrases resolve against ``now`` (virtual seconds) to day-aligned
     windows; anchored dates are kept as their normalised literal.
     """
-    text = (text or "").lower()
+    text = temporal_text(text).lower()
     match = RELATIVE.search(text)
     if match:
         today = int(now // DAY) * DAY
