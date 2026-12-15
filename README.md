@@ -13,6 +13,8 @@
 
 ## 当前进度
 
+12-12 到 12-15 的改动、测得的问题和未定事项见 [docs/iterations-2026-12-15.md](docs/iterations-2026-12-15.md)。下面是更早的结论，其中的数字用的是旧口径。
+
 最新的结果和已知缺陷见 [docs/report-brief.md](docs/report-brief.md)。要点：
 
 - 发到服务器的请求稳定减少三到六成。
