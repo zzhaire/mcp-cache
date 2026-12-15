@@ -48,6 +48,8 @@ def validate(policy):
     if errors:
         raise ValueError("scheduler policy invalid: " + "; ".join(
             f"{'/'.join(map(str, e.path)) or '<root>'}: {e.message}" for e in errors[:5]))
+    if "client_only" in policy["ttl"] and policy["invalidation"].get("change_feed"):
+        raise ValueError("client_only cannot subscribe to a server change feed")
     share = sum(policy["capacity"]["share"].values())
     if abs(share - 1) > 1e-6:
         raise ValueError(f"scheduler policy invalid: capacity.share sums to {share}, not 1")
@@ -95,6 +97,9 @@ def apply_to_arm(policy):
     if spec is None:
         return policy
     scheduler = resolve(spec)
+    if "client_only" in scheduler["ttl"] and (policy.get("server_cache_ttl")
+                                              or policy.get("server_list_cache_ttl")):
+        raise ValueError("client_only requires an arm without a configured server cache")
     publish = scheduler["publish"]
     policy["scheduler"] = scheduler
     policy.update(publish_read_results=publish["read_results"],

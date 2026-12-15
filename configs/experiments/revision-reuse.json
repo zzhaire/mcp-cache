@@ -1,0 +1,8 @@
+{
+  "scheduler": {
+    "base": "unified_team",
+    "overrides": {
+      "invalidation": {"change_feed": "local_revision"}
+    }
+  }
+}

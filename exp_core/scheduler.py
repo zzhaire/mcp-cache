@@ -42,6 +42,11 @@ AUTH_CODES = frozenset({"auth_error", "unauthorized", "token_expired",
 GRANULARITY_ORDER = {"resource": 0, "app": 1, "server": 2, "global": 3}
 
 
+def resource_id(resource):
+    """Wire identifier for an invalidation, independent of the result value."""
+    return hashlib.sha256(resource.encode()).hexdigest()
+
+
 def _canonical(value):
     return json.dumps(value, default=str, sort_keys=True)
 
@@ -391,6 +396,15 @@ class Scheduler:
             self._remove("M2", key)
         return len(dropped)
 
+    def notify_data_changed(self, server, resources=None):
+        """Invalidate known dependencies. Unknown scope covers this server."""
+        self.data_epoch += 1
+        if resources is None:
+            self._bump({"srv:" + server})
+        else:
+            self._bump({tag for tag in self.tag_versions if tag.startswith("res:")
+                        and resource_id(tag[4:]) in resources})
+
     def notify_list_changed(self, server):
         """MCP ``notifications/tools/list_changed``: drop the catalog now; dependent
         reads are invalidated when the new catalog is read and compared."""
@@ -568,6 +582,8 @@ class Scheduler:
         what it depended on is unchanged, it is younger than
         ``recovery.failure_ttl`` (as when it is reused for a call), and the
         same request has not succeeded since."""
+        if "client_only" in self.policy["ttl"] and record.get("readonly"):
+            return False  # a past read refusal cannot establish current conditions
         if not self._tags_valid(record.get("_auth", {})):
             return False
         if record.get("state") == "uncertain":
@@ -604,6 +620,15 @@ class Scheduler:
             "slow" if self.policy["locked"].get("undeclared_read_cacheable") else "strict")
         override = self.policy["ttl"].get("fresh_class_overrides", {}).get(tool)
         fresh = max((contract_class, override or contract_class), key=CLASS_ORDER.get)
+        # A read annotation alone says nothing about public access or freshness.
+        # The local pin and explicit metadata must both permit reuse. Missing or
+        # incomplete metadata fails closed, even if another tool has the same name.
+        client = self.policy["ttl"].get("client_only")
+        if client is not None and not (
+                fresh == "static" and meta.get("principal", False) is None
+                and meta.get("reads") and meta.get("app") and meta.get("server")
+                and f"{server}/{app}/{tool}" in client["public_static"]):
+            fresh = "strict"
         auth_tags = {AUTH_ALL} | ({"auth:" + principal} if principal else set())
         read_tags = ({ALL, "srv:" + server, "app:" + app, f"tool:{server}/{tool}"}
                      | {"res:" + r for r in meta.get("reads", [])} | auth_tags)
@@ -741,7 +766,11 @@ class Scheduler:
         fingerprint = hashlib.sha256(identity.encode()).hexdigest()
         recovery = self.policy["recovery"]
         m4_on = "M4" not in self.disabled
-        replay_failures = m4_on and recovery["reuse_same_condition_failure"]
+        # M4 has a second replay path (including by operation id). A live-only
+        # read must not replay either a past result or a past refusal through it.
+        live_read = (readonly and "client_only" in self.policy["ttl"]
+                     and info["fresh_class"] == "strict")
+        replay_failures = m4_on and not live_read and recovery["reuse_same_condition_failure"]
         now = self.clock()
         old_entry = self._entries["M4"].get(operation_id) if operation_id else None
         old = old_entry.value if old_entry else None
@@ -766,7 +795,7 @@ class Scheduler:
                 raise AccessFailure("operation_authorization_changed")
             valid = auth_same and (not readonly or (self._tags_valid(old["_cond"])
                                                     and self._record_alive(old)))
-            if (m4_on and not self.m4_failure_only and valid
+            if (m4_on and not live_read and not self.m4_failure_only and valid
                     and old["state"] == "completed"):
                 self.stats["M4_hits"] += 1
                 return copy.deepcopy(old["result"])
@@ -788,6 +817,14 @@ class Scheduler:
                 raise self._failure_replay(prior.value)
         if not readonly and m4_on:
             self._hold_repeat(fingerprint, name)
+        # The synthetic supervisor is task-local, fixed for that run. Never
+        # reuse via M4, publish it, or accept a credential response here.
+        private = False
+        if readonly and self.policy["ttl"].get("client_only", {}).get("local_profile"):
+            from ours.turn_reads import private_profile, profile_shape
+            private = private_profile(name, arguments, scope, meta or {})
+            if private:
+                info.update(fresh_class="static", private=True)
         cacheable = readonly and info["fresh_class"] != "strict"
         if readonly:
             self.stats["M2_eligible"] += 1
@@ -807,7 +844,7 @@ class Scheduler:
             if held:
                 self._shadow_check(entry, info)
                 adaptive = self.policy["ttl"]["adaptive"]
-                if adaptive["enabled"] and self.rng.random() < adaptive["verify_sample_rate"]:
+                if not private and adaptive["enabled"] and self.rng.random() < adaptive["verify_sample_rate"]:
                     return self._verified_hit(entry, info, fetch, identity, scope, name)
                 self._touch(entry)
                 self.stats["M2_hits"] += 1
@@ -877,7 +914,8 @@ class Scheduler:
         if not readonly and invalidate:
             self.data_epoch += 1
             self._bump(self._write_tags(info, unknown=False))
-        elif readonly and cacheable and "M2" not in self.disabled:
+        elif (readonly and cacheable and "M2" not in self.disabled
+              and (not private or profile_shape(value))):
             self._store_read(identity, value, info, scope, name, latency_ms)
         if operation_id:
             expiry = self._expiry(self.policy["ttl"]["m4_completed"])
@@ -951,7 +989,8 @@ class Scheduler:
         self._put(Entry("M2", identity, copy.deepcopy(value), _size(value),
                         self._snapshot(info["read_tags"]), info["fresh_class"],
                         self._expiry(self._class_ttl(info)),
-                        extra={"scope": scope, "name": name, "tool": info["tool"]}),
+                        extra={"scope": scope, "name": name, "tool": info["tool"],
+                               **({"private": True} if info.get("private") else {})}),
                   latency_ms)
 
     def _shadow_check(self, entry, info):
@@ -1045,7 +1084,7 @@ class Scheduler:
         """(identity, value) of currently valid M2 entries, newest first."""
         self._lapse_authorizations()
         for entry in sorted(self._entries["M2"].values(), key=lambda e: -e.seq):
-            if self._usable(entry):
+            if self._usable(entry) and not entry.extra.get("private"):
                 yield entry.key, entry.value
 
     def unconfirmed_reads(self):

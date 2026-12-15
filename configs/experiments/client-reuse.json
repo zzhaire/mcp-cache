@@ -1,0 +1,14 @@
+{
+  "scheduler": {
+    "base": "unified_team",
+    "overrides": {
+      "ttl": {
+        "client_only": {
+          "public_static": ["lab/ref/ref_get_rate", "lab/ref/ref_list_currencies"],
+          "prefetch": "precise"
+        }
+      },
+      "prefetch": {"enabled": true, "max_per_decision": 1, "shadow_first": false, "pause_after": 1}
+    }
+  }
+}

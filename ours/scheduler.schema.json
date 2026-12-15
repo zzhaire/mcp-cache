@@ -157,6 +157,25 @@
      "maximum": 3600,
      "description": "unit 为 steps/turns 时的墙钟上限；unit 为 seconds 时不起作用"
     },
+    "client_only": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["public_static", "prefetch"],
+     "properties": {
+      "turn_receipts": {"type": "boolean"},
+      "local_profile": {"type": "boolean"},
+      "public_static": {
+       "type": "array",
+       "uniqueItems": true,
+       "items": {"type": "string", "pattern": "^[^/]+/[^/]+/[^/]+$"},
+       "description": "Host 审核通过的公开不变读取，按 server/app/tool 精确匹配。空数组时所有读取回源。"
+      },
+      "prefetch": {
+       "const": "precise",
+       "description": "仅在用户明确查询当前值、目标和参数均唯一匹配时提前回源"
+      }
+     }
+    },
     "fresh_class_overrides": {
      "type": "object",
      "additionalProperties": {
@@ -222,6 +241,10 @@
       }
      }
     },
+    "refresh_in_turn": {
+     "enum": ["never", "requested", "always"],
+     "description": "Refresh a mutable read when the same agent asks again after a successful earlier decision in this user turn. requested requires a recheck cue in the user message. Default never."
+    },
     "renew_reasked": {
      "type": [
       "boolean",
@@ -246,6 +269,10 @@
     "on_refused_write"
    ],
    "properties": {
+    "change_feed": {
+     "enum": [false, true, "local_revision"],
+     "description": "仅用于支持同步失效通知且提供完整依赖契约的 lab 服务，默认关闭"
+    },
     "granularity": {
      "enum": [
       "global",

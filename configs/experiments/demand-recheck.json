@@ -1,0 +1,9 @@
+{
+  "scheduler": {
+    "base": "unified_team",
+    "overrides": {
+      "session": {"confirm_sign_in": "turn"},
+      "ttl": {"refresh_in_turn": "requested"}
+    }
+  }
+}

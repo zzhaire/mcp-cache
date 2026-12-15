@@ -57,6 +57,8 @@ def load_run(trace_path):
             elif name == "lab_advance":
                 events.append(("advance", arguments["step"], arguments["turn"],
                                body["catalog_version"]))
+            elif name == "lab_list_and_subscribe":
+                raise ValueError("offline replay cannot reconstruct the lab change feed")
             elif name == "lab_list_tools":
                 events.append(("catalog", body))
             elif name == "invoke":
