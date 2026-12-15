@@ -56,3 +56,5 @@ docs/survey-agent-tool-caching.md
 # Extracted hand-off packages: build artifacts, and their MANIFEST.json goes
 # stale the moment the package is rebuilt.
 mcp-cache-handoff-*/
+# Per-group environments for the Paratera smokes (local paths, like environment.local.json)
+configs/environment.paratera-*.json
