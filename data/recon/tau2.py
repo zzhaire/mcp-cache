@@ -6,6 +6,7 @@ up, inspects the line and the phone, performs the original actions in their
 original order and looks at the phone again. Overlays add the rest.
 """
 import json
+import re
 
 from data.recon.common import PASSWORD, USER, login_step
 from data.recon.overlays import overlays
@@ -44,6 +45,29 @@ def identity(entry, domain):
     return phone, customer["customer_id"], line
 
 
+_REFUEL = re.compile(r"You are willing to refuel (\d+(?:\.\d+)?) GB of data if necessary,"
+                     r" but you do not want to change your mobile data plan\.")
+
+
+def _user_limits(entry, ticket):
+    """What the original simulated user would have told the agent and the
+    ticket leaves out.
+
+    In tau2 the agent learns how much data to refuel by asking the user, whose
+    instructions say "You are willing to refuel 2.0 GB of data if necessary,
+    but you do not want to change your mobile data plan." The rebuilt task has
+    no user to ask, so without this sentence the reference amount is
+    unknowable and a model that refuels 1 GB fails it (2026-12-12).
+    """
+    instructions = json.dumps((entry.get("user_scenario") or {}).get("instructions") or {})
+    match = _REFUEL.search(instructions)
+    if not match or "refuel" in ticket.lower():
+        return ""
+    amount = float(match[1])
+    return (f" They agreed to refuel {amount:g} GB of data if needed, but do not want to "
+            "change their mobile data plan.")
+
+
 def base_task(entry):
     task = {"id": "recon-tau2-" + str(entry["_index"]), "domain": "tau2",
             "source": {"dataset": "tau2", "task_id": entry["id"]}, "initial": {},
@@ -67,7 +91,7 @@ def base_task(entry):
         }]}
     task["turns"] = [CREDENTIALS + "You are the support agent for this ticket; you can "
                      "also operate the customer's phone through the device tools. "
-                     + domain.ticket]
+                     + domain.ticket + _user_limits(entry, domain.ticket)]
     task["gold"] = [{"steps": [login_step(domain.login_apps), *look, *actions, *after],
                      "answer": "done"}]
     task["identity"] = {"phone": phone, "customer_id": customer, "line_id": line}

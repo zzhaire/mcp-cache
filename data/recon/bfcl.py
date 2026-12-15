@@ -6,6 +6,7 @@ user turns and reference calls; ``data.recon.overlays`` adds the scenarios.
 """
 import ast
 import json
+import re
 
 from data.recon.common import PASSWORD, USER, login_step
 from data.recon.overlays import overlays
@@ -32,15 +33,39 @@ def parse(text):
             "arguments": {k.arg: ast.literal_eval(k.value) for k in node.keywords}}
 
 
+_DATE = re.compile(r"\b(January|February|March|April|May|June|July|August|September|"
+                   r"October|November|December) (\d{1,2}), (\d{4})\b")
+
+
+def _prompt_dates(text, prompt):
+    """``text`` with each written-out date the prompt states in another year
+    put in the prompt's year.
+
+    Upstream BFCL v4 moved the dates of its questions forward but not every
+    copy of them inside the ground truth: multi_turn_base_176 asks for a ticket
+    about "December 15, 2026" while its reference ticket says "December 15,
+    2023". A model that copies the prompt then fails the reference. Only a
+    date whose month and day the prompt states, in exactly one other year, is
+    changed (2026-12-12).
+    """
+    def fix(match):
+        month, day, year = match.groups()
+        years = set(re.findall(rf"\b{month} {day}, (\d{{4}})\b", prompt))
+        return f"{month} {day}, {years.pop()}" if len(years) == 1 and year not in years \
+            else match[0]
+    return _DATE.sub(fix, text)
+
+
 def base_task(entry, truth):
     apps = {APPS[c] for c in entry["involved_classes"]} - PUBLIC_APPS
+    turns = [" ".join(m["content"] for m in turn) for turn in entry["question"]]
+    prompt = " ".join(turns)
     gold = []
     for index, calls in enumerate(truth):
-        steps = [[parse(call)] for call in calls]
+        steps = [[parse(_prompt_dates(call, prompt))] for call in calls]
         if index == 0:
             steps.insert(0, login_step(apps))
         gold.append({"steps": steps, "answer": "done"})
-    turns = [" ".join(m["content"] for m in turn) for turn in entry["question"]]
     turns[0] = CREDENTIALS + turns[0]
     return {"id": "recon-bfcl-" + entry["id"].rsplit("_", 1)[-1], "domain": "bfcl",
             "source": {"dataset": "bfcl", "task_id": entry["id"]},
