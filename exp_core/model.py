@@ -290,13 +290,15 @@ def normalize_claude(raw_events, schema=None, tool_schemas=None):
     cache_read = raw.get("cache_read_input_tokens", 0)
     cache_write = raw.get("cache_creation_input_tokens", 0)
     usage = {
-        "input_tokens": raw.get("input_tokens", 0) + cache_read + cache_write,
+        "input_tokens": (raw.get("input_tokens") or 0) + cache_read + cache_write,
         "cached_input_tokens": cache_read,
         "cache_write_input_tokens": cache_write,
         "output_tokens": raw.get("output_tokens", 0),
         "reasoning_output_tokens": (raw.get("output_tokens_details") or {}).get("thinking_tokens", 0),
         "list_cost_usd": result.get("total_cost_usd"),
     }
+    if raw.get("input_tokens") is None:
+        usage["input_usage_missing"] = True
     events = []
     if isinstance(structured, dict):
         events.append({"type": "item.completed", "item": {
@@ -308,6 +310,26 @@ def normalize_claude(raw_events, schema=None, tool_schemas=None):
     events.append({"type": "turn.completed", "usage": usage})
     quota = [e["rate_limit_info"] for e in raw_events if e.get("type") == "rate_limit_event"]
     return events, usage, (quota[-1] if quota else None)
+
+
+def input_accounting(records):
+    """Reported cumulative CLI input, including retries and cache reads/writes.
+
+    Each process should emit a single consolidated usage. Missing or ambiguous
+    attempts leave the measured total unknown. Keep raw partial sums for audit.
+    """
+    turns = [[event.get("usage") or {} for event in record.get("events", [])
+              if event.get("type") == "turn.completed"] for record in records]
+    usages = [usage for group in turns for usage in group]
+    unknown = sum(len(group) != 1 or bool(group[0].get("input_usage_missing"))
+                  or type(group[0].get("input_tokens")) is not int
+                  or group[0]["input_tokens"] <= 0 for group in turns)
+    totals = {key: sum(usage[key] for usage in usages if type(usage.get(key)) is int)
+              for key in ("input_tokens", "output_tokens", "cached_input_tokens",
+                          "cache_write_input_tokens", "reasoning_output_tokens")}
+    return {**totals, "model_calls": len(usages), "usage_unknown_attempts": unknown,
+            "token_accounting": "cli_cumulative_input_v2",
+            "prompt_tokens": None if unknown else totals["input_tokens"]}
 
 
 def _generate_once(model, context, trace_path, schema=SCHEMA, backend=None, *, tool_schemas=None):

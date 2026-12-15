@@ -41,11 +41,10 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from exp_core.lab.judge import outcome
-from exp_core.runner import PROMPT_CACHE_FLOOR
+from exp_core.lab.judge import score_row
 
 # The main metrics first: what a cache saves. Time is secondary.
-METRICS = (("tokens", "token"), ("requests", "请求数"), ("model_calls", "思考轮数"),
+METRICS = (("tokens", "输入 token"), ("requests", "请求数"), ("model_calls", "思考轮数"),
            ("time", "时间(s)"))
 
 
@@ -143,7 +142,7 @@ def load(roots, code=None, allow_mixed=False):
             if row.get("status") != "completed":
                 errors[(row.get("model"), row.get("method"))] += 1
                 continue
-            if row.get("usage_unknown_attempts"):
+            if prompt_tokens(row) is None:
                 # A model attempt whose usage never arrived: this row's token
                 # counts are short by however much that attempt cost. Same rule
                 # as ours/scientist.py and ours/selection.py.
@@ -177,13 +176,19 @@ def load(roots, code=None, allow_mixed=False):
         if seen is not None:
             hints[row["method"]].add(seen)
     hint_split = {method for method, seen in hints.items() if len(seen) > 1}
+    backends = defaultdict(set)
+    for row in rows:
+        backends[row.get("model")].add(row.get("model_backend"))
     runs = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
     for row in rows:
-        parts = outcome(row.get("oracle"), row.get("stale_hits"), row.get("task_success"))
-        runs[row.get("model")][label(row, ambiguous, hint_split)][row["task_id"]].append({
+        parts = score_row(row)
+        agent = row.get("model")
+        if len(backends[agent]) > 1:
+            agent = f"{agent} / {row.get('model_backend') or 'unknown'}"
+        runs[agent][label(row, ambiguous, hint_split)][row["task_id"]].append({
             "repeat": row["_repeat"],
             "time": row.get("active_time_s") or 0.0,
-            "tokens": prompt_tokens(row) + (row.get("output_tokens") or 0),
+            "tokens": prompt_tokens(row),
             "requests": row.get("mcp_requests") or 0,
             "model_calls": row.get("model_calls") or 0,
             "exhausted": bool(row.get("budget_exhausted")),
@@ -192,20 +197,12 @@ def load(roots, code=None, allow_mixed=False):
 
 
 def prompt_tokens(row):
-    """The prompt this run actually sent, from the row or rebuilt from it.
-
-    ``input_tokens`` adds misses, cache reads and cache writes at 1:1:1 and
-    counts a turn's prompt twice whenever the CLI re-sent it inside the turn,
-    so it overstates the prompt by 1.38x-2.13x -- by a factor that depends on
-    the arm, which is why it can reorder arms. Runs since 12-10 record
-    ``prompt_tokens``; older ones carry everything needed to rebuild it.
-    """
-    stored = row.get("prompt_tokens")
-    if stored is not None:
-        return stored
-    floor = row.get("prompt_cache_floor") or PROMPT_CACHE_FLOOR
-    return ((row.get("input_tokens") or 0) - (row.get("cached_input_tokens") or 0)
-            + floor * (row.get("model_calls") or 0))
+    """T is gross input reported by the client. Ignore legacy prompt estimates."""
+    value = row.get("input_tokens")
+    if (row.get("usage_unknown_attempts") or type(value) is not int or value < 0
+            or (value == 0 and row.get("model_calls"))):
+        return None
+    return value
 
 
 def _mean(values):
@@ -527,9 +524,8 @@ def render(runs, errors, baseline="bare", versions=None):
                  f"同一个 Agent 的所有方法都只在每个方法都跑完的 case 上比较；"
                  f"同一条 case 的多次运行先取平均。"
                  f"主指标是 token、请求数和思考轮数（模型被调用的次数）；时间是次要指标。")
-    lines.append("token 指**实际发出的提示词**加输出（`prompt_tokens`）。不是 `input_tokens`："
-                 "那个字段把未命中、缓存读、缓存写按 1:1:1 相加，而 CLI 在同一轮里重发整份提示时"
-                 "这一轮的提示会被计两遍，整体虚高 1.38–2.13 倍，且倍率与臂相关。")
+    lines.append("T 为客户端上报的累计输入 token，含缓存读写和内部重发，输出另计。"
+                 "仅在同一模型、同一客户端内比较。缺少用量的运行不进入配对表。")
     lines.append("每格「±」后面是**这条臂在本套件各次重复之间的摆动**。"
                  "`⚠` = 效应没有超过自己的摆动，这个数不能报；`?` = 只跑了 1 次重复，"
                  "摆动未知，这个数**未经验证**（单次重复说明不了自身的稳定性）。"
@@ -538,9 +534,9 @@ def render(runs, errors, baseline="bare", versions=None):
     lines.append("「计价 case」是两条臂都没有触到步数预算的 case 数，三个主指标只在这些 case 上比；"
                  "「截断」是该方法自己触顶的 case 数。触顶的运行在任务没做完时就停了，花费被截上限，"
                  "先停的那条臂会显得更省。正确性各列仍然用全部 case：没做完是真的失败，不是测量被截断。")
-    lines.append("全部做对：问题都答对、该做的写都做了、没有重复写、没有给过时数据、没有待复核的回答。"
+    lines.append("整题通过要求原任务、附加题和适用的故障检查均通过，写入参数和最终状态符合参考要求，且无已知交付错误或预算截断。"
                  "答对按问到的值计数；漏写、重复写按运行计数；过时是出错的运行数 / 有检查的运行数。"
-                 "改编自公开数据集的 case，漏写是和原任务的参考解比，只看每个写工具的次数，不看参数。")
+                 "漏写列单独按工具次数统计。未开启交付审计的运行无法排除旧值。历史答案须用 lab-rejudge 重判。")
     names = [name for key, name in METRICS if key in PER_CORRECT]
     lines.append("")
     lines.append("| Agent | 方法 | 计价 case | 原任务数 | 答对（方法/基线） | "

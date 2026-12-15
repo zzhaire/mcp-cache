@@ -34,6 +34,9 @@ def summarize_group(rows):
                   ('same_decision_repeat', 'explicit_recheck', 'tool_result_visible',
                    'published', 'history_compacted', 'cross_agent', 'cross_task',
                    'previous_failed', 'server_value_changed', 'm2_hit')}
+    reasons = Counter(e["repeat_reason"] for e in repeats if "repeat_reason" in e)
+    complete = bool(rows) and all((r.get("read_observation") or {}).get("schema_version") == 2
+                                  and r.get("status") == "completed" for r in rows)
     audit_rows = []
     for row in rows:
         overlay = (row.get('oracle') or {}).get('overlay') or {}
@@ -48,6 +51,9 @@ def summarize_group(rows):
             'repeat_read_calls': len(repeats) if observed else None,
             'repeat_read_rate': len(repeats) / len(events) if events else None,
             'repeat_server_requests': sum(e['server_requests'] for e in repeats) if observed else None,
+            'repeat_counts': dict(reasons) if complete else None,
+            'verified_repeat_reads': reasons["verified"] if complete else None,
+            'avoidable_repeat_reads': reasons["verified"] if complete and not reasons["unknown"] else None,
             'repeat_conditions_overlapping': conditions if observed else None,
             'repeat_truth_status': dict(Counter(e['truth_status'] for e in repeats)),
             'repeat_by_tool': dict(Counter(e['tool'] for e in repeats)),
@@ -69,7 +75,7 @@ def main(argv=None):
             row = json.loads(path.read_text())
             key = (row.get('code_sha256'), row.get('model'), label(row), row.get('policy_sha256'))
             groups[key].append(row)
-    output = {'schema_version': 1,
+    output = {'schema_version': 2,
               'denominator': 'model-issued read calls, not opportunities to answer without a call',
               'conditions_are_overlapping_not_causal': True, 'groups': []}
     for (code, model, arm, policy), rows in sorted(groups.items(), key=lambda item: str(item[0])):

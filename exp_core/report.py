@@ -102,10 +102,6 @@ def row_arm(row):
 def metric(row, key):
     """Read one metric, resolving the nested runtime/server-cache locations."""
     if key == "prompt_tokens":
-        # The prompt as actually sent. ``input_tokens`` adds misses, cache
-        # reads and cache writes at 1:1:1 and counts a turn's prompt twice
-        # whenever the CLI re-sent it inside the turn, which overstates it by
-        # 1.38x-2.13x by an arm-dependent factor; see exp_core.lab.table.
         from exp_core.lab.table import prompt_tokens
         return prompt_tokens(row)
     if key in RUNTIME_METRICS:
@@ -209,7 +205,8 @@ def paired(rows, arm, other):
         "other_input": other_input,
         "n_input_ours": len(left_input),
         "n_input_other": len(right_input),
-        "delta_input_pct": _delta_pct(ours_input, other_input),
+        "delta_input_pct": (_delta_pct(ours_input, other_input)
+                            if len(left_input) == len(right_input) == len(shared) else None),
         "ours_mcp": ours_mcp,
         "other_mcp": other_mcp,
         "n_mcp_ours": len(left_mcp),

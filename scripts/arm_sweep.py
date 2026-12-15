@@ -39,11 +39,11 @@ EXP = "configs/experiments"
 ARMS = (
     ("b0", "B0", "不用缓存，连复用提示都没有", ["--methods", "bare", "--reuse-hint", "off"]),
     ("b0p", "B0-P", "无缓存 + 复用提示（提示本身的作用）", ["--methods", "bare"]),
-    ("b1_openai", "B1", "OpenAI SDK 工具 hint", ["--methods", "openai"]),
-    ("b2_fastmcp", "B2", "FastMCP 响应缓存", ["--methods", "fastmcp"]),
-    ("b3_gateway", "B3", "MCP Gateway 核心机制", ["--methods", "gateway"]),
-    ("b4_merchant", "B4", "Merchant 核心机制", ["--methods", "merchant"]),
-    ("b5_mehan", "—", "Mehan（相关工作里保留，六个对照之外）", ["--methods", "mehan"]),
+    ("b1_openai", "B1", "OpenAI Agents SDK 工具目录缓存（cache_tools_list）", ["--methods", "openai"]),
+    ("b2_fastmcp", "B2", "FastMCP ResponseCachingMiddleware（服务端 call 3600 s／list 300 s）", ["--methods", "fastmcp"]),
+    ("b3_gateway", "B3", "MCP Gateway Tool Search：混合检索 Top-15 ＋ 前置链", ["--methods", "gateway"]),
+    ("b4_merchant", "B4", "Merchant 时间感知整题答案缓存 ＋ 发现缓存", ["--methods", "merchant"]),
+    ("b5_mehan", "—", "Mehan：原文是审计研究，不当基线（只作诊断对照）", ["--methods", "mehan"]),
     ("ours", "Ours", "主方法（配置里的 scheduler，v4–v6 的 full 配置是裸 unified_team）",
      ["--methods", "ours"]),
     # 2026-12-10: the A and B arms are written against this one, not against the
@@ -127,7 +127,7 @@ def plan(profile, config, extra, cases, root, live, model=None, backend=None):
     # directly, not to activate it -- every arm died with "No module named
     # 'requests'" while the virtualenv had it installed all along.
     command = [sys.executable, "run", profile, "--config", config, *extra,
-               "--results-root", root]
+               "--results-root", root, "--observe-reads"]
     if model:
         command += ["--model", model]
     for case in cases:

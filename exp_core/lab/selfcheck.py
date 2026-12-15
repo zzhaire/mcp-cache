@@ -34,9 +34,19 @@ SEED = 20261116
 def scripted_agent(task):
     """A fake model that plays ``task["gold"]`` from the conversation it is shown."""
     contract = make_world(task).contract()
-    state = {"turn": 0, "script": None, "pending": [], "logins": {}}
+    sequential = {"turn": 0, "script": None, "pending": [], "logins": {}}
+    by_turn = {}
 
-    def generate(model, context, trace, *args, **kwargs):
+    def generate(model, context, trace, *args, lab_turn=None, **kwargs):
+        # The runner may skip generation on a whole-answer cache hit or
+        # interleave parallel players. Bind pending calls to their actual turn.
+        state = sequential
+        if lab_turn is not None:
+            if lab_turn not in by_turn:
+                by_turn[lab_turn] = {
+                    "turn": lab_turn, "script": None, "pending": [],
+                    "logins": {} if task.get("parallel") else sequential["logins"]}
+            state = by_turn[lab_turn]
         start = context.index("Conversation:\n") + len("Conversation:\n")
         messages, _ = json.JSONDecoder().raw_decode(context[start:])
         shown, full = [], {}
@@ -65,6 +75,7 @@ def scripted_agent(task):
         state["pending"] = calls
         return {"calls": [{"name": call["name"], "arguments": call["arguments"]}
                           for call in calls], "done": False, "answer": ""}, {}
+    generate.accepts_lab_turn = True
     return generate
 
 

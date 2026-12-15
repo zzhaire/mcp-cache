@@ -57,48 +57,94 @@ def inflate_read(tools, name, arguments, payload, target):
     return {**payload, "value": value}
 
 
-class ResponseCache:
-    """Server-side tools/call cache mirroring FastMCP ResponseCachingMiddleware.
+def auth_partition(credentials):
+    """The cache partition of whoever presents ``credentials``.
 
-    Entries are keyed by name plus arguments for the lifetime of one server
-    process. There is no auth or data-epoch invalidation: that asymmetry is
-    the point of the rw_fastmcp arm.
+    FastMCP (v3.3+, #4041) keys every cached response by a hash of the
+    caller's access token and puts all unauthenticated callers in one
+    ``__anonymous__`` partition. The lab's sign-in tokens travel with each
+    request, so they play the access token's part here.
+    """
+    if not credentials:
+        return "__anonymous__"
+    return hashlib.sha256(json.dumps(credentials, sort_keys=True,
+                                     default=str).encode()).hexdigest()
+
+
+class ResponseCache:
+    """Server-side cache mirroring FastMCP ResponseCachingMiddleware (v4.2).
+
+    tools/call entries are keyed by caller partition plus name plus arguments
+    and live ``ttl_seconds`` (FastMCP default 3600); tools/list entries are
+    keyed by caller partition only and live ``list_ttl_seconds`` (FastMCP
+    default 300). Every tool is cached, writes included -- FastMCP reads no
+    annotations -- but only successful results. There is no invalidation
+    other than expiry: no reaction to writes or to list_changed. That
+    asymmetry is the point of the rw_fastmcp arm.
     """
 
-    def __init__(self, ttl_seconds=0):
+    LIST = "__tools/list__"
+
+    def __init__(self, ttl_seconds=0, list_ttl_seconds=0):
         self.ttl_seconds = ttl_seconds
+        self.list_ttl_seconds = list_ttl_seconds
         self.hits = 0
         self.misses = 0
+        self.list_hits = 0
+        self.list_misses = 0
         self._entries = {}
 
     @staticmethod
-    def key(name, arguments):
-        return json.dumps([name, arguments], sort_keys=True, separators=(",", ":"))
+    def key(name, arguments, partition="__anonymous__"):
+        return json.dumps([partition, name, arguments], sort_keys=True,
+                          separators=(",", ":"))
 
-    def get(self, name, arguments, now):
-        identity = self.key(name, arguments)
+    def _get(self, identity, now):
         entry = self._entries.get(identity)
         if entry is None:
-            self.misses += 1
             return None
         expiry, value = entry
         if now >= expiry:
             del self._entries[identity]
-            self.misses += 1
             return None
-        self.hits += 1
         return copy.deepcopy(value)
 
-    def put(self, name, arguments, value, now):
+    def get(self, name, arguments, now, partition="__anonymous__"):
+        value = self._get(self.key(name, arguments, partition), now)
+        if value is None:
+            self.misses += 1
+        else:
+            self.hits += 1
+        return value
+
+    def put(self, name, arguments, value, now, partition="__anonymous__"):
         if self.ttl_seconds <= 0:
             return
-        self._entries[self.key(name, arguments)] = (
+        self._entries[self.key(name, arguments, partition)] = (
             now + self.ttl_seconds, copy.deepcopy(value))
+
+    def get_list(self, now, partition="__anonymous__"):
+        if self.list_ttl_seconds <= 0:
+            return None
+        value = self._get(self.key(self.LIST, {}, partition), now)
+        if value is None:
+            self.list_misses += 1
+        else:
+            self.list_hits += 1
+        return value
+
+    def put_list(self, value, now, partition="__anonymous__"):
+        if self.list_ttl_seconds <= 0:
+            return
+        self._entries[self.key(self.LIST, {}, partition)] = (
+            now + self.list_ttl_seconds, copy.deepcopy(value))
 
     @property
     def stats(self):
         return {"hits": self.hits, "misses": self.misses,
-                "entries": len(self._entries), "ttl_seconds": self.ttl_seconds}
+                "list_hits": self.list_hits, "list_misses": self.list_misses,
+                "entries": len(self._entries), "ttl_seconds": self.ttl_seconds,
+                "list_ttl_seconds": self.list_ttl_seconds}
 
 
 def is_cacheable(payload):
@@ -204,10 +250,15 @@ def build_parser():
     parser.add_argument("--response-cache-ttl", type=float, default=0,
                         help="Server-side name+args response cache TTL in seconds; "
                              "0 disables the cache")
+    parser.add_argument("--response-cache-list-ttl", type=float, default=0,
+                        help="Server-side tools/list cache TTL in seconds (FastMCP "
+                             "default 300); 0 disables it")
     parser.add_argument("--inject-transient-once", action="store_true",
                         help="Controlled coverage check only; fail before executing the first invoke")
     parser.add_argument("--inject-uncertain-write", default="",
                         help="Controlled coverage check only; lose the first matching write result")
+    parser.add_argument("--revision-fd", type=int, help="lab only: bounded local revision slot")
+    parser.add_argument("--change-fd", type=int, help="lab only: private notification pipe")
     return parser
 
 
@@ -216,7 +267,7 @@ def main():
     rng = random.Random(args.seed)
     injected = set()
     benchmark = Benchmark()
-    cache = ResponseCache(args.response_cache_ttl)
+    cache = ResponseCache(args.response_cache_ttl, args.response_cache_list_ttl)
     inflate_bytes = int(os.environ.get(INFLATE_ENV) or 0)
     server = FastMCP("mcp-benchmark-smoke", host="127.0.0.1", port=args.port,
                      stateless_http=True, json_response=True)
@@ -240,7 +291,8 @@ def main():
                                                        credentials=credentials), inflate_bytes)
         # The lab world has its own virtual clock; nothing there runs on wall time.
         now = benchmark.world.now if benchmark.dataset == "lab" else time.monotonic()
-        cached = cache.get(name, arguments, now)
+        partition = auth_partition(credentials)
+        cached = cache.get(name, arguments, now, partition)
         if cached is not None:
             return cached
         try:
@@ -254,13 +306,16 @@ def main():
             if delay:
                 time.sleep(delay / 1000)
             if benchmark.dataset == "lab":
+                publisher = benchmark.world.change_publisher
+                if publisher is not None:
+                    publisher.track(benchmark.world.tools.get(name), arguments)
                 # The lab world returns the adapter payload itself, faults included.
                 result = inflate_read(benchmark.world.tools, name, arguments,
                                       benchmark.world.invoke(name, arguments, key=key or None,
                                                              credentials=credentials),
                                       inflate_bytes)
                 if is_cacheable(result):
-                    cache.put(name, arguments, result, benchmark.world.now)
+                    cache.put(name, arguments, result, benchmark.world.now, partition)
                 return result
             result = {"ok": True, "value": benchmark.invoke(name, arguments)}
             if name == args.inject_uncertain_write and "uncertain" not in injected:
@@ -270,7 +325,7 @@ def main():
             if getattr(benchmark, "credential_contract", None):
                 result["credential_contract"] = benchmark.credential_contract
             if is_cacheable(result):
-                cache.put(name, arguments, result, time.monotonic())
+                cache.put(name, arguments, result, time.monotonic(), partition)
             return result
         except Exception as error:
             return {"ok": False, "error": str(error),
@@ -280,10 +335,55 @@ def main():
     @server.tool()
     def lab_list_tools(credentials: dict = None) -> dict:
         """Lab server: the tool catalog (version, tools, ttlMs, cacheScope)."""
+        partition = auth_partition(credentials)
+        cached = cache.get_list(benchmark.world.now, partition)
+        if cached is not None:
+            return cached
         delay = max(0, args.delay_ms + rng.uniform(-args.jitter_ms, args.jitter_ms))
         if delay:
             time.sleep(delay / 1000)
-        return benchmark.world.catalog(credentials)
+        listing = benchmark.world.catalog(credentials)
+        cache.put_list(listing, benchmark.world.now, partition)
+        return listing
+
+    if args.change_fd is not None or args.revision_fd is not None:
+        from exp_core.lab.change_feed import Publisher, ChangeFeed
+        from exp_core.lab.revision import RevisionPublisher, RevisionFeed
+
+        @server.tool()
+        def lab_list_and_subscribe(credentials: dict = None) -> dict:
+            """First catalog fetch plus synchronous change delivery for this lab."""
+            if benchmark.dataset != "lab" or benchmark.world.change_publisher is not None:
+                raise RuntimeError("invalid change subscription")
+            if args.revision_fd is not None:
+                benchmark.world.change_publisher = RevisionPublisher(args.revision_fd)
+                protocol = RevisionFeed.protocol
+            else:
+                benchmark.world.change_publisher = Publisher(args.change_fd)
+                protocol = ChangeFeed.protocol
+            return {**lab_list_tools(credentials), "changeFeed": protocol}
+
+    gateway = {"key": None, "index": None}
+
+    @server.tool()
+    def gateway_tool_search(query: str, k: int = 15, credentials: dict = None) -> dict:
+        """MCP Gateway Tool Search (rw_gateway arm only): the Top-k tools for a
+        query by hybrid dense+BM25 retrieval, plus their prerequisite chains."""
+        from related_work.gateway.retrieval import ToolIndex
+        from related_work.models import embedder
+        delay = max(0, args.delay_ms + rng.uniform(-args.jitter_ms, args.jitter_ms))
+        if delay:
+            time.sleep(delay / 1000)
+        listing = benchmark.world.catalog(credentials)
+        key = (listing["version"], auth_partition(credentials))
+        if gateway["key"] != key:
+            # Indexes are built at mount time, i.e. once per catalog version
+            # (and, for a private catalog, per caller who sees a different one).
+            gateway["index"] = ToolIndex(listing["tools"], benchmark.world.contract(),
+                                         embedder())
+            gateway["key"] = key
+        index = gateway["index"]
+        return {"tools": index.entries(index.search(query, k)), "stats": dict(index.stats)}
 
     @server.tool()
     def lab_advance(step: int, turn: int, credentials: dict = None) -> dict:

@@ -1076,3 +1076,37 @@ class Combined(unittest.TestCase):
                                                      "disabled_modules": [store]})
             off = run_gold(copy.deepcopy(task), without, seed=1)
             self.assertGreater(off["requests"], full["requests"], store)
+
+
+class ReferencesFollowThePrompt(unittest.TestCase):
+    """The rebuilt references state what the prompt states (2026-12-12)."""
+
+    def test_a_written_date_in_the_reference_takes_the_prompt_year(self):
+        prompt = "file a ticket about the flight on December 15, 2026."
+        call = "create_ticket(description='the flight on December 15, 2023, is off')"
+        self.assertIn("December 15, 2026", recon_bfcl._prompt_dates(call, prompt))
+        # A date the prompt does not state, or states in two years, is kept.
+        self.assertEqual(recon_bfcl._prompt_dates(call, "no date here"), call)
+        both = prompt + " Or December 15, 2025."
+        self.assertEqual(recon_bfcl._prompt_dates(call, both), call)
+
+    def test_bfcl_176_asks_and_expects_the_same_year(self):
+        index = next(i for i, e in enumerate(ENTRIES) if e["id"] == "multi_turn_base_176")
+        task = base(index)
+        tickets = [call["arguments"]["description"] for turn in task["gold"]
+                   for step in turn["steps"] for call in step if call["name"] == "create_ticket"]
+        self.assertTrue(tickets)
+        for text in tickets:
+            self.assertIn("December 15, 2026", text)
+            self.assertIn(text, " ".join(task["turns"]))
+
+    def test_a_tau2_ticket_states_the_refuel_amount_the_user_would_give(self):
+        from data.recon import tau2 as recon_tau2
+        entry = {"user_scenario": {"instructions": {"task_instructions":
+                 "You are willing to refuel 2.0 GB of data if necessary, but you do not "
+                 "want to change your mobile data plan."}}}
+        added = recon_tau2._user_limits(entry, "The user has no data.")
+        self.assertIn("refuel 2 GB", added)
+        self.assertIn("not want to change their mobile data plan", added)
+        self.assertEqual(recon_tau2._user_limits(entry, "they will refuel 2.0 GB"), "")
+        self.assertEqual(recon_tau2._user_limits({}, "The user has no data."), "")

@@ -27,10 +27,10 @@ import json
 import random
 from pathlib import Path
 
-from exp_core.lab.judge import outcome
-from exp_core.lab.table import original_task
+from exp_core.lab.judge import score_row
+from exp_core.lab.table import original_task, prompt_tokens
 
-METRICS = (("token", lambda r: (r.get("input_tokens") or 0) + (r.get("output_tokens") or 0)),
+METRICS = (("token", prompt_tokens),
            ("轮数", lambda r: r.get("model_calls") or 0),
            ("请求", lambda r: r.get("mcp_requests") or 0))
 
@@ -50,6 +50,8 @@ def load(root):
     rows = collections.defaultdict(dict)
     for path in root.rglob("*.result.json"):
         row = json.loads(path.read_text(encoding="utf-8"))
+        if row.get("status") != "completed" or prompt_tokens(row) is None:
+            continue
         parts = path.relative_to(root).parts
         # <run config>/<case>/<arm>/<run>.json, or <label>/<run config>/... .
         arm = parts[0] if len(parts) > 4 else path.parent.name
@@ -59,7 +61,7 @@ def load(root):
 
 def judged(row):
     """One run's correctness, split; ``original`` is the strict original task."""
-    parts = outcome(row.get("oracle"), row.get("stale_hits"), row.get("task_success"))
+    parts = score_row(row)
     overlay = (row.get("oracle") or {}).get("overlay") or {}
     parts["original"] = int(bool(overlay.get("original_matches_reference")))
     return parts
@@ -125,7 +127,7 @@ def main(argv=None):
         raise SystemExit(f"no finished runs under {args.root}")
     arms = sorted({a for case in rows.values() for a in case})
     print(f"{args.root}：{len(rows)} 例，臂 {', '.join(arms)}\n")
-    print(f"{'臂':<12}{'例':>4}{'token':>13}{'轮数':>8}{'请求':>7}"
+    print(f"{'臂':<12}{'例':>4}{'输入 token':>13}{'轮数':>8}{'请求':>7}"
           f"{'全部做对':>10}{'答对':>9}{'待核':>7}{'漏写':>7}{'重复写':>8}"
           f"{'过时':>9}{'原任务全对':>11}")
     for arm in arms:

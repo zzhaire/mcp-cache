@@ -21,7 +21,7 @@ import json
 import math
 import re
 
-from exp_core.lab.judge import judge, judge_overlay, post_write_read_checks, served_entry
+from exp_core.lab.judge import calibrated_inputs, judge, judge_overlay, post_write_read_checks, served_entry
 
 OK_USERS = "users"
 
@@ -344,6 +344,8 @@ class LabWorld:
             applied.append(event["kind"])
             self.applied_events.append({**event, "applied_at": {
                 "turn": self.turn, "step": self.step, "now": self.now}})
+        if applied and self.change_publisher is not None:
+            self.change_publisher.commit()
         return applied
 
     # ---------------------------------------------------------------- auth
@@ -363,6 +365,8 @@ class LabWorld:
             if record and record["app"] == app:
                 self.sessions[app] = {"user": record["user"], "session": token}
 
+    change_publisher = None
+
     def _apply(self, event):
         kind = event["kind"]
         if kind == "set_price":
@@ -381,6 +385,7 @@ class LabWorld:
             self.sessions.pop(event["app"], None)
         elif kind == "catalog_update":
             # Without "version" the change is silent: same label, new content.
+            previous_version = self._version
             self._version = event.get("version", self._version)
             for name in event.get("add", []):
                 self.tools[name] = self.later_tools[name]
@@ -392,6 +397,27 @@ class LabWorld:
             self.behavior.update(event.get("behavior", {}))
         else:
             self._apply_domain(event)
+
+        # Announce committed dependencies only. Never transmit a task rule,
+        # future event, value, user answer or audit result to the scheduler.
+        publish = self.change_publisher
+        if publish is not None:
+            if kind == "deposit":
+                publish("resources", "bank/balance/" + event["account"],
+                        "bank/transfers/" + event["account"])
+            elif kind in ("set_price", "set_stock"):
+                publish("resources", "shop/" + kind[4:] + "/" + event["sku"])
+            elif kind == "expire_session":
+                publish("revoke", event["app"])
+            elif kind == "catalog_update":
+                # Ordinary version announcements already reach the host.
+                # Additions and padding do not change existing tools' results.
+                if event.get("behavior") or event.get("remove"):
+                    publish("catalog")
+                elif previous_version == self._version:
+                    publish("directory")
+            else:
+                publish("reset")
 
     # -------------------------------------------------------------- invoke
     @staticmethod
@@ -741,11 +767,19 @@ class LabWorld:
         self._note_truth()
         required = post_write_read_checks(
             self.post_write_reads, self.writes, served, self.backend_reads)
-        verdict = judge(self.task.get("expected", {}), self.final_state(), self.writes,
-                        answers, served, lookup=self._lookup, required_checks=required)
-        if self.task.get("overlay"):
-            verdict["overlay"] = judge_overlay(
-                self.task, self.truth, self.write_attempts, self.fault_hits,
-                self.calls, answers, required_checks=required)
-            verdict["overlay"]["original_matches_reference"] = verdict["success"]
+        rebuilt = bool(self.task.get("overlay"))
+        inputs = (calibrated_inputs(self.task, self.final_state(), self.writes) if rebuilt else
+                  (self.task.get("expected", {}), self.final_state(), self.writes))
+        verdict = judge(*inputs, answers, served, lookup=self._lookup, required_checks=required,
+                        rebuilt=rebuilt)
+        verdict["scoring_version"] = 2
+        if rebuilt:
+            overlay = judge_overlay(self.task, self.truth, self.write_attempts, self.fault_hits,
+                                    self.calls, answers, required_checks=required)
+            overlay["original_matches_reference"] = verdict["success"]
+            verdict["overlay"] = overlay
+            if overlay["verdict"] != "pass":
+                verdict["success"] = False
+                if verdict["verdict"] != "fail":
+                    verdict["verdict"] = "fail" if overlay["verdict"] == "fail" else "review"
         return verdict

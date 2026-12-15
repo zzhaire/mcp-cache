@@ -25,10 +25,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from exp_core.lab.judge import outcome  # noqa: E402
+from exp_core.lab.judge import score_row  # noqa: E402
 from exp_core.lab.table import prompt_tokens  # noqa: E402
 
-METRICS = (("tokens", "token"), ("requests", "请求数"), ("model_calls", "思考轮数"),
+METRICS = (("tokens", "输入 token"), ("requests", "请求数"), ("model_calls", "思考轮数"),
            ("time", "时间(s)"))
 
 
@@ -41,14 +41,13 @@ def runs_of(root, method=None):
             continue
         if method and row.get("method") != method:
             continue
-        if row.get("status") != "completed" or row.get("usage_unknown_attempts"):
+        if row.get("status") != "completed" or prompt_tokens(row) is None:
             bad += 1
             continue
-        parts = outcome(row.get("oracle"), row.get("stale_hits"), row.get("task_success"))
+        parts = score_row(row)
         out[row["task_id"]].append({
             "time": row.get("active_time_s") or 0.0,
-            # The prompt as sent, not input_tokens; see exp_core.lab.table.
-            "tokens": prompt_tokens(row) + (row.get("output_tokens") or 0),
+            "tokens": prompt_tokens(row),
             "requests": row.get("mcp_requests") or 0,
             "model_calls": row.get("model_calls") or 0,
             "exhausted": bool(row.get("budget_exhausted")),

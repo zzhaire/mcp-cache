@@ -5,7 +5,7 @@ server, model calls -- but three things about how they are computed did, after
 the 12-09 smoke tables were re-derived:
 
 * the change is a paired per-case median, not the change of two means;
-* ``tokens`` is the prompt as actually sent, not ``input_tokens``;
+* ``tokens`` uses measured cumulative ``input_tokens``;
 * a case either arm was cut off on is left out of the cost comparison.
 
 Each of those changed a published number by more than the effect being
@@ -73,28 +73,23 @@ class PairedNotMeanRatio(unittest.TestCase):
 
 
 class PromptTokens(unittest.TestCase):
-    def test_tokens_are_the_prompt_as_sent_not_input_tokens(self):
-        """``input_tokens`` counts a re-sent prompt twice. The row carries what
-        is needed to rebuild the prompt: misses + cache writes + the floor per
-        turn."""
-        row = {"input_tokens": 49434, "cached_input_tokens": 25606, "model_calls": 1}
-        # The worked example from the 12-10 audit: two requests in one turn,
-        # 25,008 tokens of prompt actually sent.
-        self.assertEqual(table.prompt_tokens(row), 49434 - 25606 + 1180)
-        self.assertEqual(table.prompt_tokens(row), 25008)
+    def test_legacy_estimates_and_cache_share_do_not_change_gross_input(self):
+        for cached in (0, 25606, 49434):
+            row = {"input_tokens": 49434, "cached_input_tokens": cached, "model_calls": 1,
+                   "prompt_cache_floor": 1180, "prompt_tokens": 25008}
+            self.assertEqual(table.prompt_tokens(row), 49434)
 
-    def test_a_stored_prompt_count_is_preferred(self):
-        """Runs since 12-10 record it; the rebuild is only for older rows."""
-        self.assertEqual(table.prompt_tokens(
-            {"prompt_tokens": 7, "input_tokens": 10 ** 9, "model_calls": 3}), 7)
+    def test_missing_usage_does_not_become_a_zero_or_an_estimate(self):
+        for row in [{"prompt_tokens": 7}, {"input_tokens": 0, "model_calls": 1},
+                    {"input_tokens": 3, "usage_unknown_attempts": 1}]:
+            self.assertIsNone(table.prompt_tokens(row))
+        self.assertEqual(table.prompt_tokens({"model_calls":0, "input_tokens":0}), 0)
 
     def test_the_report_resolves_it_on_an_old_row(self):
-        """The paper's own gate reads this metric too, and the 12-09 rows have
-        no such field: it has to be rebuilt there as well."""
         from exp_core import report
         self.assertEqual(
             report.metric({"input_tokens": 49434, "cached_input_tokens": 25606,
-                           "model_calls": 1}, "prompt_tokens"), 25008)
+                           "model_calls": 1}, "prompt_tokens"), 49434)
         self.assertIn("prompt_tokens", report.SUM_METRICS)
         self.assertIn("input_tokens", report.CSV_COLUMNS,
                       "the provider's own count stays, for comparability")
@@ -106,7 +101,7 @@ class PromptTokens(unittest.TestCase):
                   output_tokens=500)
             runs, _, _ = table.load([temp])
         record = table.compare(runs["m"], "bare")[0]
-        self.assertEqual(record["tokens"], 25008 + 500)
+        self.assertEqual(record["tokens"], 49434)
 
 
 class Censoring(unittest.TestCase):

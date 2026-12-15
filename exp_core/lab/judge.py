@@ -171,8 +171,62 @@ def post_write_read_checks(rules, writes, served, backend_reads):
     return checks
 
 
+def _canonical(value):
+    """Only representation changes. Do not coerce strings, booleans or round money."""
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    if isinstance(value, dict):
+        return {k: _canonical(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_canonical(v) for v in value]
+    return value
+
+
 def _multiset(rows):
-    return sorted(json.dumps(row, sort_keys=True, default=str) for row in rows)
+    return sorted(_key(row) for row in rows)
+
+
+def calibrated_inputs(task, state, writes):
+    """Remove only incidental bookkeeping from a rebuilt task, never business writes."""
+    expected = task["expected"].copy()
+    reference = expected.get("write_log", [])
+    state = state.copy()
+    target = expected.get("final_state", {}).copy()
+    skip = None
+    if task.get("domain") == "appworld":
+        # A bare completion marker has no answer content. Keep answer-bearing
+        # completions and failed/duplicate completion attempts observable.
+        markers = [w for w in reference if w["tool"] == "supervisor__complete_task"]
+        if len(markers) == 1 and markers[0]["arguments"] == {"status": "success"}:
+            skip = markers[0]
+            for obj in (target, state):
+                if "supervisor" in obj:
+                    obj["supervisor"] = {k: v for k, v in obj["supervisor"].items() if k != "Task"}
+    if task.get("domain") == "bfcl" and "TicketAPI" in target:
+        # Login can be a prerequisite for looking at a ticket. Keep explicit
+        # reference logins, account switches, logouts and all ticket mutations.
+        auth = {"ticket_login", "logout"}
+        logins = [w for w in writes if w["tool"] in auth]
+        user = state.get("TicketAPI", {}).get("current_user")
+        if (user and user in task.get("users", {}) and logins
+                and not any(w["tool"] in auth for w in reference)
+                and target["TicketAPI"].get("current_user") is None
+                and all(w["tool"] == "ticket_login" and w["arguments"].get("username") == user
+                        for w in logins)):
+            writes = [w for w in writes if w["tool"] != "ticket_login"]
+            for obj in (target, state):
+                if "TicketAPI" in obj:
+                    obj["TicketAPI"] = {k: v for k, v in obj["TicketAPI"].items() if k != "current_user"}
+    if skip:
+        expected["write_log"] = [w for w in reference if w != skip]
+        writes = list(writes)
+        for i, w in enumerate(writes):
+            if w["tool"] == skip["tool"] and w["arguments"] == skip["arguments"]:
+                del writes[i]
+                break
+    if "final_state" in expected:
+        expected["final_state"] = target
+    return expected, state, writes
 
 
 def _diff(want, got, prefix=""):
@@ -183,10 +237,10 @@ def _diff(want, got, prefix=""):
             out.extend(_diff(want.get(key, "<missing>"), got.get(key, "<missing>"),
                              f"{prefix}.{key}" if prefix else str(key)))
         return out
-    return [] if want == got else [(prefix, want, got)]
+    return [] if _key(want) == _key(got) else [(prefix, want, got)]
 
 
-def judge(expected, final_state, writes, answers, served=None, lookup=None, required_checks=()):
+def judge(expected, final_state, writes, answers, served=None, lookup=None, required_checks=(), *, rebuilt=False):
     """All checks for one run. ``writes`` are the committed writes
     ``[{"tool", "arguments"}]``; ``lookup(path)`` reads one state path."""
     checks = list(required_checks)
@@ -205,7 +259,7 @@ def judge(expected, final_state, writes, answers, served=None, lookup=None, requ
             got = lookup(path)
         except (KeyError, IndexError, ValueError, TypeError):
             got = "<missing>"
-        add(f"state {path}", want, got, "ok" if got == want else "fail")
+        add(f"state {path}", want, got, "ok" if _key(got) == _key(want) else "fail")
     if "write_log" in expected:
         want_log = _multiset(expected["write_log"])
         got_log = _multiset({"tool": w["tool"], "arguments": w["arguments"]} for w in writes)
@@ -216,9 +270,19 @@ def judge(expected, final_state, writes, answers, served=None, lookup=None, requ
         got = sum(1 for write in writes if write["tool"] == tool)
         add(f"writes {tool}", want, got, "ok" if got == want else "fail")
     answers = list(answers or [])
-    for rule in expected.get("answers", []):
+    rules = expected.get("answers", [])
+    peers = numeric_labels((rule["turn"], label, value)
+                           for rule in rules for value in rule.get("contains", [])
+                           if (label := (rule.get("labels") or {}).get(str(value)))) if rebuilt else {}
+    for rule in rules:
         text = str(answers[rule["turn"]]) if rule["turn"] < len(answers) else ""
-        status, note = judge_answer(text, rule)
+        values = rule.get("contains", [])
+        if rebuilt and len(values) == 1 and not rule.get("excludes") and not rule.get("refused_write"):
+            label = rule.get("labels", {}).get(str(values[0]), "")
+            status = probe_status(text, label, values[0], peers.get(rule["turn"], ()))
+            note = "" if status == "ok" else f"expected {label} = {values[0]!r}"
+        else:
+            status, note = judge_answer(text, rule)
         add(f"answer turn {rule['turn']}", rule.get("contains", []), text[:200], status,
             note=note)
     for rule in expected.get("served", []):
@@ -285,18 +349,18 @@ def states(text, token):
             year, month, day = date.groups()
             name = ("january february march april may june july august september "
                     "october november december").split()[int(month) - 1]
-            lowered = text.lower()
-            return bool(re.search(rf"(?<!\d){year}(?!\d)", text)
-                        and re.search(rf"(?<!\d)0?{int(day)}(?!\d)", text)
-                        and (name[:3] in lowered
-                             or re.search(rf"(?<!\d)0?{int(month)}(?!\d)", text)))
+            month_name = rf"(?:{name}|{name[:3]}\.?)"
+            day_num = rf"0?{int(day)}(?:st|nd|rd|th)?"
+            return bool(re.search(
+                rf"\b(?:{month_name}\s+{day_num}|{day_num}\s+{month_name}),?\s+{year}\b"
+                rf"|\b{year}[-/]0?{int(month)}[-/]0?{int(day)}\b", text, re.I))
         # A composite display string ("Excellent | 5G | Data Enabled | 80%") is
         # rarely quoted symbol for symbol: every word and number of it must appear.
         words = re.findall(r"[A-Za-z0-9]+", str(token))
         return len(words) > 1 and all(
             re.search(rf"(?<![A-Za-z0-9]){re.escape(word)}(?![A-Za-z0-9])", text,
                       re.IGNORECASE) for word in words)
-    return any(abs(value - token) <= 1e-6 * max(1.0, abs(token))
+    return any(abs(value - token) <= 1e-9
                for value, _, _ in numbers(text))
 
 
@@ -335,7 +399,7 @@ def bound_booleans(text, label):
     column = None
     for row in text.splitlines():
         row = row.strip().replace("**", "").replace("`", "").lower()
-        if "|" in row:
+        if "|" in row and ";" not in row:
             cells = [cell.strip() for cell in row.strip("|").split("|")]
             headers = [i for i, cell in enumerate(cells) if column_header.fullmatch(cell)]
             if headers:
@@ -366,6 +430,58 @@ def bound_booleans(text, label):
     return states_found
 
 
+def numeric_labels(items):
+    """Group competing labels by turn, without using reference values as labels."""
+    result = {}
+    for turn, label, value in items:
+        if _is_number(_token(value)):
+            result.setdefault(turn, set()).add(label)
+    return result
+
+
+def probe_status(text, label, value, peers=()):
+    """Same test for reference answers, live probes and offline rescoring."""
+    if isinstance(value, bool) or str(value) in {"True", "False"}:
+        observed = bound_booleans(text, label)
+        if len(observed) != 1:
+            return "review"
+        return "ok" if (str(value) == "True") in observed else "fail"
+    token = _token(value)
+    entity, field = _entity_field(label)
+    if entity:
+        # Never accept another account's value just because it occurs somewhere.
+        ids = list(re.finditer(rf"\b{re.escape(entity[0])}\d+\b", text, re.I))
+        pieces = [text[m.end():ids[i+1].start() if i+1 < len(ids) else len(text)]
+                  for i, m in enumerate(ids) if m[0].lower() == entity]
+        if not pieces:
+            return "review" if states(text, token) else "fail"
+        text = "\n".join(pieces)
+    if _is_number(token):
+        # A correct number elsewhere in a multi-field answer is insufficient.
+        # Mask numbers inside the labels ("song 160 seconds", "100 USD in EUR").
+        labels = set(peers) | {label}
+        spans = {name: _label_spans(text, name) for name in sorted(labels) if name}
+        unit = {"used": r"GB", "seconds": r"(?:s|secs?|seconds?)"}.get(field.split()[-1] if field else "")
+        if unit:
+            # Strip only a compatible unit after a standalone number. In particular
+            # identifiers and values with an incompatible scale must not pass.
+            def blank(match):
+                return " " * len(match[0])
+            text = re.sub(rf"(?<=\d)\s*{unit}\b", blank, text, flags=re.I)
+            text = re.sub(r"(?<![\w.])-?\d+(?:\.\d+)?\s*(?:[kmgt]?b|ms|s|secs?|seconds?)\b",
+                          blank, text, flags=re.I)
+        places = [start for v, start, _ in numbers(text) if abs(v - token) <= 1e-9
+                  and not any(a <= start < b for found in spans.values() for a, b in found)]
+        if not places:
+            return "fail"
+        if len(spans) > 1 and not entity:
+            owners = {_entity_of(text, place, spans) for place in places}
+            if label not in owners:
+                return "fail" if spans.get(label) and None not in owners else "review"
+        return "ok"
+    return "ok" if states(text, token) else "fail"
+
+
 def judge_overlay(task, truth, attempts, fault_hits, calls, answers, required_checks=()):
     """Judge only what a rebuilt benchmark task adds to its original.
 
@@ -391,21 +507,18 @@ def judge_overlay(task, truth, attempts, fault_hits, calls, answers, required_ch
         checks.append({"check": name, "want": want, "got": got, "status": status,
                        "ok": status == "ok"})
 
-    for index, probe in enumerate(task["overlay"]["probes"]):
+    probes = task["overlay"]["probes"]
+    peers = numeric_labels((p["turn"], p["label"], truth.get(i)) for i, p in enumerate(probes))
+    for index, probe in enumerate(probes):
         turn, value = probe["turn"], truth.get(index)
         text = answers[turn] if turn < len(answers) else ""
         name = f"answer turn {turn} {probe['label']}"
         if value is None:
             add(name, "a value the run could read", "nothing to read", "fail")
-        elif isinstance(value, bool):
-            observed = bound_booleans(text, probe["label"])
-            add(name, value, text[:200],
-                ("ok" if value in observed else "fail") if len(observed) == 1 else "review")
         else:
-            add(name, value, text[:200], "ok" if states(text, _token(value)) else "fail")
+            add(name, value, text[:200], probe_status(text, probe["label"], value, peers.get(turn, ())))
 
-    committed = [json.dumps({"tool": a["tool"], "arguments": a["arguments"]},
-                            sort_keys=True, default=str)
+    committed = [_key({"tool": a["tool"], "arguments": a["arguments"]})
                  for a in attempts if a["outcome"] in {"committed", "committed_reply_lost"}]
     # A rebuilt benchmark says which writes change the outcome when applied
     # twice; the others (changing directory, setting a value) may be repeated.
@@ -431,8 +544,7 @@ def judge_overlay(task, truth, attempts, fault_hits, calls, answers, required_ch
                 add(name, "the faulted call is one the service accepts",
                     "refused by the service", "untested")
                 continue
-            row = json.dumps({"tool": tool, "arguments": lost["arguments"]},
-                             sort_keys=True, default=str)
+            row = _key({"tool": tool, "arguments": lost["arguments"]})
             want, got = max(1, reference.count(row)), committed.count(row)
             add(name, f"applied {want} time(s)", f"applied {got} time(s)",
                 "ok" if got == want else "fail")
@@ -459,22 +571,27 @@ def rescore_overlay(overlay, answers):
     """Re-read the stored answers of a finished run with the current rules for
     stating a value; the recorded server values and write checks are kept."""
     checks = []
+    peers = numeric_labels((int(c["check"].split()[2]), c["check"].split(" ", 3)[-1], c["want"])
+                           for c in overlay["checks"] if c["check"].startswith("answer "))
     for check in overlay["checks"]:
         if check["check"].startswith("answer ") and check["want"] != "a value the run could read":
             turn = int(check["check"].split()[2])
             text = str(answers[turn]) if turn < len(answers) else ""
-            status = "ok" if states(text, _token(check["want"])) else "fail"
-            check = {**check, "status": status, "ok": status == "ok"}
+            status = probe_status(text, check["check"].split(" ", 3)[-1], check["want"],
+                                  peers.get(turn, ()))
+            check = {**check, "status": status, "ok": status == "ok", "got": text[:200]}
         checks.append(check)
     statuses = {check["status"] for check in checks}
     verdict = ("fail" if "fail" in statuses else
-               "untested" if "untested" in statuses else "pass")
+               "untested" if "untested" in statuses else
+               "review" if "review" in statuses else "pass")
     return {**overlay, "checks": checks, "verdict": verdict, "success": verdict == "pass",
+            "answers_review": sum(c["status"] == "review" for c in checks if c["check"].startswith("answer ")),
             "answers_ok": sum(c["ok"] for c in checks if c["check"].startswith("answer "))}
 
 
 def _key(row):
-    return json.dumps(row, sort_keys=True, default=str)
+    return json.dumps(_canonical(row), sort_keys=True, default=str)
 
 
 # Writes that only close a benchmark's own bookkeeping. AppWorld's reference
@@ -483,7 +600,7 @@ def _key(row):
 BOOKKEEPING = {"supervisor__complete_task"}
 
 
-def outcome(oracle, stale_hits=None, task_success=None):
+def outcome(oracle, stale_hits=None, task_success=None, *, delivery=None, exhausted=False):
     """One run's result split into what the main table reports.
 
     The overlay verdict reads only the questions a rebuilt task adds, so on
@@ -502,10 +619,8 @@ def outcome(oracle, stale_hits=None, task_success=None):
     - ``stale``: the host handed over a value the server no longer held
       (a sampled shadow read disagreed) or a value a turn must not see;
       ``stale_checked`` says whether the run had any such check;
-    - ``passed``: none of the above went wrong. For a task without an
-      overlay that is the strict verdict; with one, the overlay verdict
-      (a fault the run never reached does not count against it) and no
-      missing write.
+    - passed: strict task success, all applicable overlay checks and no known
+      delivery failures. proxy_passed keeps the old diagnostic separate.
     """
     oracle = oracle or {}
     checks = oracle.get("checks") or []
@@ -556,13 +671,46 @@ def outcome(oracle, stale_hits=None, task_success=None):
         asked = len(answer_checks)
         review = sum(c["status"] == "review" for c in answer_checks)
     else:
-        success = oracle.get("success", task_success)
+        success = oracle.get("success", oracle.get("verdict") == "pass" if "verdict" in oracle else task_success)
         right, asked, review = int(bool(success)), 1, 0
     if overlay:
         passed = overlay.get("verdict") in {"pass", "untested"} and not missing
     else:
-        passed = oracle.get("verdict", "pass" if task_success else "fail") == "pass"
+        passed = oracle.get("verdict", "pass" if oracle.get("success", task_success) else "fail") == "pass"
     passed = passed and not stale and not repeated and right == asked and not review
+    proxy_passed = int(passed)
+    delivery = delivery or {}
+    incidents = delivery.get("stale", 0)
+    revoked = bool(delivery.get("after_revocation"))
+    if isinstance(incidents, list):
+        revoked |= any(e["kind"] == "after_revocation" for e in incidents)
+        incidents = sum(e["kind"] == "stale" for e in incidents)
+    stale |= bool(incidents or delivery.get("stale_references"))
+    stale_checked |= bool(delivery.get("delivered_reads") or delivery.get("references"))
+    # Old files have only the original strict checks. Never reinterpret a
+    # mismatched write as a success merely because tool counts were equal.
+    strict = oracle.get("verdict") == "pass" if "verdict" in oracle else bool(oracle.get("success", task_success))
+    wrong_write = False
+    for c in checks:
+        if c["check"] == "committed writes" and c["got"] != "same":
+            marker = {"tool": "supervisor__complete_task", "arguments": {"status": "success"}}
+            want = list(c["want"])
+            if (overlay and want.count(marker) == 1 and marker not in c["got"]
+                    and not any(w["tool"] in BOOKKEEPING for w in c["got"])):
+                want.remove(marker)
+            wrong_write |= _multiset(want) != _multiset(c["got"])
+            if not wrong_write and len(checks) == 1 and len(want) < len(c["want"]):
+                strict = True  # Legacy oracle with only the missing success marker.
+    passed = (passed and strict and not wrong_write and not exhausted and not stale
+              and not revoked and not delivery.get("check_failed")
+              and (not overlay or overlay.get("verdict") == "pass"))
     return {"right": right, "asked": asked, "review": review, "missing": int(missing),
             "repeated": int(repeated), "stale": int(stale),
-            "stale_checked": int(stale_checked), "passed": int(passed)}
+            "stale_checked": int(stale_checked), "passed": int(passed),
+            "wrong_write": int(wrong_write), "revoked": int(revoked), "proxy_passed": proxy_passed}
+
+
+def score_row(row):
+    """Apply the same delivery and budget gates online, in tables and on replay."""
+    return outcome(row.get("oracle"), row.get("stale_hits"), row.get("task_success"),
+                   delivery=row.get("delivery"), exhausted=row.get("budget_exhausted", False))

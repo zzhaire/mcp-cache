@@ -13,7 +13,7 @@ import time
 import traceback
 import uuid
 import requests
-from exp_core.model import generate
+from exp_core.model import generate, input_accounting
 from exp_core.settings import MODEL_BACKEND
 from exp_core.runtime import Runtime, failure_result
 from exp_core.access import Access
@@ -29,6 +29,8 @@ from exp_core.lab.factors import DeliveryAudit, degrade_contract
 from exp_core.lab.world import served_entry
 from exp_core.scheduler_policy import apply_to_arm
 from exp_core.settings import CONTRACTS, DATA, ROOT, RESULTS, SCRATCH
+from related_work.gateway.retrieval import SEARCH_SPEC as GATEWAY_SEARCH_SPEC
+from related_work.gateway.retrieval import SEARCH_TOOL as GATEWAY_SEARCH
 from ours.disclosure import (EXPAND, disclose, expand_result, signature,
                              filtered, signature_result, warm)
 from ours.publication import reasked as reasked_reads
@@ -103,7 +105,8 @@ class MCP:
                                     "request": redact(body), "response": redact(value)}) + "\n")
         if not control:
             self.metrics["mcp_requests"] += 1
-            if method == "tools/call" and (params or {}).get("name") == "lab_list_tools":
+            if method == "tools/call" and (params or {}).get("name") in (
+                    "lab_list_tools", "lab_list_and_subscribe"):
                 self.metrics["mcp_requests_catalog"] += 1
             self.metrics["request_body_bytes"] += len(data)
             self.metrics["response_body_bytes"] += len(response.content)
@@ -151,26 +154,7 @@ def wait_server(process, port):
 
 
 def avoidable_repeat(ledger, identity, auth_epoch, data_epoch, recheck):
-    """E2: was this repeated read one a cache could have spared?
-
-    The Introduction's motivation splits total reads into "kept after dedup"
-    and "avoidable repeat", and the review fixed when a repeat counts: only
-    when the result already in hand is sufficient, still valid, matches the
-    authorization and nothing asked for a recheck -- a necessary recheck is
-    kept.
-
-    So the test is: this exact request was already answered in this run, and
-    neither the data it reads nor the authorization has moved since (both
-    runtimes count those as epochs, and either one stepping means the earlier
-    answer no longer stands), and this turn did not ask for a recheck.
-
-    Deliberately not "would this arm's cache have had it". ``bare`` writes no
-    read store at all (``exp_core/runtime.py`` keeps results only while M2 is
-    on), so asking the store would report zero avoidable repeats on exactly
-    the two arms E2 is measured on. The question is how much of the workload
-    repeats itself, which is a property of the run, not of one arm's cache --
-    which is also what makes the number comparable across arms.
-    """
+    """Legacy epoch filter for reproducing v1. Never sufficient for v2."""
     seen = ledger.get(identity)
     return seen is not None and seen == (auth_epoch, data_epoch) and not recheck
 
@@ -245,10 +229,6 @@ REUSE_HINT = ("If a tool result for the same tool and arguments is already prese
               "the state changed or the user explicitly asks you to re-confirm that "
               "exact read. ")
 REUSE_HINT_DEFAULT = os.environ.get("MCP_NO_REUSE_HINT") != "1"
-# The cache read at the head of every prompt, the same in every turn of a run.
-# Used to rebuild the prompt a turn actually sent from a usage record that
-# double-counts it; see where ``prompt_tokens`` is written.
-PROMPT_CACHE_FLOOR = 1180
 COMPACTED = {"role": "system", "content":
              "Earlier turns are kept as question and answer only; their tool results "
              "are no longer in this conversation."}
@@ -272,6 +252,14 @@ def protocol_text(dataset, supervisor=None):
             "original user turn; a turn with no tool call is invalid even when "
             "the answer looks derivable from earlier results.")
     return ""
+
+
+GATEWAY_RECOMMEND = "gateway_tool_search"
+GATEWAY_HOW = (
+    "Available tools. The gateway recommended the tools below for this conversation; "
+    "use " + GATEWAY_SEARCH + " with {\"query\": \"...\"} to find other tools by "
+    "describing what you need. Its results arrive in the next message and can be "
+    "called from then on.\n")
 
 
 def unknown_tool_result(name, tools):
@@ -328,7 +316,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
     # already shows, and whether deliveries are audited against the server.
     lab_options = {"listing": "per_turn", "contract": "full", "audit": False,
                    "reuse_hint": REUSE_HINT_DEFAULT, **(lab_options or {})}
-    read_observation = ReadObservation() if lab_options.get("observe_reads") else None
+    lab = dataset == "lab"
+    read_observation = ReadObservation() if lab and lab_options.get("observe_reads") else None
     if read_observation:
         lab_options["audit"] = True
     virtual = {"now": 0}  # the lab world's clock, refreshed at every decision step
@@ -355,13 +344,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
            "published_results_used": 0,
            "published_only_steps": 0, "published_cache_hits": 0,
            "exact_repeat_calls": 0,
-           # E2 (the Introduction's motivation) splits total reads into
-           # "kept after dedup" and "avoidable repeat". exact_repeat_calls
-           # alone cannot do it: it counts every byte-identical call again,
-           # including the rechecks that must be kept. Kept = read_calls -
-           # avoidable_repeat_reads.
-           "read_calls": 0, "avoidable_repeat_reads": 0,
-           "necessary_repeat_reads": 0,
+           "audit_time_s": 0.0, "repeat_version": 2, "read_calls": 0, "avoidable_repeat_reads": None,
+           "necessary_repeat_reads": None, "unverified_repeat_reads": None,
            "context_dedup_saved_bytes": 0, "context_dedup_events": 0,
            "catalog_expand_calls": 0, "catalog_expand_on_call": 0,
            "catalog_expanded_tools": 0, "catalog_index_bytes": 0,
@@ -401,9 +385,32 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
     # against the whole catalog -- the host does know every tool -- so a tool
     # left out costs a wrong-argument retry at worst, never the task.
     relevance = disclosure_mode == "relevance"
+    # MCP Gateway (rw_gateway): the model is shown the gateway's Tool Search
+    # tool and the tools it has recommended so far. The host asks it once per
+    # user turn with the user's words, and the agent may ask again; every ask
+    # is a request to the server. Recommended tools stay shown, as the search
+    # results would stay in the conversation.
+    gateway = disclosure_mode == "gateway_search"
+    answer_cache = None
+    row["answer_cache_hits"] = row["answer_cache_inserts"] = 0
+    row["answer_cache_events"] = []
+    if arm_policy.get("answer_cache"):
+        if dataset != "lab":
+            raise ValueError("the merchant arm runs on lab tasks only")
+        from related_work.merchant.answer_cache import AnswerCache
+        from related_work.models import embedder, reranker
+        answer_cache = AnswerCache(embedder(), reranker())
+    gateway_tools = set()
+    row["gateway_searches_host"] = row["gateway_searches_agent"] = 0
+    row["gateway_tools_shown"] = 0
     expanded_tools = set()
     called_tool_names = set()
     scheduler_policy = arm_policy.get("scheduler")
+    client_only = (scheduler_policy or {}).get("ttl", {}).get("client_only")
+    reuse_hint = REUSE_HINT
+    if client_only is not None:
+        from ours.client_reuse import LIVE_HINT, eligible_history
+        reuse_hint = LIVE_HINT
     if scheduler_policy:
         runtime = Scheduler(scheduler_policy, disabled=arm_policy["disabled_modules"],
                             m4_failure_only=arm_policy["m4_failure_only"], seed=seed,
@@ -455,8 +462,6 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
     large_repeat_min_bytes = ((arm_policy.get("scheduler") or {}).get("publish") or {}).get(
         "large_repeat_min_bytes", 0)
     visible_identities, called_identities = set(), set()
-    # identity -> (auth_epoch, data_epoch) at its last successful read, for E2.
-    read_ledger = {}
     # Version of each read result the conversation shows, and every read the
     # agent has made (for reading ahead): identity -> name, arguments, turns.
     visible_versions, read_history = {}, {}
@@ -491,14 +496,37 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
     row["publish_completed_writes_count"] = 0
     # Ordered most-recent-first; the augmentation turn names up to three.
     recent_reads = []
+    feed = None
+    revision = False
+    if scheduler_policy and scheduler_policy["invalidation"].get("change_feed"):
+        if (not lab or lab_options["contract"] != "full" or arm_policy["server_cache_ttl"]
+                or arm_policy.get("server_list_cache_ttl") or os.name != "posix"):
+            raise ValueError("change_feed needs the local lab, full contract and uncached server")
+        revision = scheduler_policy["invalidation"]["change_feed"] == "local_revision"
+        if revision:
+            from exp_core.lab.revision import RevisionFeed
+            feed = RevisionFeed()
+            row["transport"] += " + local revision slot"
+            row["evidence_notices"] = 0
+        else:
+            from exp_core.lab.change_feed import ChangeFeed
+            feed = ChangeFeed()
+            row["transport"] += " + ordered local change pipe"
     port = free_port()
     SCRATCH.mkdir(parents=True, exist_ok=True)
     server_log = (SCRATCH / f"server-{run_id}.log").open("w")
-    process = subprocess.Popen([sys.executable, "-m", "exp_core.adapters.server", "--port", str(port),
-                               "--delay-ms", str(delay_ms), "--jitter-ms", str(jitter_ms),
-                               "--seed", str(seed),
-                               "--response-cache-ttl", str(arm_policy["server_cache_ttl"])],
-                               stdout=server_log, stderr=server_log, cwd=ROOT)
+    launch = feed.launch if feed else subprocess.Popen
+    server_command = [sys.executable, "-m", "exp_core.adapters.server", "--port", str(port),
+                      "--delay-ms", str(delay_ms), "--jitter-ms", str(jitter_ms),
+                      "--seed", str(seed),
+                      "--response-cache-ttl", str(arm_policy["server_cache_ttl"]),
+                      "--response-cache-list-ttl",
+                      str(arm_policy.get("server_list_cache_ttl", 0))]
+    try:
+        process = launch(server_command, stdout=server_log, stderr=server_log, cwd=ROOT)
+    except BaseException:
+        server_log.close()
+        raise
     start = time.monotonic()
     client = MCP(port, trace)
     try:
@@ -507,7 +535,6 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
         info = client.tool("benchmark_init", {
             "dataset": dataset, "task_id": task_id, "run_id": run_id}, control=True)
         setup_end = time.monotonic()
-        lab = dataset == "lab"
         if lab:
             # The lab server's catalog is listed at the start of every user turn,
             # as a host does at the start of every agent run (see the turn loop).
@@ -523,6 +550,15 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
             # Lab: the host's sign-in tokens travel with every request.
             return {"credentials": dict(access.tokens)} if lab else {}
 
+        def fetch_lab_catalog():
+            if feed and not feed.subscribed:
+                response = client.tool("lab_list_and_subscribe", presented())
+                if response.pop("changeFeed", None) != feed.protocol:
+                    raise RuntimeError("no synchronous change feed")
+                feed.subscribed = True
+                return response
+            return client.tool("lab_list_tools", presented())
+
         def shadow_call(name, arguments):
             return client.tool("invoke", {"name": name, "arguments": arguments,
                                           **shadow_arguments, **presented()}, control=True)
@@ -537,7 +573,14 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                         lab_contract=degrade_contract(info["contract"], lab_options["contract"])
                         if lab else None,
                         shadow_invoke=shadow_call if shadow_verify else None)
-        audit = (DeliveryAudit(shadow_call, info["contract"])
+        def audit_call(name, arguments):
+            start = time.monotonic()
+            try:
+                return shadow_call(name, arguments)
+            finally:
+                row["audit_time_s"] += time.monotonic() - start
+
+        audit = (DeliveryAudit(audit_call, info["contract"])
                  if lab and lab_options["audit"] else None)
         row["lab_options"] = lab_options if lab else None
         turns = [[{"role": "user", "content": text}] for text in info["turns"]] if lab else \
@@ -592,6 +635,12 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
             scope, info.get("tasks") if lab else None,
             ((scheduler_policy or {}).get("session") or {}).get("across_tasks", "none"),
             info.get("contract") if lab else None, runtime, access)
+        turn_receipts = lab and (client_only or {}).get("turn_receipts", False)
+        local_profile = lab and (client_only or {}).get("local_profile", False)
+        if local_profile or turn_receipts:
+            from ours.turn_reads import PROFILE, decision_note, disclose_public, profile_scope
+        if local_profile:
+            ordinary_scope = access.scope_for
         histories, last_blocks = {}, {}
         # Reads each decision maker made itself, and the turn it first made
         # them: with an uncompacted history their results stay in its own
@@ -613,6 +662,16 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
         decoded, turn_answers = [None] * len(turns), [""] * len(turns)
         lab_served = [[] for _ in turns]
 
+        def advance_lab(world_turn):
+            # A cache hit still starts a user turn. Apply time/turn events
+            # before lookup, and reuse this first tick on a miss.
+            nonlocal lab_step
+            lab_step += 1
+            state = client.tool("lab_advance", {"step": lab_step, "turn": world_turn,
+                                                **presented()}, control=True)
+            virtual["now"] = state["now"]
+            return state
+
         def play(turn_index, question, world_turn):
             """One user turn, as a generator: it pauses after the agent has
             decided and again after its calls were carried out, so that turns
@@ -620,6 +679,11 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
             nonlocal lab_step, lab_catalog_version, tools, grounding_corrections
             own = bool(compact or agents)
             speaker = agents[turn_index] if agents else None
+            evidence = None
+            ordinal = 0
+            last_successful_reads = 0
+            if revision:
+                evidence = feed.audience(speaker, task_scopes.current)
             # Nothing another decision maker was shown counts as visible to this
             # one. An agent's own conversation still holds the last runtime
             # block it was given: when nothing in it is current any more, that
@@ -643,6 +707,14 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
             # Design 4.3: only reads made in the current user turn are offered
             # before a decision, and a repeat within the turn gets a notice.
             recent_reads, turn_identities = [], set()
+            # Local to this user's turn. Parallel agents and prefetches do not
+            # count as a previous decision by this agent.
+            recheck = asks_recheck(question[0]["content"]) or bool(re.search(
+                r"\b(?:re-?confirm|confirm|once more|double[- ]check|refresh)\b",
+                question[0]["content"], re.I))
+            refresh_mode = (scheduler_policy or {}).get("ttl", {}).get("refresh_in_turn", "never")
+            refresh_repeats = refresh_mode == "always" or (refresh_mode == "requested" and recheck)
+            last_read_step = {}
             # Reads the host made ahead in this turn and the agent has not
             # asked for since; ``wrote`` marks a step that changed something.
             ahead_identities, wrote = set(), False
@@ -660,25 +732,43 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                 row["prefetch_paused_turns"] += 1
             protocol_corrections = 0
             turn_answer = ""
-            for step in range(max_steps):
+            # Merchant (rw_merchant): the temporal semantic answer cache sits in
+            # front of the whole agent loop. A hit answers the user turn with
+            # the stored answer and the model is not called at all.
+            cached_answer = None
+            if answer_cache is not None:
+                world = advance_lab(world_turn)
+                query_time = virtual["now"]
+                cached_answer, detail = answer_cache.lookup(question[0]["content"],
+                                                            query_time)
+                row["answer_cache_events"].append(
+                    {"turn": turn_index, "hit": cached_answer is not None, **detail})
+                if cached_answer is not None:
+                    row["answer_cache_hits"] += 1
+                    turn_answer = cached_answer
+                    messages.append({"role": "assistant", "content": json.dumps(
+                        {"calls": [], "done": True, "answer": cached_answer})})
+            exhausted = False
+            for step in range(0 if cached_answer is not None else max_steps):
                 if scheduler_policy:
                     runtime.advance_step()
                 if lab:
                     # World time follows the agent: events fire at turn starts.
-                    lab_step += 1
-                    world = client.tool("lab_advance", {"step": lab_step, "turn": world_turn,
-                                                        **presented()}, control=True)
-                    virtual["now"] = world["now"]
+                    if step or answer_cache is None:
+                        world = advance_lab(world_turn)
+                    if feed:
+                        feed.drain(runtime, access.tokens)
                     changed = world["catalog_version"] != lab_catalog_version
-                    if changed and lab_catalog_version is not None and scheduler_policy:
+                    if (changed and lab_catalog_version is not None and scheduler_policy
+                            and not (feed and "lab" in runtime.catalog_dirty)):
                         runtime.notify_list_changed("lab")  # MCP list_changed
                     wanted = (step == 0 if lab_options["listing"] == "per_turn"
                               else lab_catalog_version is None)
-                    if changed or wanted:
+                    if changed or wanted or (feed and "lab" in runtime.catalog_dirty):
                         lab_catalog_version = world["catalog_version"]
-                        listing = runtime.catalog(
-                            "lab", lab_catalog_version,
-                            lambda: client.tool("lab_list_tools", presented()))
+                        listing = runtime.catalog("lab", lab_catalog_version, fetch_lab_catalog)
+                        if feed and not feed.subscribed:
+                            raise RuntimeError("missing change subscription")
                         tools = [{"name": tool["name"], "description": tool["description"],
                                   "parameters": tool["parameters"]}
                                  for tool in listing["tools"]]
@@ -688,6 +778,19 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                         row["catalog_expanded_tools"] = len(expanded_tools)
                     tool_section, row["catalog_index_bytes"] = disclose(
                         tools, expanded_tools)
+                elif gateway:
+                    if not lab:
+                        raise ValueError("the gateway arm runs on lab tasks only")
+                    if step == 0:
+                        found = client.tool(GATEWAY_RECOMMEND, {
+                            "query": question[0]["content"], **presented()})
+                        row["gateway_searches_host"] += 1
+                        gateway_tools.update(tool["name"] for tool in found["tools"])
+                    shown = [tool for tool in tools if tool["name"] in gateway_tools]
+                    body = json.dumps([GATEWAY_SEARCH_SPEC] + shown)
+                    tool_section = GATEWAY_HOW + body
+                    row["catalog_index_bytes"] = len(body)
+                    row["gateway_tools_shown"] = len(shown)
                 elif relevance:
                     shown, how = filtered(tools, question[0]["content"],
                                           called_tool_names)
@@ -709,7 +812,9 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                     "assume a tool failed unless its own result reports an error. "
                     "Every call uses literal JSON arguments. You may call several tools "
                     "only when their arguments are already known. Do not invent results. "
-                    + (REUSE_HINT if lab_options["reuse_hint"] else "") +
+                    + (reuse_hint if lab_options["reuse_hint"] else "")
+                    + (decision_note(step, last_successful_reads)
+                       if turn_receipts and lab_options["reuse_hint"] else "") +
                     "Messages with role 'runtime' come from the host, not from "
                     "the user: the latest one replaces all earlier ones. Read results listed "
                     "there are current for the published state; use their values instead of "
@@ -780,8 +885,13 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                     # Read ahead: repeat reads the agent made before and is about
                     # to need again, so this decision can be the answer.
                     only_failed = not (step == 0 or (wrote and prefetch_cfg["after_write"]))
+                    candidates = own_history
+                    if client_only is not None:
+                        candidates = eligible_history(
+                            own_history, question[0]["content"], client_only["prefetch"],
+                            access, speaker, task_scopes.current, step, tools)
                     for identity in choose_prefetch(
-                            own_history, question[0]["content"], turn_index,
+                            candidates, question[0]["content"], turn_index,
                             lambda key: runtime.valid_read(key)[0],
                             prefetch_cfg["max_per_decision"],
                             follow=prefetch_cfg.get("follow", True),
@@ -886,14 +996,16 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                                  for key, value in fresh.items()]
                         ahead_bytes = sum(len(json.dumps(item, default=str).encode())
                                           for item in ahead)
+                        matches = (disclose_public(question[0]["content"], own_history, tools)
+                                   if turn_receipts else own_history)
                         published, published_bytes, identities = collect_replacements(
                             runtime, task_scopes.scopes(), budget - ahead_bytes,
                             (turn_identities - ahead_identities) | set(fresh),
-                            visible_versions, limit=operation_limit,
+                            {} if turn_receipts else visible_versions, limit=operation_limit,
                             full_max_bytes=full_max_bytes,
                             question=(question[0]["content"]
                                       if publish_focus != "all" else None),
-                            history=own_history if publish_focus == "related" else None,
+                            history=matches if publish_focus == "related" else None,
                             order=publish_order, match=publish_match,
                             disclose_all=disclose_all)
                         if audit:
@@ -977,6 +1089,12 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                         "if the current message asks for one of them as a new action, perform "
                         "it:\n"
                         + json.dumps(done_elsewhere, default=str, separators=(",", ":")))
+                if evidence:
+                    notice = evidence.notice(access, turn_index, step_published,
+                                             task_scopes.scopes())
+                    if notice:
+                        row["evidence_notices"] += 1
+                        block += "\n" + notice
                 block = block.strip()
                 tail = []
                 if publish_block == "tail":
@@ -1018,31 +1136,50 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                     observation_context = read_observation.decision(
                         turn=turn_index, step=step, speaker=speaker,
                         task=task_scopes.current, compact=compact,
-                        recheck=asks_recheck(question[0]["content"]),
+                        recheck=recheck,
                         published=dict(zip(identities, published)) if published else {},
                         cache_versions={key: fingerprint(value) for key, value in
                                         runtime.iter_valid_reads()}
                         if hasattr(runtime, "iter_valid_reads") else {})
                 model_options = {}
+                if lab and getattr(generate, "accepts_lab_turn", False) is True:
+                    model_options["lab_turn"] = turn_index
                 if lab and lab_options.get("repair_cli_arguments") and MODEL_BACKEND == "claude":
                     model_options["tool_schemas"] = {tool["name"]: tool["parameters"] for tool in tools}
                 response, usage = generate(model, context, trace, **model_options)
                 row["model_calls"] += 1
                 for key in ("input_tokens", "output_tokens", "cached_input_tokens", "reasoning_output_tokens"):
-                    row[key] += usage.get(key, 0)
+                    row[key] += usage.get(key) or 0
                 messages.append({"role": "assistant", "content": json.dumps(response)})
                 yield  # decided; the calls are carried out when this turn is resumed
                 calls = response["calls"]
+                last_successful_reads = 0
+                if local_profile:
+                    # The turn can be suspended while another speaker runs.
+                    # Bind the owner at dispatch, after the yield.
+                    access.scope_for = lambda tool: (
+                        profile_scope(scope, task_scopes.current, speaker)
+                        if tool == PROFILE else ordinary_scope(tool))
                 step_called, literals = set(), []
                 for call in calls:
                     name, arguments = call["name"], call["arguments"]
+                    ordinal += 1
                     if not all(k.isidentifier() and not keyword.iskeyword(k) for k in arguments):
                         raise ValueError("Tool parameter name is not a valid literal keyword")
                     # A two-stage disclosure answer is the host talking about its
                     # own catalog: it runs nothing, so it reaches neither the
                     # world nor the audit and counts as no read.
                     host_only, no_news = False, False
-                    if two_stage and name == EXPAND:
+                    if gateway and name == GATEWAY_SEARCH:
+                        # A real request to the gateway's Tool Search; it
+                        # reaches no world tool, so it is not a task call.
+                        host_only = True
+                        found = client.tool(GATEWAY_RECOMMEND, {
+                            "query": str(arguments.get("query", "")), **presented()})
+                        row["gateway_searches_agent"] += 1
+                        gateway_tools.update(tool["name"] for tool in found["tools"])
+                        result = {"tools": found["tools"]}
+                    elif two_stage and name == EXPAND:
                         host_only = True
                         # Served from the listing the host already holds: no
                         # server request, and the agent pays only this step.
@@ -1077,26 +1214,28 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                         turn_identities.add(identity)
                         if identity in called_identities:
                             row["exact_repeat_calls"] += 1
-                        if access.readonly(name, arguments):
-                            row["read_calls"] += 1
-                            epochs = (getattr(runtime, "auth_epoch", 0),
-                                      getattr(runtime, "data_epoch", 0))
-                            if identity in read_ledger:
-                                if avoidable_repeat(
-                                        read_ledger, identity, *epochs,
-                                        asks_recheck(question[0]["content"])):
-                                    row["avoidable_repeat_reads"] += 1
-                                else:
-                                    row["necessary_repeat_reads"] += 1
-                            read_ledger[identity] = epochs
                         called_identities.add(identity)
                         observed_read = None
-                        if (read_observation and lab and
-                                access.lab_contract.get(name, {}).get("kind") == "read"):
-                            observed_read = read_observation.before(
-                                observation_context, identity=identity,
-                                subject=access.subject_of(name), name=name, arguments=arguments,
-                                truth=audit.truth if audit else None)
+                        # Count reads by the actual contract even when the Host
+                        # receives degraded metadata or cannot cache strict reads.
+                        spec = info["contract"].get(name, {}) if lab else {}
+                        is_read = (spec.get("kind") == "read" if lab else access.readonly(name, arguments))
+                        if refresh_repeats and is_read:
+                            read_key = (identity, access.subject_of(name))
+                            if last_read_step.get(read_key, step) < step:
+                                # Evict only this entry. The requested call itself
+                                # fetches the new value, with normal authorization.
+                                row["renewed_reads"] += runtime.renew(
+                                    [identity], classes=("slow", "volatile"))
+                        if is_read:
+                            row["read_calls"] += 1
+                            if read_observation:
+                                observed_read = read_observation.before(
+                                    observation_context, identity=identity,
+                                    subject=access.subject_of(name), name=name, arguments=arguments,
+                                    truth=audit.truth, fresh_class=spec.get("fresh_class"),
+                                    epochs=(runtime.auth_epoch, runtime.data_epoch, lab_catalog_version),
+                                    world_step=lab_step, now=virtual["now"])
                         m2_before = runtime.stats.get("M2_hits", 0)
                         hits_before = sum(runtime.stats[key]
                                           for key in ("M1_hits", "M2_hits", "M4_hits"))
@@ -1109,7 +1248,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                             read_observation.after(
                                 observed_read, result,
                                 server_requests=client.metrics["mcp_requests"] - requests_before,
-                                m2_hit=runtime.stats.get("M2_hits", 0) > m2_before)
+                                m2_hit=runtime.stats.get("M2_hits", 0) > m2_before,
+                                end_epochs=(runtime.auth_epoch, runtime.data_epoch, lab_catalog_version))
                         if isinstance(result, dict) and "error" in result:
                             executed_failed.add(name)
                         else:
@@ -1120,15 +1260,26 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                             note_ahead_recall(row)
                         ahead_identities.discard(identity)
                         failed = isinstance(result, dict) and "error" in result
+                        if evidence and is_read and not failed and publishable(result):
+                            meta = access._lab_meta(name, arguments, access.lab_contract[name])
+                            evidence.remember(identity, name, access.subject_of(name),
+                                              meta,
+                                              turn_index, ordinal)
+                        if refresh_repeats and is_read and not failed:
+                            last_read_step[read_key] = step
                         if access.readonly(name, arguments):
                             agent_read_after_ahead |= ahead_made
                             if not failed:
+                                last_successful_reads += 1
                                 visible_versions[identity] = version_of(result)
                                 seen.setdefault(identity, turn_index)
                                 earlier = read_history.get(identity, {})
                                 read_history[identity] = {
                                     "name": name, "arguments": arguments, "asked": turn_index,
                                     "subject": access.subject_of(name),
+                                    **({"speaker": speaker, "task": task_scopes.current,
+                                        "safe_preview": publishable(result) and publishable(arguments)}
+                                       if client_only is not None else {}),
                                     "fetched": earlier.get("fetched", -9),
                                     # The parts of the user messages this read was
                                     # asked under: a later message that repeats one
@@ -1189,6 +1340,8 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                         # Tell the world the call is over, cached or not, so that
                         # events tied to it fire at the same point for every method.
                         client.tool("lab_note", {"name": name, **presented()}, control=True)
+                        if feed:
+                            feed.drain(runtime, access.tokens)
                     if arm_policy["context_dedup"]:
                         content, saved, duplicated = dedupe_result(payload, seen_results)
                         if duplicated:
@@ -1236,7 +1389,12 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                         row["protocol_corrections"] += 1
                     continue
             else:
-                row["budget_exhausted"] = True
+                if cached_answer is None:
+                    row["budget_exhausted"] = exhausted = True
+            if (answer_cache is not None and cached_answer is None and not exhausted
+                    and turn_answer):
+                row["answer_cache_inserts"] += answer_cache.insert(
+                    question[0]["content"], turn_answer, query_time)
             if shadow_first:
                 if ahead_shadow:
                     if shadow_reads and shadow_set and not shadow_uncovered:
@@ -1302,7 +1460,12 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
         row["traceback"] = traceback.format_exc()
     finally:
         if read_observation:
-            row["read_observation"] = read_observation.result()
+            observed = row["read_observation"] = read_observation.result()
+            for field in ("necessary_repeat_reads", "unverified_repeat_reads", "repeat_counts",
+                          "verified_repeat_reads", "visible_verified_reads", "repeat_read_calls"):
+                row[field] = observed[field]
+            if not observed["unverified_repeat_reads"]:
+                row["avoidable_repeat_reads"] = observed["verified_repeat_reads"]
         try:
             row["server_cache"] = client.tool("server_cache_stats", {}, control=True)
         except Exception as error:
@@ -1311,6 +1474,15 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
             client.tool("benchmark_close", {}, control=True)
         except Exception:
             pass
+        if feed:
+            feed.close()
+            row["change_notifications"] = feed.sequence
+            row["change_bytes"] = feed.size
+            if revision:
+                from exp_core.lab.revision import HEADER
+                row["revision_checks"] = feed.checks
+                row["revision_header_bytes_read"] = feed.checks * HEADER.size
+                row["revision_resets"] = feed.resets
         process.terminate()
         try:
             process.wait(timeout=10)
@@ -1322,44 +1494,24 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                           if line.strip()] if trace.exists() else [])
         model_records = [record for record in trace_records
                          if record.get("kind") == "model"]
-        usages = [event["usage"] for record in model_records for event in record["events"]
-                  if event.get("type") == "turn.completed"]
         row["model_attempts"] = len(model_records)
         row["model_process_failures"] = sum(1 for record in model_records
                                             if record.get("error"))
         row["model_retries"] = sum(1 for record in trace_records
                                    if record.get("kind") == "model_retry")
-        row["model_calls"] = len(usages)
-        row["usage_unknown_attempts"] = len(model_records) - len(usages)
-        for key in ("input_tokens", "output_tokens", "cached_input_tokens", "reasoning_output_tokens"):
-            row[key] = sum(usage.get(key, 0) for usage in usages)
-        # The prompt as it was actually sent once. ``input_tokens`` is not that:
-        # it adds misses, cache reads and cache writes at 1:1:1, and when the
-        # CLI enforces structured output it sends the whole prompt a second
-        # time inside the same turn, whose cache read is the first prompt
-        # again -- so the turn's prompt is counted twice. Misses plus cache
-        # writes is the new text of the turn either way; the head of every
-        # prompt is a cache read of a fixed size. Measured on 12-09/12-10:
-        # ``input_tokens`` runs 1.38x-2.13x of this, and the factor is itself
-        # correlated with the arm, so it is not a uniform rescale.
-        row["prompt_tokens"] = (row["input_tokens"] - row["cached_input_tokens"]
-                                + PROMPT_CACHE_FLOOR * len(usages))
-        row["prompt_cache_floor"] = PROMPT_CACHE_FLOOR
+        row.update(input_accounting(model_records))
         # The sentence that tells an arm not to repeat a read the conversation
         # already shows. It sets what the baseline is (B0 vs B0-P), so it is
         # the denominator of every saving this row takes part in -- and the
         # 12-09 rows do not carry it, which makes theirs undecidable now.
         row["reuse_hint"] = bool(lab_options["reuse_hint"])
-        # If a CLI version changes that head, this is where it shows.
-        row["prompt_cache_floor_observed"] = min(
-            (usage.get("cached_input_tokens", 0) for usage in usages), default=None)
         row["harness_queue_wait_s"] = sum(record.get("queue_wait_s", 0) for record in model_records)
         row["published_cache_hits"] = len(used_published)
         # Shadow checks are measurement, not method work: exclude their time.
         row["shadow_time_s"] = runtime.stats.get("shadow_time_s", 0.0)
         if row["task_time_s"] is not None:
             row["active_time_s"] = active_time(
-                row["task_time_s"], row["harness_queue_wait_s"] + row["shadow_time_s"])
+                row["task_time_s"], row["harness_queue_wait_s"] + row["shadow_time_s"] + row["audit_time_s"])
         row.update(client.metrics)
         row["runtime"] = runtime.stats
         row["cli_completed_turns"] = row["model_calls"]
@@ -1382,6 +1534,10 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                 "stale_hit_rate": (runtime.stats["shadow_stale"] / checks) if checks else None,
                 "sampled_verifications": runtime.stats["M2_verifications"],
                 "sampled_stale": runtime.stats["M2_verify_stale"]}
+        if lab and row["status"] == "completed":
+            from exp_core.lab.judge import score_row
+            row["score"] = score_row(row)
+            row["task_success"] = bool(row["score"]["passed"])
         (output_dir / f"{run_id}.result.json").write_text(json.dumps(row, indent=2, default=str))
     print(json.dumps({k: row.get(k) for k in [
         "run_id", "dataset", "task_id", "model", "method", "status",

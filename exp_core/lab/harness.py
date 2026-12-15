@@ -171,6 +171,8 @@ def build_runtime(policy, seed=0, sleep=lambda seconds: None, clock=None):
     every expiry on the host is measured on it."""
     clock = {"clock": clock} if clock else {}
     if policy.get("scheduler"):
+        if policy["scheduler"]["invalidation"].get("change_feed"):
+            raise ValueError("change_feed requires the live local lab runner")
         return Scheduler(policy["scheduler"], disabled=policy["disabled_modules"],
                          m4_failure_only=policy["m4_failure_only"], seed=seed, sleep=sleep,
                          **clock)

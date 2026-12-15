@@ -80,7 +80,7 @@ class Table(unittest.TestCase):
                 result(temp, f"rep{repeat}/x/bare.result.json", "m1", "bare", "case-a",
                        mcp_requests=requests)
             result(temp, "rep0/x/ours.result.json", "m1", "ours", "case-a", mcp_requests=15,
-                   model_calls=5, active_time_s=5.0, input_tokens=400, **ours)
+                   model_calls=5, active_time_s=5.0, input_tokens=450, **ours)
             # A case the baseline did not run is left out of the comparison.
             result(temp, "rep0/y/ours.result.json", "m1", "ours", "case-b", mcp_requests=999,
                    **ours)

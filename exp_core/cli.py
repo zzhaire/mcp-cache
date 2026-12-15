@@ -54,8 +54,8 @@ def profile_parser(profile):
                         help="M1–M4 scheduler preset or JSON file for the ours arm")
     parser.add_argument("--shadow-verify", action="store_true",
                         help="evaluation only: report the stale-hit rate of cache hits")
-    parser.add_argument("--observe-reads", action="store_true",
-                        help="record model-issued reads and their pre-decision context; enables audit")
+    parser.add_argument("--observe-reads", action=argparse.BooleanOptionalAction, default=None,
+                        help="audit model-issued reads (default on for full lab experiments)")
     parser.add_argument("--lab-listing", choices=["per_turn", "per_connection"])
     parser.add_argument("--lab-contract", choices=["full", "annotations", "none", "wrong"])
     parser.add_argument("--reuse-hint", choices=["on", "off"],
@@ -159,7 +159,9 @@ def run_profile(profile, argv):
         forwarded.extend(["--scheduler", scheduler])
     if args.shadow_verify:
         forwarded.append("--shadow-verify")
-    if args.observe_reads:
+    default_observe = profile == "full" and any(
+        case.get("dataset") == "lab" for case in document.get("cases", []))
+    if args.observe_reads is True or (args.observe_reads is None and default_observe):
         forwarded.append("--observe-reads")
     if args.dry_run:
         forwarded.append("--dry-run")
