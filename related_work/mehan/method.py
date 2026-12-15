@@ -7,5 +7,6 @@ INFO = {
     "name": "mehan", "method_id": "rw_mehan",
     "reproduction_status": "diagnostic_control",
     "source": "https://arxiv.org/abs/2609.00072v1",
-    "scope": "本文构造的失败状态控制；原工作是审计，不是缓存算法",
+    "scope": "本文构造的失败状态控制；原工作（单作者审计研究）没有提出可运行的复用机制，"
+             "12-12 核对原文后不再作为相关工作基线臂，只在相关工作中引用",
 }
