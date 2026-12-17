@@ -13,6 +13,8 @@
 
 ## 当前进度
 
+2026-12-17 更新见 [R2-E 实验交接](docs/r2e/README.md)，包含 S1-v2 逐题结果、离线复算和候选运行入口。
+
 12-12 到 12-15 的改动、测得的问题和未定事项见 [docs/iterations-2026-12-15.md](docs/iterations-2026-12-15.md)。下面是更早的结论，其中的数字用的是旧口径。
 
 最新的结果和已知缺陷见 [docs/report-brief.md](docs/report-brief.md)。要点：
