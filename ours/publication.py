@@ -745,7 +745,7 @@ def describe_failure(record):
             "same request would fail again.")
 
 
-def collect_completed_writes(runtime, operation_ids, limit=12, budget_bytes=None, notes=None):
+def collect_completed_writes(runtime, operation_ids, limit=12, budget_bytes=None, notes=None, shown=None):
     """Writes another decision maker completed through this host: ``[item]``.
 
     ``operation_ids`` are the operations the current decision maker did not
@@ -772,11 +772,21 @@ def collect_completed_writes(runtime, operation_ids, limit=12, budget_bytes=None
         size = _json_bytes(item)
         if budget_bytes is not None and used + size > budget_bytes:
             break
-        items.append(item)
+        # Keep the same most-recent window; suppression must not page in
+        # older writes. Internal operation IDs never enter the model message.
+        items.append((key, item))
         used += size
         if len(items) >= limit:
             break
-    return items[::-1]
+    result = []
+    for key, item in reversed(items):
+        version = (key, json.dumps(item, default=str, sort_keys=True))
+        if shown is not None:
+            if version in shown:
+                continue
+            shown.add(version)
+        result.append(item)
+    return result
 
 
 def collect_operations(runtime, limit=20, budget_bytes=None, failure_form="verbatim",

@@ -13,6 +13,7 @@ import time
 import traceback
 import uuid
 import requests
+from ours import intent_cache
 from exp_core.model import generate, input_accounting
 from exp_core.settings import MODEL_BACKEND
 from exp_core.runtime import Runtime, failure_result
@@ -340,7 +341,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
            "logical_tool_calls": 0,
            "publish_events": 0, "publish_bytes": 0, "publish_results_count": 0,
            "publish_operations_count": 0, "publish_empty_state_events": 0,
-           "grounding_corrections": 0, "protocol_corrections": 0,
+           "grounding_corrections": 0, "protocol_corrections": 0, "deferred_done": 0, "unwrapped_final": 0,
            "published_results_used": 0,
            "published_only_steps": 0, "published_cache_hits": 0,
            "exact_repeat_calls": 0,
@@ -468,6 +469,11 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
     row["prefetch_reads"] = row["prefetch_requests"] = row["prefetch_published"] = 0
     row["sign_in_confirm_reads"] = row["sign_in_confirm_requests"] = 0
     row["prefetch_recalled"] = 0
+    selector = (scheduler_policy or {}).get("publish", {}).get("intent_selector")
+    if selector:
+        if prefetch_cfg.get("enabled") or publish_select != "replaces_call":
+            raise ValueError("intent selector requires direct publication without prefetch")
+        row["selection_log"] = []
     row["renewed_reads"] = 0
     row["prefetch_skipped_seen"] = 0
     # Reading ahead pays only when it spares the agent its round of reads. With
@@ -677,6 +683,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
             decided and again after its calls were carried out, so that turns
             of a parallel group can be interleaved."""
             nonlocal lab_step, lab_catalog_version, tools, grounding_corrections
+            shown_writes = set()  # one speaker and one user turn per play()
             own = bool(compact or agents)
             speaker = agents[turn_index] if agents else None
             evidence = None
@@ -852,7 +859,7 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                     theirs = {key: made for key, made in write_makers.items()
                               if made["by"] != speaker and made["task"] == task_now}
                     done_elsewhere = collect_completed_writes(
-                        runtime, theirs, limit=operation_limit, budget_bytes=budget,
+                        runtime, theirs, limit=operation_limit, budget_bytes=budget, shown=shown_writes,
                         notes={key: {"turns_ago": turn_index - made["turn"]}
                                for key, made in theirs.items()})
                     done_bytes = sum(len(json.dumps(item, default=str).encode())
@@ -866,7 +873,11 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                 fresh = {}
                 renew_mode = (scheduler_policy["ttl"].get("renew_reasked")
                               if scheduler_policy else False)
-                if (step == 0 and renew_mode
+                if selector and step == 0 and intent_cache.needs_refresh(question[0]["content"]):
+                    # Avoid both disclosure and a stale local reply, even for an
+                    # indirect question which never names the original key.
+                    row["renewed_reads"] += runtime.expire_reads(keep=())
+                elif (step == 0 and renew_mode
                         and (renew_mode != "recheck"
                              or asks_recheck(question[0]["content"]))):
                     # Asked about again in a new user turn: a slow-class value
@@ -998,16 +1009,22 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                                           for item in ahead)
                         matches = (disclose_public(question[0]["content"], own_history, tools)
                                    if turn_receipts else own_history)
-                        published, published_bytes, identities = collect_replacements(
-                            runtime, task_scopes.scopes(), budget - ahead_bytes,
-                            (turn_identities - ahead_identities) | set(fresh),
-                            {} if turn_receipts else visible_versions, limit=operation_limit,
-                            full_max_bytes=full_max_bytes,
-                            question=(question[0]["content"]
-                                      if publish_focus != "all" else None),
-                            history=matches if publish_focus == "related" else None,
-                            order=publish_order, match=publish_match,
-                            disclose_all=disclose_all)
+                        if selector:
+                            published, published_bytes, identities = intent_cache.collect(
+                                runtime, task_scopes.scopes(), budget, turn_identities,
+                                visible_versions, operation_limit, question[0]["content"],
+                                own_history, selector, row["selection_log"])
+                        else:
+                            published, published_bytes, identities = collect_replacements(
+                                runtime, task_scopes.scopes(), budget - ahead_bytes,
+                                (turn_identities - ahead_identities) | set(fresh),
+                                {} if turn_receipts else visible_versions, limit=operation_limit,
+                                full_max_bytes=full_max_bytes,
+                                question=(question[0]["content"]
+                                          if publish_focus != "all" else None),
+                                history=matches if publish_focus == "related" else None,
+                                order=publish_order, match=publish_match,
+                                disclose_all=disclose_all)
                         if audit:
                             for key, value in fresh.items():
                                 audit.referenced(read_history[key]["name"],
@@ -1073,13 +1090,9 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                             "current authorization and data state (do not repeat them without "
                             "new evidence; uncertain entries must be reconciled before retry, "
                             "not retried directly):\n" + json.dumps(operations, default=str))
-                    elif executed_ok or executed_failed:
-                        empty_state = (
-                            "\nFailed or uncertain operations already attempted under "
-                            "the current authorization and data state: [] (none). This "
-                            "list is exhaustive; do not report a tool failure unless a "
-                            "tool result or this list says so.")
-                        block += empty_state
+                row.setdefault("m4_delivery", []).append({
+                    "turn": turn_index, "step": step,
+                    "completed": len(done_elsewhere), "exceptions": len(operations)})
                 if done_elsewhere:
                     block += (
                         "\nWrites another session or agent of this user completed earlier in "
@@ -1147,6 +1160,16 @@ def run_task(dataset, task_id, model, method, output_dir, max_steps=16, policy=N
                 if lab and lab_options.get("repair_cli_arguments") and MODEL_BACKEND == "claude":
                     model_options["tool_schemas"] = {tool["name"]: tool["parameters"] for tool in tools}
                 response, usage = generate(model, context, trace, **model_options)
+                if lab and MODEL_BACKEND == "claude":
+                    from exp_core.output_envelope import unwrap
+                    normalized = unwrap(response, {tool["name"] for tool in tools})
+                    row["unwrapped_final"] += int(normalized is not response)
+                    response = normalized
+                # A nonempty call batch cannot know its results. Deliver them
+                # once before accepting an answer. The raw event stays in trace.
+                if response["done"] and response["calls"]:
+                    row["deferred_done"] += 1
+                    response = {**response, "done": False, "answer": ""}
                 row["model_calls"] += 1
                 for key in ("input_tokens", "output_tokens", "cached_input_tokens", "reasoning_output_tokens"):
                     row[key] += usage.get(key) or 0

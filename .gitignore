@@ -58,3 +58,4 @@ docs/survey-agent-tool-caching.md
 mcp-cache-handoff-*/
 # Per-group environments for the Paratera smokes (local paths, like environment.local.json)
 configs/environment.paratera-*.json
+/data/recon-bfcl-tasks.json.before-r2e

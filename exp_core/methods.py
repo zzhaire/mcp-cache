@@ -7,6 +7,7 @@ from related_work.gateway import method as gateway
 from related_work.mehan import method as mehan
 from related_work.merchant import method as merchant
 from related_work.strong import method as strong
+from related_work import hierarchical
 from ours import method as ours
 
 ARM_NAMES = ("bare", "rw_openai", "rw_fastmcp", "rw_gateway", "rw_mehan",
@@ -21,7 +22,7 @@ ARMS = {"bare": make_policy(
 METHOD_INFO = {"bare": {
     "name": "bare", "method_id": "bare", "reproduction_status": "reference",
     "source": "shared task runner", "scope": "无复用参考；共同执行协议相同"}}
-for module in (openai, fastmcp, gateway, mehan, merchant, strong, ours):
+for module in (openai, fastmcp, gateway, mehan, merchant, strong, hierarchical, ours):
     ARMS[module.POLICY["arm"]] = module.POLICY
     METHOD_INFO[module.POLICY["arm"]] = module.INFO
 ARM_ALIASES = {info["name"]: name for name, info in METHOD_INFO.items()}

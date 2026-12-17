@@ -744,6 +744,7 @@
      "type": "boolean",
      "description": "Opt-in ablation: disclose every valid in-scope read eligible to replace a call, with full redacted values and without item/byte/field limits. Same-turn results already visible are not duplicated. Requires focus=all and select=replaces_call."
     },
+    "intent_selector": {"enum": ["scoped", "adaptive", "full", "fixed", "question", "recent", "none"]},
     "serve_hits": {
      "type": "boolean",
      "description": "Opt-in ablation, default true: false keeps storing and publishing read results but stops the store from answering a read from M2, so every call the agent still makes goes to the server. With read_results it gives the two halves of the mechanism on their own — read_results=false, serve_hits=true is cache only; read_results=true, serve_hits=false is disclosure only. Only M2 read hits; the tool catalog (M1), sign-ins (M3) and refused writes (M4) are unaffected."
