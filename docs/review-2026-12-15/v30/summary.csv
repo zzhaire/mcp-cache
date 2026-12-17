@@ -1,0 +1,9 @@
+﻿variant,label,n,passed,requests,stale_values,after_revocation,answer_hits,exhausted,vs_bare
+fastmcp,FastMCP 默认配置,90,26,3283,319,23,0,0,-0.79%
+calls,FastMCP 仅工具结果,90,27,3285,319,23,0,0,-0.73%
+catalog,FastMCP 仅工具目录,90,87,3308,0,0,0,0,-0.03%
+original,Merchant 修复前（历史）,90,36,1884,0,0,175,0,-43.06%
+aligned,Merchant 修复轮次与时钟,90,43,1780,0,0,175,0,-46.21%
+live,Merchant 再识别隐含实时查询,90,83,2706,0,0,29,0,-18.22%
+temporal,Merchant 再排除环境时间前缀,90,87,2762,0,0,21,0,-16.53%
+guarded,Merchant 额外过滤操作与追问（诊断）,90,87,2854,0,0,1,0,-13.75%

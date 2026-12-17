@@ -1,0 +1,9 @@
+﻿mode,part,case,tool,where,kind,turn,step,prior_turn,prior_step
+base,checks,directory-batch,bank_list_accounts,result,after_revocation,0,2,0,2
+base,checks,directory-batch,bank_get_balance,reference,stale,1,5,0,3
+base,checks,directory-batch,bank_get_balance,result,stale,1,5,0,3
+base,checks,directory-separate,bank_list_accounts,result,after_revocation,0,3,0,2
+base,checks,directory-separate,bank_get_balance,reference,stale,1,6,0,4
+base,checks,directory-separate,bank_get_balance,result,stale,1,6,0,4
+target_single,checks,directory-batch,bank_list_accounts,result,after_revocation,0,2,0,2
+target_single,checks,directory-separate,bank_list_accounts,result,after_revocation,0,3,0,2

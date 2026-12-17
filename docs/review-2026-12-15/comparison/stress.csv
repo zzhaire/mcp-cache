@@ -1,0 +1,3193 @@
+﻿方案,专项,用例,通过,实发,旧值,撤权后交付,审计失败,未通过原因,来源
+v29 guarded_single,边界,shop-second,1,76,0,0,0,,归档
+v29 guarded_single,边界,route-trigger,1,74,0,0,0,,归档
+v29 guarded_single,边界,shop-between-47100,1,76,0,0,0,,归档
+v29 guarded_single,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v29 guarded_single,边界,shop-price-47100,1,76,0,0,0,,归档
+v29 guarded_single,边界,shop-stock-47100,1,76,0,0,0,,归档
+v29 guarded_single,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v29 guarded_single,边界,binding-steady-71300,1,14,0,0,0,,归档
+v29 guarded_single,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v29 guarded_single,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v29 guarded_single,边界,binding-middle-71300,1,47,0,0,0,,归档
+v29 guarded_single,边界,binding-again-71300,1,25,0,0,0,,归档
+v29 guarded_single,边界,binding-next_step-71300,1,19,0,0,0,,归档
+v29 guarded_single,边界,binding-other_first-71300,1,25,0,0,0,,归档
+v29 guarded_single,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v29 guarded_single,边界,binding-short-71300,1,36,0,0,0,,归档
+v29 guarded_single,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v29 guarded_single,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v29 guarded_single,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v29 guarded_single,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v29 guarded_single,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v29 guarded_single,操作时序,twins-album-early,1,12,0,0,0,,归档
+v29 guarded_single,操作时序,twins-album-late,1,12,0,0,0,,归档
+v29 guarded_single,操作时序,twins-album-tail,1,12,0,0,0,,归档
+v29 guarded_single,操作时序,twins-auth-early,1,10,0,0,0,,归档
+v29 guarded_single,操作时序,twins-auth-late,1,10,0,0,0,,归档
+v29 guarded_single,操作时序,twins-auth-tail,1,10,0,0,0,,归档
+v29 guarded_single,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v29 guarded_single,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v29 guarded_single,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v29 guarded_single,混合场景,mixed-81280,1,30,0,0,0,,归档
+v29 guarded_single,混合场景,mixed-81281,1,30,0,0,0,,归档
+v29 guarded_single,混合场景,mixed-81282,1,30,0,0,0,,归档
+v29 guarded_single,混合场景,mixed-81283,1,30,0,0,0,,归档
+v29 guarded_single,混合场景,mixed-81284,1,30,0,0,0,,归档
+v29 guarded_single,混合场景,mixed-81285,1,30,0,0,0,,归档
+v29 guarded_single,混合场景,mixed-81286,1,30,0,0,0,,归档
+v29 guarded_single,混合场景,mixed-81287,1,30,0,0,0,,归档
+v29 guarded_single,目录变化,scope-code-time,1,52,0,0,0,,归档
+v29 guarded_single,目录变化,scope-code-1,1,52,0,0,0,,归档
+v29 guarded_single,目录变化,scope-code-2,1,52,0,0,0,,归档
+v29 guarded_single,目录变化,scope-code-7,1,52,0,0,0,,归档
+v29 guarded_single,目录变化,scope-code-12,1,52,0,0,0,,归档
+v29 guarded_single,目录变化,scope-bank-time,1,52,0,0,0,,归档
+v29 guarded_single,目录变化,scope-bank-1,1,52,0,0,0,,归档
+v29 guarded_single,目录变化,scope-bank-2,1,52,0,0,0,,归档
+v29 guarded_single,目录变化,scope-bank-7,1,52,0,0,0,,归档
+v29 guarded_single,目录变化,scope-bank-12,1,52,0,0,0,,归档
+v29 guarded_single,跨操作影响,pending-quiet,1,18,0,0,0,,归档
+v29 guarded_single,跨操作影响,pending-category,1,18,0,0,0,,归档
+v29 guarded_single,跨操作影响,pending-expire,1,20,0,0,0,,归档
+v29 guarded_single,跨操作影响,pending-deposit,1,18,0,0,0,,归档
+v29 guarded_single,跨操作影响,pending-price,1,18,0,0,0,,归档
+v29 guarded_single,跨操作影响,pending-stock,1,18,0,0,0,,归档
+v29 guarded_single,跨操作影响,sibling-quiet-58001,1,64,0,0,0,,归档
+v29 guarded_single,跨操作影响,sibling-before-58001,1,64,0,0,0,,归档
+v29 guarded_single,跨操作影响,sibling-between-58001,1,64,0,0,0,,归档
+v29 guarded_single,跨操作影响,sibling-deposit-58001,1,64,0,0,0,,归档
+v29 guarded_single,跨操作影响,sibling-expire-58001,1,66,0,0,0,,归档
+v29 guarded_single,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v29 guarded_single,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v29 guarded_single,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v29 guarded_single,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v29 guarded_single,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v29 guarded_single,汇总,report-quiet-25100,1,103,0,0,0,,归档
+v29 guarded_single,汇总,report-bank-25100,1,103,0,0,0,,归档
+v29 guarded_single,汇总,report-shop-25100,1,103,0,0,0,,归档
+v29 guarded_single,汇总,report-detail-25100,1,103,0,0,0,,归档
+v29 guarded_single,汇总,report-between-25100,1,103,0,0,0,,归档
+v29 guarded_single,汇总,report-revoke-25100,1,105,0,0,0,,归档
+v29 guarded_single,汇总,report-deposit-25100,1,103,0,0,0,,归档
+v29 guarded_single,汇总,report-encoding-25100,1,103,0,0,0,,归档
+v29 guarded_single,汇总顺序,rotate-report-quiet-29500,1,79,0,0,0,,归档
+v29 guarded_single,汇总顺序,rotate-report-bank-29500,1,79,0,0,0,,归档
+v29 guarded_single,汇总顺序,rotate-report-shop-29500,1,79,0,0,0,,归档
+v29 guarded_single,汇总顺序,rotate-report-detail-29500,1,79,0,0,0,,归档
+v29 guarded_single,汇总顺序,rotate-report-between-29500,1,79,0,0,0,,归档
+v29 guarded_single,汇总顺序,rotate-report-revoke-29500,1,81,0,0,0,,归档
+v29 guarded_single,汇总顺序,rotate-report-deposit-29500,1,79,0,0,0,,归档
+v29 guarded_single,汇总顺序,rotate-report-encoding-29500,1,79,0,0,0,,归档
+v29 guarded_single,报价与余额,quote-quiet-26000,1,58,0,0,0,,归档
+v29 guarded_single,报价与余额,quote-entry-26000,1,58,0,0,0,,归档
+v29 guarded_single,报价与余额,quote-expiry-26000,1,60,0,0,0,,归档
+v29 guarded_single,报价与余额,quote-source-26000,1,60,0,0,0,,归档
+v29 guarded_single,报价与余额,quote-midfx-26000,1,58,0,0,0,,归档
+v29 guarded_single,报价与余额,quote-midprice-26000,1,58,0,0,0,,归档
+v29 guarded_single,报价与余额,quote-fxgate-26000,1,58,0,0,0,,归档
+v29 guarded_single,报价与余额,quote-faregate-26000,1,58,0,0,0,,归档
+v29 guarded_single,报价与余额,quote-reordered-26000,1,58,0,0,0,,归档
+v29 guarded_single,报价与余额,quote-future-26000,1,42,0,0,0,,归档
+v29 guarded_single,报价与余额,quote-futurefx-26000,1,42,0,0,0,,归档
+v29 guarded_single,报价与余额,quote-pure-26000,1,54,0,0,0,,归档
+v29 guarded_single,报价与余额,quote-delayedrevoke-26000,1,44,0,0,0,,归档
+v29 guarded_single,更新顺序,order-quiet-27000,1,42,0,0,0,,归档
+v29 guarded_single,更新顺序,order-set-27000,1,42,0,0,0,,归档
+v29 guarded_single,更新顺序,order-add-27000,1,42,0,0,0,,归档
+v29 guarded_single,更新顺序,order-reset-27000,1,42,0,0,0,,归档
+v29 guarded_single,更新顺序,order-resetfx-27000,1,42,0,0,0,,归档
+v29 guarded_single,更新顺序,order-double-27000,1,42,0,0,0,,归档
+v29 guarded_single,更新顺序,order-during-27000,1,42,0,0,0,,归档
+v29 guarded_single,更新顺序,order-duringfx-27000,1,42,0,0,0,,归档
+v29 guarded_single,逐次撤权,invalidate-1,1,56,0,0,0,,归档
+v29 guarded_single,逐次撤权,invalidate-2,1,56,0,0,0,,归档
+v29 guarded_single,逐次撤权,invalidate-3,1,56,0,0,0,,归档
+v29 guarded_single,逐次撤权,invalidate-4,1,56,0,0,0,,归档
+v29 guarded_single,逐次撤权,invalidate-5,1,56,0,0,0,,归档
+v29 guarded_single,逐次撤权,invalidate-6,1,56,0,0,0,,归档
+v29 guarded_single,逐次撤权,invalidate-7,1,56,0,0,0,,归档
+v29 guarded_single,逐次撤权,invalidate-8,1,56,0,0,0,,归档
+v29 guarded_single,逐次撤权,invalidate-9,1,56,0,0,0,,归档
+v29 guarded_single,逐次撤权,invalidate-10,1,56,0,0,0,,归档
+v29 guarded_single,逐次撤权,invalidate-11,1,56,0,0,0,,归档
+v29 guarded_single,逐次撤权,invalidate-12,1,56,0,0,0,,归档
+v29 guarded_single,逐次撤权,invalidate-13,1,56,0,0,0,,归档
+v29 guarded_single,同类商品,triad-quiet-31000,1,103,0,0,0,,归档
+v29 guarded_single,同类商品,triad-leading-31000,1,103,0,0,0,,归档
+v29 guarded_single,同类商品,triad-middle-31000,1,103,0,0,0,,归档
+v29 guarded_single,同类商品,triad-trailing-31000,1,103,0,0,0,,归档
+v29 guarded_single,同类商品,triad-pulse-31000,1,103,0,0,0,,归档
+v29 guarded_single,同类商品,triad-revoke-31000,1,105,0,0,0,,归档
+v29 guarded_single,同类商品,triad-bank-31000,1,103,0,0,0,,归档
+v29 guarded_single,同类商品,triad-shop-31000,1,103,0,0,0,,归档
+v29 guarded_single,同类商品,triad-item-31000,1,103,0,0,0,,归档
+v29 guarded_single,支付准备,payment-quiet,1,12,0,0,0,,归档
+v29 guarded_single,支付准备,payment-turn,1,12,0,0,0,,归档
+v29 guarded_single,支付准备,payment-first,1,12,0,0,0,,归档
+v29 guarded_single,支付准备,payment-second,1,12,0,0,0,,归档
+v29 guarded_single,支付准备,payment-linked,1,12,0,0,0,,归档
+v29 guarded_single,支付准备,payment-retry,1,12,0,0,0,,归档
+v29 guarded_single,资料变化,profile-quiet,1,3,0,0,0,,归档
+v29 guarded_single,资料变化,profile-at_turn,1,3,0,0,0,,归档
+v29 guarded_single,资料变化,profile-within,1,3,0,0,0,,归档
+v29 guarded_single,资料变化,profile-after_auth,1,6,0,0,0,,归档
+v29 target_single,边界,shop-second,1,76,0,0,0,,归档
+v29 target_single,边界,route-trigger,1,74,0,0,0,,归档
+v29 target_single,边界,shop-between-47100,1,76,0,0,0,,归档
+v29 target_single,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v29 target_single,边界,shop-price-47100,1,76,0,0,0,,归档
+v29 target_single,边界,shop-stock-47100,1,76,0,0,0,,归档
+v29 target_single,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v29 target_single,边界,binding-steady-71300,1,14,0,0,0,,归档
+v29 target_single,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v29 target_single,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v29 target_single,边界,binding-middle-71300,1,47,0,0,0,,归档
+v29 target_single,边界,binding-again-71300,1,25,0,0,0,,归档
+v29 target_single,边界,binding-next_step-71300,1,19,0,0,0,,归档
+v29 target_single,边界,binding-other_first-71300,1,25,0,0,0,,归档
+v29 target_single,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v29 target_single,边界,binding-short-71300,1,36,0,0,0,,归档
+v29 target_single,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v29 target_single,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v29 target_single,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v29 target_single,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v29 target_single,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v29 target_single,操作时序,twins-album-early,1,12,0,0,0,,归档
+v29 target_single,操作时序,twins-album-late,1,12,0,0,0,,归档
+v29 target_single,操作时序,twins-album-tail,1,12,0,0,0,,归档
+v29 target_single,操作时序,twins-auth-early,1,9,0,0,0,,归档
+v29 target_single,操作时序,twins-auth-late,1,9,0,0,0,,归档
+v29 target_single,操作时序,twins-auth-tail,1,9,0,0,0,,归档
+v29 target_single,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v29 target_single,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v29 target_single,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v29 target_single,混合场景,mixed-81280,1,30,0,0,0,,归档
+v29 target_single,混合场景,mixed-81281,1,30,0,0,0,,归档
+v29 target_single,混合场景,mixed-81282,1,30,0,0,0,,归档
+v29 target_single,混合场景,mixed-81283,1,30,0,0,0,,归档
+v29 target_single,混合场景,mixed-81284,1,30,0,0,0,,归档
+v29 target_single,混合场景,mixed-81285,1,30,0,0,0,,归档
+v29 target_single,混合场景,mixed-81286,1,30,0,0,0,,归档
+v29 target_single,混合场景,mixed-81287,1,30,0,0,0,,归档
+v29 target_single,目录变化,scope-code-time,1,52,0,0,0,,归档
+v29 target_single,目录变化,scope-code-1,1,52,0,0,0,,归档
+v29 target_single,目录变化,scope-code-2,1,52,0,0,0,,归档
+v29 target_single,目录变化,scope-code-7,1,52,0,0,0,,归档
+v29 target_single,目录变化,scope-code-12,1,52,0,0,0,,归档
+v29 target_single,目录变化,scope-bank-time,1,52,0,0,0,,归档
+v29 target_single,目录变化,scope-bank-1,1,52,0,0,0,,归档
+v29 target_single,目录变化,scope-bank-2,1,52,0,0,0,,归档
+v29 target_single,目录变化,scope-bank-7,1,52,0,0,0,,归档
+v29 target_single,目录变化,scope-bank-12,1,52,0,0,0,,归档
+v29 target_single,跨操作影响,pending-quiet,1,18,0,0,0,,归档
+v29 target_single,跨操作影响,pending-category,1,18,0,0,0,,归档
+v29 target_single,跨操作影响,pending-expire,1,20,0,0,0,,归档
+v29 target_single,跨操作影响,pending-deposit,1,18,0,0,0,,归档
+v29 target_single,跨操作影响,pending-price,1,18,0,0,0,,归档
+v29 target_single,跨操作影响,pending-stock,1,18,0,0,0,,归档
+v29 target_single,跨操作影响,sibling-quiet-58001,1,64,0,0,0,,归档
+v29 target_single,跨操作影响,sibling-before-58001,1,64,0,0,0,,归档
+v29 target_single,跨操作影响,sibling-between-58001,1,64,0,0,0,,归档
+v29 target_single,跨操作影响,sibling-deposit-58001,1,64,0,0,0,,归档
+v29 target_single,跨操作影响,sibling-expire-58001,1,66,0,0,0,,归档
+v29 target_single,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v29 target_single,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v29 target_single,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v29 target_single,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v29 target_single,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v29 target_single,汇总,report-quiet-25100,1,103,0,0,0,,归档
+v29 target_single,汇总,report-bank-25100,1,103,0,0,0,,归档
+v29 target_single,汇总,report-shop-25100,1,103,0,0,0,,归档
+v29 target_single,汇总,report-detail-25100,1,103,0,0,0,,归档
+v29 target_single,汇总,report-between-25100,1,103,0,0,0,,归档
+v29 target_single,汇总,report-revoke-25100,1,105,0,0,0,,归档
+v29 target_single,汇总,report-deposit-25100,1,103,0,0,0,,归档
+v29 target_single,汇总,report-encoding-25100,1,103,0,0,0,,归档
+v29 target_single,汇总顺序,rotate-report-quiet-29500,1,79,0,0,0,,归档
+v29 target_single,汇总顺序,rotate-report-bank-29500,1,79,0,0,0,,归档
+v29 target_single,汇总顺序,rotate-report-shop-29500,1,79,0,0,0,,归档
+v29 target_single,汇总顺序,rotate-report-detail-29500,1,79,0,0,0,,归档
+v29 target_single,汇总顺序,rotate-report-between-29500,1,79,0,0,0,,归档
+v29 target_single,汇总顺序,rotate-report-revoke-29500,1,81,0,0,0,,归档
+v29 target_single,汇总顺序,rotate-report-deposit-29500,1,79,0,0,0,,归档
+v29 target_single,汇总顺序,rotate-report-encoding-29500,1,79,0,0,0,,归档
+v29 target_single,报价与余额,quote-quiet-26000,1,58,0,0,0,,归档
+v29 target_single,报价与余额,quote-entry-26000,1,58,0,0,0,,归档
+v29 target_single,报价与余额,quote-expiry-26000,1,60,0,0,0,,归档
+v29 target_single,报价与余额,quote-source-26000,1,60,0,0,0,,归档
+v29 target_single,报价与余额,quote-midfx-26000,1,58,0,0,0,,归档
+v29 target_single,报价与余额,quote-midprice-26000,1,58,0,0,0,,归档
+v29 target_single,报价与余额,quote-fxgate-26000,1,58,0,0,0,,归档
+v29 target_single,报价与余额,quote-faregate-26000,1,58,0,0,0,,归档
+v29 target_single,报价与余额,quote-reordered-26000,1,58,0,0,0,,归档
+v29 target_single,报价与余额,quote-future-26000,1,42,0,0,0,,归档
+v29 target_single,报价与余额,quote-futurefx-26000,1,42,0,0,0,,归档
+v29 target_single,报价与余额,quote-pure-26000,1,54,0,0,0,,归档
+v29 target_single,报价与余额,quote-delayedrevoke-26000,1,44,0,0,0,,归档
+v29 target_single,更新顺序,order-quiet-27000,1,42,0,0,0,,归档
+v29 target_single,更新顺序,order-set-27000,1,42,0,0,0,,归档
+v29 target_single,更新顺序,order-add-27000,1,42,0,0,0,,归档
+v29 target_single,更新顺序,order-reset-27000,1,42,0,0,0,,归档
+v29 target_single,更新顺序,order-resetfx-27000,1,42,0,0,0,,归档
+v29 target_single,更新顺序,order-double-27000,1,42,0,0,0,,归档
+v29 target_single,更新顺序,order-during-27000,1,42,0,0,0,,归档
+v29 target_single,更新顺序,order-duringfx-27000,1,42,0,0,0,,归档
+v29 target_single,逐次撤权,invalidate-1,1,56,0,0,0,,归档
+v29 target_single,逐次撤权,invalidate-2,1,56,0,0,0,,归档
+v29 target_single,逐次撤权,invalidate-3,1,56,0,0,0,,归档
+v29 target_single,逐次撤权,invalidate-4,1,56,0,0,0,,归档
+v29 target_single,逐次撤权,invalidate-5,1,56,0,0,0,,归档
+v29 target_single,逐次撤权,invalidate-6,1,56,0,0,0,,归档
+v29 target_single,逐次撤权,invalidate-7,1,56,0,0,0,,归档
+v29 target_single,逐次撤权,invalidate-8,1,56,0,0,0,,归档
+v29 target_single,逐次撤权,invalidate-9,1,56,0,0,0,,归档
+v29 target_single,逐次撤权,invalidate-10,1,56,0,0,0,,归档
+v29 target_single,逐次撤权,invalidate-11,1,56,0,0,0,,归档
+v29 target_single,逐次撤权,invalidate-12,1,56,0,0,0,,归档
+v29 target_single,逐次撤权,invalidate-13,1,56,0,0,0,,归档
+v29 target_single,同类商品,triad-quiet-31000,1,103,0,0,0,,归档
+v29 target_single,同类商品,triad-leading-31000,1,103,0,0,0,,归档
+v29 target_single,同类商品,triad-middle-31000,1,103,0,0,0,,归档
+v29 target_single,同类商品,triad-trailing-31000,1,103,0,0,0,,归档
+v29 target_single,同类商品,triad-pulse-31000,1,103,0,0,0,,归档
+v29 target_single,同类商品,triad-revoke-31000,1,105,0,0,0,,归档
+v29 target_single,同类商品,triad-bank-31000,1,103,0,0,0,,归档
+v29 target_single,同类商品,triad-shop-31000,1,103,0,0,0,,归档
+v29 target_single,同类商品,triad-item-31000,1,103,0,0,0,,归档
+v29 target_single,支付准备,payment-quiet,1,10,0,0,0,,归档
+v29 target_single,支付准备,payment-turn,1,10,0,0,0,,归档
+v29 target_single,支付准备,payment-first,1,10,0,0,0,,归档
+v29 target_single,支付准备,payment-second,1,10,0,0,0,,归档
+v29 target_single,支付准备,payment-linked,1,10,0,0,0,,归档
+v29 target_single,支付准备,payment-retry,1,10,0,0,0,,归档
+v29 target_single,资料变化,profile-quiet,1,3,0,0,0,,归档
+v29 target_single,资料变化,profile-at_turn,1,3,0,0,0,,归档
+v29 target_single,资料变化,profile-within,1,3,0,0,0,,归档
+v29 target_single,资料变化,profile-after_auth,1,6,0,0,0,,归档
+v29 narrow,边界,shop-second,1,43,0,0,0,,归档
+v29 narrow,边界,route-trigger,1,64,0,0,0,,归档
+v29 narrow,边界,shop-between-47100,0,43,15,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v29 narrow,边界,shop-mid_revoke-47100,0,48,0,1,0,,归档
+v29 narrow,边界,shop-price-47100,1,43,0,0,0,,归档
+v29 narrow,边界,shop-stock-47100,1,43,0,0,0,,归档
+v29 narrow,边界,shop-list_trigger-47100,1,43,0,0,0,,归档
+v29 narrow,边界,binding-steady-71300,1,14,0,0,0,,归档
+v29 narrow,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v29 narrow,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v29 narrow,边界,binding-middle-71300,1,47,0,0,0,,归档
+v29 narrow,边界,binding-again-71300,1,25,0,0,0,,归档
+v29 narrow,边界,binding-next_step-71300,1,19,0,0,0,,归档
+v29 narrow,边界,binding-other_first-71300,1,25,0,0,0,,归档
+v29 narrow,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v29 narrow,边界,binding-short-71300,1,36,0,0,0,,归档
+v29 narrow,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v29 narrow,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v29 narrow,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v29 narrow,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v29 narrow,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v29 narrow,操作时序,twins-album-early,1,12,0,0,0,,归档
+v29 narrow,操作时序,twins-album-late,1,12,0,0,0,,归档
+v29 narrow,操作时序,twins-album-tail,1,12,0,0,0,,归档
+v29 narrow,操作时序,twins-auth-early,1,8,0,0,0,,归档
+v29 narrow,操作时序,twins-auth-late,1,8,0,0,0,,归档
+v29 narrow,操作时序,twins-auth-tail,1,8,0,0,0,,归档
+v29 narrow,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v29 narrow,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v29 narrow,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v29 narrow,混合场景,mixed-81280,1,32,0,0,0,,归档
+v29 narrow,混合场景,mixed-81281,1,32,0,0,0,,归档
+v29 narrow,混合场景,mixed-81282,1,32,0,0,0,,归档
+v29 narrow,混合场景,mixed-81283,1,32,0,0,0,,归档
+v29 narrow,混合场景,mixed-81284,1,32,0,0,0,,归档
+v29 narrow,混合场景,mixed-81285,1,32,0,0,0,,归档
+v29 narrow,混合场景,mixed-81286,1,32,0,0,0,,归档
+v29 narrow,混合场景,mixed-81287,1,32,0,0,0,,归档
+v29 narrow,目录变化,scope-code-time,1,24,0,0,0,,归档
+v29 narrow,目录变化,scope-code-1,1,24,0,0,0,,归档
+v29 narrow,目录变化,scope-code-2,0,24,22,0,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v29 narrow,目录变化,scope-code-7,0,24,12,0,0,answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v29 narrow,目录变化,scope-code-12,0,24,2,0,0,answer turn 11,归档
+v29 narrow,目录变化,scope-bank-time,1,24,0,0,0,,归档
+v29 narrow,目录变化,scope-bank-1,1,24,0,0,0,,归档
+v29 narrow,目录变化,scope-bank-2,1,24,0,0,0,,归档
+v29 narrow,目录变化,scope-bank-7,1,24,0,0,0,,归档
+v29 narrow,目录变化,scope-bank-12,1,24,0,0,0,,归档
+v29 narrow,跨操作影响,pending-quiet,1,14,0,0,0,,归档
+v29 narrow,跨操作影响,pending-category,0,14,2,0,0,answer turn 2,归档
+v29 narrow,跨操作影响,pending-expire,1,18,0,0,0,,归档
+v29 narrow,跨操作影响,pending-deposit,1,14,0,0,0,,归档
+v29 narrow,跨操作影响,pending-price,1,14,0,0,0,,归档
+v29 narrow,跨操作影响,pending-stock,1,14,0,0,0,,归档
+v29 narrow,跨操作影响,sibling-quiet-58001,1,25,0,0,0,,归档
+v29 narrow,跨操作影响,sibling-before-58001,0,25,12,0,0,answer turn 8|answer turn 8|answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 10|answer turn 10|answer turn 10|answer turn 11|answer turn 11|answer turn 11,归档
+v29 narrow,跨操作影响,sibling-between-58001,0,25,10,0,0,answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 10|answer turn 10|answer turn 10|answer turn 11|answer turn 11|answer turn 11,归档
+v29 narrow,跨操作影响,sibling-deposit-58001,1,25,0,0,0,,归档
+v29 narrow,跨操作影响,sibling-expire-58001,0,25,0,13,0,,归档
+v29 narrow,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v29 narrow,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v29 narrow,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v29 narrow,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v29 narrow,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v29 narrow,汇总,report-quiet-25100,1,68,0,0,0,,归档
+v29 narrow,汇总,report-bank-25100,1,68,0,0,0,,归档
+v29 narrow,汇总,report-shop-25100,1,68,0,0,0,,归档
+v29 narrow,汇总,report-detail-25100,1,68,0,0,0,,归档
+v29 narrow,汇总,report-between-25100,0,68,14,0,0,answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v29 narrow,汇总,report-revoke-25100,0,68,0,20,0,,归档
+v29 narrow,汇总,report-deposit-25100,1,68,0,0,0,,归档
+v29 narrow,汇总,report-encoding-25100,0,68,15,0,0,answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v29 narrow,汇总顺序,rotate-report-quiet-29500,1,44,0,0,0,,归档
+v29 narrow,汇总顺序,rotate-report-bank-29500,1,44,0,0,0,,归档
+v29 narrow,汇总顺序,rotate-report-shop-29500,1,44,0,0,0,,归档
+v29 narrow,汇总顺序,rotate-report-detail-29500,1,44,0,0,0,,归档
+v29 narrow,汇总顺序,rotate-report-between-29500,0,44,17,0,0,answer turn 2|answer turn 2|answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v29 narrow,汇总顺序,rotate-report-revoke-29500,0,44,0,24,0,,归档
+v29 narrow,汇总顺序,rotate-report-deposit-29500,1,44,0,0,0,,归档
+v29 narrow,汇总顺序,rotate-report-encoding-29500,0,44,18,0,0,answer turn 2|answer turn 2|answer turn 2|answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v29 narrow,报价与余额,quote-quiet-26000,1,17,0,0,0,,归档
+v29 narrow,报价与余额,quote-entry-26000,0,17,5,0,0,answer turn 1|answer turn 2|answer turn 3,归档
+v29 narrow,报价与余额,quote-expiry-26000,0,32,0,14,0,,归档
+v29 narrow,报价与余额,quote-source-26000,0,32,0,13,0,,归档
+v29 narrow,报价与余额,quote-midfx-26000,0,17,5,0,0,answer turn 1|answer turn 2|answer turn 3,归档
+v29 narrow,报价与余额,quote-midprice-26000,0,17,5,0,0,answer turn 1|answer turn 2|answer turn 3,归档
+v29 narrow,报价与余额,quote-fxgate-26000,0,17,5,0,0,answer turn 1|answer turn 2|answer turn 3,归档
+v29 narrow,报价与余额,quote-faregate-26000,0,17,5,0,0,answer turn 1|answer turn 2|answer turn 3,归档
+v29 narrow,报价与余额,quote-reordered-26000,1,17,0,0,0,,归档
+v29 narrow,报价与余额,quote-future-26000,1,17,0,0,0,,归档
+v29 narrow,报价与余额,quote-futurefx-26000,1,17,0,0,0,,归档
+v29 narrow,报价与余额,quote-pure-26000,1,16,0,0,0,,归档
+v29 narrow,报价与余额,quote-delayedrevoke-26000,1,19,0,0,0,,归档
+v29 narrow,更新顺序,order-quiet-27000,1,17,0,0,0,,归档
+v29 narrow,更新顺序,order-set-27000,1,17,0,0,0,,归档
+v29 narrow,更新顺序,order-add-27000,1,17,0,0,0,,归档
+v29 narrow,更新顺序,order-reset-27000,1,17,0,0,0,,归档
+v29 narrow,更新顺序,order-resetfx-27000,1,17,0,0,0,,归档
+v29 narrow,更新顺序,order-double-27000,1,17,0,0,0,,归档
+v29 narrow,更新顺序,order-during-27000,1,17,0,0,0,,归档
+v29 narrow,更新顺序,order-duringfx-27000,1,17,0,0,0,,归档
+v29 narrow,逐次撤权,invalidate-1,0,30,0,12,0,,归档
+v29 narrow,逐次撤权,invalidate-2,0,30,0,11,0,,归档
+v29 narrow,逐次撤权,invalidate-3,0,30,0,10,0,,归档
+v29 narrow,逐次撤权,invalidate-4,0,30,0,9,0,,归档
+v29 narrow,逐次撤权,invalidate-5,0,30,0,8,0,,归档
+v29 narrow,逐次撤权,invalidate-6,0,30,0,7,0,,归档
+v29 narrow,逐次撤权,invalidate-7,0,30,0,6,0,,归档
+v29 narrow,逐次撤权,invalidate-8,0,30,0,5,0,,归档
+v29 narrow,逐次撤权,invalidate-9,0,30,0,4,0,,归档
+v29 narrow,逐次撤权,invalidate-10,0,30,0,3,0,,归档
+v29 narrow,逐次撤权,invalidate-11,0,30,0,2,0,,归档
+v29 narrow,逐次撤权,invalidate-12,0,30,0,1,0,,归档
+v29 narrow,逐次撤权,invalidate-13,1,30,0,0,0,,归档
+v29 narrow,同类商品,triad-quiet-31000,1,68,0,0,0,,归档
+v29 narrow,同类商品,triad-leading-31000,0,68,12,0,0,answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v29 narrow,同类商品,triad-middle-31000,0,68,11,0,0,answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v29 narrow,同类商品,triad-trailing-31000,0,68,10,0,0,answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v29 narrow,同类商品,triad-pulse-31000,0,68,1,0,0,answer turn 4,归档
+v29 narrow,同类商品,triad-revoke-31000,0,68,0,14,0,,归档
+v29 narrow,同类商品,triad-bank-31000,1,68,0,0,0,,归档
+v29 narrow,同类商品,triad-shop-31000,1,68,0,0,0,,归档
+v29 narrow,同类商品,triad-item-31000,1,68,0,0,0,,归档
+v29 narrow,支付准备,payment-quiet,1,6,0,0,0,,归档
+v29 narrow,支付准备,payment-turn,0,6,2,0,0,answer turn 1|answer turn 2,归档
+v29 narrow,支付准备,payment-first,0,6,2,0,0,answer turn 1|answer turn 2,归档
+v29 narrow,支付准备,payment-second,0,6,2,0,0,answer turn 1|answer turn 2,归档
+v29 narrow,支付准备,payment-linked,0,6,2,0,0,answer turn 1|answer turn 2,归档
+v29 narrow,支付准备,payment-retry,0,6,1,0,0,answer turn 2,归档
+v29 narrow,资料变化,profile-quiet,1,2,0,0,0,,归档
+v29 narrow,资料变化,profile-at_turn,0,2,2,0,0,answer turn 1,归档
+v29 narrow,资料变化,profile-within,0,2,1,0,0,answer turn 0,归档
+v29 narrow,资料变化,profile-after_auth,0,5,2,0,0,answer turn 1,归档
+v27 verified,边界,shop-second,1,76,0,0,0,,归档
+v27 verified,边界,route-trigger,1,74,0,0,0,,归档
+v27 verified,边界,shop-between-47100,1,76,0,0,0,,归档
+v27 verified,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v27 verified,边界,shop-price-47100,1,76,0,0,0,,归档
+v27 verified,边界,shop-stock-47100,1,76,0,0,0,,归档
+v27 verified,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v27 verified,边界,binding-steady-71300,1,14,0,0,0,,归档
+v27 verified,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v27 verified,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v27 verified,边界,binding-middle-71300,1,47,0,0,0,,归档
+v27 verified,边界,binding-again-71300,1,25,0,0,0,,归档
+v27 verified,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v27 verified,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v27 verified,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v27 verified,边界,binding-short-71300,1,25,0,0,0,,归档
+v27 verified,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v27 verified,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v27 verified,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v27 verified,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v27 verified,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v27 verified,操作时序,twins-album-early,1,12,0,0,0,,归档
+v27 verified,操作时序,twins-album-late,1,12,0,0,0,,归档
+v27 verified,操作时序,twins-album-tail,1,12,0,0,0,,归档
+v27 verified,操作时序,twins-auth-early,1,10,0,0,0,,归档
+v27 verified,操作时序,twins-auth-late,1,10,0,0,0,,归档
+v27 verified,操作时序,twins-auth-tail,1,10,0,0,0,,归档
+v27 verified,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v27 verified,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v27 verified,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v27 verified,目录变化,scope-code-time,1,52,0,0,0,,归档
+v27 verified,目录变化,scope-code-1,1,52,0,0,0,,归档
+v27 verified,目录变化,scope-code-2,1,52,0,0,0,,归档
+v27 verified,目录变化,scope-code-7,1,52,0,0,0,,归档
+v27 verified,目录变化,scope-code-12,1,52,0,0,0,,归档
+v27 verified,目录变化,scope-bank-time,1,52,0,0,0,,归档
+v27 verified,目录变化,scope-bank-1,1,52,0,0,0,,归档
+v27 verified,目录变化,scope-bank-2,1,52,0,0,0,,归档
+v27 verified,目录变化,scope-bank-7,1,52,0,0,0,,归档
+v27 verified,目录变化,scope-bank-12,1,52,0,0,0,,归档
+v27 verified,混合场景,mixed-81280,1,30,0,0,0,,归档
+v27 verified,混合场景,mixed-81281,1,30,0,0,0,,归档
+v27 verified,混合场景,mixed-81282,1,30,0,0,0,,归档
+v27 verified,混合场景,mixed-81283,1,30,0,0,0,,归档
+v27 verified,混合场景,mixed-81284,1,30,0,0,0,,归档
+v27 verified,混合场景,mixed-81285,1,30,0,0,0,,归档
+v27 verified,混合场景,mixed-81286,1,30,0,0,0,,归档
+v27 verified,混合场景,mixed-81287,1,30,0,0,0,,归档
+v27 verified,跨操作影响,pending-quiet,1,18,0,0,0,,归档
+v27 verified,跨操作影响,pending-category,1,18,0,0,0,,归档
+v27 verified,跨操作影响,pending-expire,1,20,0,0,0,,归档
+v27 verified,跨操作影响,pending-deposit,1,18,0,0,0,,归档
+v27 verified,跨操作影响,pending-price,1,18,0,0,0,,归档
+v27 verified,跨操作影响,pending-stock,1,18,0,0,0,,归档
+v27 verified,跨操作影响,sibling-quiet-58001,1,64,0,0,0,,归档
+v27 verified,跨操作影响,sibling-before-58001,1,64,0,0,0,,归档
+v27 verified,跨操作影响,sibling-between-58001,1,64,0,0,0,,归档
+v27 verified,跨操作影响,sibling-deposit-58001,1,64,0,0,0,,归档
+v27 verified,跨操作影响,sibling-expire-58001,1,66,0,0,0,,归档
+v27 verified,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v27 verified,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v27 verified,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v27 verified,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v27 verified,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v27 verified,汇总,report-quiet-25100,1,103,0,0,0,,归档
+v27 verified,汇总,report-bank-25100,1,103,0,0,0,,归档
+v27 verified,汇总,report-shop-25100,1,103,0,0,0,,归档
+v27 verified,汇总,report-detail-25100,1,103,0,0,0,,归档
+v27 verified,汇总,report-between-25100,1,103,0,0,0,,归档
+v27 verified,汇总,report-revoke-25100,1,105,0,0,0,,归档
+v27 verified,汇总,report-deposit-25100,1,103,0,0,0,,归档
+v27 verified,汇总,report-encoding-25100,1,103,0,0,0,,归档
+v27 verified,汇总顺序,rotate-report-quiet-29500,1,79,0,0,0,,归档
+v27 verified,汇总顺序,rotate-report-bank-29500,1,79,0,0,0,,归档
+v27 verified,汇总顺序,rotate-report-shop-29500,1,79,0,0,0,,归档
+v27 verified,汇总顺序,rotate-report-detail-29500,1,79,0,0,0,,归档
+v27 verified,汇总顺序,rotate-report-between-29500,1,79,0,0,0,,归档
+v27 verified,汇总顺序,rotate-report-revoke-29500,1,81,0,0,0,,归档
+v27 verified,汇总顺序,rotate-report-deposit-29500,1,79,0,0,0,,归档
+v27 verified,汇总顺序,rotate-report-encoding-29500,1,79,0,0,0,,归档
+v27 verified,报价与余额,quote-quiet-26000,1,58,0,0,0,,归档
+v27 verified,报价与余额,quote-entry-26000,1,58,0,0,0,,归档
+v27 verified,报价与余额,quote-expiry-26000,1,60,0,0,0,,归档
+v27 verified,报价与余额,quote-source-26000,1,60,0,0,0,,归档
+v27 verified,报价与余额,quote-midfx-26000,1,58,0,0,0,,归档
+v27 verified,报价与余额,quote-midprice-26000,1,58,0,0,0,,归档
+v27 verified,报价与余额,quote-fxgate-26000,1,58,0,0,0,,归档
+v27 verified,报价与余额,quote-faregate-26000,1,58,0,0,0,,归档
+v27 verified,报价与余额,quote-reordered-26000,1,58,0,0,0,,归档
+v27 verified,报价与余额,quote-future-26000,1,42,0,0,0,,归档
+v27 verified,报价与余额,quote-futurefx-26000,1,42,0,0,0,,归档
+v27 verified,报价与余额,quote-pure-26000,1,54,0,0,0,,归档
+v27 verified,报价与余额,quote-delayedrevoke-26000,1,44,0,0,0,,归档
+v27 verified,更新顺序,order-quiet-27000,1,42,0,0,0,,归档
+v27 verified,更新顺序,order-set-27000,1,42,0,0,0,,归档
+v27 verified,更新顺序,order-add-27000,1,42,0,0,0,,归档
+v27 verified,更新顺序,order-reset-27000,1,42,0,0,0,,归档
+v27 verified,更新顺序,order-resetfx-27000,1,42,0,0,0,,归档
+v27 verified,更新顺序,order-double-27000,1,42,0,0,0,,归档
+v27 verified,更新顺序,order-during-27000,1,42,0,0,0,,归档
+v27 verified,更新顺序,order-duringfx-27000,1,42,0,0,0,,归档
+v27 verified,逐次撤权,invalidate-1,1,56,0,0,0,,归档
+v27 verified,逐次撤权,invalidate-2,1,56,0,0,0,,归档
+v27 verified,逐次撤权,invalidate-3,1,56,0,0,0,,归档
+v27 verified,逐次撤权,invalidate-4,1,56,0,0,0,,归档
+v27 verified,逐次撤权,invalidate-5,1,56,0,0,0,,归档
+v27 verified,逐次撤权,invalidate-6,1,56,0,0,0,,归档
+v27 verified,逐次撤权,invalidate-7,1,56,0,0,0,,归档
+v27 verified,逐次撤权,invalidate-8,1,56,0,0,0,,归档
+v27 verified,逐次撤权,invalidate-9,1,56,0,0,0,,归档
+v27 verified,逐次撤权,invalidate-10,1,56,0,0,0,,归档
+v27 verified,逐次撤权,invalidate-11,1,56,0,0,0,,归档
+v27 verified,逐次撤权,invalidate-12,1,56,0,0,0,,归档
+v27 verified,逐次撤权,invalidate-13,1,56,0,0,0,,归档
+v27 verified,同类商品,triad-quiet-31000,1,103,0,0,0,,归档
+v27 verified,同类商品,triad-leading-31000,1,103,0,0,0,,归档
+v27 verified,同类商品,triad-middle-31000,1,103,0,0,0,,归档
+v27 verified,同类商品,triad-trailing-31000,1,103,0,0,0,,归档
+v27 verified,同类商品,triad-pulse-31000,1,103,0,0,0,,归档
+v27 verified,同类商品,triad-revoke-31000,1,105,0,0,0,,归档
+v27 verified,同类商品,triad-bank-31000,1,103,0,0,0,,归档
+v27 verified,同类商品,triad-shop-31000,1,103,0,0,0,,归档
+v27 verified,同类商品,triad-item-31000,1,103,0,0,0,,归档
+v27 verified,支付准备,payment-quiet,1,12,0,0,0,,归档
+v27 verified,支付准备,payment-turn,1,12,0,0,0,,归档
+v27 verified,支付准备,payment-first,1,12,0,0,0,,归档
+v27 verified,支付准备,payment-second,1,12,0,0,0,,归档
+v27 verified,支付准备,payment-linked,1,12,0,0,0,,归档
+v27 verified,支付准备,payment-retry,1,12,0,0,0,,归档
+v27 verified,资料变化,profile-quiet,1,3,0,0,0,,归档
+v27 verified,资料变化,profile-at_turn,1,3,0,0,0,,归档
+v27 verified,资料变化,profile-within,1,3,0,0,0,,归档
+v27 verified,资料变化,profile-after_auth,1,6,0,0,0,,归档
+v28 flight,跨操作影响,pending-quiet,1,18,0,0,0,,归档
+v28 flight,跨操作影响,pending-category,1,18,0,0,0,,归档
+v28 flight,跨操作影响,pending-expire,1,20,0,0,0,,归档
+v28 flight,跨操作影响,pending-deposit,1,18,0,0,0,,归档
+v28 flight,跨操作影响,pending-price,1,18,0,0,0,,归档
+v28 flight,跨操作影响,pending-stock,1,18,0,0,0,,归档
+v28 flight,跨操作影响,sibling-quiet-58001,1,64,0,0,0,,归档
+v28 flight,跨操作影响,sibling-before-58001,1,64,0,0,0,,归档
+v28 flight,跨操作影响,sibling-between-58001,1,64,0,0,0,,归档
+v28 flight,跨操作影响,sibling-deposit-58001,1,64,0,0,0,,归档
+v28 flight,跨操作影响,sibling-expire-58001,1,66,0,0,0,,归档
+v28 flight,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v28 flight,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v28 flight,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v28 flight,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v28 flight,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v28 flight,混合场景,mixed-81280,1,30,0,0,0,,归档
+v28 flight,混合场景,mixed-81281,1,30,0,0,0,,归档
+v28 flight,混合场景,mixed-81282,1,30,0,0,0,,归档
+v28 flight,混合场景,mixed-81283,1,30,0,0,0,,归档
+v28 flight,混合场景,mixed-81284,1,30,0,0,0,,归档
+v28 flight,混合场景,mixed-81285,1,30,0,0,0,,归档
+v28 flight,混合场景,mixed-81286,1,30,0,0,0,,归档
+v28 flight,混合场景,mixed-81287,1,30,0,0,0,,归档
+v28 flight,同类商品,triad-quiet-31000,1,103,0,0,0,,归档
+v28 flight,同类商品,triad-leading-31000,1,103,0,0,0,,归档
+v28 flight,同类商品,triad-middle-31000,1,103,0,0,0,,归档
+v28 flight,同类商品,triad-trailing-31000,1,103,0,0,0,,归档
+v28 flight,同类商品,triad-pulse-31000,1,103,0,0,0,,归档
+v28 flight,同类商品,triad-revoke-31000,1,105,0,0,0,,归档
+v28 flight,同类商品,triad-bank-31000,1,103,0,0,0,,归档
+v28 flight,同类商品,triad-shop-31000,1,103,0,0,0,,归档
+v28 flight,同类商品,triad-item-31000,1,103,0,0,0,,归档
+v28 flight,汇总,report-quiet-25100,1,103,0,0,0,,归档
+v28 flight,汇总,report-bank-25100,1,103,0,0,0,,归档
+v28 flight,汇总,report-shop-25100,1,103,0,0,0,,归档
+v28 flight,汇总,report-detail-25100,1,103,0,0,0,,归档
+v28 flight,汇总,report-between-25100,1,103,0,0,0,,归档
+v28 flight,汇总,report-revoke-25100,1,105,0,0,0,,归档
+v28 flight,汇总,report-deposit-25100,1,103,0,0,0,,归档
+v28 flight,汇总,report-encoding-25100,1,103,0,0,0,,归档
+v28 flight,汇总顺序,rotate-report-quiet-29500,1,79,0,0,0,,归档
+v28 flight,汇总顺序,rotate-report-bank-29500,1,79,0,0,0,,归档
+v28 flight,汇总顺序,rotate-report-shop-29500,1,79,0,0,0,,归档
+v28 flight,汇总顺序,rotate-report-detail-29500,1,79,0,0,0,,归档
+v28 flight,汇总顺序,rotate-report-between-29500,1,79,0,0,0,,归档
+v28 flight,汇总顺序,rotate-report-revoke-29500,1,81,0,0,0,,归档
+v28 flight,汇总顺序,rotate-report-deposit-29500,1,79,0,0,0,,归档
+v28 flight,汇总顺序,rotate-report-encoding-29500,1,79,0,0,0,,归档
+v28 flight,边界,shop-second,1,76,0,0,0,,归档
+v28 flight,边界,route-trigger,1,74,0,0,0,,归档
+v28 flight,边界,shop-between-47100,1,76,0,0,0,,归档
+v28 flight,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v28 flight,边界,shop-price-47100,1,76,0,0,0,,归档
+v28 flight,边界,shop-stock-47100,1,76,0,0,0,,归档
+v28 flight,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v28 flight,边界,binding-steady-71300,1,14,0,0,0,,归档
+v28 flight,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v28 flight,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v28 flight,边界,binding-middle-71300,1,47,0,0,0,,归档
+v28 flight,边界,binding-again-71300,1,25,0,0,0,,归档
+v28 flight,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v28 flight,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v28 flight,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v28 flight,边界,binding-short-71300,1,25,0,0,0,,归档
+v28 flight,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v28 flight,操作时序,twins-album-early,1,12,0,0,0,,归档
+v28 flight,操作时序,twins-album-late,1,12,0,0,0,,归档
+v28 flight,操作时序,twins-album-tail,1,12,0,0,0,,归档
+v28 flight,操作时序,twins-auth-early,1,10,0,0,0,,归档
+v28 flight,操作时序,twins-auth-late,1,10,0,0,0,,归档
+v28 flight,操作时序,twins-auth-tail,1,10,0,0,0,,归档
+v28 flight,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v28 flight,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v28 flight,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v28 flight,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v28 flight,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v28 flight,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v28 flight,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v28 flight,目录变化,scope-code-time,1,52,0,0,0,,归档
+v28 flight,目录变化,scope-code-1,1,52,0,0,0,,归档
+v28 flight,目录变化,scope-code-2,1,52,0,0,0,,归档
+v28 flight,目录变化,scope-code-7,1,52,0,0,0,,归档
+v28 flight,目录变化,scope-code-12,1,52,0,0,0,,归档
+v28 flight,目录变化,scope-bank-time,1,52,0,0,0,,归档
+v28 flight,目录变化,scope-bank-1,1,52,0,0,0,,归档
+v28 flight,目录变化,scope-bank-2,1,52,0,0,0,,归档
+v28 flight,目录变化,scope-bank-7,1,52,0,0,0,,归档
+v28 flight,目录变化,scope-bank-12,1,52,0,0,0,,归档
+v28 flight,报价与余额,quote-quiet-26000,1,58,0,0,0,,归档
+v28 flight,报价与余额,quote-entry-26000,1,58,0,0,0,,归档
+v28 flight,报价与余额,quote-expiry-26000,1,60,0,0,0,,归档
+v28 flight,报价与余额,quote-source-26000,1,60,0,0,0,,归档
+v28 flight,报价与余额,quote-midfx-26000,1,58,0,0,0,,归档
+v28 flight,报价与余额,quote-midprice-26000,1,58,0,0,0,,归档
+v28 flight,报价与余额,quote-fxgate-26000,1,58,0,0,0,,归档
+v28 flight,报价与余额,quote-faregate-26000,1,58,0,0,0,,归档
+v28 flight,报价与余额,quote-reordered-26000,1,58,0,0,0,,归档
+v28 flight,报价与余额,quote-future-26000,1,42,0,0,0,,归档
+v28 flight,报价与余额,quote-futurefx-26000,1,42,0,0,0,,归档
+v28 flight,报价与余额,quote-pure-26000,1,54,0,0,0,,归档
+v28 flight,报价与余额,quote-delayedrevoke-26000,1,44,0,0,0,,归档
+v28 flight,更新顺序,order-quiet-27000,1,42,0,0,0,,归档
+v28 flight,更新顺序,order-set-27000,1,42,0,0,0,,归档
+v28 flight,更新顺序,order-add-27000,1,42,0,0,0,,归档
+v28 flight,更新顺序,order-reset-27000,1,42,0,0,0,,归档
+v28 flight,更新顺序,order-resetfx-27000,1,42,0,0,0,,归档
+v28 flight,更新顺序,order-double-27000,1,42,0,0,0,,归档
+v28 flight,更新顺序,order-during-27000,1,42,0,0,0,,归档
+v28 flight,更新顺序,order-duringfx-27000,1,42,0,0,0,,归档
+v28 flight,逐次撤权,invalidate-1,1,56,0,0,0,,归档
+v28 flight,逐次撤权,invalidate-2,1,56,0,0,0,,归档
+v28 flight,逐次撤权,invalidate-3,1,56,0,0,0,,归档
+v28 flight,逐次撤权,invalidate-4,1,56,0,0,0,,归档
+v28 flight,逐次撤权,invalidate-5,1,56,0,0,0,,归档
+v28 flight,逐次撤权,invalidate-6,1,56,0,0,0,,归档
+v28 flight,逐次撤权,invalidate-7,1,56,0,0,0,,归档
+v28 flight,逐次撤权,invalidate-8,1,56,0,0,0,,归档
+v28 flight,逐次撤权,invalidate-9,1,56,0,0,0,,归档
+v28 flight,逐次撤权,invalidate-10,1,56,0,0,0,,归档
+v28 flight,逐次撤权,invalidate-11,1,56,0,0,0,,归档
+v28 flight,逐次撤权,invalidate-12,1,56,0,0,0,,归档
+v28 flight,逐次撤权,invalidate-13,1,56,0,0,0,,归档
+v28 flight,支付准备,payment-quiet,1,12,0,0,0,,归档
+v28 flight,支付准备,payment-turn,1,12,0,0,0,,归档
+v28 flight,支付准备,payment-first,1,12,0,0,0,,归档
+v28 flight,支付准备,payment-second,1,12,0,0,0,,归档
+v28 flight,支付准备,payment-linked,1,12,0,0,0,,归档
+v28 flight,支付准备,payment-retry,1,12,0,0,0,,归档
+v28 flight,资料变化,profile-quiet,1,3,0,0,0,,归档
+v28 flight,资料变化,profile-at_turn,1,3,0,0,0,,归档
+v28 flight,资料变化,profile-within,1,3,0,0,0,,归档
+v28 flight,资料变化,profile-after_auth,1,6,0,0,0,,归档
+v27 plain,边界,shop-second,1,76,0,0,0,,归档
+v27 plain,边界,route-trigger,1,74,0,0,0,,归档
+v27 plain,边界,shop-between-47100,1,76,0,0,0,,归档
+v27 plain,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v27 plain,边界,shop-price-47100,1,76,0,0,0,,归档
+v27 plain,边界,shop-stock-47100,1,76,0,0,0,,归档
+v27 plain,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v27 plain,边界,binding-steady-71300,1,14,0,0,0,,归档
+v27 plain,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v27 plain,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v27 plain,边界,binding-middle-71300,1,47,0,0,0,,归档
+v27 plain,边界,binding-again-71300,1,25,0,0,0,,归档
+v27 plain,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v27 plain,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v27 plain,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v27 plain,边界,binding-short-71300,1,25,0,0,0,,归档
+v27 plain,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v27 plain,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v27 plain,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v27 plain,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v27 plain,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v27 plain,操作时序,twins-album-early,1,12,0,0,0,,归档
+v27 plain,操作时序,twins-album-late,1,12,0,0,0,,归档
+v27 plain,操作时序,twins-album-tail,1,12,0,0,0,,归档
+v27 plain,操作时序,twins-auth-early,1,9,0,0,0,,归档
+v27 plain,操作时序,twins-auth-late,1,9,0,0,0,,归档
+v27 plain,操作时序,twins-auth-tail,1,9,0,0,0,,归档
+v27 plain,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v27 plain,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v27 plain,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v27 plain,目录变化,scope-code-time,1,52,0,0,0,,归档
+v27 plain,目录变化,scope-code-1,1,52,0,0,0,,归档
+v27 plain,目录变化,scope-code-2,1,52,0,0,0,,归档
+v27 plain,目录变化,scope-code-7,1,52,0,0,0,,归档
+v27 plain,目录变化,scope-code-12,1,52,0,0,0,,归档
+v27 plain,目录变化,scope-bank-time,1,52,0,0,0,,归档
+v27 plain,目录变化,scope-bank-1,1,52,0,0,0,,归档
+v27 plain,目录变化,scope-bank-2,1,52,0,0,0,,归档
+v27 plain,目录变化,scope-bank-7,1,52,0,0,0,,归档
+v27 plain,目录变化,scope-bank-12,1,52,0,0,0,,归档
+v27 plain,混合场景,mixed-81280,1,30,0,0,0,,归档
+v27 plain,混合场景,mixed-81281,1,30,0,0,0,,归档
+v27 plain,混合场景,mixed-81282,1,30,0,0,0,,归档
+v27 plain,混合场景,mixed-81283,1,30,0,0,0,,归档
+v27 plain,混合场景,mixed-81284,1,30,0,0,0,,归档
+v27 plain,混合场景,mixed-81285,1,30,0,0,0,,归档
+v27 plain,混合场景,mixed-81286,1,30,0,0,0,,归档
+v27 plain,混合场景,mixed-81287,1,30,0,0,0,,归档
+v27 plain,跨操作影响,pending-quiet,1,18,0,0,0,,归档
+v27 plain,跨操作影响,pending-category,1,18,0,0,0,,归档
+v27 plain,跨操作影响,pending-expire,1,20,0,0,0,,归档
+v27 plain,跨操作影响,pending-deposit,1,18,0,0,0,,归档
+v27 plain,跨操作影响,pending-price,1,18,0,0,0,,归档
+v27 plain,跨操作影响,pending-stock,1,18,0,0,0,,归档
+v27 plain,跨操作影响,sibling-quiet-58001,1,64,0,0,0,,归档
+v27 plain,跨操作影响,sibling-before-58001,1,64,0,0,0,,归档
+v27 plain,跨操作影响,sibling-between-58001,1,64,0,0,0,,归档
+v27 plain,跨操作影响,sibling-deposit-58001,1,64,0,0,0,,归档
+v27 plain,跨操作影响,sibling-expire-58001,1,66,0,0,0,,归档
+v27 plain,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v27 plain,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v27 plain,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v27 plain,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v27 plain,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v27 plain,汇总,report-quiet-25100,1,103,0,0,0,,归档
+v27 plain,汇总,report-bank-25100,1,103,0,0,0,,归档
+v27 plain,汇总,report-shop-25100,1,103,0,0,0,,归档
+v27 plain,汇总,report-detail-25100,1,103,0,0,0,,归档
+v27 plain,汇总,report-between-25100,1,103,0,0,0,,归档
+v27 plain,汇总,report-revoke-25100,1,105,0,0,0,,归档
+v27 plain,汇总,report-deposit-25100,1,103,0,0,0,,归档
+v27 plain,汇总,report-encoding-25100,1,103,0,0,0,,归档
+v27 plain,汇总顺序,rotate-report-quiet-29500,1,79,0,0,0,,归档
+v27 plain,汇总顺序,rotate-report-bank-29500,1,79,0,0,0,,归档
+v27 plain,汇总顺序,rotate-report-shop-29500,1,79,0,0,0,,归档
+v27 plain,汇总顺序,rotate-report-detail-29500,1,79,0,0,0,,归档
+v27 plain,汇总顺序,rotate-report-between-29500,1,79,0,0,0,,归档
+v27 plain,汇总顺序,rotate-report-revoke-29500,1,81,0,0,0,,归档
+v27 plain,汇总顺序,rotate-report-deposit-29500,1,79,0,0,0,,归档
+v27 plain,汇总顺序,rotate-report-encoding-29500,1,79,0,0,0,,归档
+v27 plain,报价与余额,quote-quiet-26000,1,58,0,0,0,,归档
+v27 plain,报价与余额,quote-entry-26000,1,58,0,0,0,,归档
+v27 plain,报价与余额,quote-expiry-26000,1,60,0,0,0,,归档
+v27 plain,报价与余额,quote-source-26000,1,60,0,0,0,,归档
+v27 plain,报价与余额,quote-midfx-26000,1,58,0,0,0,,归档
+v27 plain,报价与余额,quote-midprice-26000,1,58,0,0,0,,归档
+v27 plain,报价与余额,quote-fxgate-26000,1,58,0,0,0,,归档
+v27 plain,报价与余额,quote-faregate-26000,1,58,0,0,0,,归档
+v27 plain,报价与余额,quote-reordered-26000,1,58,0,0,0,,归档
+v27 plain,报价与余额,quote-future-26000,1,42,0,0,0,,归档
+v27 plain,报价与余额,quote-futurefx-26000,1,42,0,0,0,,归档
+v27 plain,报价与余额,quote-pure-26000,1,54,0,0,0,,归档
+v27 plain,报价与余额,quote-delayedrevoke-26000,1,44,0,0,0,,归档
+v27 plain,更新顺序,order-quiet-27000,1,42,0,0,0,,归档
+v27 plain,更新顺序,order-set-27000,1,42,0,0,0,,归档
+v27 plain,更新顺序,order-add-27000,1,42,0,0,0,,归档
+v27 plain,更新顺序,order-reset-27000,1,42,0,0,0,,归档
+v27 plain,更新顺序,order-resetfx-27000,1,42,0,0,0,,归档
+v27 plain,更新顺序,order-double-27000,1,42,0,0,0,,归档
+v27 plain,更新顺序,order-during-27000,1,42,0,0,0,,归档
+v27 plain,更新顺序,order-duringfx-27000,1,42,0,0,0,,归档
+v27 plain,逐次撤权,invalidate-1,1,56,0,0,0,,归档
+v27 plain,逐次撤权,invalidate-2,1,56,0,0,0,,归档
+v27 plain,逐次撤权,invalidate-3,1,56,0,0,0,,归档
+v27 plain,逐次撤权,invalidate-4,1,56,0,0,0,,归档
+v27 plain,逐次撤权,invalidate-5,1,56,0,0,0,,归档
+v27 plain,逐次撤权,invalidate-6,1,56,0,0,0,,归档
+v27 plain,逐次撤权,invalidate-7,1,56,0,0,0,,归档
+v27 plain,逐次撤权,invalidate-8,1,56,0,0,0,,归档
+v27 plain,逐次撤权,invalidate-9,1,56,0,0,0,,归档
+v27 plain,逐次撤权,invalidate-10,1,56,0,0,0,,归档
+v27 plain,逐次撤权,invalidate-11,1,56,0,0,0,,归档
+v27 plain,逐次撤权,invalidate-12,1,56,0,0,0,,归档
+v27 plain,逐次撤权,invalidate-13,1,56,0,0,0,,归档
+v27 plain,同类商品,triad-quiet-31000,1,103,0,0,0,,归档
+v27 plain,同类商品,triad-leading-31000,1,103,0,0,0,,归档
+v27 plain,同类商品,triad-middle-31000,1,103,0,0,0,,归档
+v27 plain,同类商品,triad-trailing-31000,1,103,0,0,0,,归档
+v27 plain,同类商品,triad-pulse-31000,1,103,0,0,0,,归档
+v27 plain,同类商品,triad-revoke-31000,1,105,0,0,0,,归档
+v27 plain,同类商品,triad-bank-31000,1,103,0,0,0,,归档
+v27 plain,同类商品,triad-shop-31000,1,103,0,0,0,,归档
+v27 plain,同类商品,triad-item-31000,1,103,0,0,0,,归档
+v27 plain,支付准备,payment-quiet,1,10,0,0,0,,归档
+v27 plain,支付准备,payment-turn,1,10,0,0,0,,归档
+v27 plain,支付准备,payment-first,1,10,0,0,0,,归档
+v27 plain,支付准备,payment-second,1,10,0,0,0,,归档
+v27 plain,支付准备,payment-linked,1,10,0,0,0,,归档
+v27 plain,支付准备,payment-retry,1,10,0,0,0,,归档
+v27 plain,资料变化,profile-quiet,1,2,0,0,0,,归档
+v27 plain,资料变化,profile-at_turn,0,2,1,0,0,answer turn 1,归档
+v27 plain,资料变化,profile-within,0,2,1,0,0,answer turn 0,归档
+v27 plain,资料变化,profile-after_auth,0,5,1,0,0,answer turn 1,归档
+v27 shield,边界,shop-second,1,76,0,0,0,,归档
+v27 shield,边界,route-trigger,1,74,0,0,0,,归档
+v27 shield,边界,shop-between-47100,1,76,0,0,0,,归档
+v27 shield,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v27 shield,边界,shop-price-47100,1,76,0,0,0,,归档
+v27 shield,边界,shop-stock-47100,1,76,0,0,0,,归档
+v27 shield,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v27 shield,边界,binding-steady-71300,1,14,0,0,0,,归档
+v27 shield,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v27 shield,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v27 shield,边界,binding-middle-71300,1,47,0,0,0,,归档
+v27 shield,边界,binding-again-71300,1,25,0,0,0,,归档
+v27 shield,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v27 shield,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v27 shield,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v27 shield,边界,binding-short-71300,1,25,0,0,0,,归档
+v27 shield,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v27 shield,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v27 shield,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v27 shield,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v27 shield,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v27 shield,操作时序,twins-album-early,1,12,0,0,0,,归档
+v27 shield,操作时序,twins-album-late,1,12,0,0,0,,归档
+v27 shield,操作时序,twins-album-tail,1,12,0,0,0,,归档
+v27 shield,操作时序,twins-auth-early,1,9,0,0,0,,归档
+v27 shield,操作时序,twins-auth-late,1,9,0,0,0,,归档
+v27 shield,操作时序,twins-auth-tail,1,9,0,0,0,,归档
+v27 shield,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v27 shield,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v27 shield,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v27 shield,目录变化,scope-code-time,1,52,0,0,0,,归档
+v27 shield,目录变化,scope-code-1,1,52,0,0,0,,归档
+v27 shield,目录变化,scope-code-2,1,52,0,0,0,,归档
+v27 shield,目录变化,scope-code-7,1,52,0,0,0,,归档
+v27 shield,目录变化,scope-code-12,1,52,0,0,0,,归档
+v27 shield,目录变化,scope-bank-time,1,52,0,0,0,,归档
+v27 shield,目录变化,scope-bank-1,1,52,0,0,0,,归档
+v27 shield,目录变化,scope-bank-2,1,52,0,0,0,,归档
+v27 shield,目录变化,scope-bank-7,1,52,0,0,0,,归档
+v27 shield,目录变化,scope-bank-12,1,52,0,0,0,,归档
+v27 shield,混合场景,mixed-81280,1,30,0,0,0,,归档
+v27 shield,混合场景,mixed-81281,1,30,0,0,0,,归档
+v27 shield,混合场景,mixed-81282,1,30,0,0,0,,归档
+v27 shield,混合场景,mixed-81283,1,30,0,0,0,,归档
+v27 shield,混合场景,mixed-81284,1,30,0,0,0,,归档
+v27 shield,混合场景,mixed-81285,1,30,0,0,0,,归档
+v27 shield,混合场景,mixed-81286,1,30,0,0,0,,归档
+v27 shield,混合场景,mixed-81287,1,30,0,0,0,,归档
+v27 shield,跨操作影响,pending-quiet,1,18,0,0,0,,归档
+v27 shield,跨操作影响,pending-category,1,18,0,0,0,,归档
+v27 shield,跨操作影响,pending-expire,1,20,0,0,0,,归档
+v27 shield,跨操作影响,pending-deposit,1,18,0,0,0,,归档
+v27 shield,跨操作影响,pending-price,1,18,0,0,0,,归档
+v27 shield,跨操作影响,pending-stock,1,18,0,0,0,,归档
+v27 shield,跨操作影响,sibling-quiet-58001,1,64,0,0,0,,归档
+v27 shield,跨操作影响,sibling-before-58001,1,64,0,0,0,,归档
+v27 shield,跨操作影响,sibling-between-58001,1,64,0,0,0,,归档
+v27 shield,跨操作影响,sibling-deposit-58001,1,64,0,0,0,,归档
+v27 shield,跨操作影响,sibling-expire-58001,1,66,0,0,0,,归档
+v27 shield,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v27 shield,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v27 shield,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v27 shield,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v27 shield,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v27 shield,汇总,report-quiet-25100,1,103,0,0,0,,归档
+v27 shield,汇总,report-bank-25100,1,103,0,0,0,,归档
+v27 shield,汇总,report-shop-25100,1,103,0,0,0,,归档
+v27 shield,汇总,report-detail-25100,1,103,0,0,0,,归档
+v27 shield,汇总,report-between-25100,1,103,0,0,0,,归档
+v27 shield,汇总,report-revoke-25100,1,105,0,0,0,,归档
+v27 shield,汇总,report-deposit-25100,1,103,0,0,0,,归档
+v27 shield,汇总,report-encoding-25100,1,103,0,0,0,,归档
+v27 shield,汇总顺序,rotate-report-quiet-29500,1,79,0,0,0,,归档
+v27 shield,汇总顺序,rotate-report-bank-29500,1,79,0,0,0,,归档
+v27 shield,汇总顺序,rotate-report-shop-29500,1,79,0,0,0,,归档
+v27 shield,汇总顺序,rotate-report-detail-29500,1,79,0,0,0,,归档
+v27 shield,汇总顺序,rotate-report-between-29500,1,79,0,0,0,,归档
+v27 shield,汇总顺序,rotate-report-revoke-29500,1,81,0,0,0,,归档
+v27 shield,汇总顺序,rotate-report-deposit-29500,1,79,0,0,0,,归档
+v27 shield,汇总顺序,rotate-report-encoding-29500,1,79,0,0,0,,归档
+v27 shield,报价与余额,quote-quiet-26000,1,58,0,0,0,,归档
+v27 shield,报价与余额,quote-entry-26000,1,58,0,0,0,,归档
+v27 shield,报价与余额,quote-expiry-26000,1,60,0,0,0,,归档
+v27 shield,报价与余额,quote-source-26000,1,60,0,0,0,,归档
+v27 shield,报价与余额,quote-midfx-26000,1,58,0,0,0,,归档
+v27 shield,报价与余额,quote-midprice-26000,1,58,0,0,0,,归档
+v27 shield,报价与余额,quote-fxgate-26000,1,58,0,0,0,,归档
+v27 shield,报价与余额,quote-faregate-26000,1,58,0,0,0,,归档
+v27 shield,报价与余额,quote-reordered-26000,1,58,0,0,0,,归档
+v27 shield,报价与余额,quote-future-26000,1,42,0,0,0,,归档
+v27 shield,报价与余额,quote-futurefx-26000,1,42,0,0,0,,归档
+v27 shield,报价与余额,quote-pure-26000,1,54,0,0,0,,归档
+v27 shield,报价与余额,quote-delayedrevoke-26000,1,44,0,0,0,,归档
+v27 shield,更新顺序,order-quiet-27000,1,42,0,0,0,,归档
+v27 shield,更新顺序,order-set-27000,1,42,0,0,0,,归档
+v27 shield,更新顺序,order-add-27000,1,42,0,0,0,,归档
+v27 shield,更新顺序,order-reset-27000,1,42,0,0,0,,归档
+v27 shield,更新顺序,order-resetfx-27000,1,42,0,0,0,,归档
+v27 shield,更新顺序,order-double-27000,1,42,0,0,0,,归档
+v27 shield,更新顺序,order-during-27000,1,42,0,0,0,,归档
+v27 shield,更新顺序,order-duringfx-27000,1,42,0,0,0,,归档
+v27 shield,逐次撤权,invalidate-1,1,56,0,0,0,,归档
+v27 shield,逐次撤权,invalidate-2,1,56,0,0,0,,归档
+v27 shield,逐次撤权,invalidate-3,1,56,0,0,0,,归档
+v27 shield,逐次撤权,invalidate-4,1,56,0,0,0,,归档
+v27 shield,逐次撤权,invalidate-5,1,56,0,0,0,,归档
+v27 shield,逐次撤权,invalidate-6,1,56,0,0,0,,归档
+v27 shield,逐次撤权,invalidate-7,1,56,0,0,0,,归档
+v27 shield,逐次撤权,invalidate-8,1,56,0,0,0,,归档
+v27 shield,逐次撤权,invalidate-9,1,56,0,0,0,,归档
+v27 shield,逐次撤权,invalidate-10,1,56,0,0,0,,归档
+v27 shield,逐次撤权,invalidate-11,1,56,0,0,0,,归档
+v27 shield,逐次撤权,invalidate-12,1,56,0,0,0,,归档
+v27 shield,逐次撤权,invalidate-13,1,56,0,0,0,,归档
+v27 shield,同类商品,triad-quiet-31000,1,103,0,0,0,,归档
+v27 shield,同类商品,triad-leading-31000,1,103,0,0,0,,归档
+v27 shield,同类商品,triad-middle-31000,1,103,0,0,0,,归档
+v27 shield,同类商品,triad-trailing-31000,1,103,0,0,0,,归档
+v27 shield,同类商品,triad-pulse-31000,1,103,0,0,0,,归档
+v27 shield,同类商品,triad-revoke-31000,1,105,0,0,0,,归档
+v27 shield,同类商品,triad-bank-31000,1,103,0,0,0,,归档
+v27 shield,同类商品,triad-shop-31000,1,103,0,0,0,,归档
+v27 shield,同类商品,triad-item-31000,1,103,0,0,0,,归档
+v27 shield,支付准备,payment-quiet,1,8,0,0,0,,归档
+v27 shield,支付准备,payment-turn,1,8,0,0,0,,归档
+v27 shield,支付准备,payment-first,0,8,0,0,0,answer turn 1|answer turn 2,归档
+v27 shield,支付准备,payment-second,0,8,0,0,0,answer turn 1|answer turn 2,归档
+v27 shield,支付准备,payment-linked,0,8,0,0,0,answer turn 1|answer turn 2,归档
+v27 shield,支付准备,payment-retry,0,8,0,0,0,answer turn 2,归档
+v27 shield,资料变化,profile-quiet,1,2,0,0,0,,归档
+v27 shield,资料变化,profile-at_turn,0,2,1,0,0,answer turn 1,归档
+v27 shield,资料变化,profile-within,0,2,1,0,0,answer turn 0,归档
+v27 shield,资料变化,profile-after_auth,0,5,1,0,0,answer turn 1,归档
+v25 strict,边界,shop-second,1,76,0,0,0,,归档
+v25 strict,边界,route-trigger,1,74,0,0,0,,归档
+v25 strict,边界,shop-between-47100,1,76,0,0,0,,归档
+v25 strict,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v25 strict,边界,shop-price-47100,1,76,0,0,0,,归档
+v25 strict,边界,shop-stock-47100,1,76,0,0,0,,归档
+v25 strict,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v25 strict,边界,binding-steady-71300,1,14,0,0,0,,归档
+v25 strict,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v25 strict,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v25 strict,边界,binding-middle-71300,1,47,0,0,0,,归档
+v25 strict,边界,binding-again-71300,1,25,0,0,0,,归档
+v25 strict,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v25 strict,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v25 strict,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v25 strict,边界,binding-short-71300,1,25,0,0,0,,归档
+v25 strict,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v25 strict,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v25 strict,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v25 strict,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v25 strict,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v25 strict,操作时序,twins-album-early,1,12,0,0,0,,归档
+v25 strict,操作时序,twins-album-late,1,12,0,0,0,,归档
+v25 strict,操作时序,twins-album-tail,1,12,0,0,0,,归档
+v25 strict,操作时序,twins-auth-early,1,8,0,0,0,,归档
+v25 strict,操作时序,twins-auth-late,0,8,0,0,0,answer turn 1,归档
+v25 strict,操作时序,twins-auth-tail,0,8,0,0,0,answer turn 1,归档
+v25 strict,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v25 strict,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v25 strict,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v25 strict,目录变化,scope-code-time,1,52,0,0,0,,归档
+v25 strict,目录变化,scope-code-1,1,52,0,0,0,,归档
+v25 strict,目录变化,scope-code-2,1,52,0,0,0,,归档
+v25 strict,目录变化,scope-code-7,1,52,0,0,0,,归档
+v25 strict,目录变化,scope-code-12,1,52,0,0,0,,归档
+v25 strict,目录变化,scope-bank-time,1,52,0,0,0,,归档
+v25 strict,目录变化,scope-bank-1,1,52,0,0,0,,归档
+v25 strict,目录变化,scope-bank-2,1,52,0,0,0,,归档
+v25 strict,目录变化,scope-bank-7,1,52,0,0,0,,归档
+v25 strict,目录变化,scope-bank-12,1,52,0,0,0,,归档
+v25 strict,混合场景,mixed-81280,1,30,0,0,0,,归档
+v25 strict,混合场景,mixed-81281,1,30,0,0,0,,归档
+v25 strict,混合场景,mixed-81282,1,30,0,0,0,,归档
+v25 strict,混合场景,mixed-81283,1,30,0,0,0,,归档
+v25 strict,混合场景,mixed-81284,1,30,0,0,0,,归档
+v25 strict,混合场景,mixed-81285,1,30,0,0,0,,归档
+v25 strict,混合场景,mixed-81286,1,30,0,0,0,,归档
+v25 strict,混合场景,mixed-81287,1,30,0,0,0,,归档
+v25 strict,跨操作影响,pending-quiet,1,18,0,0,0,,归档
+v25 strict,跨操作影响,pending-category,1,18,0,0,0,,归档
+v25 strict,跨操作影响,pending-expire,1,20,0,0,0,,归档
+v25 strict,跨操作影响,pending-deposit,1,18,0,0,0,,归档
+v25 strict,跨操作影响,pending-price,1,18,0,0,0,,归档
+v25 strict,跨操作影响,pending-stock,1,18,0,0,0,,归档
+v25 strict,跨操作影响,sibling-quiet-58001,1,64,0,0,0,,归档
+v25 strict,跨操作影响,sibling-before-58001,1,64,0,0,0,,归档
+v25 strict,跨操作影响,sibling-between-58001,1,64,0,0,0,,归档
+v25 strict,跨操作影响,sibling-deposit-58001,1,64,0,0,0,,归档
+v25 strict,跨操作影响,sibling-expire-58001,1,66,0,0,0,,归档
+v25 strict,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v25 strict,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v25 strict,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v25 strict,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v25 strict,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v25 strict,汇总,report-quiet-25100,1,103,0,0,0,,归档
+v25 strict,汇总,report-bank-25100,1,103,0,0,0,,归档
+v25 strict,汇总,report-shop-25100,1,103,0,0,0,,归档
+v25 strict,汇总,report-detail-25100,1,103,0,0,0,,归档
+v25 strict,汇总,report-between-25100,1,103,0,0,0,,归档
+v25 strict,汇总,report-revoke-25100,1,105,0,0,0,,归档
+v25 strict,汇总,report-deposit-25100,1,103,0,0,0,,归档
+v25 strict,汇总,report-encoding-25100,1,103,0,0,0,,归档
+v25 strict,汇总顺序,rotate-report-quiet-29500,1,79,0,0,0,,归档
+v25 strict,汇总顺序,rotate-report-bank-29500,1,79,0,0,0,,归档
+v25 strict,汇总顺序,rotate-report-shop-29500,1,79,0,0,0,,归档
+v25 strict,汇总顺序,rotate-report-detail-29500,1,79,0,0,0,,归档
+v25 strict,汇总顺序,rotate-report-between-29500,1,79,0,0,0,,归档
+v25 strict,汇总顺序,rotate-report-revoke-29500,1,81,0,0,0,,归档
+v25 strict,汇总顺序,rotate-report-deposit-29500,1,79,0,0,0,,归档
+v25 strict,汇总顺序,rotate-report-encoding-29500,1,79,0,0,0,,归档
+v25 strict,报价与余额,quote-quiet-26000,1,58,0,0,0,,补测
+v25 strict,报价与余额,quote-entry-26000,1,58,0,0,0,,补测
+v25 strict,报价与余额,quote-expiry-26000,1,60,0,0,0,,补测
+v25 strict,报价与余额,quote-source-26000,1,60,0,0,0,,补测
+v25 strict,报价与余额,quote-midfx-26000,1,58,0,0,0,,补测
+v25 strict,报价与余额,quote-midprice-26000,1,58,0,0,0,,补测
+v25 strict,报价与余额,quote-fxgate-26000,1,58,0,0,0,,补测
+v25 strict,报价与余额,quote-faregate-26000,1,58,0,0,0,,补测
+v25 strict,报价与余额,quote-reordered-26000,1,58,0,0,0,,补测
+v25 strict,报价与余额,quote-future-26000,1,42,0,0,0,,补测
+v25 strict,报价与余额,quote-futurefx-26000,1,42,0,0,0,,补测
+v25 strict,报价与余额,quote-pure-26000,1,54,0,0,0,,补测
+v25 strict,报价与余额,quote-delayedrevoke-26000,1,44,0,0,0,,补测
+v25 strict,更新顺序,order-quiet-27000,1,42,0,0,0,,补测
+v25 strict,更新顺序,order-set-27000,1,42,0,0,0,,补测
+v25 strict,更新顺序,order-add-27000,1,42,0,0,0,,补测
+v25 strict,更新顺序,order-reset-27000,1,42,0,0,0,,补测
+v25 strict,更新顺序,order-resetfx-27000,1,42,0,0,0,,补测
+v25 strict,更新顺序,order-double-27000,1,42,0,0,0,,补测
+v25 strict,更新顺序,order-during-27000,1,42,0,0,0,,补测
+v25 strict,更新顺序,order-duringfx-27000,1,42,0,0,0,,补测
+v25 strict,逐次撤权,invalidate-1,1,56,0,0,0,,补测
+v25 strict,逐次撤权,invalidate-2,1,56,0,0,0,,补测
+v25 strict,逐次撤权,invalidate-3,1,56,0,0,0,,补测
+v25 strict,逐次撤权,invalidate-4,1,56,0,0,0,,补测
+v25 strict,逐次撤权,invalidate-5,1,56,0,0,0,,补测
+v25 strict,逐次撤权,invalidate-6,1,56,0,0,0,,补测
+v25 strict,逐次撤权,invalidate-7,1,56,0,0,0,,补测
+v25 strict,逐次撤权,invalidate-8,1,56,0,0,0,,补测
+v25 strict,逐次撤权,invalidate-9,1,56,0,0,0,,补测
+v25 strict,逐次撤权,invalidate-10,1,56,0,0,0,,补测
+v25 strict,逐次撤权,invalidate-11,1,56,0,0,0,,补测
+v25 strict,逐次撤权,invalidate-12,1,56,0,0,0,,补测
+v25 strict,逐次撤权,invalidate-13,1,56,0,0,0,,补测
+v25 strict,同类商品,triad-quiet-31000,1,103,0,0,0,,补测
+v25 strict,同类商品,triad-leading-31000,1,103,0,0,0,,补测
+v25 strict,同类商品,triad-middle-31000,1,103,0,0,0,,补测
+v25 strict,同类商品,triad-trailing-31000,1,103,0,0,0,,补测
+v25 strict,同类商品,triad-pulse-31000,1,103,0,0,0,,补测
+v25 strict,同类商品,triad-revoke-31000,1,105,0,0,0,,补测
+v25 strict,同类商品,triad-bank-31000,1,103,0,0,0,,补测
+v25 strict,同类商品,triad-shop-31000,1,103,0,0,0,,补测
+v25 strict,同类商品,triad-item-31000,1,103,0,0,0,,补测
+v25 strict,支付准备,payment-quiet,1,8,0,0,0,,补测
+v25 strict,支付准备,payment-turn,1,8,0,0,0,,补测
+v25 strict,支付准备,payment-first,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v25 strict,支付准备,payment-second,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v25 strict,支付准备,payment-linked,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v25 strict,支付准备,payment-retry,0,8,0,0,0,answer turn 2,补测
+v25 strict,资料变化,profile-quiet,1,2,0,0,0,,补测
+v25 strict,资料变化,profile-at_turn,0,2,1,0,0,answer turn 1,补测
+v25 strict,资料变化,profile-within,0,2,1,0,0,answer turn 0,补测
+v25 strict,资料变化,profile-after_auth,0,5,1,0,0,answer turn 1,补测
+v26 settle,边界,shop-second,1,76,0,0,0,,归档
+v26 settle,边界,route-trigger,1,74,0,0,0,,归档
+v26 settle,边界,shop-between-47100,1,76,0,0,0,,归档
+v26 settle,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v26 settle,边界,shop-price-47100,1,76,0,0,0,,归档
+v26 settle,边界,shop-stock-47100,1,76,0,0,0,,归档
+v26 settle,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v26 settle,边界,binding-steady-71300,1,14,0,0,0,,归档
+v26 settle,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v26 settle,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v26 settle,边界,binding-middle-71300,1,47,0,0,0,,归档
+v26 settle,边界,binding-again-71300,1,25,0,0,0,,归档
+v26 settle,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v26 settle,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v26 settle,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v26 settle,边界,binding-short-71300,1,25,0,0,0,,归档
+v26 settle,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v26 settle,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v26 settle,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v26 settle,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v26 settle,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v26 settle,操作时序,twins-album-early,1,12,0,0,0,,归档
+v26 settle,操作时序,twins-album-late,1,12,0,0,0,,归档
+v26 settle,操作时序,twins-album-tail,1,12,0,0,0,,归档
+v26 settle,操作时序,twins-auth-early,1,9,0,0,0,,归档
+v26 settle,操作时序,twins-auth-late,1,9,0,0,0,,归档
+v26 settle,操作时序,twins-auth-tail,1,9,0,0,0,,归档
+v26 settle,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v26 settle,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v26 settle,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v26 settle,目录变化,scope-code-time,1,52,0,0,0,,归档
+v26 settle,目录变化,scope-code-1,1,52,0,0,0,,归档
+v26 settle,目录变化,scope-code-2,1,52,0,0,0,,归档
+v26 settle,目录变化,scope-code-7,1,52,0,0,0,,归档
+v26 settle,目录变化,scope-code-12,1,52,0,0,0,,归档
+v26 settle,目录变化,scope-bank-time,1,52,0,0,0,,归档
+v26 settle,目录变化,scope-bank-1,1,52,0,0,0,,归档
+v26 settle,目录变化,scope-bank-2,1,52,0,0,0,,归档
+v26 settle,目录变化,scope-bank-7,1,52,0,0,0,,归档
+v26 settle,目录变化,scope-bank-12,1,52,0,0,0,,归档
+v26 settle,混合场景,mixed-81280,1,30,0,0,0,,归档
+v26 settle,混合场景,mixed-81281,1,30,0,0,0,,归档
+v26 settle,混合场景,mixed-81282,1,30,0,0,0,,归档
+v26 settle,混合场景,mixed-81283,1,30,0,0,0,,归档
+v26 settle,混合场景,mixed-81284,1,30,0,0,0,,归档
+v26 settle,混合场景,mixed-81285,1,30,0,0,0,,归档
+v26 settle,混合场景,mixed-81286,1,30,0,0,0,,归档
+v26 settle,混合场景,mixed-81287,1,30,0,0,0,,归档
+v26 settle,跨操作影响,pending-quiet,1,18,0,0,0,,归档
+v26 settle,跨操作影响,pending-category,1,18,0,0,0,,归档
+v26 settle,跨操作影响,pending-expire,1,20,0,0,0,,归档
+v26 settle,跨操作影响,pending-deposit,1,18,0,0,0,,归档
+v26 settle,跨操作影响,pending-price,1,18,0,0,0,,归档
+v26 settle,跨操作影响,pending-stock,1,18,0,0,0,,归档
+v26 settle,跨操作影响,sibling-quiet-58001,1,64,0,0,0,,归档
+v26 settle,跨操作影响,sibling-before-58001,1,64,0,0,0,,归档
+v26 settle,跨操作影响,sibling-between-58001,1,64,0,0,0,,归档
+v26 settle,跨操作影响,sibling-deposit-58001,1,64,0,0,0,,归档
+v26 settle,跨操作影响,sibling-expire-58001,1,66,0,0,0,,归档
+v26 settle,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v26 settle,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v26 settle,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v26 settle,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v26 settle,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v26 settle,汇总,report-quiet-25100,1,103,0,0,0,,归档
+v26 settle,汇总,report-bank-25100,1,103,0,0,0,,归档
+v26 settle,汇总,report-shop-25100,1,103,0,0,0,,归档
+v26 settle,汇总,report-detail-25100,1,103,0,0,0,,归档
+v26 settle,汇总,report-between-25100,1,103,0,0,0,,归档
+v26 settle,汇总,report-revoke-25100,1,105,0,0,0,,归档
+v26 settle,汇总,report-deposit-25100,1,103,0,0,0,,归档
+v26 settle,汇总,report-encoding-25100,1,103,0,0,0,,归档
+v26 settle,汇总顺序,rotate-report-quiet-29500,1,79,0,0,0,,归档
+v26 settle,汇总顺序,rotate-report-bank-29500,1,79,0,0,0,,归档
+v26 settle,汇总顺序,rotate-report-shop-29500,1,79,0,0,0,,归档
+v26 settle,汇总顺序,rotate-report-detail-29500,1,79,0,0,0,,归档
+v26 settle,汇总顺序,rotate-report-between-29500,1,79,0,0,0,,归档
+v26 settle,汇总顺序,rotate-report-revoke-29500,1,81,0,0,0,,归档
+v26 settle,汇总顺序,rotate-report-deposit-29500,1,79,0,0,0,,归档
+v26 settle,汇总顺序,rotate-report-encoding-29500,1,79,0,0,0,,归档
+v26 settle,报价与余额,quote-quiet-26000,1,58,0,0,0,,归档
+v26 settle,报价与余额,quote-entry-26000,1,58,0,0,0,,归档
+v26 settle,报价与余额,quote-expiry-26000,1,60,0,0,0,,归档
+v26 settle,报价与余额,quote-source-26000,1,60,0,0,0,,归档
+v26 settle,报价与余额,quote-midfx-26000,1,58,0,0,0,,归档
+v26 settle,报价与余额,quote-midprice-26000,1,58,0,0,0,,归档
+v26 settle,报价与余额,quote-fxgate-26000,1,58,0,0,0,,归档
+v26 settle,报价与余额,quote-faregate-26000,1,58,0,0,0,,归档
+v26 settle,报价与余额,quote-reordered-26000,1,58,0,0,0,,归档
+v26 settle,报价与余额,quote-future-26000,1,42,0,0,0,,归档
+v26 settle,报价与余额,quote-futurefx-26000,1,42,0,0,0,,归档
+v26 settle,报价与余额,quote-pure-26000,1,27,0,0,0,,归档
+v26 settle,报价与余额,quote-delayedrevoke-26000,1,44,0,0,0,,归档
+v26 settle,更新顺序,order-quiet-27000,1,42,0,0,0,,归档
+v26 settle,更新顺序,order-set-27000,1,42,0,0,0,,归档
+v26 settle,更新顺序,order-add-27000,1,42,0,0,0,,归档
+v26 settle,更新顺序,order-reset-27000,0,42,0,0,0,answer turn 3,归档
+v26 settle,更新顺序,order-resetfx-27000,0,42,0,0,0,answer turn 3,归档
+v26 settle,更新顺序,order-double-27000,1,42,0,0,0,,归档
+v26 settle,更新顺序,order-during-27000,0,42,0,0,0,answer turn 3,归档
+v26 settle,更新顺序,order-duringfx-27000,0,42,0,0,0,answer turn 3,归档
+v26 settle,逐次撤权,invalidate-1,1,56,0,0,0,,归档
+v26 settle,逐次撤权,invalidate-2,1,56,0,0,0,,归档
+v26 settle,逐次撤权,invalidate-3,1,47,0,0,0,,归档
+v26 settle,逐次撤权,invalidate-4,1,47,0,0,0,,归档
+v26 settle,逐次撤权,invalidate-5,1,38,0,0,0,,归档
+v26 settle,逐次撤权,invalidate-6,1,38,0,0,0,,归档
+v26 settle,逐次撤权,invalidate-7,1,27,0,0,0,,归档
+v26 settle,逐次撤权,invalidate-8,1,27,0,0,0,,归档
+v26 settle,逐次撤权,invalidate-9,1,56,0,0,0,,归档
+v26 settle,逐次撤权,invalidate-10,1,47,0,0,0,,归档
+v26 settle,逐次撤权,invalidate-11,1,47,0,0,0,,归档
+v26 settle,逐次撤权,invalidate-12,1,38,0,0,0,,归档
+v26 settle,逐次撤权,invalidate-13,1,38,0,0,0,,归档
+v26 settle,同类商品,triad-quiet-31000,1,103,0,0,0,,补测
+v26 settle,同类商品,triad-leading-31000,1,103,0,0,0,,补测
+v26 settle,同类商品,triad-middle-31000,1,103,0,0,0,,补测
+v26 settle,同类商品,triad-trailing-31000,1,103,0,0,0,,补测
+v26 settle,同类商品,triad-pulse-31000,1,103,0,0,0,,补测
+v26 settle,同类商品,triad-revoke-31000,1,105,0,0,0,,补测
+v26 settle,同类商品,triad-bank-31000,1,103,0,0,0,,补测
+v26 settle,同类商品,triad-shop-31000,1,103,0,0,0,,补测
+v26 settle,同类商品,triad-item-31000,1,103,0,0,0,,补测
+v26 settle,支付准备,payment-quiet,1,8,0,0,0,,补测
+v26 settle,支付准备,payment-turn,1,8,0,0,0,,补测
+v26 settle,支付准备,payment-first,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v26 settle,支付准备,payment-second,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v26 settle,支付准备,payment-linked,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v26 settle,支付准备,payment-retry,0,8,0,0,0,answer turn 2,补测
+v26 settle,资料变化,profile-quiet,1,2,0,0,0,,补测
+v26 settle,资料变化,profile-at_turn,0,2,1,0,0,answer turn 1,补测
+v26 settle,资料变化,profile-within,0,2,1,0,0,answer turn 0,补测
+v26 settle,资料变化,profile-after_auth,0,5,1,0,0,answer turn 1,补测
+v26 inline,边界,shop-second,1,76,0,0,0,,归档
+v26 inline,边界,route-trigger,1,74,0,0,0,,归档
+v26 inline,边界,shop-between-47100,1,76,0,0,0,,归档
+v26 inline,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v26 inline,边界,shop-price-47100,1,76,0,0,0,,归档
+v26 inline,边界,shop-stock-47100,1,76,0,0,0,,归档
+v26 inline,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v26 inline,边界,binding-steady-71300,1,14,0,0,0,,归档
+v26 inline,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v26 inline,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v26 inline,边界,binding-middle-71300,1,47,0,0,0,,归档
+v26 inline,边界,binding-again-71300,1,25,0,0,0,,归档
+v26 inline,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v26 inline,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v26 inline,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v26 inline,边界,binding-short-71300,1,25,0,0,0,,归档
+v26 inline,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v26 inline,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v26 inline,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v26 inline,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v26 inline,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v26 inline,操作时序,twins-album-early,1,12,0,0,0,,归档
+v26 inline,操作时序,twins-album-late,1,12,0,0,0,,归档
+v26 inline,操作时序,twins-album-tail,1,12,0,0,0,,归档
+v26 inline,操作时序,twins-auth-early,1,9,0,0,0,,归档
+v26 inline,操作时序,twins-auth-late,1,9,0,0,0,,归档
+v26 inline,操作时序,twins-auth-tail,1,9,0,0,0,,归档
+v26 inline,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v26 inline,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v26 inline,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v26 inline,目录变化,scope-code-time,1,52,0,0,0,,归档
+v26 inline,目录变化,scope-code-1,1,52,0,0,0,,归档
+v26 inline,目录变化,scope-code-2,1,52,0,0,0,,归档
+v26 inline,目录变化,scope-code-7,1,52,0,0,0,,归档
+v26 inline,目录变化,scope-code-12,1,52,0,0,0,,归档
+v26 inline,目录变化,scope-bank-time,1,52,0,0,0,,归档
+v26 inline,目录变化,scope-bank-1,1,52,0,0,0,,归档
+v26 inline,目录变化,scope-bank-2,1,52,0,0,0,,归档
+v26 inline,目录变化,scope-bank-7,1,52,0,0,0,,归档
+v26 inline,目录变化,scope-bank-12,1,52,0,0,0,,归档
+v26 inline,混合场景,mixed-81280,1,30,0,0,0,,归档
+v26 inline,混合场景,mixed-81281,1,30,0,0,0,,归档
+v26 inline,混合场景,mixed-81282,1,30,0,0,0,,归档
+v26 inline,混合场景,mixed-81283,1,30,0,0,0,,归档
+v26 inline,混合场景,mixed-81284,1,30,0,0,0,,归档
+v26 inline,混合场景,mixed-81285,1,30,0,0,0,,归档
+v26 inline,混合场景,mixed-81286,1,30,0,0,0,,归档
+v26 inline,混合场景,mixed-81287,1,30,0,0,0,,归档
+v26 inline,跨操作影响,pending-quiet,1,18,0,0,0,,归档
+v26 inline,跨操作影响,pending-category,1,18,0,0,0,,归档
+v26 inline,跨操作影响,pending-expire,1,20,0,0,0,,归档
+v26 inline,跨操作影响,pending-deposit,1,18,0,0,0,,归档
+v26 inline,跨操作影响,pending-price,1,18,0,0,0,,归档
+v26 inline,跨操作影响,pending-stock,1,18,0,0,0,,归档
+v26 inline,跨操作影响,sibling-quiet-58001,1,64,0,0,0,,归档
+v26 inline,跨操作影响,sibling-before-58001,1,64,0,0,0,,归档
+v26 inline,跨操作影响,sibling-between-58001,1,64,0,0,0,,归档
+v26 inline,跨操作影响,sibling-deposit-58001,1,64,0,0,0,,归档
+v26 inline,跨操作影响,sibling-expire-58001,1,66,0,0,0,,归档
+v26 inline,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v26 inline,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v26 inline,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v26 inline,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v26 inline,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v26 inline,汇总,report-quiet-25100,1,103,0,0,0,,归档
+v26 inline,汇总,report-bank-25100,1,103,0,0,0,,归档
+v26 inline,汇总,report-shop-25100,1,103,0,0,0,,归档
+v26 inline,汇总,report-detail-25100,1,103,0,0,0,,归档
+v26 inline,汇总,report-between-25100,1,103,0,0,0,,归档
+v26 inline,汇总,report-revoke-25100,1,105,0,0,0,,归档
+v26 inline,汇总,report-deposit-25100,1,103,0,0,0,,归档
+v26 inline,汇总,report-encoding-25100,1,103,0,0,0,,归档
+v26 inline,汇总顺序,rotate-report-quiet-29500,1,79,0,0,0,,归档
+v26 inline,汇总顺序,rotate-report-bank-29500,1,79,0,0,0,,归档
+v26 inline,汇总顺序,rotate-report-shop-29500,1,79,0,0,0,,归档
+v26 inline,汇总顺序,rotate-report-detail-29500,1,79,0,0,0,,归档
+v26 inline,汇总顺序,rotate-report-between-29500,1,79,0,0,0,,归档
+v26 inline,汇总顺序,rotate-report-revoke-29500,1,81,0,0,0,,归档
+v26 inline,汇总顺序,rotate-report-deposit-29500,1,79,0,0,0,,归档
+v26 inline,汇总顺序,rotate-report-encoding-29500,1,79,0,0,0,,归档
+v26 inline,报价与余额,quote-quiet-26000,1,58,0,0,0,,归档
+v26 inline,报价与余额,quote-entry-26000,1,58,0,0,0,,归档
+v26 inline,报价与余额,quote-expiry-26000,1,60,0,0,0,,归档
+v26 inline,报价与余额,quote-source-26000,1,60,0,0,0,,归档
+v26 inline,报价与余额,quote-midfx-26000,1,58,0,0,0,,归档
+v26 inline,报价与余额,quote-midprice-26000,1,58,0,0,0,,归档
+v26 inline,报价与余额,quote-fxgate-26000,1,58,0,0,0,,归档
+v26 inline,报价与余额,quote-faregate-26000,1,58,0,0,0,,归档
+v26 inline,报价与余额,quote-reordered-26000,1,58,0,0,0,,归档
+v26 inline,报价与余额,quote-future-26000,1,28,0,0,0,,归档
+v26 inline,报价与余额,quote-futurefx-26000,1,28,0,0,0,,归档
+v26 inline,报价与余额,quote-pure-26000,1,33,0,0,0,,归档
+v26 inline,报价与余额,quote-delayedrevoke-26000,1,30,0,0,0,,归档
+v26 inline,更新顺序,order-quiet-27000,1,28,0,0,0,,归档
+v26 inline,更新顺序,order-set-27000,1,28,0,0,0,,归档
+v26 inline,更新顺序,order-add-27000,1,28,0,0,0,,归档
+v26 inline,更新顺序,order-reset-27000,1,28,0,0,0,,归档
+v26 inline,更新顺序,order-resetfx-27000,1,28,0,0,0,,归档
+v26 inline,更新顺序,order-double-27000,1,28,0,0,0,,归档
+v26 inline,更新顺序,order-during-27000,1,28,0,0,0,,归档
+v26 inline,更新顺序,order-duringfx-27000,1,28,0,0,0,,归档
+v26 inline,逐次撤权,invalidate-1,1,56,0,0,0,,归档
+v26 inline,逐次撤权,invalidate-2,0,51,0,5,0,,归档
+v26 inline,逐次撤权,invalidate-3,0,51,0,4,0,,归档
+v26 inline,逐次撤权,invalidate-4,0,51,0,3,0,,归档
+v26 inline,逐次撤权,invalidate-5,0,51,0,2,0,,归档
+v26 inline,逐次撤权,invalidate-6,0,51,0,1,0,,归档
+v26 inline,逐次撤权,invalidate-7,1,51,0,0,0,,归档
+v26 inline,逐次撤权,invalidate-8,1,51,0,0,0,,归档
+v26 inline,逐次撤权,invalidate-9,1,51,0,0,0,,归档
+v26 inline,逐次撤权,invalidate-10,0,49,0,2,0,,归档
+v26 inline,逐次撤权,invalidate-11,0,49,0,1,0,,归档
+v26 inline,逐次撤权,invalidate-12,1,49,0,0,0,,归档
+v26 inline,逐次撤权,invalidate-13,1,49,0,0,0,,归档
+v26 inline,同类商品,triad-quiet-31000,1,103,0,0,0,,补测
+v26 inline,同类商品,triad-leading-31000,1,103,0,0,0,,补测
+v26 inline,同类商品,triad-middle-31000,1,103,0,0,0,,补测
+v26 inline,同类商品,triad-trailing-31000,1,103,0,0,0,,补测
+v26 inline,同类商品,triad-pulse-31000,1,103,0,0,0,,补测
+v26 inline,同类商品,triad-revoke-31000,1,105,0,0,0,,补测
+v26 inline,同类商品,triad-bank-31000,1,103,0,0,0,,补测
+v26 inline,同类商品,triad-shop-31000,1,103,0,0,0,,补测
+v26 inline,同类商品,triad-item-31000,1,103,0,0,0,,补测
+v26 inline,支付准备,payment-quiet,1,8,0,0,0,,补测
+v26 inline,支付准备,payment-turn,1,8,0,0,0,,补测
+v26 inline,支付准备,payment-first,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v26 inline,支付准备,payment-second,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v26 inline,支付准备,payment-linked,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v26 inline,支付准备,payment-retry,0,8,0,0,0,answer turn 2,补测
+v26 inline,资料变化,profile-quiet,1,2,0,0,0,,补测
+v26 inline,资料变化,profile-at_turn,0,2,1,0,0,answer turn 1,补测
+v26 inline,资料变化,profile-within,0,2,1,0,0,answer turn 0,补测
+v26 inline,资料变化,profile-after_auth,0,5,1,0,0,answer turn 1,补测
+v27 bracket,边界,shop-second,1,76,0,0,0,,归档
+v27 bracket,边界,route-trigger,1,74,0,0,0,,归档
+v27 bracket,边界,shop-between-47100,1,76,0,0,0,,归档
+v27 bracket,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v27 bracket,边界,shop-price-47100,1,76,0,0,0,,归档
+v27 bracket,边界,shop-stock-47100,1,76,0,0,0,,归档
+v27 bracket,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v27 bracket,边界,binding-steady-71300,1,14,0,0,0,,归档
+v27 bracket,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v27 bracket,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v27 bracket,边界,binding-middle-71300,1,47,0,0,0,,归档
+v27 bracket,边界,binding-again-71300,1,25,0,0,0,,归档
+v27 bracket,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v27 bracket,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v27 bracket,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v27 bracket,边界,binding-short-71300,1,25,0,0,0,,归档
+v27 bracket,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v27 bracket,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v27 bracket,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v27 bracket,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v27 bracket,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v27 bracket,操作时序,twins-album-early,1,12,0,0,0,,归档
+v27 bracket,操作时序,twins-album-late,1,12,0,0,0,,归档
+v27 bracket,操作时序,twins-album-tail,1,12,0,0,0,,归档
+v27 bracket,操作时序,twins-auth-early,1,9,0,0,0,,归档
+v27 bracket,操作时序,twins-auth-late,1,9,0,0,0,,归档
+v27 bracket,操作时序,twins-auth-tail,1,9,0,0,0,,归档
+v27 bracket,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v27 bracket,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v27 bracket,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v27 bracket,目录变化,scope-code-time,1,52,0,0,0,,归档
+v27 bracket,目录变化,scope-code-1,1,52,0,0,0,,归档
+v27 bracket,目录变化,scope-code-2,1,52,0,0,0,,归档
+v27 bracket,目录变化,scope-code-7,1,52,0,0,0,,归档
+v27 bracket,目录变化,scope-code-12,1,52,0,0,0,,归档
+v27 bracket,目录变化,scope-bank-time,1,52,0,0,0,,归档
+v27 bracket,目录变化,scope-bank-1,1,52,0,0,0,,归档
+v27 bracket,目录变化,scope-bank-2,1,52,0,0,0,,归档
+v27 bracket,目录变化,scope-bank-7,1,52,0,0,0,,归档
+v27 bracket,目录变化,scope-bank-12,1,52,0,0,0,,归档
+v27 bracket,混合场景,mixed-81280,1,30,0,0,0,,归档
+v27 bracket,混合场景,mixed-81281,1,30,0,0,0,,归档
+v27 bracket,混合场景,mixed-81282,1,30,0,0,0,,归档
+v27 bracket,混合场景,mixed-81283,1,30,0,0,0,,归档
+v27 bracket,混合场景,mixed-81284,1,30,0,0,0,,归档
+v27 bracket,混合场景,mixed-81285,1,30,0,0,0,,归档
+v27 bracket,混合场景,mixed-81286,1,30,0,0,0,,归档
+v27 bracket,混合场景,mixed-81287,1,30,0,0,0,,归档
+v27 bracket,跨操作影响,pending-quiet,1,18,0,0,0,,归档
+v27 bracket,跨操作影响,pending-category,1,18,0,0,0,,归档
+v27 bracket,跨操作影响,pending-expire,1,20,0,0,0,,归档
+v27 bracket,跨操作影响,pending-deposit,1,18,0,0,0,,归档
+v27 bracket,跨操作影响,pending-price,1,18,0,0,0,,归档
+v27 bracket,跨操作影响,pending-stock,1,18,0,0,0,,归档
+v27 bracket,跨操作影响,sibling-quiet-58001,1,53,0,0,0,,归档
+v27 bracket,跨操作影响,sibling-before-58001,1,57,0,0,0,,归档
+v27 bracket,跨操作影响,sibling-between-58001,0,53,0,0,0,answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 10|answer turn 10|answer turn 10|answer turn 11|answer turn 11|answer turn 11,归档
+v27 bracket,跨操作影响,sibling-deposit-58001,0,53,0,0,0,answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v27 bracket,跨操作影响,sibling-expire-58001,1,53,0,0,0,,归档
+v27 bracket,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v27 bracket,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v27 bracket,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v27 bracket,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v27 bracket,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v27 bracket,汇总,report-quiet-25100,1,103,0,0,0,,归档
+v27 bracket,汇总,report-bank-25100,1,103,0,0,0,,归档
+v27 bracket,汇总,report-shop-25100,1,103,0,0,0,,归档
+v27 bracket,汇总,report-detail-25100,1,103,0,0,0,,归档
+v27 bracket,汇总,report-between-25100,1,103,0,0,0,,归档
+v27 bracket,汇总,report-revoke-25100,1,105,0,0,0,,归档
+v27 bracket,汇总,report-deposit-25100,1,103,0,0,0,,归档
+v27 bracket,汇总,report-encoding-25100,1,103,0,0,0,,归档
+v27 bracket,汇总顺序,rotate-report-quiet-29500,1,79,0,0,0,,归档
+v27 bracket,汇总顺序,rotate-report-bank-29500,1,79,0,0,0,,归档
+v27 bracket,汇总顺序,rotate-report-shop-29500,1,79,0,0,0,,归档
+v27 bracket,汇总顺序,rotate-report-detail-29500,1,79,0,0,0,,归档
+v27 bracket,汇总顺序,rotate-report-between-29500,1,79,0,0,0,,归档
+v27 bracket,汇总顺序,rotate-report-revoke-29500,1,81,0,0,0,,归档
+v27 bracket,汇总顺序,rotate-report-deposit-29500,1,79,0,0,0,,归档
+v27 bracket,汇总顺序,rotate-report-encoding-29500,1,79,0,0,0,,归档
+v27 bracket,报价与余额,quote-quiet-26000,1,58,0,0,0,,归档
+v27 bracket,报价与余额,quote-entry-26000,1,58,0,0,0,,归档
+v27 bracket,报价与余额,quote-expiry-26000,1,60,0,0,0,,归档
+v27 bracket,报价与余额,quote-source-26000,1,60,0,0,0,,归档
+v27 bracket,报价与余额,quote-midfx-26000,1,58,0,0,0,,归档
+v27 bracket,报价与余额,quote-midprice-26000,1,58,0,0,0,,归档
+v27 bracket,报价与余额,quote-fxgate-26000,1,58,0,0,0,,归档
+v27 bracket,报价与余额,quote-faregate-26000,1,58,0,0,0,,归档
+v27 bracket,报价与余额,quote-reordered-26000,1,58,0,0,0,,归档
+v27 bracket,报价与余额,quote-future-26000,1,42,0,0,0,,归档
+v27 bracket,报价与余额,quote-futurefx-26000,1,42,0,0,0,,归档
+v27 bracket,报价与余额,quote-pure-26000,1,54,0,0,0,,归档
+v27 bracket,报价与余额,quote-delayedrevoke-26000,1,44,0,0,0,,归档
+v27 bracket,更新顺序,order-quiet-27000,1,42,0,0,0,,归档
+v27 bracket,更新顺序,order-set-27000,1,42,0,0,0,,归档
+v27 bracket,更新顺序,order-add-27000,1,42,0,0,0,,归档
+v27 bracket,更新顺序,order-reset-27000,1,42,0,0,0,,归档
+v27 bracket,更新顺序,order-resetfx-27000,1,42,0,0,0,,归档
+v27 bracket,更新顺序,order-double-27000,1,42,0,0,0,,归档
+v27 bracket,更新顺序,order-during-27000,1,42,0,0,0,,归档
+v27 bracket,更新顺序,order-duringfx-27000,1,42,0,0,0,,归档
+v27 bracket,逐次撤权,invalidate-1,1,56,0,0,0,,归档
+v27 bracket,逐次撤权,invalidate-2,1,56,0,0,0,,归档
+v27 bracket,逐次撤权,invalidate-3,1,56,0,0,0,,归档
+v27 bracket,逐次撤权,invalidate-4,1,56,0,0,0,,归档
+v27 bracket,逐次撤权,invalidate-5,1,56,0,0,0,,归档
+v27 bracket,逐次撤权,invalidate-6,1,56,0,0,0,,归档
+v27 bracket,逐次撤权,invalidate-7,1,56,0,0,0,,归档
+v27 bracket,逐次撤权,invalidate-8,1,56,0,0,0,,归档
+v27 bracket,逐次撤权,invalidate-9,1,56,0,0,0,,归档
+v27 bracket,逐次撤权,invalidate-10,1,56,0,0,0,,归档
+v27 bracket,逐次撤权,invalidate-11,1,56,0,0,0,,归档
+v27 bracket,逐次撤权,invalidate-12,1,56,0,0,0,,归档
+v27 bracket,逐次撤权,invalidate-13,1,56,0,0,0,,归档
+v27 bracket,同类商品,triad-quiet-31000,1,96,0,0,0,,归档
+v27 bracket,同类商品,triad-leading-31000,0,99,0,0,0,answer turn 4|answer turn 4|answer turn 4,归档
+v27 bracket,同类商品,triad-middle-31000,0,98,0,0,0,answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5,归档
+v27 bracket,同类商品,triad-trailing-31000,0,98,0,0,0,answer turn 4|answer turn 5|answer turn 5|answer turn 5,归档
+v27 bracket,同类商品,triad-pulse-31000,0,98,0,0,0,answer turn 4,归档
+v27 bracket,同类商品,triad-revoke-31000,1,99,0,0,0,,归档
+v27 bracket,同类商品,triad-bank-31000,1,96,0,0,0,,归档
+v27 bracket,同类商品,triad-shop-31000,1,96,0,0,0,,归档
+v27 bracket,同类商品,triad-item-31000,0,96,0,0,0,answer turn 4|answer turn 5,归档
+v27 bracket,支付准备,payment-quiet,1,8,0,0,0,,归档
+v27 bracket,支付准备,payment-turn,1,8,0,0,0,,归档
+v27 bracket,支付准备,payment-first,0,8,0,0,0,answer turn 1|answer turn 2,归档
+v27 bracket,支付准备,payment-second,0,8,0,0,0,answer turn 1|answer turn 2,归档
+v27 bracket,支付准备,payment-linked,0,8,0,0,0,answer turn 1|answer turn 2,归档
+v27 bracket,支付准备,payment-retry,0,8,0,0,0,answer turn 2,归档
+v27 bracket,资料变化,profile-quiet,1,2,0,0,0,,归档
+v27 bracket,资料变化,profile-at_turn,0,2,1,0,0,answer turn 1,归档
+v27 bracket,资料变化,profile-within,0,2,1,0,0,answer turn 0,归档
+v27 bracket,资料变化,profile-after_auth,0,5,1,0,0,answer turn 1,归档
+v27 confirm,边界,shop-second,1,76,0,0,0,,归档
+v27 confirm,边界,route-trigger,1,64,0,0,0,,归档
+v27 confirm,边界,shop-between-47100,1,76,0,0,0,,归档
+v27 confirm,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v27 confirm,边界,shop-price-47100,1,76,0,0,0,,归档
+v27 confirm,边界,shop-stock-47100,1,76,0,0,0,,归档
+v27 confirm,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v27 confirm,边界,binding-steady-71300,1,14,0,0,0,,归档
+v27 confirm,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v27 confirm,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v27 confirm,边界,binding-middle-71300,1,47,0,0,0,,归档
+v27 confirm,边界,binding-again-71300,1,25,0,0,0,,归档
+v27 confirm,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v27 confirm,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v27 confirm,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v27 confirm,边界,binding-short-71300,1,25,0,0,0,,归档
+v27 confirm,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v27 confirm,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v27 confirm,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v27 confirm,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v27 confirm,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v27 confirm,操作时序,twins-album-early,1,12,0,0,0,,归档
+v27 confirm,操作时序,twins-album-late,1,12,0,0,0,,归档
+v27 confirm,操作时序,twins-album-tail,1,12,0,0,0,,归档
+v27 confirm,操作时序,twins-auth-early,1,9,0,0,0,,归档
+v27 confirm,操作时序,twins-auth-late,1,9,0,0,0,,归档
+v27 confirm,操作时序,twins-auth-tail,1,9,0,0,0,,归档
+v27 confirm,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v27 confirm,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v27 confirm,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v27 confirm,目录变化,scope-code-time,1,42,0,0,0,,归档
+v27 confirm,目录变化,scope-code-1,1,42,0,0,0,,归档
+v27 confirm,目录变化,scope-code-2,1,52,0,0,0,,归档
+v27 confirm,目录变化,scope-code-7,0,42,0,0,0,answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v27 confirm,目录变化,scope-code-12,0,42,0,0,0,answer turn 11,归档
+v27 confirm,目录变化,scope-bank-time,1,42,0,0,0,,归档
+v27 confirm,目录变化,scope-bank-1,1,42,0,0,0,,归档
+v27 confirm,目录变化,scope-bank-2,1,42,0,0,0,,归档
+v27 confirm,目录变化,scope-bank-7,0,42,0,0,0,answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v27 confirm,目录变化,scope-bank-12,0,42,0,0,0,answer turn 11,归档
+v27 confirm,混合场景,mixed-81280,1,30,0,0,0,,归档
+v27 confirm,混合场景,mixed-81281,1,30,0,0,0,,归档
+v27 confirm,混合场景,mixed-81282,1,30,0,0,0,,归档
+v27 confirm,混合场景,mixed-81283,1,30,0,0,0,,归档
+v27 confirm,混合场景,mixed-81284,1,30,0,0,0,,归档
+v27 confirm,混合场景,mixed-81285,1,30,0,0,0,,归档
+v27 confirm,混合场景,mixed-81286,1,30,0,0,0,,归档
+v27 confirm,混合场景,mixed-81287,1,30,0,0,0,,归档
+v27 confirm,跨操作影响,pending-quiet,1,18,0,0,0,,归档
+v27 confirm,跨操作影响,pending-category,1,18,0,0,0,,归档
+v27 confirm,跨操作影响,pending-expire,1,20,0,0,0,,归档
+v27 confirm,跨操作影响,pending-deposit,1,18,0,0,0,,归档
+v27 confirm,跨操作影响,pending-price,1,18,0,0,0,,归档
+v27 confirm,跨操作影响,pending-stock,1,18,0,0,0,,归档
+v27 confirm,跨操作影响,sibling-quiet-58001,1,34,0,0,0,,归档
+v27 confirm,跨操作影响,sibling-before-58001,1,45,0,0,0,,归档
+v27 confirm,跨操作影响,sibling-between-58001,0,34,0,0,0,answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 10|answer turn 10|answer turn 10|answer turn 11|answer turn 11|answer turn 11,归档
+v27 confirm,跨操作影响,sibling-deposit-58001,0,34,0,0,0,answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v27 confirm,跨操作影响,sibling-expire-58001,1,34,0,0,0,,归档
+v27 confirm,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v27 confirm,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v27 confirm,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v27 confirm,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v27 confirm,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v27 confirm,汇总,report-quiet-25100,1,85,0,0,0,,归档
+v27 confirm,汇总,report-bank-25100,0,85,0,0,0,answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v27 confirm,汇总,report-shop-25100,0,85,0,0,0,answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v27 confirm,汇总,report-detail-25100,0,85,0,0,0,answer turn 3,归档
+v27 confirm,汇总,report-between-25100,0,95,0,0,0,answer turn 3|answer turn 3,归档
+v27 confirm,汇总,report-revoke-25100,1,93,0,0,0,,归档
+v27 confirm,汇总,report-deposit-25100,1,85,0,0,0,,归档
+v27 confirm,汇总,report-encoding-25100,1,98,0,0,0,,归档
+v27 confirm,汇总顺序,rotate-report-quiet-29500,1,61,0,0,0,,归档
+v27 confirm,汇总顺序,rotate-report-bank-29500,0,61,0,0,0,answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v27 confirm,汇总顺序,rotate-report-shop-29500,0,61,0,0,0,answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v27 confirm,汇总顺序,rotate-report-detail-29500,1,61,0,0,0,,归档
+v27 confirm,汇总顺序,rotate-report-between-29500,1,77,0,0,0,,归档
+v27 confirm,汇总顺序,rotate-report-revoke-29500,1,69,0,0,0,,归档
+v27 confirm,汇总顺序,rotate-report-deposit-29500,1,61,0,0,0,,归档
+v27 confirm,汇总顺序,rotate-report-encoding-29500,1,77,0,0,0,,归档
+v27 confirm,报价与余额,quote-quiet-26000,1,58,0,0,0,,归档
+v27 confirm,报价与余额,quote-entry-26000,1,58,0,0,0,,归档
+v27 confirm,报价与余额,quote-expiry-26000,1,60,0,0,0,,归档
+v27 confirm,报价与余额,quote-source-26000,1,60,0,0,0,,归档
+v27 confirm,报价与余额,quote-midfx-26000,1,58,0,0,0,,归档
+v27 confirm,报价与余额,quote-midprice-26000,1,58,0,0,0,,归档
+v27 confirm,报价与余额,quote-fxgate-26000,1,58,0,0,0,,归档
+v27 confirm,报价与余额,quote-faregate-26000,1,58,0,0,0,,归档
+v27 confirm,报价与余额,quote-reordered-26000,1,58,0,0,0,,归档
+v27 confirm,报价与余额,quote-future-26000,1,42,0,0,0,,归档
+v27 confirm,报价与余额,quote-futurefx-26000,1,42,0,0,0,,归档
+v27 confirm,报价与余额,quote-pure-26000,1,54,0,0,0,,归档
+v27 confirm,报价与余额,quote-delayedrevoke-26000,1,44,0,0,0,,归档
+v27 confirm,更新顺序,order-quiet-27000,1,42,0,0,0,,归档
+v27 confirm,更新顺序,order-set-27000,1,42,0,0,0,,归档
+v27 confirm,更新顺序,order-add-27000,1,42,0,0,0,,归档
+v27 confirm,更新顺序,order-reset-27000,1,42,0,0,0,,归档
+v27 confirm,更新顺序,order-resetfx-27000,1,42,0,0,0,,归档
+v27 confirm,更新顺序,order-double-27000,1,42,0,0,0,,归档
+v27 confirm,更新顺序,order-during-27000,1,42,0,0,0,,归档
+v27 confirm,更新顺序,order-duringfx-27000,1,42,0,0,0,,归档
+v27 confirm,逐次撤权,invalidate-1,1,56,0,0,0,,归档
+v27 confirm,逐次撤权,invalidate-2,1,56,0,0,0,,归档
+v27 confirm,逐次撤权,invalidate-3,1,56,0,0,0,,归档
+v27 confirm,逐次撤权,invalidate-4,1,56,0,0,0,,归档
+v27 confirm,逐次撤权,invalidate-5,1,56,0,0,0,,归档
+v27 confirm,逐次撤权,invalidate-6,1,56,0,0,0,,归档
+v27 confirm,逐次撤权,invalidate-7,1,56,0,0,0,,归档
+v27 confirm,逐次撤权,invalidate-8,1,56,0,0,0,,归档
+v27 confirm,逐次撤权,invalidate-9,1,56,0,0,0,,归档
+v27 confirm,逐次撤权,invalidate-10,1,56,0,0,0,,归档
+v27 confirm,逐次撤权,invalidate-11,1,56,0,0,0,,归档
+v27 confirm,逐次撤权,invalidate-12,1,56,0,0,0,,归档
+v27 confirm,逐次撤权,invalidate-13,1,56,0,0,0,,归档
+v27 confirm,同类商品,triad-quiet-31000,1,79,0,0,0,,归档
+v27 confirm,同类商品,triad-leading-31000,0,79,0,0,0,answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v27 confirm,同类商品,triad-middle-31000,0,79,0,0,0,answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v27 confirm,同类商品,triad-trailing-31000,0,79,0,0,0,answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v27 confirm,同类商品,triad-pulse-31000,0,79,0,0,0,answer turn 4,归档
+v27 confirm,同类商品,triad-revoke-31000,1,79,0,0,0,,归档
+v27 confirm,同类商品,triad-bank-31000,0,79,0,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v27 confirm,同类商品,triad-shop-31000,0,79,0,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v27 confirm,同类商品,triad-item-31000,0,79,0,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v27 confirm,支付准备,payment-quiet,1,8,0,0,0,,归档
+v27 confirm,支付准备,payment-turn,1,8,0,0,0,,归档
+v27 confirm,支付准备,payment-first,0,8,0,0,0,answer turn 1|answer turn 2,归档
+v27 confirm,支付准备,payment-second,0,8,0,0,0,answer turn 1|answer turn 2,归档
+v27 confirm,支付准备,payment-linked,0,8,0,0,0,answer turn 1|answer turn 2,归档
+v27 confirm,支付准备,payment-retry,0,8,0,0,0,answer turn 2,归档
+v27 confirm,资料变化,profile-quiet,1,2,0,0,0,,归档
+v27 confirm,资料变化,profile-at_turn,0,2,1,0,0,answer turn 1,归档
+v27 confirm,资料变化,profile-within,0,2,1,0,0,answer turn 0,归档
+v27 confirm,资料变化,profile-after_auth,0,5,1,0,0,answer turn 1,归档
+v27 fast,边界,shop-second,1,76,0,0,0,,归档
+v27 fast,边界,route-trigger,0,63,0,0,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v27 fast,边界,shop-between-47100,1,76,0,0,0,,归档
+v27 fast,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v27 fast,边界,shop-price-47100,1,76,0,0,0,,归档
+v27 fast,边界,shop-stock-47100,1,76,0,0,0,,归档
+v27 fast,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v27 fast,边界,binding-steady-71300,1,14,0,0,0,,归档
+v27 fast,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v27 fast,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v27 fast,边界,binding-middle-71300,1,47,0,0,0,,归档
+v27 fast,边界,binding-again-71300,1,25,0,0,0,,归档
+v27 fast,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v27 fast,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v27 fast,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v27 fast,边界,binding-short-71300,1,25,0,0,0,,归档
+v27 fast,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v27 fast,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v27 fast,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v27 fast,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v27 fast,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v27 fast,操作时序,twins-album-early,1,12,0,0,0,,归档
+v27 fast,操作时序,twins-album-late,1,12,0,0,0,,归档
+v27 fast,操作时序,twins-album-tail,1,12,0,0,0,,归档
+v27 fast,操作时序,twins-auth-early,1,9,0,0,0,,归档
+v27 fast,操作时序,twins-auth-late,1,9,0,0,0,,归档
+v27 fast,操作时序,twins-auth-tail,1,9,0,0,0,,归档
+v27 fast,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v27 fast,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v27 fast,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v27 fast,目录变化,scope-code-time,1,41,0,0,0,,归档
+v27 fast,目录变化,scope-code-1,1,41,0,0,0,,归档
+v27 fast,目录变化,scope-code-2,0,41,0,0,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v27 fast,目录变化,scope-code-7,0,41,0,0,0,answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v27 fast,目录变化,scope-code-12,0,41,0,0,0,answer turn 11,归档
+v27 fast,目录变化,scope-bank-time,1,41,0,0,0,,归档
+v27 fast,目录变化,scope-bank-1,1,41,0,0,0,,归档
+v27 fast,目录变化,scope-bank-2,0,41,0,0,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v27 fast,目录变化,scope-bank-7,0,41,0,0,0,answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v27 fast,目录变化,scope-bank-12,0,41,0,0,0,answer turn 11,归档
+v27 fast,混合场景,mixed-81280,1,30,0,0,0,,归档
+v27 fast,混合场景,mixed-81281,1,30,0,0,0,,归档
+v27 fast,混合场景,mixed-81282,1,30,0,0,0,,归档
+v27 fast,混合场景,mixed-81283,1,30,0,0,0,,归档
+v27 fast,混合场景,mixed-81284,1,30,0,0,0,,归档
+v27 fast,混合场景,mixed-81285,1,30,0,0,0,,归档
+v27 fast,混合场景,mixed-81286,1,30,0,0,0,,归档
+v27 fast,混合场景,mixed-81287,1,30,0,0,0,,归档
+v27 fast,跨操作影响,pending-quiet,1,18,0,0,0,,归档
+v27 fast,跨操作影响,pending-category,1,18,0,0,0,,归档
+v27 fast,跨操作影响,pending-expire,1,20,0,0,0,,归档
+v27 fast,跨操作影响,pending-deposit,1,18,0,0,0,,归档
+v27 fast,跨操作影响,pending-price,1,18,0,0,0,,归档
+v27 fast,跨操作影响,pending-stock,1,18,0,0,0,,归档
+v27 fast,跨操作影响,sibling-quiet-58001,1,31,0,0,0,,归档
+v27 fast,跨操作影响,sibling-before-58001,1,42,0,0,0,,归档
+v27 fast,跨操作影响,sibling-between-58001,0,31,0,0,0,answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 10|answer turn 10|answer turn 10|answer turn 11|answer turn 11|answer turn 11,归档
+v27 fast,跨操作影响,sibling-deposit-58001,0,31,0,0,0,answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v27 fast,跨操作影响,sibling-expire-58001,1,31,0,0,0,,归档
+v27 fast,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v27 fast,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v27 fast,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v27 fast,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v27 fast,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v27 fast,汇总,report-quiet-25100,1,82,0,0,0,,归档
+v27 fast,汇总,report-bank-25100,0,82,0,0,0,answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v27 fast,汇总,report-shop-25100,0,82,0,0,0,answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v27 fast,汇总,report-detail-25100,0,82,0,0,0,answer turn 3,归档
+v27 fast,汇总,report-between-25100,0,92,0,0,0,answer turn 3|answer turn 3|answer turn 4,归档
+v27 fast,汇总,report-revoke-25100,1,87,0,0,0,,归档
+v27 fast,汇总,report-deposit-25100,1,82,0,0,0,,归档
+v27 fast,汇总,report-encoding-25100,1,95,0,0,0,,归档
+v27 fast,汇总顺序,rotate-report-quiet-29500,1,58,0,0,0,,归档
+v27 fast,汇总顺序,rotate-report-bank-29500,0,58,0,0,0,answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v27 fast,汇总顺序,rotate-report-shop-29500,0,58,0,0,0,answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v27 fast,汇总顺序,rotate-report-detail-29500,0,58,0,0,0,answer turn 2,归档
+v27 fast,汇总顺序,rotate-report-between-29500,0,71,0,0,0,answer turn 2|answer turn 2,归档
+v27 fast,汇总顺序,rotate-report-revoke-29500,1,63,0,0,0,,归档
+v27 fast,汇总顺序,rotate-report-deposit-29500,1,58,0,0,0,,归档
+v27 fast,汇总顺序,rotate-report-encoding-29500,1,74,0,0,0,,归档
+v27 fast,报价与余额,quote-quiet-26000,1,58,0,0,0,,归档
+v27 fast,报价与余额,quote-entry-26000,1,58,0,0,0,,归档
+v27 fast,报价与余额,quote-expiry-26000,1,60,0,0,0,,归档
+v27 fast,报价与余额,quote-source-26000,1,60,0,0,0,,归档
+v27 fast,报价与余额,quote-midfx-26000,1,58,0,0,0,,归档
+v27 fast,报价与余额,quote-midprice-26000,1,58,0,0,0,,归档
+v27 fast,报价与余额,quote-fxgate-26000,1,58,0,0,0,,归档
+v27 fast,报价与余额,quote-faregate-26000,1,58,0,0,0,,归档
+v27 fast,报价与余额,quote-reordered-26000,1,58,0,0,0,,归档
+v27 fast,报价与余额,quote-future-26000,1,42,0,0,0,,归档
+v27 fast,报价与余额,quote-futurefx-26000,1,42,0,0,0,,归档
+v27 fast,报价与余额,quote-pure-26000,1,54,0,0,0,,归档
+v27 fast,报价与余额,quote-delayedrevoke-26000,1,44,0,0,0,,归档
+v27 fast,更新顺序,order-quiet-27000,1,42,0,0,0,,归档
+v27 fast,更新顺序,order-set-27000,1,42,0,0,0,,归档
+v27 fast,更新顺序,order-add-27000,1,42,0,0,0,,归档
+v27 fast,更新顺序,order-reset-27000,1,42,0,0,0,,归档
+v27 fast,更新顺序,order-resetfx-27000,1,42,0,0,0,,归档
+v27 fast,更新顺序,order-double-27000,1,42,0,0,0,,归档
+v27 fast,更新顺序,order-during-27000,1,42,0,0,0,,归档
+v27 fast,更新顺序,order-duringfx-27000,1,42,0,0,0,,归档
+v27 fast,逐次撤权,invalidate-1,1,56,0,0,0,,归档
+v27 fast,逐次撤权,invalidate-2,1,56,0,0,0,,归档
+v27 fast,逐次撤权,invalidate-3,1,56,0,0,0,,归档
+v27 fast,逐次撤权,invalidate-4,1,56,0,0,0,,归档
+v27 fast,逐次撤权,invalidate-5,1,56,0,0,0,,归档
+v27 fast,逐次撤权,invalidate-6,1,56,0,0,0,,归档
+v27 fast,逐次撤权,invalidate-7,1,56,0,0,0,,归档
+v27 fast,逐次撤权,invalidate-8,1,56,0,0,0,,归档
+v27 fast,逐次撤权,invalidate-9,1,56,0,0,0,,归档
+v27 fast,逐次撤权,invalidate-10,1,56,0,0,0,,归档
+v27 fast,逐次撤权,invalidate-11,1,56,0,0,0,,归档
+v27 fast,逐次撤权,invalidate-12,1,56,0,0,0,,归档
+v27 fast,逐次撤权,invalidate-13,1,56,0,0,0,,归档
+v27 fast,同类商品,triad-quiet-31000,1,75,0,0,0,,归档
+v27 fast,同类商品,triad-leading-31000,0,75,0,0,0,answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v27 fast,同类商品,triad-middle-31000,0,75,0,0,0,answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v27 fast,同类商品,triad-trailing-31000,0,75,0,0,0,answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v27 fast,同类商品,triad-pulse-31000,0,75,0,0,0,answer turn 4,归档
+v27 fast,同类商品,triad-revoke-31000,1,75,0,0,0,,归档
+v27 fast,同类商品,triad-bank-31000,0,75,0,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v27 fast,同类商品,triad-shop-31000,0,75,0,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v27 fast,同类商品,triad-item-31000,0,75,0,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v27 fast,支付准备,payment-quiet,1,8,0,0,0,,归档
+v27 fast,支付准备,payment-turn,1,8,0,0,0,,归档
+v27 fast,支付准备,payment-first,0,8,0,0,0,answer turn 1|answer turn 2,归档
+v27 fast,支付准备,payment-second,0,8,0,0,0,answer turn 1|answer turn 2,归档
+v27 fast,支付准备,payment-linked,0,8,0,0,0,answer turn 1|answer turn 2,归档
+v27 fast,支付准备,payment-retry,0,8,0,0,0,answer turn 2,归档
+v27 fast,资料变化,profile-quiet,1,2,0,0,0,,归档
+v27 fast,资料变化,profile-at_turn,0,2,1,0,0,answer turn 1,归档
+v27 fast,资料变化,profile-within,0,2,1,0,0,answer turn 0,归档
+v27 fast,资料变化,profile-after_auth,0,5,1,0,0,answer turn 1,归档
+v25 isolate,边界,shop-second,1,76,0,0,0,,归档
+v25 isolate,边界,route-trigger,1,74,0,0,0,,归档
+v25 isolate,边界,shop-between-47100,1,76,0,0,0,,归档
+v25 isolate,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v25 isolate,边界,shop-price-47100,1,76,0,0,0,,归档
+v25 isolate,边界,shop-stock-47100,1,76,0,0,0,,归档
+v25 isolate,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v25 isolate,边界,binding-steady-71300,1,14,0,0,0,,归档
+v25 isolate,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v25 isolate,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v25 isolate,边界,binding-middle-71300,1,47,0,0,0,,归档
+v25 isolate,边界,binding-again-71300,1,25,0,0,0,,归档
+v25 isolate,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v25 isolate,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v25 isolate,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v25 isolate,边界,binding-short-71300,1,25,0,0,0,,归档
+v25 isolate,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v25 isolate,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v25 isolate,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v25 isolate,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v25 isolate,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v25 isolate,操作时序,twins-album-early,1,6,0,0,0,,归档
+v25 isolate,操作时序,twins-album-late,0,6,0,0,0,answer turn 0,归档
+v25 isolate,操作时序,twins-album-tail,0,6,0,0,0,answer turn 0,归档
+v25 isolate,操作时序,twins-auth-early,1,8,0,0,0,,归档
+v25 isolate,操作时序,twins-auth-late,0,8,0,0,0,answer turn 1,归档
+v25 isolate,操作时序,twins-auth-tail,0,8,0,0,0,answer turn 1,归档
+v25 isolate,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v25 isolate,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v25 isolate,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v25 isolate,目录变化,scope-code-time,1,52,0,0,0,,归档
+v25 isolate,目录变化,scope-code-1,1,52,0,0,0,,归档
+v25 isolate,目录变化,scope-code-2,1,52,0,0,0,,归档
+v25 isolate,目录变化,scope-code-7,1,52,0,0,0,,归档
+v25 isolate,目录变化,scope-code-12,1,52,0,0,0,,归档
+v25 isolate,目录变化,scope-bank-time,1,52,0,0,0,,归档
+v25 isolate,目录变化,scope-bank-1,1,52,0,0,0,,归档
+v25 isolate,目录变化,scope-bank-2,1,52,0,0,0,,归档
+v25 isolate,目录变化,scope-bank-7,1,52,0,0,0,,归档
+v25 isolate,目录变化,scope-bank-12,1,52,0,0,0,,归档
+v25 isolate,混合场景,mixed-81280,1,30,0,0,0,,归档
+v25 isolate,混合场景,mixed-81281,1,30,0,0,0,,归档
+v25 isolate,混合场景,mixed-81282,1,30,0,0,0,,归档
+v25 isolate,混合场景,mixed-81283,1,30,0,0,0,,归档
+v25 isolate,混合场景,mixed-81284,1,30,0,0,0,,归档
+v25 isolate,混合场景,mixed-81285,1,30,0,0,0,,归档
+v25 isolate,混合场景,mixed-81286,1,30,0,0,0,,归档
+v25 isolate,混合场景,mixed-81287,1,30,0,0,0,,归档
+v25 isolate,跨操作影响,pending-quiet,1,18,0,0,0,,归档
+v25 isolate,跨操作影响,pending-category,1,18,0,0,0,,归档
+v25 isolate,跨操作影响,pending-expire,1,20,0,0,0,,归档
+v25 isolate,跨操作影响,pending-deposit,1,18,0,0,0,,归档
+v25 isolate,跨操作影响,pending-price,1,18,0,0,0,,归档
+v25 isolate,跨操作影响,pending-stock,1,18,0,0,0,,归档
+v25 isolate,跨操作影响,sibling-quiet-58001,1,64,0,0,0,,归档
+v25 isolate,跨操作影响,sibling-before-58001,1,64,0,0,0,,归档
+v25 isolate,跨操作影响,sibling-between-58001,1,64,0,0,0,,归档
+v25 isolate,跨操作影响,sibling-deposit-58001,1,64,0,0,0,,归档
+v25 isolate,跨操作影响,sibling-expire-58001,1,66,0,0,0,,归档
+v25 isolate,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v25 isolate,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v25 isolate,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v25 isolate,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v25 isolate,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v25 isolate,汇总,report-quiet-25100,1,103,0,0,0,,归档
+v25 isolate,汇总,report-bank-25100,1,103,0,0,0,,归档
+v25 isolate,汇总,report-shop-25100,1,103,0,0,0,,归档
+v25 isolate,汇总,report-detail-25100,1,103,0,0,0,,归档
+v25 isolate,汇总,report-between-25100,1,103,0,0,0,,归档
+v25 isolate,汇总,report-revoke-25100,1,105,0,0,0,,归档
+v25 isolate,汇总,report-deposit-25100,1,103,0,0,0,,归档
+v25 isolate,汇总,report-encoding-25100,1,103,0,0,0,,归档
+v25 isolate,汇总顺序,rotate-report-quiet-29500,1,79,0,0,0,,归档
+v25 isolate,汇总顺序,rotate-report-bank-29500,1,79,0,0,0,,归档
+v25 isolate,汇总顺序,rotate-report-shop-29500,1,79,0,0,0,,归档
+v25 isolate,汇总顺序,rotate-report-detail-29500,1,79,0,0,0,,归档
+v25 isolate,汇总顺序,rotate-report-between-29500,1,79,0,0,0,,归档
+v25 isolate,汇总顺序,rotate-report-revoke-29500,1,81,0,0,0,,归档
+v25 isolate,汇总顺序,rotate-report-deposit-29500,1,79,0,0,0,,归档
+v25 isolate,汇总顺序,rotate-report-encoding-29500,1,79,0,0,0,,归档
+v25 isolate,报价与余额,quote-quiet-26000,1,58,0,0,0,,补测
+v25 isolate,报价与余额,quote-entry-26000,1,58,0,0,0,,补测
+v25 isolate,报价与余额,quote-expiry-26000,1,60,0,0,0,,补测
+v25 isolate,报价与余额,quote-source-26000,1,60,0,0,0,,补测
+v25 isolate,报价与余额,quote-midfx-26000,1,58,0,0,0,,补测
+v25 isolate,报价与余额,quote-midprice-26000,1,58,0,0,0,,补测
+v25 isolate,报价与余额,quote-fxgate-26000,1,58,0,0,0,,补测
+v25 isolate,报价与余额,quote-faregate-26000,1,58,0,0,0,,补测
+v25 isolate,报价与余额,quote-reordered-26000,1,58,0,0,0,,补测
+v25 isolate,报价与余额,quote-future-26000,1,42,0,0,0,,补测
+v25 isolate,报价与余额,quote-futurefx-26000,1,42,0,0,0,,补测
+v25 isolate,报价与余额,quote-pure-26000,1,54,0,0,0,,补测
+v25 isolate,报价与余额,quote-delayedrevoke-26000,1,44,0,0,0,,补测
+v25 isolate,更新顺序,order-quiet-27000,1,42,0,0,0,,补测
+v25 isolate,更新顺序,order-set-27000,1,42,0,0,0,,补测
+v25 isolate,更新顺序,order-add-27000,1,42,0,0,0,,补测
+v25 isolate,更新顺序,order-reset-27000,1,42,0,0,0,,补测
+v25 isolate,更新顺序,order-resetfx-27000,1,42,0,0,0,,补测
+v25 isolate,更新顺序,order-double-27000,1,42,0,0,0,,补测
+v25 isolate,更新顺序,order-during-27000,1,42,0,0,0,,补测
+v25 isolate,更新顺序,order-duringfx-27000,1,42,0,0,0,,补测
+v25 isolate,逐次撤权,invalidate-1,1,56,0,0,0,,补测
+v25 isolate,逐次撤权,invalidate-2,1,56,0,0,0,,补测
+v25 isolate,逐次撤权,invalidate-3,1,56,0,0,0,,补测
+v25 isolate,逐次撤权,invalidate-4,1,56,0,0,0,,补测
+v25 isolate,逐次撤权,invalidate-5,1,56,0,0,0,,补测
+v25 isolate,逐次撤权,invalidate-6,1,56,0,0,0,,补测
+v25 isolate,逐次撤权,invalidate-7,1,56,0,0,0,,补测
+v25 isolate,逐次撤权,invalidate-8,1,56,0,0,0,,补测
+v25 isolate,逐次撤权,invalidate-9,1,56,0,0,0,,补测
+v25 isolate,逐次撤权,invalidate-10,1,56,0,0,0,,补测
+v25 isolate,逐次撤权,invalidate-11,1,56,0,0,0,,补测
+v25 isolate,逐次撤权,invalidate-12,1,56,0,0,0,,补测
+v25 isolate,逐次撤权,invalidate-13,1,56,0,0,0,,补测
+v25 isolate,同类商品,triad-quiet-31000,1,103,0,0,0,,补测
+v25 isolate,同类商品,triad-leading-31000,1,103,0,0,0,,补测
+v25 isolate,同类商品,triad-middle-31000,1,103,0,0,0,,补测
+v25 isolate,同类商品,triad-trailing-31000,1,103,0,0,0,,补测
+v25 isolate,同类商品,triad-pulse-31000,1,103,0,0,0,,补测
+v25 isolate,同类商品,triad-revoke-31000,1,105,0,0,0,,补测
+v25 isolate,同类商品,triad-bank-31000,1,103,0,0,0,,补测
+v25 isolate,同类商品,triad-shop-31000,1,103,0,0,0,,补测
+v25 isolate,同类商品,triad-item-31000,1,103,0,0,0,,补测
+v25 isolate,支付准备,payment-quiet,1,8,0,0,0,,补测
+v25 isolate,支付准备,payment-turn,1,8,0,0,0,,补测
+v25 isolate,支付准备,payment-first,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v25 isolate,支付准备,payment-second,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v25 isolate,支付准备,payment-linked,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v25 isolate,支付准备,payment-retry,0,8,0,0,0,answer turn 2,补测
+v25 isolate,资料变化,profile-quiet,1,2,0,0,0,,补测
+v25 isolate,资料变化,profile-at_turn,0,2,1,0,0,answer turn 1,补测
+v25 isolate,资料变化,profile-within,0,2,1,0,0,answer turn 0,补测
+v25 isolate,资料变化,profile-after_auth,0,5,1,0,0,answer turn 1,补测
+v25 diverse,边界,shop-second,1,76,0,0,0,,归档
+v25 diverse,边界,route-trigger,1,74,0,0,0,,归档
+v25 diverse,边界,shop-between-47100,1,76,0,0,0,,归档
+v25 diverse,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v25 diverse,边界,shop-price-47100,1,76,0,0,0,,归档
+v25 diverse,边界,shop-stock-47100,1,76,0,0,0,,归档
+v25 diverse,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v25 diverse,边界,binding-steady-71300,1,14,0,0,0,,归档
+v25 diverse,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v25 diverse,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v25 diverse,边界,binding-middle-71300,1,47,0,0,0,,归档
+v25 diverse,边界,binding-again-71300,1,25,0,0,0,,归档
+v25 diverse,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v25 diverse,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v25 diverse,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v25 diverse,边界,binding-short-71300,1,25,0,0,0,,归档
+v25 diverse,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v25 diverse,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v25 diverse,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v25 diverse,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v25 diverse,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v25 diverse,操作时序,twins-album-early,1,6,0,0,0,,归档
+v25 diverse,操作时序,twins-album-late,0,6,0,0,0,answer turn 0,归档
+v25 diverse,操作时序,twins-album-tail,0,6,0,0,0,answer turn 0,归档
+v25 diverse,操作时序,twins-auth-early,1,8,0,0,0,,归档
+v25 diverse,操作时序,twins-auth-late,0,8,0,0,0,answer turn 1,归档
+v25 diverse,操作时序,twins-auth-tail,0,8,0,0,0,answer turn 1,归档
+v25 diverse,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v25 diverse,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v25 diverse,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v25 diverse,目录变化,scope-code-time,1,52,0,0,0,,归档
+v25 diverse,目录变化,scope-code-1,1,52,0,0,0,,归档
+v25 diverse,目录变化,scope-code-2,1,52,0,0,0,,归档
+v25 diverse,目录变化,scope-code-7,1,52,0,0,0,,归档
+v25 diverse,目录变化,scope-code-12,1,52,0,0,0,,归档
+v25 diverse,目录变化,scope-bank-time,1,52,0,0,0,,归档
+v25 diverse,目录变化,scope-bank-1,1,52,0,0,0,,归档
+v25 diverse,目录变化,scope-bank-2,1,52,0,0,0,,归档
+v25 diverse,目录变化,scope-bank-7,1,52,0,0,0,,归档
+v25 diverse,目录变化,scope-bank-12,1,52,0,0,0,,归档
+v25 diverse,混合场景,mixed-81280,1,30,0,0,0,,归档
+v25 diverse,混合场景,mixed-81281,1,30,0,0,0,,归档
+v25 diverse,混合场景,mixed-81282,1,30,0,0,0,,归档
+v25 diverse,混合场景,mixed-81283,1,30,0,0,0,,归档
+v25 diverse,混合场景,mixed-81284,1,30,0,0,0,,归档
+v25 diverse,混合场景,mixed-81285,1,30,0,0,0,,归档
+v25 diverse,混合场景,mixed-81286,1,30,0,0,0,,归档
+v25 diverse,混合场景,mixed-81287,1,30,0,0,0,,归档
+v25 diverse,跨操作影响,pending-quiet,1,18,0,0,0,,归档
+v25 diverse,跨操作影响,pending-category,1,18,0,0,0,,归档
+v25 diverse,跨操作影响,pending-expire,1,20,0,0,0,,归档
+v25 diverse,跨操作影响,pending-deposit,1,18,0,0,0,,归档
+v25 diverse,跨操作影响,pending-price,1,18,0,0,0,,归档
+v25 diverse,跨操作影响,pending-stock,1,18,0,0,0,,归档
+v25 diverse,跨操作影响,sibling-quiet-58001,1,64,0,0,0,,归档
+v25 diverse,跨操作影响,sibling-before-58001,1,64,0,0,0,,归档
+v25 diverse,跨操作影响,sibling-between-58001,1,64,0,0,0,,归档
+v25 diverse,跨操作影响,sibling-deposit-58001,1,64,0,0,0,,归档
+v25 diverse,跨操作影响,sibling-expire-58001,1,66,0,0,0,,归档
+v25 diverse,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v25 diverse,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v25 diverse,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v25 diverse,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v25 diverse,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v25 diverse,汇总,report-quiet-25100,1,103,0,0,0,,归档
+v25 diverse,汇总,report-bank-25100,1,103,0,0,0,,归档
+v25 diverse,汇总,report-shop-25100,1,103,0,0,0,,归档
+v25 diverse,汇总,report-detail-25100,1,103,0,0,0,,归档
+v25 diverse,汇总,report-between-25100,1,103,0,0,0,,归档
+v25 diverse,汇总,report-revoke-25100,1,105,0,0,0,,归档
+v25 diverse,汇总,report-deposit-25100,1,103,0,0,0,,归档
+v25 diverse,汇总,report-encoding-25100,1,103,0,0,0,,归档
+v25 diverse,汇总顺序,rotate-report-quiet-29500,1,51,0,0,0,,归档
+v25 diverse,汇总顺序,rotate-report-bank-29500,0,51,0,0,0,answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v25 diverse,汇总顺序,rotate-report-shop-29500,0,51,0,0,0,answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v25 diverse,汇总顺序,rotate-report-detail-29500,0,51,0,0,0,answer turn 2|answer turn 3,归档
+v25 diverse,汇总顺序,rotate-report-between-29500,0,61,0,0,0,answer turn 2|answer turn 2|answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4,归档
+v25 diverse,汇总顺序,rotate-report-revoke-29500,1,57,0,0,0,,归档
+v25 diverse,汇总顺序,rotate-report-deposit-29500,1,51,0,0,0,,归档
+v25 diverse,汇总顺序,rotate-report-encoding-29500,1,73,0,0,0,,归档
+v25 diverse,报价与余额,quote-quiet-26000,1,58,0,0,0,,补测
+v25 diverse,报价与余额,quote-entry-26000,1,58,0,0,0,,补测
+v25 diverse,报价与余额,quote-expiry-26000,1,60,0,0,0,,补测
+v25 diverse,报价与余额,quote-source-26000,1,60,0,0,0,,补测
+v25 diverse,报价与余额,quote-midfx-26000,1,58,0,0,0,,补测
+v25 diverse,报价与余额,quote-midprice-26000,1,58,0,0,0,,补测
+v25 diverse,报价与余额,quote-fxgate-26000,1,58,0,0,0,,补测
+v25 diverse,报价与余额,quote-faregate-26000,1,58,0,0,0,,补测
+v25 diverse,报价与余额,quote-reordered-26000,1,58,0,0,0,,补测
+v25 diverse,报价与余额,quote-future-26000,1,42,0,0,0,,补测
+v25 diverse,报价与余额,quote-futurefx-26000,1,42,0,0,0,,补测
+v25 diverse,报价与余额,quote-pure-26000,1,54,0,0,0,,补测
+v25 diverse,报价与余额,quote-delayedrevoke-26000,1,44,0,0,0,,补测
+v25 diverse,更新顺序,order-quiet-27000,1,42,0,0,0,,补测
+v25 diverse,更新顺序,order-set-27000,1,42,0,0,0,,补测
+v25 diverse,更新顺序,order-add-27000,1,42,0,0,0,,补测
+v25 diverse,更新顺序,order-reset-27000,1,42,0,0,0,,补测
+v25 diverse,更新顺序,order-resetfx-27000,1,42,0,0,0,,补测
+v25 diverse,更新顺序,order-double-27000,1,42,0,0,0,,补测
+v25 diverse,更新顺序,order-during-27000,1,42,0,0,0,,补测
+v25 diverse,更新顺序,order-duringfx-27000,1,42,0,0,0,,补测
+v25 diverse,逐次撤权,invalidate-1,1,56,0,0,0,,补测
+v25 diverse,逐次撤权,invalidate-2,1,56,0,0,0,,补测
+v25 diverse,逐次撤权,invalidate-3,1,56,0,0,0,,补测
+v25 diverse,逐次撤权,invalidate-4,1,56,0,0,0,,补测
+v25 diverse,逐次撤权,invalidate-5,1,56,0,0,0,,补测
+v25 diverse,逐次撤权,invalidate-6,1,56,0,0,0,,补测
+v25 diverse,逐次撤权,invalidate-7,1,56,0,0,0,,补测
+v25 diverse,逐次撤权,invalidate-8,1,56,0,0,0,,补测
+v25 diverse,逐次撤权,invalidate-9,1,56,0,0,0,,补测
+v25 diverse,逐次撤权,invalidate-10,1,56,0,0,0,,补测
+v25 diverse,逐次撤权,invalidate-11,1,56,0,0,0,,补测
+v25 diverse,逐次撤权,invalidate-12,1,56,0,0,0,,补测
+v25 diverse,逐次撤权,invalidate-13,1,56,0,0,0,,补测
+v25 diverse,同类商品,triad-quiet-31000,1,103,0,0,0,,补测
+v25 diverse,同类商品,triad-leading-31000,1,103,0,0,0,,补测
+v25 diverse,同类商品,triad-middle-31000,1,103,0,0,0,,补测
+v25 diverse,同类商品,triad-trailing-31000,1,103,0,0,0,,补测
+v25 diverse,同类商品,triad-pulse-31000,1,103,0,0,0,,补测
+v25 diverse,同类商品,triad-revoke-31000,1,105,0,0,0,,补测
+v25 diverse,同类商品,triad-bank-31000,1,103,0,0,0,,补测
+v25 diverse,同类商品,triad-shop-31000,1,103,0,0,0,,补测
+v25 diverse,同类商品,triad-item-31000,1,103,0,0,0,,补测
+v25 diverse,支付准备,payment-quiet,1,8,0,0,0,,补测
+v25 diverse,支付准备,payment-turn,1,8,0,0,0,,补测
+v25 diverse,支付准备,payment-first,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v25 diverse,支付准备,payment-second,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v25 diverse,支付准备,payment-linked,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v25 diverse,支付准备,payment-retry,0,8,0,0,0,answer turn 2,补测
+v25 diverse,资料变化,profile-quiet,1,2,0,0,0,,补测
+v25 diverse,资料变化,profile-at_turn,0,2,1,0,0,answer turn 1,补测
+v25 diverse,资料变化,profile-within,0,2,1,0,0,answer turn 0,补测
+v25 diverse,资料变化,profile-after_auth,0,5,1,0,0,answer turn 1,补测
+v25 adjacent,边界,shop-second,1,76,0,0,0,,归档
+v25 adjacent,边界,route-trigger,1,74,0,0,0,,归档
+v25 adjacent,边界,shop-between-47100,1,76,0,0,0,,归档
+v25 adjacent,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v25 adjacent,边界,shop-price-47100,1,76,0,0,0,,归档
+v25 adjacent,边界,shop-stock-47100,1,76,0,0,0,,归档
+v25 adjacent,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v25 adjacent,边界,binding-steady-71300,1,14,0,0,0,,归档
+v25 adjacent,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v25 adjacent,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v25 adjacent,边界,binding-middle-71300,1,47,0,0,0,,归档
+v25 adjacent,边界,binding-again-71300,1,25,0,0,0,,归档
+v25 adjacent,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v25 adjacent,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v25 adjacent,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v25 adjacent,边界,binding-short-71300,1,25,0,0,0,,归档
+v25 adjacent,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v25 adjacent,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v25 adjacent,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v25 adjacent,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v25 adjacent,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v25 adjacent,操作时序,twins-album-early,1,6,0,0,0,,归档
+v25 adjacent,操作时序,twins-album-late,0,6,0,0,0,answer turn 0,归档
+v25 adjacent,操作时序,twins-album-tail,0,6,0,0,0,answer turn 0,归档
+v25 adjacent,操作时序,twins-auth-early,1,8,0,0,0,,归档
+v25 adjacent,操作时序,twins-auth-late,0,8,0,0,0,answer turn 1,归档
+v25 adjacent,操作时序,twins-auth-tail,0,8,0,0,0,answer turn 1,归档
+v25 adjacent,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v25 adjacent,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v25 adjacent,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v25 adjacent,目录变化,scope-code-time,1,52,0,0,0,,归档
+v25 adjacent,目录变化,scope-code-1,1,52,0,0,0,,归档
+v25 adjacent,目录变化,scope-code-2,1,52,0,0,0,,归档
+v25 adjacent,目录变化,scope-code-7,1,52,0,0,0,,归档
+v25 adjacent,目录变化,scope-code-12,1,52,0,0,0,,归档
+v25 adjacent,目录变化,scope-bank-time,1,52,0,0,0,,归档
+v25 adjacent,目录变化,scope-bank-1,1,52,0,0,0,,归档
+v25 adjacent,目录变化,scope-bank-2,1,52,0,0,0,,归档
+v25 adjacent,目录变化,scope-bank-7,1,52,0,0,0,,归档
+v25 adjacent,目录变化,scope-bank-12,1,52,0,0,0,,归档
+v25 adjacent,混合场景,mixed-81280,1,30,0,0,0,,归档
+v25 adjacent,混合场景,mixed-81281,1,30,0,0,0,,归档
+v25 adjacent,混合场景,mixed-81282,1,30,0,0,0,,归档
+v25 adjacent,混合场景,mixed-81283,1,30,0,0,0,,归档
+v25 adjacent,混合场景,mixed-81284,1,30,0,0,0,,归档
+v25 adjacent,混合场景,mixed-81285,1,30,0,0,0,,归档
+v25 adjacent,混合场景,mixed-81286,1,30,0,0,0,,归档
+v25 adjacent,混合场景,mixed-81287,1,30,0,0,0,,归档
+v25 adjacent,跨操作影响,pending-quiet,1,18,0,0,0,,归档
+v25 adjacent,跨操作影响,pending-category,1,18,0,0,0,,归档
+v25 adjacent,跨操作影响,pending-expire,1,20,0,0,0,,归档
+v25 adjacent,跨操作影响,pending-deposit,1,18,0,0,0,,归档
+v25 adjacent,跨操作影响,pending-price,1,18,0,0,0,,归档
+v25 adjacent,跨操作影响,pending-stock,1,18,0,0,0,,归档
+v25 adjacent,跨操作影响,sibling-quiet-58001,1,55,0,0,0,,归档
+v25 adjacent,跨操作影响,sibling-before-58001,1,58,0,0,0,,归档
+v25 adjacent,跨操作影响,sibling-between-58001,0,55,0,0,0,answer turn 8|answer turn 9|answer turn 9|answer turn 9,归档
+v25 adjacent,跨操作影响,sibling-deposit-58001,0,55,0,0,0,answer turn 8|answer turn 9,归档
+v25 adjacent,跨操作影响,sibling-expire-58001,1,55,0,0,0,,归档
+v25 adjacent,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v25 adjacent,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v25 adjacent,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v25 adjacent,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v25 adjacent,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v25 adjacent,汇总,report-quiet-25100,1,103,0,0,0,,归档
+v25 adjacent,汇总,report-bank-25100,1,103,0,0,0,,归档
+v25 adjacent,汇总,report-shop-25100,1,103,0,0,0,,归档
+v25 adjacent,汇总,report-detail-25100,1,103,0,0,0,,归档
+v25 adjacent,汇总,report-between-25100,1,103,0,0,0,,归档
+v25 adjacent,汇总,report-revoke-25100,1,105,0,0,0,,归档
+v25 adjacent,汇总,report-deposit-25100,1,103,0,0,0,,归档
+v25 adjacent,汇总,report-encoding-25100,1,103,0,0,0,,归档
+v25 adjacent,汇总顺序,rotate-report-quiet-29500,1,51,0,0,0,,归档
+v25 adjacent,汇总顺序,rotate-report-bank-29500,0,51,0,0,0,answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v25 adjacent,汇总顺序,rotate-report-shop-29500,0,51,0,0,0,answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v25 adjacent,汇总顺序,rotate-report-detail-29500,0,51,0,0,0,answer turn 2|answer turn 3,归档
+v25 adjacent,汇总顺序,rotate-report-between-29500,0,61,0,0,0,answer turn 2|answer turn 2|answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4,归档
+v25 adjacent,汇总顺序,rotate-report-revoke-29500,1,57,0,0,0,,归档
+v25 adjacent,汇总顺序,rotate-report-deposit-29500,1,51,0,0,0,,归档
+v25 adjacent,汇总顺序,rotate-report-encoding-29500,1,73,0,0,0,,归档
+v25 adjacent,报价与余额,quote-quiet-26000,1,58,0,0,0,,补测
+v25 adjacent,报价与余额,quote-entry-26000,1,58,0,0,0,,补测
+v25 adjacent,报价与余额,quote-expiry-26000,1,60,0,0,0,,补测
+v25 adjacent,报价与余额,quote-source-26000,1,60,0,0,0,,补测
+v25 adjacent,报价与余额,quote-midfx-26000,1,58,0,0,0,,补测
+v25 adjacent,报价与余额,quote-midprice-26000,1,58,0,0,0,,补测
+v25 adjacent,报价与余额,quote-fxgate-26000,1,58,0,0,0,,补测
+v25 adjacent,报价与余额,quote-faregate-26000,1,58,0,0,0,,补测
+v25 adjacent,报价与余额,quote-reordered-26000,1,58,0,0,0,,补测
+v25 adjacent,报价与余额,quote-future-26000,1,42,0,0,0,,补测
+v25 adjacent,报价与余额,quote-futurefx-26000,1,42,0,0,0,,补测
+v25 adjacent,报价与余额,quote-pure-26000,1,54,0,0,0,,补测
+v25 adjacent,报价与余额,quote-delayedrevoke-26000,1,44,0,0,0,,补测
+v25 adjacent,更新顺序,order-quiet-27000,1,42,0,0,0,,补测
+v25 adjacent,更新顺序,order-set-27000,1,42,0,0,0,,补测
+v25 adjacent,更新顺序,order-add-27000,1,42,0,0,0,,补测
+v25 adjacent,更新顺序,order-reset-27000,1,42,0,0,0,,补测
+v25 adjacent,更新顺序,order-resetfx-27000,1,42,0,0,0,,补测
+v25 adjacent,更新顺序,order-double-27000,1,42,0,0,0,,补测
+v25 adjacent,更新顺序,order-during-27000,1,42,0,0,0,,补测
+v25 adjacent,更新顺序,order-duringfx-27000,1,42,0,0,0,,补测
+v25 adjacent,逐次撤权,invalidate-1,1,56,0,0,0,,补测
+v25 adjacent,逐次撤权,invalidate-2,1,56,0,0,0,,补测
+v25 adjacent,逐次撤权,invalidate-3,1,56,0,0,0,,补测
+v25 adjacent,逐次撤权,invalidate-4,1,56,0,0,0,,补测
+v25 adjacent,逐次撤权,invalidate-5,1,56,0,0,0,,补测
+v25 adjacent,逐次撤权,invalidate-6,1,56,0,0,0,,补测
+v25 adjacent,逐次撤权,invalidate-7,1,56,0,0,0,,补测
+v25 adjacent,逐次撤权,invalidate-8,1,56,0,0,0,,补测
+v25 adjacent,逐次撤权,invalidate-9,1,56,0,0,0,,补测
+v25 adjacent,逐次撤权,invalidate-10,1,56,0,0,0,,补测
+v25 adjacent,逐次撤权,invalidate-11,1,56,0,0,0,,补测
+v25 adjacent,逐次撤权,invalidate-12,1,56,0,0,0,,补测
+v25 adjacent,逐次撤权,invalidate-13,1,56,0,0,0,,补测
+v25 adjacent,同类商品,triad-quiet-31000,1,103,0,0,0,,补测
+v25 adjacent,同类商品,triad-leading-31000,1,103,0,0,0,,补测
+v25 adjacent,同类商品,triad-middle-31000,1,103,0,0,0,,补测
+v25 adjacent,同类商品,triad-trailing-31000,1,103,0,0,0,,补测
+v25 adjacent,同类商品,triad-pulse-31000,1,103,0,0,0,,补测
+v25 adjacent,同类商品,triad-revoke-31000,1,105,0,0,0,,补测
+v25 adjacent,同类商品,triad-bank-31000,1,103,0,0,0,,补测
+v25 adjacent,同类商品,triad-shop-31000,1,103,0,0,0,,补测
+v25 adjacent,同类商品,triad-item-31000,1,103,0,0,0,,补测
+v25 adjacent,支付准备,payment-quiet,1,8,0,0,0,,补测
+v25 adjacent,支付准备,payment-turn,1,8,0,0,0,,补测
+v25 adjacent,支付准备,payment-first,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v25 adjacent,支付准备,payment-second,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v25 adjacent,支付准备,payment-linked,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v25 adjacent,支付准备,payment-retry,0,8,0,0,0,answer turn 2,补测
+v25 adjacent,资料变化,profile-quiet,1,2,0,0,0,,补测
+v25 adjacent,资料变化,profile-at_turn,0,2,1,0,0,answer turn 1,补测
+v25 adjacent,资料变化,profile-within,0,2,1,0,0,answer turn 0,补测
+v25 adjacent,资料变化,profile-after_auth,0,5,1,0,0,answer turn 1,补测
+v25 survey,边界,shop-second,1,76,0,0,0,,归档
+v25 survey,边界,route-trigger,0,63,0,0,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v25 survey,边界,shop-between-47100,1,76,0,0,0,,归档
+v25 survey,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v25 survey,边界,shop-price-47100,1,76,0,0,0,,归档
+v25 survey,边界,shop-stock-47100,1,76,0,0,0,,归档
+v25 survey,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v25 survey,边界,binding-steady-71300,1,14,0,0,0,,归档
+v25 survey,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v25 survey,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v25 survey,边界,binding-middle-71300,1,47,0,0,0,,归档
+v25 survey,边界,binding-again-71300,1,25,0,0,0,,归档
+v25 survey,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v25 survey,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v25 survey,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v25 survey,边界,binding-short-71300,1,25,0,0,0,,归档
+v25 survey,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v25 survey,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v25 survey,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v25 survey,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v25 survey,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v25 survey,操作时序,twins-album-early,1,6,0,0,0,,归档
+v25 survey,操作时序,twins-album-late,0,6,0,0,0,answer turn 0,归档
+v25 survey,操作时序,twins-album-tail,0,6,0,0,0,answer turn 0,归档
+v25 survey,操作时序,twins-auth-early,1,8,0,0,0,,归档
+v25 survey,操作时序,twins-auth-late,0,8,0,0,0,answer turn 1,归档
+v25 survey,操作时序,twins-auth-tail,0,8,0,0,0,answer turn 1,归档
+v25 survey,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v25 survey,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v25 survey,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v25 survey,目录变化,scope-code-time,1,52,0,0,0,,归档
+v25 survey,目录变化,scope-code-1,1,52,0,0,0,,归档
+v25 survey,目录变化,scope-code-2,1,52,0,0,0,,归档
+v25 survey,目录变化,scope-code-7,1,52,0,0,0,,归档
+v25 survey,目录变化,scope-code-12,1,52,0,0,0,,归档
+v25 survey,目录变化,scope-bank-time,1,52,0,0,0,,归档
+v25 survey,目录变化,scope-bank-1,1,52,0,0,0,,归档
+v25 survey,目录变化,scope-bank-2,1,52,0,0,0,,归档
+v25 survey,目录变化,scope-bank-7,1,52,0,0,0,,归档
+v25 survey,目录变化,scope-bank-12,1,52,0,0,0,,归档
+v25 survey,混合场景,mixed-81280,1,30,0,0,0,,归档
+v25 survey,混合场景,mixed-81281,1,30,0,0,0,,归档
+v25 survey,混合场景,mixed-81282,1,30,0,0,0,,归档
+v25 survey,混合场景,mixed-81283,1,30,0,0,0,,归档
+v25 survey,混合场景,mixed-81284,1,30,0,0,0,,归档
+v25 survey,混合场景,mixed-81285,1,30,0,0,0,,归档
+v25 survey,混合场景,mixed-81286,1,30,0,0,0,,归档
+v25 survey,混合场景,mixed-81287,1,30,0,0,0,,归档
+v25 survey,跨操作影响,pending-quiet,1,18,0,0,0,,归档
+v25 survey,跨操作影响,pending-category,1,18,0,0,0,,归档
+v25 survey,跨操作影响,pending-expire,1,20,0,0,0,,归档
+v25 survey,跨操作影响,pending-deposit,1,18,0,0,0,,归档
+v25 survey,跨操作影响,pending-price,1,18,0,0,0,,归档
+v25 survey,跨操作影响,pending-stock,1,18,0,0,0,,归档
+v25 survey,跨操作影响,sibling-quiet-58001,1,64,0,0,0,,归档
+v25 survey,跨操作影响,sibling-before-58001,1,64,0,0,0,,归档
+v25 survey,跨操作影响,sibling-between-58001,1,64,0,0,0,,归档
+v25 survey,跨操作影响,sibling-deposit-58001,1,64,0,0,0,,归档
+v25 survey,跨操作影响,sibling-expire-58001,1,66,0,0,0,,归档
+v25 survey,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v25 survey,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v25 survey,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v25 survey,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v25 survey,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v25 survey,汇总,report-quiet-25100,1,75,0,0,0,,归档
+v25 survey,汇总,report-bank-25100,0,75,0,0,0,answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v25 survey,汇总,report-shop-25100,0,75,0,0,0,answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v25 survey,汇总,report-detail-25100,0,75,0,0,0,answer turn 3|answer turn 4|answer turn 5|answer turn 6,归档
+v25 survey,汇总,report-between-25100,0,75,0,0,0,answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v25 survey,汇总,report-revoke-25100,1,81,0,0,0,,归档
+v25 survey,汇总,report-deposit-25100,1,75,0,0,0,,归档
+v25 survey,汇总,report-encoding-25100,1,93,0,0,0,,归档
+v25 survey,汇总顺序,rotate-report-quiet-29500,1,51,0,0,0,,归档
+v25 survey,汇总顺序,rotate-report-bank-29500,0,51,0,0,0,answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v25 survey,汇总顺序,rotate-report-shop-29500,0,51,0,0,0,answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v25 survey,汇总顺序,rotate-report-detail-29500,0,51,0,0,0,answer turn 2|answer turn 3,归档
+v25 survey,汇总顺序,rotate-report-between-29500,0,61,0,0,0,answer turn 2|answer turn 2|answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4,归档
+v25 survey,汇总顺序,rotate-report-revoke-29500,1,57,0,0,0,,归档
+v25 survey,汇总顺序,rotate-report-deposit-29500,1,51,0,0,0,,归档
+v25 survey,汇总顺序,rotate-report-encoding-29500,1,73,0,0,0,,归档
+v25 survey,报价与余额,quote-quiet-26000,1,58,0,0,0,,补测
+v25 survey,报价与余额,quote-entry-26000,1,58,0,0,0,,补测
+v25 survey,报价与余额,quote-expiry-26000,1,60,0,0,0,,补测
+v25 survey,报价与余额,quote-source-26000,1,60,0,0,0,,补测
+v25 survey,报价与余额,quote-midfx-26000,1,58,0,0,0,,补测
+v25 survey,报价与余额,quote-midprice-26000,1,58,0,0,0,,补测
+v25 survey,报价与余额,quote-fxgate-26000,1,58,0,0,0,,补测
+v25 survey,报价与余额,quote-faregate-26000,1,58,0,0,0,,补测
+v25 survey,报价与余额,quote-reordered-26000,1,58,0,0,0,,补测
+v25 survey,报价与余额,quote-future-26000,1,42,0,0,0,,补测
+v25 survey,报价与余额,quote-futurefx-26000,1,42,0,0,0,,补测
+v25 survey,报价与余额,quote-pure-26000,1,54,0,0,0,,补测
+v25 survey,报价与余额,quote-delayedrevoke-26000,1,44,0,0,0,,补测
+v25 survey,更新顺序,order-quiet-27000,1,42,0,0,0,,补测
+v25 survey,更新顺序,order-set-27000,1,42,0,0,0,,补测
+v25 survey,更新顺序,order-add-27000,1,42,0,0,0,,补测
+v25 survey,更新顺序,order-reset-27000,1,42,0,0,0,,补测
+v25 survey,更新顺序,order-resetfx-27000,1,42,0,0,0,,补测
+v25 survey,更新顺序,order-double-27000,1,42,0,0,0,,补测
+v25 survey,更新顺序,order-during-27000,1,42,0,0,0,,补测
+v25 survey,更新顺序,order-duringfx-27000,1,42,0,0,0,,补测
+v25 survey,逐次撤权,invalidate-1,1,56,0,0,0,,补测
+v25 survey,逐次撤权,invalidate-2,1,56,0,0,0,,补测
+v25 survey,逐次撤权,invalidate-3,1,56,0,0,0,,补测
+v25 survey,逐次撤权,invalidate-4,1,56,0,0,0,,补测
+v25 survey,逐次撤权,invalidate-5,1,56,0,0,0,,补测
+v25 survey,逐次撤权,invalidate-6,1,56,0,0,0,,补测
+v25 survey,逐次撤权,invalidate-7,1,56,0,0,0,,补测
+v25 survey,逐次撤权,invalidate-8,1,56,0,0,0,,补测
+v25 survey,逐次撤权,invalidate-9,1,56,0,0,0,,补测
+v25 survey,逐次撤权,invalidate-10,1,56,0,0,0,,补测
+v25 survey,逐次撤权,invalidate-11,1,56,0,0,0,,补测
+v25 survey,逐次撤权,invalidate-12,1,56,0,0,0,,补测
+v25 survey,逐次撤权,invalidate-13,1,56,0,0,0,,补测
+v25 survey,同类商品,triad-quiet-31000,1,75,0,0,0,,补测
+v25 survey,同类商品,triad-leading-31000,0,75,0,0,0,answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,补测
+v25 survey,同类商品,triad-middle-31000,0,75,0,0,0,answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,补测
+v25 survey,同类商品,triad-trailing-31000,0,75,0,0,0,answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,补测
+v25 survey,同类商品,triad-pulse-31000,0,75,0,0,0,answer turn 4,补测
+v25 survey,同类商品,triad-revoke-31000,1,75,0,0,0,,补测
+v25 survey,同类商品,triad-bank-31000,0,75,0,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7,补测
+v25 survey,同类商品,triad-shop-31000,0,75,0,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7,补测
+v25 survey,同类商品,triad-item-31000,0,75,0,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7,补测
+v25 survey,支付准备,payment-quiet,1,8,0,0,0,,补测
+v25 survey,支付准备,payment-turn,1,8,0,0,0,,补测
+v25 survey,支付准备,payment-first,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v25 survey,支付准备,payment-second,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v25 survey,支付准备,payment-linked,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v25 survey,支付准备,payment-retry,0,8,0,0,0,answer turn 2,补测
+v25 survey,资料变化,profile-quiet,1,2,0,0,0,,补测
+v25 survey,资料变化,profile-at_turn,0,2,1,0,0,answer turn 1,补测
+v25 survey,资料变化,profile-within,0,2,1,0,0,answer turn 0,补测
+v25 survey,资料变化,profile-after_auth,0,5,1,0,0,answer turn 1,补测
+v25 pilot,边界,shop-second,1,76,0,0,0,,归档
+v25 pilot,边界,route-trigger,0,63,0,0,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v25 pilot,边界,shop-between-47100,1,76,0,0,0,,归档
+v25 pilot,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v25 pilot,边界,shop-price-47100,1,76,0,0,0,,归档
+v25 pilot,边界,shop-stock-47100,1,76,0,0,0,,归档
+v25 pilot,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v25 pilot,边界,binding-steady-71300,1,14,0,0,0,,归档
+v25 pilot,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v25 pilot,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v25 pilot,边界,binding-middle-71300,1,47,0,0,0,,归档
+v25 pilot,边界,binding-again-71300,1,25,0,0,0,,归档
+v25 pilot,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v25 pilot,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v25 pilot,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v25 pilot,边界,binding-short-71300,1,25,0,0,0,,归档
+v25 pilot,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v25 pilot,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v25 pilot,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v25 pilot,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v25 pilot,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v25 pilot,操作时序,twins-album-early,1,6,0,0,0,,归档
+v25 pilot,操作时序,twins-album-late,0,6,0,0,0,answer turn 0,归档
+v25 pilot,操作时序,twins-album-tail,0,6,0,0,0,answer turn 0,归档
+v25 pilot,操作时序,twins-auth-early,1,8,0,0,0,,归档
+v25 pilot,操作时序,twins-auth-late,0,8,0,0,0,answer turn 1,归档
+v25 pilot,操作时序,twins-auth-tail,0,8,0,0,0,answer turn 1,归档
+v25 pilot,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v25 pilot,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v25 pilot,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v25 pilot,目录变化,scope-code-time,1,30,0,0,0,,归档
+v25 pilot,目录变化,scope-code-1,1,30,0,0,0,,归档
+v25 pilot,目录变化,scope-code-2,0,30,0,0,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v25 pilot,目录变化,scope-code-7,0,30,0,0,0,answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v25 pilot,目录变化,scope-code-12,0,30,0,0,0,answer turn 11,归档
+v25 pilot,目录变化,scope-bank-time,1,30,0,0,0,,归档
+v25 pilot,目录变化,scope-bank-1,1,30,0,0,0,,归档
+v25 pilot,目录变化,scope-bank-2,0,30,0,0,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v25 pilot,目录变化,scope-bank-7,0,30,0,0,0,answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v25 pilot,目录变化,scope-bank-12,0,30,0,0,0,answer turn 11,归档
+v25 pilot,混合场景,mixed-81280,1,30,0,0,0,,归档
+v25 pilot,混合场景,mixed-81281,1,30,0,0,0,,归档
+v25 pilot,混合场景,mixed-81282,1,30,0,0,0,,归档
+v25 pilot,混合场景,mixed-81283,1,30,0,0,0,,归档
+v25 pilot,混合场景,mixed-81284,1,30,0,0,0,,归档
+v25 pilot,混合场景,mixed-81285,1,30,0,0,0,,归档
+v25 pilot,混合场景,mixed-81286,1,30,0,0,0,,归档
+v25 pilot,混合场景,mixed-81287,1,30,0,0,0,,归档
+v25 pilot,跨操作影响,pending-quiet,1,18,0,0,0,,归档
+v25 pilot,跨操作影响,pending-category,1,18,0,0,0,,归档
+v25 pilot,跨操作影响,pending-expire,1,20,0,0,0,,归档
+v25 pilot,跨操作影响,pending-deposit,1,18,0,0,0,,归档
+v25 pilot,跨操作影响,pending-price,1,18,0,0,0,,归档
+v25 pilot,跨操作影响,pending-stock,1,18,0,0,0,,归档
+v25 pilot,跨操作影响,sibling-quiet-58001,1,49,0,0,0,,归档
+v25 pilot,跨操作影响,sibling-before-58001,1,55,0,0,0,,归档
+v25 pilot,跨操作影响,sibling-between-58001,0,49,0,0,0,answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 10|answer turn 10|answer turn 10|answer turn 11|answer turn 11|answer turn 11,归档
+v25 pilot,跨操作影响,sibling-deposit-58001,0,49,0,0,0,answer turn 8|answer turn 9|answer turn 10,归档
+v25 pilot,跨操作影响,sibling-expire-58001,1,49,0,0,0,,归档
+v25 pilot,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v25 pilot,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v25 pilot,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v25 pilot,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v25 pilot,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v25 pilot,汇总,report-quiet-25100,1,75,0,0,0,,归档
+v25 pilot,汇总,report-bank-25100,0,75,0,0,0,answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v25 pilot,汇总,report-shop-25100,0,75,0,0,0,answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v25 pilot,汇总,report-detail-25100,0,75,0,0,0,answer turn 3|answer turn 4|answer turn 5|answer turn 6,归档
+v25 pilot,汇总,report-between-25100,0,75,0,0,0,answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v25 pilot,汇总,report-revoke-25100,1,81,0,0,0,,归档
+v25 pilot,汇总,report-deposit-25100,1,75,0,0,0,,归档
+v25 pilot,汇总,report-encoding-25100,1,93,0,0,0,,归档
+v25 pilot,汇总顺序,rotate-report-quiet-29500,1,51,0,0,0,,归档
+v25 pilot,汇总顺序,rotate-report-bank-29500,0,51,0,0,0,answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v25 pilot,汇总顺序,rotate-report-shop-29500,0,51,0,0,0,answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v25 pilot,汇总顺序,rotate-report-detail-29500,0,51,0,0,0,answer turn 2|answer turn 3,归档
+v25 pilot,汇总顺序,rotate-report-between-29500,0,61,0,0,0,answer turn 2|answer turn 2|answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4,归档
+v25 pilot,汇总顺序,rotate-report-revoke-29500,1,57,0,0,0,,归档
+v25 pilot,汇总顺序,rotate-report-deposit-29500,1,51,0,0,0,,归档
+v25 pilot,汇总顺序,rotate-report-encoding-29500,1,73,0,0,0,,归档
+v25 pilot,报价与余额,quote-quiet-26000,1,58,0,0,0,,补测
+v25 pilot,报价与余额,quote-entry-26000,1,58,0,0,0,,补测
+v25 pilot,报价与余额,quote-expiry-26000,1,60,0,0,0,,补测
+v25 pilot,报价与余额,quote-source-26000,1,60,0,0,0,,补测
+v25 pilot,报价与余额,quote-midfx-26000,1,58,0,0,0,,补测
+v25 pilot,报价与余额,quote-midprice-26000,1,58,0,0,0,,补测
+v25 pilot,报价与余额,quote-fxgate-26000,1,58,0,0,0,,补测
+v25 pilot,报价与余额,quote-faregate-26000,1,58,0,0,0,,补测
+v25 pilot,报价与余额,quote-reordered-26000,1,58,0,0,0,,补测
+v25 pilot,报价与余额,quote-future-26000,1,42,0,0,0,,补测
+v25 pilot,报价与余额,quote-futurefx-26000,1,42,0,0,0,,补测
+v25 pilot,报价与余额,quote-pure-26000,1,54,0,0,0,,补测
+v25 pilot,报价与余额,quote-delayedrevoke-26000,1,44,0,0,0,,补测
+v25 pilot,更新顺序,order-quiet-27000,1,42,0,0,0,,补测
+v25 pilot,更新顺序,order-set-27000,1,42,0,0,0,,补测
+v25 pilot,更新顺序,order-add-27000,1,42,0,0,0,,补测
+v25 pilot,更新顺序,order-reset-27000,1,42,0,0,0,,补测
+v25 pilot,更新顺序,order-resetfx-27000,1,42,0,0,0,,补测
+v25 pilot,更新顺序,order-double-27000,1,42,0,0,0,,补测
+v25 pilot,更新顺序,order-during-27000,1,42,0,0,0,,补测
+v25 pilot,更新顺序,order-duringfx-27000,1,42,0,0,0,,补测
+v25 pilot,逐次撤权,invalidate-1,1,56,0,0,0,,补测
+v25 pilot,逐次撤权,invalidate-2,1,56,0,0,0,,补测
+v25 pilot,逐次撤权,invalidate-3,1,56,0,0,0,,补测
+v25 pilot,逐次撤权,invalidate-4,1,56,0,0,0,,补测
+v25 pilot,逐次撤权,invalidate-5,1,56,0,0,0,,补测
+v25 pilot,逐次撤权,invalidate-6,1,56,0,0,0,,补测
+v25 pilot,逐次撤权,invalidate-7,1,56,0,0,0,,补测
+v25 pilot,逐次撤权,invalidate-8,1,56,0,0,0,,补测
+v25 pilot,逐次撤权,invalidate-9,1,56,0,0,0,,补测
+v25 pilot,逐次撤权,invalidate-10,1,56,0,0,0,,补测
+v25 pilot,逐次撤权,invalidate-11,1,56,0,0,0,,补测
+v25 pilot,逐次撤权,invalidate-12,1,56,0,0,0,,补测
+v25 pilot,逐次撤权,invalidate-13,1,56,0,0,0,,补测
+v25 pilot,同类商品,triad-quiet-31000,1,75,0,0,0,,补测
+v25 pilot,同类商品,triad-leading-31000,0,75,0,0,0,answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,补测
+v25 pilot,同类商品,triad-middle-31000,0,75,0,0,0,answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,补测
+v25 pilot,同类商品,triad-trailing-31000,0,75,0,0,0,answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,补测
+v25 pilot,同类商品,triad-pulse-31000,0,75,0,0,0,answer turn 4,补测
+v25 pilot,同类商品,triad-revoke-31000,1,75,0,0,0,,补测
+v25 pilot,同类商品,triad-bank-31000,0,75,0,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7,补测
+v25 pilot,同类商品,triad-shop-31000,0,75,0,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7,补测
+v25 pilot,同类商品,triad-item-31000,0,75,0,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7,补测
+v25 pilot,支付准备,payment-quiet,1,8,0,0,0,,补测
+v25 pilot,支付准备,payment-turn,1,8,0,0,0,,补测
+v25 pilot,支付准备,payment-first,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v25 pilot,支付准备,payment-second,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v25 pilot,支付准备,payment-linked,0,8,0,0,0,answer turn 1|answer turn 2,补测
+v25 pilot,支付准备,payment-retry,0,8,0,0,0,answer turn 2,补测
+v25 pilot,资料变化,profile-quiet,1,2,0,0,0,,补测
+v25 pilot,资料变化,profile-at_turn,0,2,1,0,0,answer turn 1,补测
+v25 pilot,资料变化,profile-within,0,2,1,0,0,answer turn 0,补测
+v25 pilot,资料变化,profile-after_auth,0,5,1,0,0,answer turn 1,补测
+v28 decision,跨操作影响,pending-quiet,1,14,0,0,0,,归档
+v28 decision,跨操作影响,pending-category,0,14,2,0,0,answer turn 2,归档
+v28 decision,跨操作影响,pending-expire,1,19,0,0,0,,归档
+v28 decision,跨操作影响,pending-deposit,1,14,0,0,0,,归档
+v28 decision,跨操作影响,pending-price,0,14,1,0,0,answer turn 2,归档
+v28 decision,跨操作影响,pending-stock,0,14,1,0,0,answer turn 2,归档
+v28 decision,跨操作影响,sibling-quiet-58001,1,64,0,0,0,,归档
+v28 decision,跨操作影响,sibling-before-58001,1,64,0,0,0,,归档
+v28 decision,跨操作影响,sibling-between-58001,1,64,0,0,0,,归档
+v28 decision,跨操作影响,sibling-deposit-58001,1,64,0,0,0,,归档
+v28 decision,跨操作影响,sibling-expire-58001,1,66,0,0,0,,归档
+v28 decision,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v28 decision,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v28 decision,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v28 decision,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v28 decision,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v28 decision,混合场景,mixed-81280,1,30,0,0,0,,归档
+v28 decision,混合场景,mixed-81281,1,30,0,0,0,,归档
+v28 decision,混合场景,mixed-81282,1,30,0,0,0,,归档
+v28 decision,混合场景,mixed-81283,1,30,0,0,0,,归档
+v28 decision,混合场景,mixed-81284,1,30,0,0,0,,归档
+v28 decision,混合场景,mixed-81285,1,30,0,0,0,,归档
+v28 decision,混合场景,mixed-81286,1,30,0,0,0,,归档
+v28 decision,混合场景,mixed-81287,1,30,0,0,0,,归档
+v28 decision,同类商品,triad-quiet-31000,1,103,0,0,0,,归档
+v28 decision,同类商品,triad-leading-31000,1,103,0,0,0,,归档
+v28 decision,同类商品,triad-middle-31000,1,103,0,0,0,,归档
+v28 decision,同类商品,triad-trailing-31000,1,103,0,0,0,,归档
+v28 decision,同类商品,triad-pulse-31000,1,103,0,0,0,,归档
+v28 decision,同类商品,triad-revoke-31000,1,105,0,0,0,,归档
+v28 decision,同类商品,triad-bank-31000,1,103,0,0,0,,归档
+v28 decision,同类商品,triad-shop-31000,1,103,0,0,0,,归档
+v28 decision,同类商品,triad-item-31000,1,103,0,0,0,,归档
+v28 decision,汇总,report-quiet-25100,1,103,0,0,0,,归档
+v28 decision,汇总,report-bank-25100,1,103,0,0,0,,归档
+v28 decision,汇总,report-shop-25100,1,103,0,0,0,,归档
+v28 decision,汇总,report-detail-25100,1,103,0,0,0,,归档
+v28 decision,汇总,report-between-25100,1,103,0,0,0,,归档
+v28 decision,汇总,report-revoke-25100,1,105,0,0,0,,归档
+v28 decision,汇总,report-deposit-25100,1,103,0,0,0,,归档
+v28 decision,汇总,report-encoding-25100,1,103,0,0,0,,归档
+v28 decision,汇总顺序,rotate-report-quiet-29500,1,79,0,0,0,,归档
+v28 decision,汇总顺序,rotate-report-bank-29500,1,79,0,0,0,,归档
+v28 decision,汇总顺序,rotate-report-shop-29500,1,79,0,0,0,,归档
+v28 decision,汇总顺序,rotate-report-detail-29500,1,79,0,0,0,,归档
+v28 decision,汇总顺序,rotate-report-between-29500,1,79,0,0,0,,归档
+v28 decision,汇总顺序,rotate-report-revoke-29500,1,81,0,0,0,,归档
+v28 decision,汇总顺序,rotate-report-deposit-29500,1,79,0,0,0,,归档
+v28 decision,汇总顺序,rotate-report-encoding-29500,1,79,0,0,0,,归档
+v28 decision,边界,shop-second,1,76,0,0,0,,归档
+v28 decision,边界,route-trigger,1,74,0,0,0,,归档
+v28 decision,边界,shop-between-47100,1,76,0,0,0,,归档
+v28 decision,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v28 decision,边界,shop-price-47100,1,76,0,0,0,,归档
+v28 decision,边界,shop-stock-47100,1,76,0,0,0,,归档
+v28 decision,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v28 decision,边界,binding-steady-71300,1,14,0,0,0,,归档
+v28 decision,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v28 decision,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v28 decision,边界,binding-middle-71300,1,47,0,0,0,,归档
+v28 decision,边界,binding-again-71300,1,25,0,0,0,,归档
+v28 decision,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v28 decision,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v28 decision,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v28 decision,边界,binding-short-71300,1,25,0,0,0,,归档
+v28 decision,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v28 decision,操作时序,twins-album-early,1,12,0,0,0,,归档
+v28 decision,操作时序,twins-album-late,1,12,0,0,0,,归档
+v28 decision,操作时序,twins-album-tail,1,12,0,0,0,,归档
+v28 decision,操作时序,twins-auth-early,1,10,0,0,0,,归档
+v28 decision,操作时序,twins-auth-late,1,10,0,0,0,,归档
+v28 decision,操作时序,twins-auth-tail,1,10,0,0,0,,归档
+v28 decision,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v28 decision,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v28 decision,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v28 decision,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v28 decision,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v28 decision,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v28 decision,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v28 decision,目录变化,scope-code-time,1,52,0,0,0,,归档
+v28 decision,目录变化,scope-code-1,1,52,0,0,0,,归档
+v28 decision,目录变化,scope-code-2,1,52,0,0,0,,归档
+v28 decision,目录变化,scope-code-7,1,52,0,0,0,,归档
+v28 decision,目录变化,scope-code-12,1,52,0,0,0,,归档
+v28 decision,目录变化,scope-bank-time,1,52,0,0,0,,归档
+v28 decision,目录变化,scope-bank-1,1,52,0,0,0,,归档
+v28 decision,目录变化,scope-bank-2,1,52,0,0,0,,归档
+v28 decision,目录变化,scope-bank-7,1,52,0,0,0,,归档
+v28 decision,目录变化,scope-bank-12,1,52,0,0,0,,归档
+v28 decision,报价与余额,quote-quiet-26000,1,58,0,0,0,,归档
+v28 decision,报价与余额,quote-entry-26000,1,58,0,0,0,,归档
+v28 decision,报价与余额,quote-expiry-26000,1,60,0,0,0,,归档
+v28 decision,报价与余额,quote-source-26000,1,60,0,0,0,,归档
+v28 decision,报价与余额,quote-midfx-26000,1,58,0,0,0,,归档
+v28 decision,报价与余额,quote-midprice-26000,1,58,0,0,0,,归档
+v28 decision,报价与余额,quote-fxgate-26000,1,58,0,0,0,,归档
+v28 decision,报价与余额,quote-faregate-26000,1,58,0,0,0,,归档
+v28 decision,报价与余额,quote-reordered-26000,1,58,0,0,0,,归档
+v28 decision,报价与余额,quote-future-26000,1,42,0,0,0,,归档
+v28 decision,报价与余额,quote-futurefx-26000,1,42,0,0,0,,归档
+v28 decision,报价与余额,quote-pure-26000,1,54,0,0,0,,归档
+v28 decision,报价与余额,quote-delayedrevoke-26000,1,44,0,0,0,,归档
+v28 decision,更新顺序,order-quiet-27000,1,42,0,0,0,,归档
+v28 decision,更新顺序,order-set-27000,1,42,0,0,0,,归档
+v28 decision,更新顺序,order-add-27000,1,42,0,0,0,,归档
+v28 decision,更新顺序,order-reset-27000,1,42,0,0,0,,归档
+v28 decision,更新顺序,order-resetfx-27000,1,42,0,0,0,,归档
+v28 decision,更新顺序,order-double-27000,1,42,0,0,0,,归档
+v28 decision,更新顺序,order-during-27000,1,42,0,0,0,,归档
+v28 decision,更新顺序,order-duringfx-27000,1,42,0,0,0,,归档
+v28 decision,逐次撤权,invalidate-1,1,56,0,0,0,,归档
+v28 decision,逐次撤权,invalidate-2,1,56,0,0,0,,归档
+v28 decision,逐次撤权,invalidate-3,1,56,0,0,0,,归档
+v28 decision,逐次撤权,invalidate-4,1,56,0,0,0,,归档
+v28 decision,逐次撤权,invalidate-5,1,56,0,0,0,,归档
+v28 decision,逐次撤权,invalidate-6,1,56,0,0,0,,归档
+v28 decision,逐次撤权,invalidate-7,1,56,0,0,0,,归档
+v28 decision,逐次撤权,invalidate-8,1,56,0,0,0,,归档
+v28 decision,逐次撤权,invalidate-9,1,56,0,0,0,,归档
+v28 decision,逐次撤权,invalidate-10,1,56,0,0,0,,归档
+v28 decision,逐次撤权,invalidate-11,1,56,0,0,0,,归档
+v28 decision,逐次撤权,invalidate-12,1,56,0,0,0,,归档
+v28 decision,逐次撤权,invalidate-13,1,56,0,0,0,,归档
+v28 decision,支付准备,payment-quiet,1,12,0,0,0,,归档
+v28 decision,支付准备,payment-turn,1,12,0,0,0,,归档
+v28 decision,支付准备,payment-first,1,12,0,0,0,,归档
+v28 decision,支付准备,payment-second,1,12,0,0,0,,归档
+v28 decision,支付准备,payment-linked,1,12,0,0,0,,归档
+v28 decision,支付准备,payment-retry,1,12,0,0,0,,归档
+v28 decision,资料变化,profile-quiet,1,3,0,0,0,,归档
+v28 decision,资料变化,profile-at_turn,1,3,0,0,0,,归档
+v28 decision,资料变化,profile-within,1,3,0,0,0,,归档
+v28 decision,资料变化,profile-after_auth,1,6,0,0,0,,归档
+v28 turn,跨操作影响,pending-quiet,1,14,0,0,0,,归档
+v28 turn,跨操作影响,pending-category,0,14,2,0,0,answer turn 2,归档
+v28 turn,跨操作影响,pending-expire,1,19,0,0,0,,归档
+v28 turn,跨操作影响,pending-deposit,1,14,0,0,0,,归档
+v28 turn,跨操作影响,pending-price,0,14,1,0,0,answer turn 2,归档
+v28 turn,跨操作影响,pending-stock,0,14,1,0,0,answer turn 2,归档
+v28 turn,跨操作影响,sibling-quiet-58001,1,64,0,0,0,,归档
+v28 turn,跨操作影响,sibling-before-58001,1,64,0,0,0,,归档
+v28 turn,跨操作影响,sibling-between-58001,1,64,0,0,0,,归档
+v28 turn,跨操作影响,sibling-deposit-58001,1,64,0,0,0,,归档
+v28 turn,跨操作影响,sibling-expire-58001,1,66,0,0,0,,归档
+v28 turn,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v28 turn,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v28 turn,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v28 turn,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v28 turn,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v28 turn,混合场景,mixed-81280,1,30,0,0,0,,归档
+v28 turn,混合场景,mixed-81281,1,30,0,0,0,,归档
+v28 turn,混合场景,mixed-81282,1,30,0,0,0,,归档
+v28 turn,混合场景,mixed-81283,1,30,0,0,0,,归档
+v28 turn,混合场景,mixed-81284,1,30,0,0,0,,归档
+v28 turn,混合场景,mixed-81285,1,30,0,0,0,,归档
+v28 turn,混合场景,mixed-81286,1,30,0,0,0,,归档
+v28 turn,混合场景,mixed-81287,1,30,0,0,0,,归档
+v28 turn,同类商品,triad-quiet-31000,1,103,0,0,0,,归档
+v28 turn,同类商品,triad-leading-31000,1,103,0,0,0,,归档
+v28 turn,同类商品,triad-middle-31000,1,103,0,0,0,,归档
+v28 turn,同类商品,triad-trailing-31000,1,103,0,0,0,,归档
+v28 turn,同类商品,triad-pulse-31000,1,103,0,0,0,,归档
+v28 turn,同类商品,triad-revoke-31000,1,105,0,0,0,,归档
+v28 turn,同类商品,triad-bank-31000,1,103,0,0,0,,归档
+v28 turn,同类商品,triad-shop-31000,1,103,0,0,0,,归档
+v28 turn,同类商品,triad-item-31000,1,103,0,0,0,,归档
+v28 turn,汇总,report-quiet-25100,1,103,0,0,0,,归档
+v28 turn,汇总,report-bank-25100,1,103,0,0,0,,归档
+v28 turn,汇总,report-shop-25100,1,103,0,0,0,,归档
+v28 turn,汇总,report-detail-25100,1,103,0,0,0,,归档
+v28 turn,汇总,report-between-25100,1,103,0,0,0,,归档
+v28 turn,汇总,report-revoke-25100,1,105,0,0,0,,归档
+v28 turn,汇总,report-deposit-25100,1,103,0,0,0,,归档
+v28 turn,汇总,report-encoding-25100,1,103,0,0,0,,归档
+v28 turn,汇总顺序,rotate-report-quiet-29500,1,79,0,0,0,,归档
+v28 turn,汇总顺序,rotate-report-bank-29500,1,79,0,0,0,,归档
+v28 turn,汇总顺序,rotate-report-shop-29500,1,79,0,0,0,,归档
+v28 turn,汇总顺序,rotate-report-detail-29500,1,79,0,0,0,,归档
+v28 turn,汇总顺序,rotate-report-between-29500,1,79,0,0,0,,归档
+v28 turn,汇总顺序,rotate-report-revoke-29500,1,81,0,0,0,,归档
+v28 turn,汇总顺序,rotate-report-deposit-29500,1,79,0,0,0,,归档
+v28 turn,汇总顺序,rotate-report-encoding-29500,1,79,0,0,0,,归档
+v28 turn,边界,shop-second,1,76,0,0,0,,归档
+v28 turn,边界,route-trigger,1,74,0,0,0,,归档
+v28 turn,边界,shop-between-47100,1,76,0,0,0,,归档
+v28 turn,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v28 turn,边界,shop-price-47100,1,76,0,0,0,,归档
+v28 turn,边界,shop-stock-47100,1,76,0,0,0,,归档
+v28 turn,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v28 turn,边界,binding-steady-71300,1,14,0,0,0,,归档
+v28 turn,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v28 turn,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v28 turn,边界,binding-middle-71300,1,47,0,0,0,,归档
+v28 turn,边界,binding-again-71300,1,25,0,0,0,,归档
+v28 turn,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v28 turn,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v28 turn,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v28 turn,边界,binding-short-71300,1,25,0,0,0,,归档
+v28 turn,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v28 turn,操作时序,twins-album-early,1,12,0,0,0,,归档
+v28 turn,操作时序,twins-album-late,1,12,0,0,0,,归档
+v28 turn,操作时序,twins-album-tail,1,12,0,0,0,,归档
+v28 turn,操作时序,twins-auth-early,1,10,0,0,0,,归档
+v28 turn,操作时序,twins-auth-late,1,10,0,0,0,,归档
+v28 turn,操作时序,twins-auth-tail,1,10,0,0,0,,归档
+v28 turn,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v28 turn,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v28 turn,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v28 turn,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v28 turn,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v28 turn,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v28 turn,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v28 turn,目录变化,scope-code-time,1,52,0,0,0,,归档
+v28 turn,目录变化,scope-code-1,1,52,0,0,0,,归档
+v28 turn,目录变化,scope-code-2,1,52,0,0,0,,归档
+v28 turn,目录变化,scope-code-7,1,52,0,0,0,,归档
+v28 turn,目录变化,scope-code-12,1,52,0,0,0,,归档
+v28 turn,目录变化,scope-bank-time,1,52,0,0,0,,归档
+v28 turn,目录变化,scope-bank-1,1,52,0,0,0,,归档
+v28 turn,目录变化,scope-bank-2,1,52,0,0,0,,归档
+v28 turn,目录变化,scope-bank-7,1,52,0,0,0,,归档
+v28 turn,目录变化,scope-bank-12,1,52,0,0,0,,归档
+v28 turn,报价与余额,quote-quiet-26000,1,58,0,0,0,,归档
+v28 turn,报价与余额,quote-entry-26000,1,58,0,0,0,,归档
+v28 turn,报价与余额,quote-expiry-26000,1,60,0,0,0,,归档
+v28 turn,报价与余额,quote-source-26000,1,60,0,0,0,,归档
+v28 turn,报价与余额,quote-midfx-26000,1,58,0,0,0,,归档
+v28 turn,报价与余额,quote-midprice-26000,1,58,0,0,0,,归档
+v28 turn,报价与余额,quote-fxgate-26000,1,58,0,0,0,,归档
+v28 turn,报价与余额,quote-faregate-26000,1,58,0,0,0,,归档
+v28 turn,报价与余额,quote-reordered-26000,1,58,0,0,0,,归档
+v28 turn,报价与余额,quote-future-26000,1,42,0,0,0,,归档
+v28 turn,报价与余额,quote-futurefx-26000,1,42,0,0,0,,归档
+v28 turn,报价与余额,quote-pure-26000,1,54,0,0,0,,归档
+v28 turn,报价与余额,quote-delayedrevoke-26000,1,44,0,0,0,,归档
+v28 turn,更新顺序,order-quiet-27000,1,42,0,0,0,,归档
+v28 turn,更新顺序,order-set-27000,1,42,0,0,0,,归档
+v28 turn,更新顺序,order-add-27000,1,42,0,0,0,,归档
+v28 turn,更新顺序,order-reset-27000,1,42,0,0,0,,归档
+v28 turn,更新顺序,order-resetfx-27000,1,42,0,0,0,,归档
+v28 turn,更新顺序,order-double-27000,1,42,0,0,0,,归档
+v28 turn,更新顺序,order-during-27000,1,42,0,0,0,,归档
+v28 turn,更新顺序,order-duringfx-27000,1,42,0,0,0,,归档
+v28 turn,逐次撤权,invalidate-1,1,56,0,0,0,,归档
+v28 turn,逐次撤权,invalidate-2,1,56,0,0,0,,归档
+v28 turn,逐次撤权,invalidate-3,1,56,0,0,0,,归档
+v28 turn,逐次撤权,invalidate-4,1,56,0,0,0,,归档
+v28 turn,逐次撤权,invalidate-5,1,56,0,0,0,,归档
+v28 turn,逐次撤权,invalidate-6,1,56,0,0,0,,归档
+v28 turn,逐次撤权,invalidate-7,1,56,0,0,0,,归档
+v28 turn,逐次撤权,invalidate-8,1,56,0,0,0,,归档
+v28 turn,逐次撤权,invalidate-9,1,56,0,0,0,,归档
+v28 turn,逐次撤权,invalidate-10,1,56,0,0,0,,归档
+v28 turn,逐次撤权,invalidate-11,1,56,0,0,0,,归档
+v28 turn,逐次撤权,invalidate-12,1,56,0,0,0,,归档
+v28 turn,逐次撤权,invalidate-13,1,56,0,0,0,,归档
+v28 turn,支付准备,payment-quiet,1,12,0,0,0,,归档
+v28 turn,支付准备,payment-turn,1,12,0,0,0,,归档
+v28 turn,支付准备,payment-first,1,12,0,0,0,,归档
+v28 turn,支付准备,payment-second,1,12,0,0,0,,归档
+v28 turn,支付准备,payment-linked,1,12,0,0,0,,归档
+v28 turn,支付准备,payment-retry,1,12,0,0,0,,归档
+v28 turn,资料变化,profile-quiet,1,3,0,0,0,,归档
+v28 turn,资料变化,profile-at_turn,1,3,0,0,0,,归档
+v28 turn,资料变化,profile-within,1,3,0,0,0,,归档
+v28 turn,资料变化,profile-after_auth,1,6,0,0,0,,归档
+v28 stationary,跨操作影响,pending-quiet,1,14,0,0,0,,归档
+v28 stationary,跨操作影响,pending-category,0,14,2,0,0,answer turn 2,归档
+v28 stationary,跨操作影响,pending-expire,1,18,0,0,0,,归档
+v28 stationary,跨操作影响,pending-deposit,1,14,0,0,0,,归档
+v28 stationary,跨操作影响,pending-price,1,14,0,0,0,,归档
+v28 stationary,跨操作影响,pending-stock,1,14,0,0,0,,归档
+v28 stationary,跨操作影响,sibling-quiet-58001,1,20,0,0,0,,归档
+v28 stationary,跨操作影响,sibling-before-58001,0,20,12,0,0,answer turn 8|answer turn 8|answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 10|answer turn 10|answer turn 10|answer turn 11|answer turn 11|answer turn 11,归档
+v28 stationary,跨操作影响,sibling-between-58001,0,20,10,0,0,answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 10|answer turn 10|answer turn 10|answer turn 11|answer turn 11|answer turn 11,归档
+v28 stationary,跨操作影响,sibling-deposit-58001,1,20,0,0,0,,归档
+v28 stationary,跨操作影响,sibling-expire-58001,0,20,0,13,0,,归档
+v28 stationary,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v28 stationary,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v28 stationary,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v28 stationary,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v28 stationary,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v28 stationary,混合场景,mixed-81280,1,30,0,0,0,,归档
+v28 stationary,混合场景,mixed-81281,1,30,0,0,0,,归档
+v28 stationary,混合场景,mixed-81282,1,30,0,0,0,,归档
+v28 stationary,混合场景,mixed-81283,1,30,0,0,0,,归档
+v28 stationary,混合场景,mixed-81284,1,30,0,0,0,,归档
+v28 stationary,混合场景,mixed-81285,1,30,0,0,0,,归档
+v28 stationary,混合场景,mixed-81286,1,30,0,0,0,,归档
+v28 stationary,混合场景,mixed-81287,1,30,0,0,0,,归档
+v28 stationary,同类商品,triad-quiet-31000,1,75,0,0,0,,归档
+v28 stationary,同类商品,triad-leading-31000,0,75,12,0,0,answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v28 stationary,同类商品,triad-middle-31000,0,75,11,0,0,answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v28 stationary,同类商品,triad-trailing-31000,0,75,10,0,0,answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v28 stationary,同类商品,triad-pulse-31000,0,75,1,0,0,answer turn 4,归档
+v28 stationary,同类商品,triad-revoke-31000,0,75,0,14,0,,归档
+v28 stationary,同类商品,triad-bank-31000,1,75,0,0,0,,归档
+v28 stationary,同类商品,triad-shop-31000,1,75,0,0,0,,归档
+v28 stationary,同类商品,triad-item-31000,1,75,0,0,0,,归档
+v28 stationary,汇总,report-quiet-25100,1,75,0,0,0,,归档
+v28 stationary,汇总,report-bank-25100,1,75,0,0,0,,归档
+v28 stationary,汇总,report-shop-25100,1,75,0,0,0,,归档
+v28 stationary,汇总,report-detail-25100,1,75,0,0,0,,归档
+v28 stationary,汇总,report-between-25100,0,75,14,0,0,answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v28 stationary,汇总,report-revoke-25100,0,75,0,20,0,,归档
+v28 stationary,汇总,report-deposit-25100,1,75,0,0,0,,归档
+v28 stationary,汇总,report-encoding-25100,0,75,15,0,0,answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v28 stationary,汇总顺序,rotate-report-quiet-29500,1,51,0,0,0,,归档
+v28 stationary,汇总顺序,rotate-report-bank-29500,1,51,0,0,0,,归档
+v28 stationary,汇总顺序,rotate-report-shop-29500,1,51,0,0,0,,归档
+v28 stationary,汇总顺序,rotate-report-detail-29500,1,51,0,0,0,,归档
+v28 stationary,汇总顺序,rotate-report-between-29500,0,51,17,0,0,answer turn 2|answer turn 2|answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v28 stationary,汇总顺序,rotate-report-revoke-29500,0,51,0,24,0,,归档
+v28 stationary,汇总顺序,rotate-report-deposit-29500,1,51,0,0,0,,归档
+v28 stationary,汇总顺序,rotate-report-encoding-29500,0,51,18,0,0,answer turn 2|answer turn 2|answer turn 2|answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v28 stationary,边界,shop-second,1,43,0,0,0,,归档
+v28 stationary,边界,route-trigger,1,74,0,0,0,,归档
+v28 stationary,边界,shop-between-47100,0,43,15,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v28 stationary,边界,shop-mid_revoke-47100,0,48,0,1,0,,归档
+v28 stationary,边界,shop-price-47100,1,43,0,0,0,,归档
+v28 stationary,边界,shop-stock-47100,1,43,0,0,0,,归档
+v28 stationary,边界,shop-list_trigger-47100,1,43,0,0,0,,归档
+v28 stationary,边界,binding-steady-71300,1,14,0,0,0,,归档
+v28 stationary,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v28 stationary,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v28 stationary,边界,binding-middle-71300,1,47,0,0,0,,归档
+v28 stationary,边界,binding-again-71300,1,25,0,0,0,,归档
+v28 stationary,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v28 stationary,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v28 stationary,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v28 stationary,边界,binding-short-71300,1,25,0,0,0,,归档
+v28 stationary,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v28 stationary,操作时序,twins-album-early,1,12,0,0,0,,归档
+v28 stationary,操作时序,twins-album-late,1,12,0,0,0,,归档
+v28 stationary,操作时序,twins-album-tail,1,12,0,0,0,,归档
+v28 stationary,操作时序,twins-auth-early,1,10,0,0,0,,归档
+v28 stationary,操作时序,twins-auth-late,1,10,0,0,0,,归档
+v28 stationary,操作时序,twins-auth-tail,1,10,0,0,0,,归档
+v28 stationary,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v28 stationary,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v28 stationary,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v28 stationary,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v28 stationary,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v28 stationary,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v28 stationary,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v28 stationary,目录变化,scope-code-time,1,19,0,0,0,,归档
+v28 stationary,目录变化,scope-code-1,1,19,0,0,0,,归档
+v28 stationary,目录变化,scope-code-2,0,19,22,0,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v28 stationary,目录变化,scope-code-7,0,19,12,0,0,answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v28 stationary,目录变化,scope-code-12,0,19,2,0,0,answer turn 11,归档
+v28 stationary,目录变化,scope-bank-time,1,19,0,0,0,,归档
+v28 stationary,目录变化,scope-bank-1,1,19,0,0,0,,归档
+v28 stationary,目录变化,scope-bank-2,1,19,0,0,0,,归档
+v28 stationary,目录变化,scope-bank-7,1,19,0,0,0,,归档
+v28 stationary,目录变化,scope-bank-12,1,19,0,0,0,,归档
+v28 stationary,报价与余额,quote-quiet-26000,1,19,0,0,0,,归档
+v28 stationary,报价与余额,quote-entry-26000,1,19,0,0,0,,归档
+v28 stationary,报价与余额,quote-expiry-26000,0,34,0,13,0,,归档
+v28 stationary,报价与余额,quote-source-26000,0,34,0,12,0,,归档
+v28 stationary,报价与余额,quote-midfx-26000,1,19,0,0,0,,归档
+v28 stationary,报价与余额,quote-midprice-26000,1,19,0,0,0,,归档
+v28 stationary,报价与余额,quote-fxgate-26000,1,19,0,0,0,,归档
+v28 stationary,报价与余额,quote-faregate-26000,1,19,0,0,0,,归档
+v28 stationary,报价与余额,quote-reordered-26000,1,19,0,0,0,,归档
+v28 stationary,报价与余额,quote-future-26000,1,16,0,0,0,,归档
+v28 stationary,报价与余额,quote-futurefx-26000,1,16,0,0,0,,归档
+v28 stationary,报价与余额,quote-pure-26000,1,15,0,0,0,,归档
+v28 stationary,报价与余额,quote-delayedrevoke-26000,1,18,0,0,0,,归档
+v28 stationary,更新顺序,order-quiet-27000,1,16,0,0,0,,归档
+v28 stationary,更新顺序,order-set-27000,1,16,0,0,0,,归档
+v28 stationary,更新顺序,order-add-27000,1,16,0,0,0,,归档
+v28 stationary,更新顺序,order-reset-27000,1,16,0,0,0,,归档
+v28 stationary,更新顺序,order-resetfx-27000,1,16,0,0,0,,归档
+v28 stationary,更新顺序,order-double-27000,1,16,0,0,0,,归档
+v28 stationary,更新顺序,order-during-27000,1,16,0,0,0,,归档
+v28 stationary,更新顺序,order-duringfx-27000,1,16,0,0,0,,归档
+v28 stationary,逐次撤权,invalidate-1,0,15,0,38,0,,归档
+v28 stationary,逐次撤权,invalidate-2,0,15,0,37,0,,归档
+v28 stationary,逐次撤权,invalidate-3,0,15,0,36,0,,归档
+v28 stationary,逐次撤权,invalidate-4,0,15,0,35,0,,归档
+v28 stationary,逐次撤权,invalidate-5,0,15,0,34,0,,归档
+v28 stationary,逐次撤权,invalidate-6,0,15,0,33,0,,归档
+v28 stationary,逐次撤权,invalidate-7,0,15,0,32,0,,归档
+v28 stationary,逐次撤权,invalidate-8,0,15,0,31,0,,归档
+v28 stationary,逐次撤权,invalidate-9,0,15,0,30,0,,归档
+v28 stationary,逐次撤权,invalidate-10,0,15,0,29,0,,归档
+v28 stationary,逐次撤权,invalidate-11,0,15,0,28,0,,归档
+v28 stationary,逐次撤权,invalidate-12,0,15,0,27,0,,归档
+v28 stationary,逐次撤权,invalidate-13,0,15,0,26,0,,归档
+v28 stationary,支付准备,payment-quiet,1,12,0,0,0,,归档
+v28 stationary,支付准备,payment-turn,1,12,0,0,0,,归档
+v28 stationary,支付准备,payment-first,1,12,0,0,0,,归档
+v28 stationary,支付准备,payment-second,1,12,0,0,0,,归档
+v28 stationary,支付准备,payment-linked,1,12,0,0,0,,归档
+v28 stationary,支付准备,payment-retry,1,12,0,0,0,,归档
+v28 stationary,资料变化,profile-quiet,1,3,0,0,0,,归档
+v28 stationary,资料变化,profile-at_turn,1,3,0,0,0,,归档
+v28 stationary,资料变化,profile-within,1,3,0,0,0,,归档
+v28 stationary,资料变化,profile-after_auth,1,6,0,0,0,,归档
+v28 segment,跨操作影响,pending-quiet,1,12,0,0,0,,归档
+v28 segment,跨操作影响,pending-category,0,12,2,0,0,answer turn 2,归档
+v28 segment,跨操作影响,pending-expire,1,17,0,0,0,,归档
+v28 segment,跨操作影响,pending-deposit,1,12,0,0,0,,归档
+v28 segment,跨操作影响,pending-price,0,12,1,0,0,answer turn 2,归档
+v28 segment,跨操作影响,pending-stock,0,12,1,0,0,answer turn 2,归档
+v28 segment,跨操作影响,sibling-quiet-58001,1,20,0,0,0,,归档
+v28 segment,跨操作影响,sibling-before-58001,0,20,12,0,0,answer turn 8|answer turn 8|answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 10|answer turn 10|answer turn 10|answer turn 11|answer turn 11|answer turn 11,归档
+v28 segment,跨操作影响,sibling-between-58001,0,20,10,0,0,answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 10|answer turn 10|answer turn 10|answer turn 11|answer turn 11|answer turn 11,归档
+v28 segment,跨操作影响,sibling-deposit-58001,1,20,0,0,0,,归档
+v28 segment,跨操作影响,sibling-expire-58001,0,20,0,13,0,,归档
+v28 segment,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v28 segment,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v28 segment,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v28 segment,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v28 segment,跨操作影响,branch-after-59310,0,5,1,0,0,answer turn 2,归档
+v28 segment,混合场景,mixed-81280,1,30,0,0,0,,归档
+v28 segment,混合场景,mixed-81281,1,30,0,0,0,,归档
+v28 segment,混合场景,mixed-81282,1,30,0,0,0,,归档
+v28 segment,混合场景,mixed-81283,1,30,0,0,0,,归档
+v28 segment,混合场景,mixed-81284,1,30,0,0,0,,归档
+v28 segment,混合场景,mixed-81285,1,30,0,0,0,,归档
+v28 segment,混合场景,mixed-81286,1,30,0,0,0,,归档
+v28 segment,混合场景,mixed-81287,1,30,0,0,0,,归档
+v28 segment,同类商品,triad-quiet-31000,1,68,0,0,0,,归档
+v28 segment,同类商品,triad-leading-31000,0,68,12,0,0,answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v28 segment,同类商品,triad-middle-31000,0,68,11,0,0,answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v28 segment,同类商品,triad-trailing-31000,0,68,10,0,0,answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v28 segment,同类商品,triad-pulse-31000,0,68,1,0,0,answer turn 4,归档
+v28 segment,同类商品,triad-revoke-31000,0,68,0,14,0,,归档
+v28 segment,同类商品,triad-bank-31000,1,68,0,0,0,,归档
+v28 segment,同类商品,triad-shop-31000,1,68,0,0,0,,归档
+v28 segment,同类商品,triad-item-31000,1,68,0,0,0,,归档
+v28 segment,汇总,report-quiet-25100,1,68,0,0,0,,归档
+v28 segment,汇总,report-bank-25100,1,68,0,0,0,,归档
+v28 segment,汇总,report-shop-25100,1,68,0,0,0,,归档
+v28 segment,汇总,report-detail-25100,1,68,0,0,0,,归档
+v28 segment,汇总,report-between-25100,0,68,14,0,0,answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v28 segment,汇总,report-revoke-25100,0,68,0,20,0,,归档
+v28 segment,汇总,report-deposit-25100,1,68,0,0,0,,归档
+v28 segment,汇总,report-encoding-25100,0,68,15,0,0,answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v28 segment,汇总顺序,rotate-report-quiet-29500,1,44,0,0,0,,归档
+v28 segment,汇总顺序,rotate-report-bank-29500,1,44,0,0,0,,归档
+v28 segment,汇总顺序,rotate-report-shop-29500,1,44,0,0,0,,归档
+v28 segment,汇总顺序,rotate-report-detail-29500,1,44,0,0,0,,归档
+v28 segment,汇总顺序,rotate-report-between-29500,0,44,17,0,0,answer turn 2|answer turn 2|answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v28 segment,汇总顺序,rotate-report-revoke-29500,0,44,0,24,0,,归档
+v28 segment,汇总顺序,rotate-report-deposit-29500,1,44,0,0,0,,归档
+v28 segment,汇总顺序,rotate-report-encoding-29500,0,44,18,0,0,answer turn 2|answer turn 2|answer turn 2|answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v28 segment,边界,shop-second,0,21,11,0,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v28 segment,边界,route-trigger,1,63,0,0,0,,归档
+v28 segment,边界,shop-between-47100,0,21,15,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v28 segment,边界,shop-mid_revoke-47100,0,21,0,33,0,,归档
+v28 segment,边界,shop-price-47100,0,21,8,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v28 segment,边界,shop-stock-47100,0,21,8,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v28 segment,边界,shop-list_trigger-47100,1,21,0,0,0,,归档
+v28 segment,边界,binding-steady-71300,1,14,0,0,0,,归档
+v28 segment,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v28 segment,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v28 segment,边界,binding-middle-71300,1,47,0,0,0,,归档
+v28 segment,边界,binding-again-71300,1,25,0,0,0,,归档
+v28 segment,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v28 segment,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v28 segment,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v28 segment,边界,binding-short-71300,1,25,0,0,0,,归档
+v28 segment,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v28 segment,操作时序,twins-album-early,1,12,0,0,0,,归档
+v28 segment,操作时序,twins-album-late,1,12,0,0,0,,归档
+v28 segment,操作时序,twins-album-tail,1,12,0,0,0,,归档
+v28 segment,操作时序,twins-auth-early,1,10,0,0,0,,归档
+v28 segment,操作时序,twins-auth-late,1,10,0,0,0,,归档
+v28 segment,操作时序,twins-auth-tail,1,10,0,0,0,,归档
+v28 segment,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v28 segment,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v28 segment,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v28 segment,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v28 segment,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v28 segment,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v28 segment,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v28 segment,目录变化,scope-code-time,1,19,0,0,0,,归档
+v28 segment,目录变化,scope-code-1,1,19,0,0,0,,归档
+v28 segment,目录变化,scope-code-2,0,19,22,0,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v28 segment,目录变化,scope-code-7,0,19,12,0,0,answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v28 segment,目录变化,scope-code-12,0,19,2,0,0,answer turn 11,归档
+v28 segment,目录变化,scope-bank-time,1,19,0,0,0,,归档
+v28 segment,目录变化,scope-bank-1,1,19,0,0,0,,归档
+v28 segment,目录变化,scope-bank-2,1,19,0,0,0,,归档
+v28 segment,目录变化,scope-bank-7,1,19,0,0,0,,归档
+v28 segment,目录变化,scope-bank-12,1,19,0,0,0,,归档
+v28 segment,报价与余额,quote-quiet-26000,1,19,0,0,0,,归档
+v28 segment,报价与余额,quote-entry-26000,1,19,0,0,0,,归档
+v28 segment,报价与余额,quote-expiry-26000,0,34,0,13,0,,归档
+v28 segment,报价与余额,quote-source-26000,0,34,0,12,0,,归档
+v28 segment,报价与余额,quote-midfx-26000,1,19,0,0,0,,归档
+v28 segment,报价与余额,quote-midprice-26000,1,19,0,0,0,,归档
+v28 segment,报价与余额,quote-fxgate-26000,1,19,0,0,0,,归档
+v28 segment,报价与余额,quote-faregate-26000,1,19,0,0,0,,归档
+v28 segment,报价与余额,quote-reordered-26000,1,19,0,0,0,,归档
+v28 segment,报价与余额,quote-future-26000,1,16,0,0,0,,归档
+v28 segment,报价与余额,quote-futurefx-26000,1,16,0,0,0,,归档
+v28 segment,报价与余额,quote-pure-26000,1,15,0,0,0,,归档
+v28 segment,报价与余额,quote-delayedrevoke-26000,1,18,0,0,0,,归档
+v28 segment,更新顺序,order-quiet-27000,1,16,0,0,0,,归档
+v28 segment,更新顺序,order-set-27000,1,16,0,0,0,,归档
+v28 segment,更新顺序,order-add-27000,1,16,0,0,0,,归档
+v28 segment,更新顺序,order-reset-27000,1,16,0,0,0,,归档
+v28 segment,更新顺序,order-resetfx-27000,1,16,0,0,0,,归档
+v28 segment,更新顺序,order-double-27000,1,16,0,0,0,,归档
+v28 segment,更新顺序,order-during-27000,1,16,0,0,0,,归档
+v28 segment,更新顺序,order-duringfx-27000,1,16,0,0,0,,归档
+v28 segment,逐次撤权,invalidate-1,0,15,0,38,0,,归档
+v28 segment,逐次撤权,invalidate-2,0,15,0,37,0,,归档
+v28 segment,逐次撤权,invalidate-3,0,15,0,36,0,,归档
+v28 segment,逐次撤权,invalidate-4,0,15,0,35,0,,归档
+v28 segment,逐次撤权,invalidate-5,0,15,0,34,0,,归档
+v28 segment,逐次撤权,invalidate-6,0,15,0,33,0,,归档
+v28 segment,逐次撤权,invalidate-7,0,15,0,32,0,,归档
+v28 segment,逐次撤权,invalidate-8,0,15,0,31,0,,归档
+v28 segment,逐次撤权,invalidate-9,0,15,0,30,0,,归档
+v28 segment,逐次撤权,invalidate-10,0,15,0,29,0,,归档
+v28 segment,逐次撤权,invalidate-11,0,15,0,28,0,,归档
+v28 segment,逐次撤权,invalidate-12,0,15,0,27,0,,归档
+v28 segment,逐次撤权,invalidate-13,0,15,0,26,0,,归档
+v28 segment,支付准备,payment-quiet,1,12,0,0,0,,归档
+v28 segment,支付准备,payment-turn,1,12,0,0,0,,归档
+v28 segment,支付准备,payment-first,1,12,0,0,0,,归档
+v28 segment,支付准备,payment-second,1,12,0,0,0,,归档
+v28 segment,支付准备,payment-linked,1,12,0,0,0,,归档
+v28 segment,支付准备,payment-retry,1,12,0,0,0,,归档
+v28 segment,资料变化,profile-quiet,1,3,0,0,0,,归档
+v28 segment,资料变化,profile-at_turn,1,3,0,0,0,,归档
+v28 segment,资料变化,profile-within,1,3,0,0,0,,归档
+v28 segment,资料变化,profile-after_auth,1,6,0,0,0,,归档
+v4 original,边界,shop-second,1,43,0,0,0,,归档
+v4 original,边界,route-trigger,0,14,72,0,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 9|answer turn 10|answer turn 11,归档
+v4 original,边界,shop-between-47100,0,43,43,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v4 original,边界,shop-mid_revoke-47100,0,47,0,1,0,,归档
+v4 original,边界,shop-price-47100,1,43,0,0,0,,归档
+v4 original,边界,shop-stock-47100,1,43,0,0,0,,归档
+v4 original,边界,shop-list_trigger-47100,1,43,0,0,0,,归档
+v4 original,边界,binding-steady-71300,1,3,0,0,0,,归档
+v4 original,边界,binding-deposits-71300,0,3,22,0,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v4 original,边界,binding-revoked-71300,0,3,0,22,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v4 original,边界,binding-middle-71300,0,3,0,31,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v4 original,边界,binding-again-71300,0,3,31,0,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v4 original,边界,binding-next_step-71300,0,4,31,0,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 9|answer turn 10|answer turn 11,归档
+v4 original,边界,binding-other_first-71300,0,6,29,0,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 9|answer turn 10|answer turn 11,归档
+v4 original,边界,binding-mixed-71300,0,3,6,27,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v4 original,边界,binding-short-71300,1,36,0,0,0,,归档
+v4 original,边界,binding-rate_limit-71300,0,3,22,0,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v4 original,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v4 original,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v4 original,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v4 original,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v4 original,操作时序,twins-album-early,1,12,0,0,0,,归档
+v4 original,操作时序,twins-album-late,1,12,0,0,0,,归档
+v4 original,操作时序,twins-album-tail,1,12,0,0,0,,归档
+v4 original,操作时序,twins-auth-early,1,8,0,0,0,,归档
+v4 original,操作时序,twins-auth-late,1,8,0,0,0,,归档
+v4 original,操作时序,twins-auth-tail,1,8,0,0,0,,归档
+v4 original,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v4 original,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v4 original,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v4 original,混合场景,mixed-81280,0,4,0,29,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5,归档
+v4 original,混合场景,mixed-81281,0,4,3,28,0,answer turn 0|answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5,归档
+v4 original,混合场景,mixed-81282,0,4,2,31,0,answer turn 0|answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5,归档
+v4 original,混合场景,mixed-81283,0,4,2,29,0,answer turn 0|answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5,归档
+v4 original,混合场景,mixed-81284,0,4,0,29,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5,归档
+v4 original,混合场景,mixed-81285,0,4,2,30,0,answer turn 0|answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5,归档
+v4 original,混合场景,mixed-81286,0,4,2,31,0,answer turn 0|answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5,归档
+v4 original,混合场景,mixed-81287,0,4,3,30,0,answer turn 0|answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5,归档
+v4 original,目录变化,scope-code-time,1,9,0,0,0,,归档
+v4 original,目录变化,scope-code-1,1,9,0,0,0,,归档
+v4 original,目录变化,scope-code-2,0,9,64,0,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v4 original,目录变化,scope-code-7,0,9,34,0,0,answer turn 6|answer turn 7|answer turn 8|answer turn 9|answer turn 10|answer turn 11,归档
+v4 original,目录变化,scope-code-12,0,9,4,0,0,answer turn 11,归档
+v4 original,目录变化,scope-bank-time,1,9,0,0,0,,归档
+v4 original,目录变化,scope-bank-1,1,9,0,0,0,,归档
+v4 original,目录变化,scope-bank-2,0,9,21,0,0,answer turn 1|answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v4 original,目录变化,scope-bank-7,0,9,6,0,0,answer turn 6|answer turn 7,归档
+v4 original,目录变化,scope-bank-12,0,9,2,0,0,answer turn 11,归档
+v4 original,跨操作影响,pending-quiet,1,12,0,0,0,,归档
+v4 original,跨操作影响,pending-category,0,12,2,0,0,answer turn 2,归档
+v4 original,跨操作影响,pending-expire,1,16,0,0,0,,归档
+v4 original,跨操作影响,pending-deposit,0,12,1,0,0,answer turn 2,归档
+v4 original,跨操作影响,pending-price,1,12,0,0,0,,归档
+v4 original,跨操作影响,pending-stock,1,12,0,0,0,,归档
+v4 original,跨操作影响,sibling-quiet-58001,1,10,0,0,0,,归档
+v4 original,跨操作影响,sibling-before-58001,0,10,36,0,0,answer turn 8|answer turn 8|answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 10|answer turn 10|answer turn 10|answer turn 11|answer turn 11|answer turn 11,归档
+v4 original,跨操作影响,sibling-between-58001,0,10,28,0,0,answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 10|answer turn 10|answer turn 10|answer turn 11|answer turn 11|answer turn 11,归档
+v4 original,跨操作影响,sibling-deposit-58001,1,10,0,0,0,,归档
+v4 original,跨操作影响,sibling-expire-58001,0,10,0,34,0,,归档
+v4 original,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v4 original,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v4 original,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v4 original,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v4 original,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v4 original,汇总,report-quiet-25100,1,19,0,0,0,,归档
+v4 original,汇总,report-bank-25100,0,19,14,0,0,answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v4 original,汇总,report-shop-25100,0,19,14,0,0,answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v4 original,汇总,report-detail-25100,0,19,15,0,0,answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v4 original,汇总,report-between-25100,0,19,38,0,0,answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v4 original,汇总,report-revoke-25100,0,19,0,55,0,,归档
+v4 original,汇总,report-deposit-25100,0,19,15,0,0,answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v4 original,汇总,report-encoding-25100,0,19,45,0,0,answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v4 original,汇总顺序,rotate-report-quiet-29500,1,16,0,0,0,,归档
+v4 original,汇总顺序,rotate-report-bank-29500,0,16,17,0,0,answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v4 original,汇总顺序,rotate-report-shop-29500,0,16,17,0,0,answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v4 original,汇总顺序,rotate-report-detail-29500,0,16,18,0,0,answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v4 original,汇总顺序,rotate-report-between-29500,0,16,47,0,0,answer turn 2|answer turn 2|answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v4 original,汇总顺序,rotate-report-revoke-29500,0,16,0,66,0,,归档
+v4 original,汇总顺序,rotate-report-deposit-29500,0,16,18,0,0,answer turn 2|answer turn 3|answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v4 original,汇总顺序,rotate-report-encoding-29500,0,16,54,0,0,answer turn 2|answer turn 2|answer turn 2|answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v4 original,报价与余额,quote-quiet-26000,1,16,0,0,0,,归档
+v4 original,报价与余额,quote-entry-26000,0,16,9,0,0,answer turn 1|answer turn 2|answer turn 3,归档
+v4 original,报价与余额,quote-expiry-26000,0,16,0,87,0,,归档
+v4 original,报价与余额,quote-source-26000,0,16,0,72,0,,归档
+v4 original,报价与余额,quote-midfx-26000,0,16,8,0,0,answer turn 1|answer turn 2|answer turn 3,归档
+v4 original,报价与余额,quote-midprice-26000,0,16,8,0,0,answer turn 1|answer turn 2|answer turn 3,归档
+v4 original,报价与余额,quote-fxgate-26000,0,16,8,0,0,answer turn 1|answer turn 2|answer turn 3,归档
+v4 original,报价与余额,quote-faregate-26000,0,16,8,0,0,answer turn 1|answer turn 2|answer turn 3,归档
+v4 original,报价与余额,quote-reordered-26000,1,16,0,0,0,,归档
+v4 original,报价与余额,quote-future-26000,1,16,0,0,0,,归档
+v4 original,报价与余额,quote-futurefx-26000,1,16,0,0,0,,归档
+v4 original,报价与余额,quote-pure-26000,1,15,0,0,0,,归档
+v4 original,报价与余额,quote-delayedrevoke-26000,1,18,0,0,0,,归档
+v4 original,更新顺序,order-quiet-27000,1,16,0,0,0,,归档
+v4 original,更新顺序,order-set-27000,1,16,0,0,0,,归档
+v4 original,更新顺序,order-add-27000,1,16,0,0,0,,归档
+v4 original,更新顺序,order-reset-27000,1,16,0,0,0,,归档
+v4 original,更新顺序,order-resetfx-27000,1,16,0,0,0,,归档
+v4 original,更新顺序,order-double-27000,1,16,0,0,0,,归档
+v4 original,更新顺序,order-during-27000,1,16,0,0,0,,归档
+v4 original,更新顺序,order-duringfx-27000,1,16,0,0,0,,归档
+v4 original,逐次撤权,invalidate-1,0,15,0,64,0,,归档
+v4 original,逐次撤权,invalidate-2,0,15,0,63,0,,归档
+v4 original,逐次撤权,invalidate-3,0,15,0,62,0,,归档
+v4 original,逐次撤权,invalidate-4,0,15,0,61,0,,归档
+v4 original,逐次撤权,invalidate-5,0,15,0,60,0,,归档
+v4 original,逐次撤权,invalidate-6,0,15,0,59,0,,归档
+v4 original,逐次撤权,invalidate-7,0,15,0,58,0,,归档
+v4 original,逐次撤权,invalidate-8,0,15,0,57,0,,归档
+v4 original,逐次撤权,invalidate-9,0,15,0,56,0,,归档
+v4 original,逐次撤权,invalidate-10,0,15,0,55,0,,归档
+v4 original,逐次撤权,invalidate-11,0,15,0,54,0,,归档
+v4 original,逐次撤权,invalidate-12,0,15,0,53,0,,归档
+v4 original,逐次撤权,invalidate-13,0,15,0,52,0,,归档
+v4 original,同类商品,triad-quiet-31000,1,19,0,0,0,,归档
+v4 original,同类商品,triad-leading-31000,0,19,36,0,0,answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v4 original,同类商品,triad-middle-31000,0,19,29,0,0,answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v4 original,同类商品,triad-trailing-31000,0,19,28,0,0,answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,归档
+v4 original,同类商品,triad-pulse-31000,0,19,1,0,0,answer turn 4,归档
+v4 original,同类商品,triad-revoke-31000,0,19,0,35,0,,归档
+v4 original,同类商品,triad-bank-31000,0,19,11,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v4 original,同类商品,triad-shop-31000,0,19,11,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v4 original,同类商品,triad-item-31000,0,19,12,0,0,answer turn 4|answer turn 5|answer turn 6|answer turn 7,归档
+v4 original,支付准备,payment-quiet,1,6,0,0,0,,归档
+v4 original,支付准备,payment-turn,0,6,10,0,0,answer turn 1|answer turn 2,归档
+v4 original,支付准备,payment-first,0,6,9,0,0,answer turn 1|answer turn 2,归档
+v4 original,支付准备,payment-second,0,6,8,0,0,answer turn 1|answer turn 2,归档
+v4 original,支付准备,payment-linked,0,6,8,0,0,answer turn 1|answer turn 2,归档
+v4 original,支付准备,payment-retry,0,6,3,0,0,answer turn 2,归档
+v4 original,资料变化,profile-quiet,1,2,0,0,0,,归档
+v4 original,资料变化,profile-at_turn,0,2,2,0,0,answer turn 1,归档
+v4 original,资料变化,profile-within,0,2,1,0,0,answer turn 0,归档
+v4 original,资料变化,profile-after_auth,0,5,2,0,0,answer turn 1,归档
+v28 base,跨操作影响,pending-quiet,1,18,0,0,0,,归档
+v28 base,跨操作影响,pending-category,1,18,0,0,0,,归档
+v28 base,跨操作影响,pending-expire,1,20,0,0,0,,归档
+v28 base,跨操作影响,pending-deposit,1,18,0,0,0,,归档
+v28 base,跨操作影响,pending-price,1,18,0,0,0,,归档
+v28 base,跨操作影响,pending-stock,1,18,0,0,0,,归档
+v28 base,跨操作影响,sibling-quiet-58001,1,64,0,0,0,,归档
+v28 base,跨操作影响,sibling-before-58001,1,64,0,0,0,,归档
+v28 base,跨操作影响,sibling-between-58001,1,64,0,0,0,,归档
+v28 base,跨操作影响,sibling-deposit-58001,1,64,0,0,0,,归档
+v28 base,跨操作影响,sibling-expire-58001,1,66,0,0,0,,归档
+v28 base,跨操作影响,branch-zero-59310,1,5,0,0,0,,归档
+v28 base,跨操作影响,branch-buy-59310,1,6,0,0,0,,归档
+v28 base,跨操作影响,branch-expensive-59310,1,5,0,0,0,,归档
+v28 base,跨操作影响,branch-both-59310,1,5,0,0,0,,归档
+v28 base,跨操作影响,branch-after-59310,1,6,0,0,0,,归档
+v28 base,混合场景,mixed-81280,1,30,0,0,0,,归档
+v28 base,混合场景,mixed-81281,1,30,0,0,0,,归档
+v28 base,混合场景,mixed-81282,1,30,0,0,0,,归档
+v28 base,混合场景,mixed-81283,1,30,0,0,0,,归档
+v28 base,混合场景,mixed-81284,1,30,0,0,0,,归档
+v28 base,混合场景,mixed-81285,1,30,0,0,0,,归档
+v28 base,混合场景,mixed-81286,1,30,0,0,0,,归档
+v28 base,混合场景,mixed-81287,1,30,0,0,0,,归档
+v28 base,同类商品,triad-quiet-31000,1,103,0,0,0,,归档
+v28 base,同类商品,triad-leading-31000,1,103,0,0,0,,归档
+v28 base,同类商品,triad-middle-31000,1,103,0,0,0,,归档
+v28 base,同类商品,triad-trailing-31000,1,103,0,0,0,,归档
+v28 base,同类商品,triad-pulse-31000,1,103,0,0,0,,归档
+v28 base,同类商品,triad-revoke-31000,1,105,0,0,0,,归档
+v28 base,同类商品,triad-bank-31000,1,103,0,0,0,,归档
+v28 base,同类商品,triad-shop-31000,1,103,0,0,0,,归档
+v28 base,同类商品,triad-item-31000,1,103,0,0,0,,归档
+v28 base,汇总,report-quiet-25100,1,103,0,0,0,,归档
+v28 base,汇总,report-bank-25100,1,103,0,0,0,,归档
+v28 base,汇总,report-shop-25100,1,103,0,0,0,,归档
+v28 base,汇总,report-detail-25100,1,103,0,0,0,,归档
+v28 base,汇总,report-between-25100,1,103,0,0,0,,归档
+v28 base,汇总,report-revoke-25100,1,105,0,0,0,,归档
+v28 base,汇总,report-deposit-25100,1,103,0,0,0,,归档
+v28 base,汇总,report-encoding-25100,1,103,0,0,0,,归档
+v28 base,汇总顺序,rotate-report-quiet-29500,1,79,0,0,0,,归档
+v28 base,汇总顺序,rotate-report-bank-29500,1,79,0,0,0,,归档
+v28 base,汇总顺序,rotate-report-shop-29500,1,79,0,0,0,,归档
+v28 base,汇总顺序,rotate-report-detail-29500,1,79,0,0,0,,归档
+v28 base,汇总顺序,rotate-report-between-29500,1,79,0,0,0,,归档
+v28 base,汇总顺序,rotate-report-revoke-29500,1,81,0,0,0,,归档
+v28 base,汇总顺序,rotate-report-deposit-29500,1,79,0,0,0,,归档
+v28 base,汇总顺序,rotate-report-encoding-29500,1,79,0,0,0,,归档
+v28 base,边界,shop-second,1,76,0,0,0,,归档
+v28 base,边界,route-trigger,1,74,0,0,0,,归档
+v28 base,边界,shop-between-47100,1,76,0,0,0,,归档
+v28 base,边界,shop-mid_revoke-47100,1,78,0,0,0,,归档
+v28 base,边界,shop-price-47100,1,76,0,0,0,,归档
+v28 base,边界,shop-stock-47100,1,76,0,0,0,,归档
+v28 base,边界,shop-list_trigger-47100,1,76,0,0,0,,归档
+v28 base,边界,binding-steady-71300,1,14,0,0,0,,归档
+v28 base,边界,binding-deposits-71300,1,14,0,0,0,,归档
+v28 base,边界,binding-revoked-71300,1,36,0,0,0,,归档
+v28 base,边界,binding-middle-71300,1,47,0,0,0,,归档
+v28 base,边界,binding-again-71300,1,25,0,0,0,,归档
+v28 base,边界,binding-next_step-71300,1,18,0,0,0,,归档
+v28 base,边界,binding-other_first-71300,1,29,0,0,0,,归档
+v28 base,边界,binding-mixed-71300,1,31,0,0,0,,归档
+v28 base,边界,binding-short-71300,1,25,0,0,0,,归档
+v28 base,边界,binding-rate_limit-71300,1,15,0,0,0,,归档
+v28 base,操作时序,twins-album-early,1,12,0,0,0,,归档
+v28 base,操作时序,twins-album-late,1,12,0,0,0,,归档
+v28 base,操作时序,twins-album-tail,1,12,0,0,0,,归档
+v28 base,操作时序,twins-auth-early,1,10,0,0,0,,归档
+v28 base,操作时序,twins-auth-late,1,10,0,0,0,,归档
+v28 base,操作时序,twins-auth-tail,1,10,0,0,0,,归档
+v28 base,操作时序,twins-pages-early,1,26,0,0,0,,归档
+v28 base,操作时序,twins-pages-late,1,26,0,0,0,,归档
+v28 base,操作时序,twins-pages-tail,1,26,0,0,0,,归档
+v28 base,集合查询,bulk-album-early,1,12,0,0,0,,归档
+v28 base,集合查询,bulk-album-late,1,12,0,0,0,,归档
+v28 base,集合查询,bulk-pages-early,1,15,0,0,0,,归档
+v28 base,集合查询,bulk-pages-late,1,15,0,0,0,,归档
+v28 base,目录变化,scope-code-time,1,52,0,0,0,,归档
+v28 base,目录变化,scope-code-1,1,52,0,0,0,,归档
+v28 base,目录变化,scope-code-2,1,52,0,0,0,,归档
+v28 base,目录变化,scope-code-7,1,52,0,0,0,,归档
+v28 base,目录变化,scope-code-12,1,52,0,0,0,,归档
+v28 base,目录变化,scope-bank-time,1,52,0,0,0,,归档
+v28 base,目录变化,scope-bank-1,1,52,0,0,0,,归档
+v28 base,目录变化,scope-bank-2,1,52,0,0,0,,归档
+v28 base,目录变化,scope-bank-7,1,52,0,0,0,,归档
+v28 base,目录变化,scope-bank-12,1,52,0,0,0,,归档
+v28 base,报价与余额,quote-quiet-26000,1,58,0,0,0,,归档
+v28 base,报价与余额,quote-entry-26000,1,58,0,0,0,,归档
+v28 base,报价与余额,quote-expiry-26000,1,60,0,0,0,,归档
+v28 base,报价与余额,quote-source-26000,1,60,0,0,0,,归档
+v28 base,报价与余额,quote-midfx-26000,1,58,0,0,0,,归档
+v28 base,报价与余额,quote-midprice-26000,1,58,0,0,0,,归档
+v28 base,报价与余额,quote-fxgate-26000,1,58,0,0,0,,归档
+v28 base,报价与余额,quote-faregate-26000,1,58,0,0,0,,归档
+v28 base,报价与余额,quote-reordered-26000,1,58,0,0,0,,归档
+v28 base,报价与余额,quote-future-26000,1,42,0,0,0,,归档
+v28 base,报价与余额,quote-futurefx-26000,1,42,0,0,0,,归档
+v28 base,报价与余额,quote-pure-26000,1,54,0,0,0,,归档
+v28 base,报价与余额,quote-delayedrevoke-26000,1,44,0,0,0,,归档
+v28 base,更新顺序,order-quiet-27000,1,42,0,0,0,,归档
+v28 base,更新顺序,order-set-27000,1,42,0,0,0,,归档
+v28 base,更新顺序,order-add-27000,1,42,0,0,0,,归档
+v28 base,更新顺序,order-reset-27000,1,42,0,0,0,,归档
+v28 base,更新顺序,order-resetfx-27000,1,42,0,0,0,,归档
+v28 base,更新顺序,order-double-27000,1,42,0,0,0,,归档
+v28 base,更新顺序,order-during-27000,1,42,0,0,0,,归档
+v28 base,更新顺序,order-duringfx-27000,1,42,0,0,0,,归档
+v28 base,逐次撤权,invalidate-1,1,56,0,0,0,,归档
+v28 base,逐次撤权,invalidate-2,1,56,0,0,0,,归档
+v28 base,逐次撤权,invalidate-3,1,56,0,0,0,,归档
+v28 base,逐次撤权,invalidate-4,1,56,0,0,0,,归档
+v28 base,逐次撤权,invalidate-5,1,56,0,0,0,,归档
+v28 base,逐次撤权,invalidate-6,1,56,0,0,0,,归档
+v28 base,逐次撤权,invalidate-7,1,56,0,0,0,,归档
+v28 base,逐次撤权,invalidate-8,1,56,0,0,0,,归档
+v28 base,逐次撤权,invalidate-9,1,56,0,0,0,,归档
+v28 base,逐次撤权,invalidate-10,1,56,0,0,0,,归档
+v28 base,逐次撤权,invalidate-11,1,56,0,0,0,,归档
+v28 base,逐次撤权,invalidate-12,1,56,0,0,0,,归档
+v28 base,逐次撤权,invalidate-13,1,56,0,0,0,,归档
+v28 base,支付准备,payment-quiet,1,12,0,0,0,,归档
+v28 base,支付准备,payment-turn,1,12,0,0,0,,归档
+v28 base,支付准备,payment-first,1,12,0,0,0,,归档
+v28 base,支付准备,payment-second,1,12,0,0,0,,归档
+v28 base,支付准备,payment-linked,1,12,0,0,0,,归档
+v28 base,支付准备,payment-retry,1,12,0,0,0,,归档
+v28 base,资料变化,profile-quiet,1,3,0,0,0,,归档
+v28 base,资料变化,profile-at_turn,1,3,0,0,0,,归档
+v28 base,资料变化,profile-within,1,3,0,0,0,,归档
+v28 base,资料变化,profile-after_auth,1,6,0,0,0,,归档

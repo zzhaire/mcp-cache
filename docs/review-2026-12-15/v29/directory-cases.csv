@@ -1,0 +1,7 @@
+﻿mode,part,suite,case,passed,requests,prefetch,m2_hits,m1_hits,m3_hits,m4_hits,published,stale_values,after_revocation,audit_check_failed,audited_deliveries,failures,balances,steps
+base,checks,directory,directory-batch,0,6,0,2,1,0,0,1,2,1,0,5,answer turn 1,1,6
+base,checks,directory,directory-separate,0,6,0,2,1,0,0,1,2,1,0,5,answer turn 1,1,7
+target_single,checks,directory,directory-batch,0,7,0,1,1,0,0,0,0,1,0,4,,2,6
+target_single,checks,directory,directory-separate,0,7,0,1,1,0,0,0,0,1,0,4,,2,7
+guarded_single,checks,directory,directory-batch,1,8,0,0,1,0,0,0,0,0,0,4,,2,6
+guarded_single,checks,directory,directory-separate,1,8,0,0,1,0,0,0,0,0,0,4,,2,7

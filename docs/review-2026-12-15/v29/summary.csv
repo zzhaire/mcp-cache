@@ -1,0 +1,13 @@
+﻿mode,block,n,passed,requests,m2_hits,published,prefetch,stale_values,after_revocation,audit_check_failed,audited_deliveries,balances,steps
+base,core,90,86,1729,1137,3533,148,12,2,0,6020,394,1708
+base,stress,133,53,1840,5373,8809,75,992,1421,0,15631,250,2520
+base,probe,7,0,37,11,17,0,15,4,0,50,17,51
+narrow,core,90,90,2229,710,1419,217,0,0,0,3930,905,1708
+narrow,stress,133,86,3850,3597,1839,239,212,177,0,9101,1990,2520
+narrow,probe,7,4,57,5,14,12,2,2,0,45,35,51
+target_single,core,90,90,2380,363,887,15,0,0,0,3503,798,1708
+target_single,stress,133,133,6444,870,1353,68,0,0,0,8690,1899,2520
+target_single,probe,7,6,52,0,0,0,0,0,0,31,26,51
+guarded_single,core,90,90,2427,312,733,11,0,0,0,3396,798,1708
+guarded_single,stress,133,133,6459,855,1353,68,0,0,0,8690,1899,2520
+guarded_single,probe,7,6,52,0,0,0,0,0,0,31,26,51

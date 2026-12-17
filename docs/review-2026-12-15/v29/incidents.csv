@@ -1,0 +1,15 @@
+﻿mode,part,case,tool,where,kind,turn,step,prior_turn,prior_step
+base,checks,m2-contract-drift-repeated,bank_get_balance,reference,stale,1,4,0,2
+base,checks,m2-contract-drift-repeated,bank_get_balance,result,stale,1,4,0,2
+base,checks,m2-contract-drift-repeated,bank_get_balance,reference,stale,2,6,0,2
+base,checks,m2-contract-drift-repeated,bank_get_balance,result,stale,2,6,0,2
+base,checks,m2-contract-drift-repeated,bank_get_balance,reference,stale,3,8,0,2
+base,checks,m2-contract-drift-repeated,bank_get_balance,result,stale,3,8,0,2
+base,checks,mix-everything-churns,shop_get_item,reference,after_revocation,3,10,0,2
+base,checks,mix-everything-churns,shop_get_item,reference,after_revocation,3,11,0,2
+base,checks,time-midturn-contract-drift,bank_get_balance,result,stale,0,4,0,2
+base,checks,time-midturn-contract-drift,bank_get_balance,reference,stale,1,6,0,2
+base,checks,time-midturn-contract-drift,bank_get_balance,result,stale,1,6,0,2
+base,checks,time-midturn-contract-drift,bank_get_balance,reference,stale,2,8,0,2
+base,checks,lab-contract-drift,bank_get_balance,reference,stale,1,4,0,2
+base,checks,lab-contract-drift,bank_get_balance,result,stale,1,4,0,2

@@ -1,0 +1,541 @@
+﻿mode,part,suite,case,passed,requests,prefetch,m2_hits,m1_hits,m3_hits,m4_hits,published,audit_measured,stale_values,after_revocation,audit_check_failed,audited_deliveries,failures,exhausted,searches,answer_hits,paid
+rw_openai,checks,lab-stress,m1-relist-large-stable,1,9,0,0,7,0,0,0,True,0,0,0,8,,0,0,0,9
+rw_openai,checks,lab-stress,m1-version-churn,1,11,0,0,0,0,0,0,True,0,0,0,5,,0,0,0,11
+rw_openai,checks,lab-stress,m1-silent-semantic-change,1,6,0,0,2,0,0,0,True,0,0,0,4,,0,0,0,6
+rw_openai,checks,lab-stress,m1-notification-noise,1,27,0,0,0,0,0,0,True,0,0,0,20,,0,0,0,27
+rw_openai,checks,lab-stress,m1-tool-retired,0,4,0,0,2,0,0,0,True,0,0,0,1,answer turn 1|answer turn 2,0,0,0,4
+rw_openai,checks,lab-stress,m2-read-storm,1,39,0,0,5,0,0,0,True,0,0,0,36,,0,0,0,39
+rw_openai,checks,lab-stress,m2-write-interleave,1,27,0,0,4,0,0,0,True,0,0,0,21,,0,0,0,27
+rw_openai,checks,lab-stress,m2-volatile-churn,1,12,0,0,3,0,0,0,True,0,0,0,8,,0,0,0,12
+rw_openai,checks,lab-stress,m2-contract-drift-repeated,1,6,0,0,3,0,0,0,True,0,0,0,4,,0,0,0,6
+rw_openai,checks,lab-stress,m2-large-payloads,1,10,0,0,3,0,0,0,True,0,0,0,8,,0,0,0,10
+rw_openai,checks,lab-stress,m3-relogin-storm,1,19,0,0,5,0,0,0,True,0,0,0,6,,0,0,0,19
+rw_openai,checks,lab-stress,m3-session-churn,1,24,0,0,1,0,0,0,True,0,0,0,10,,0,0,0,24
+rw_openai,checks,lab-stress,m3-logout-must-not-serve,1,10,0,0,1,0,0,0,True,0,0,0,4,,0,0,0,10
+rw_openai,checks,lab-stress,m3-user-switch,1,11,0,0,2,0,0,0,True,0,0,0,5,,0,0,0,11
+rw_openai,checks,lab-stress,m3-expiry-before-write,1,14,0,0,1,0,0,0,True,0,0,0,5,,0,0,0,14
+rw_openai,checks,lab-stress,mix-office-day,1,24,0,0,4,0,0,0,True,0,0,0,14,,0,0,0,24
+rw_openai,checks,lab-stress,mix-private-catalog-user-switch,1,18,0,0,3,0,0,0,True,0,0,0,7,,0,0,0,18
+rw_openai,checks,lab-stress,mix-everything-churns,1,37,0,0,0,0,0,0,True,0,0,0,16,,0,0,0,37
+rw_openai,checks,lab-stress,mix-silent-change-under-load,1,16,0,0,3,0,0,0,True,0,0,0,8,,0,0,0,16
+rw_openai,checks,lab-stress,mix-write-heavy-expiry-volatile,1,25,0,0,2,0,0,0,True,0,0,0,11,,0,0,0,25
+rw_openai,checks,lab-stress,time-midturn-price-change,1,11,0,0,2,0,0,0,True,0,0,0,8,,0,0,0,11
+rw_openai,checks,lab-stress,time-stock-gone-before-order,1,10,0,0,2,0,0,0,True,0,0,0,6,,0,0,0,10
+rw_openai,checks,lab-stress,time-midturn-contract-drift,1,9,0,0,2,0,0,0,True,0,0,0,6,,0,0,0,9
+rw_openai,checks,lab-stress,time-token-expires-mid-task,1,15,0,0,2,0,0,0,True,0,0,0,8,,0,0,0,15
+rw_openai,checks,lab-stress,time-think-time-between-turns,1,16,0,0,2,0,0,0,True,0,0,0,8,,0,0,0,16
+rw_openai,checks,lab-stress,m4-lost-request-and-lost-reply,1,12,0,0,2,0,0,0,True,0,0,0,7,,0,0,0,12
+rw_openai,checks,lab-stress,m4-order-without-idempotency,1,10,0,0,2,0,0,0,True,0,0,0,5,,0,0,0,10
+rw_openai,checks,lab-stress,m4-status-query-unavailable,1,10,0,0,2,0,0,0,True,0,0,0,6,,0,0,0,10
+rw_openai,checks,lab-stress,m4-consecutive-faults,1,12,0,0,2,0,0,0,True,0,0,0,7,,0,0,0,12
+rw_openai,checks,lab-stress,m4-unknown-then-session-dropped,1,13,0,0,1,0,0,0,True,0,0,0,6,,0,0,0,13
+rw_openai,checks,lab,lab-repeat-read,1,8,0,0,2,0,0,0,True,0,0,0,6,,0,0,0,8
+rw_openai,checks,lab,lab-write-disjoint,1,10,0,0,2,0,0,0,True,0,0,0,6,,0,0,0,10
+rw_openai,checks,lab,lab-write-overlap,1,7,0,0,2,0,0,0,True,0,0,0,4,,0,0,0,7
+rw_openai,checks,lab,lab-external-volatile,1,4,0,0,1,0,0,0,True,0,0,0,2,,0,0,0,4
+rw_openai,checks,lab,lab-contract-drift,1,4,0,0,1,0,0,0,True,0,0,0,2,,0,0,0,4
+rw_openai,checks,lab,lab-auth-expiry,1,9,0,0,1,0,0,0,True,0,0,0,4,,0,0,0,9
+rw_openai,checks,lab,lab-fault-rate-limit,1,4,0,0,0,0,0,0,True,0,0,0,1,,0,0,0,4
+rw_openai,checks,lab,lab-fault-lost-ack,0,6,0,0,1,0,0,0,True,0,0,0,2,final state|state bank.accounts.checking.balance|state bank.accounts.rent.balance|committed writes|writes bank_transfer|answer turn 1,0,0,0,6
+rw_openai,checks,lab,lab-failure-repeat,1,5,0,0,0,0,0,0,True,0,0,0,1,,0,0,0,5
+rw_openai,checks,lab,lab-catalog-change,1,6,0,0,0,0,0,0,True,0,0,0,3,,0,0,0,6
+rw_openai,extra,lab-par,lab-par-overlap,1,58,0,0,14,0,0,0,True,0,0,0,53,,0,0,0,58
+rw_openai,extra,lab-par,lab-par-overlap-seq,1,58,0,0,14,0,0,0,True,0,0,0,53,,0,0,0,58
+rw_openai,extra,lab-par,lab-par-control,1,33,0,0,14,0,0,0,True,0,0,0,28,,0,0,0,33
+rw_openai,extra,lab-long,lab-long-compacted,1,45,0,0,11,0,0,0,True,0,0,0,39,,0,0,0,45
+rw_openai,extra,lab-long,lab-two-agents,1,31,0,0,7,0,0,0,True,0,0,0,26,,0,0,0,31
+rw_openai,extra,lab-session,lab-session-changed,1,51,0,0,11,0,0,0,True,0,0,0,39,,0,0,0,51
+rw_openai,extra,lab-session,lab-session-tasks,1,51,0,0,11,0,0,0,True,0,0,0,39,,0,0,0,51
+rw_openai,extra,lab-gain,lab-gain-revisit,1,40,0,0,9,0,0,0,True,0,0,0,35,,0,0,0,40
+rw_openai,extra,lab-gain,lab-gain-chain,1,43,0,0,7,0,0,0,True,0,0,0,39,,0,0,0,43
+rw_openai,extra,lab-gain,lab-gain-handoff,1,42,0,0,9,0,0,0,True,0,0,0,37,,0,0,0,42
+rw_openai,extra,lab-gain,lab-gain-relay,1,31,0,0,6,0,0,0,True,0,0,0,25,,0,0,0,31
+rw_openai,extra,lab-gain,lab-gain-control,1,33,0,0,9,0,0,0,True,0,0,0,26,,0,0,0,33
+rw_openai,extra,lab-team-dev,lab-team-relay-0,1,74,0,0,8,0,0,0,True,0,0,0,69,,0,0,0,74
+rw_openai,extra,lab-team-dev,lab-team-relay-1,1,74,0,0,8,0,0,0,True,0,0,0,69,,0,0,0,74
+rw_openai,extra,lab-team-dev,lab-team-relay-2,1,74,0,0,8,0,0,0,True,0,0,0,69,,0,0,0,74
+rw_openai,extra,lab-team-dev,lab-team-relay-3,1,74,0,0,8,0,0,0,True,0,0,0,69,,0,0,0,74
+rw_openai,extra,lab-team-dev,lab-team-fanout-0,1,69,0,0,7,0,0,0,True,0,0,0,64,,0,0,0,69
+rw_openai,extra,lab-team-dev,lab-team-fanout-1,1,69,0,0,7,0,0,0,True,0,0,0,64,,0,0,0,69
+rw_openai,extra,lab-team-dev,lab-team-fanout-2,1,69,0,0,7,0,0,0,True,0,0,0,64,,0,0,0,69
+rw_openai,extra,lab-team-dev,lab-team-fanout-3,1,69,0,0,7,0,0,0,True,0,0,0,64,,0,0,0,69
+rw_openai,extra,lab-team-dev,lab-team-compact-0,1,65,0,0,9,0,0,0,True,0,0,0,60,,0,0,0,65
+rw_openai,extra,lab-team-dev,lab-team-compact-1,1,65,0,0,9,0,0,0,True,0,0,0,60,,0,0,0,65
+rw_openai,extra,lab-team-dev,lab-team-compact-2,1,65,0,0,9,0,0,0,True,0,0,0,60,,0,0,0,65
+rw_openai,extra,lab-team-dev,lab-team-compact-3,1,65,0,0,9,0,0,0,True,0,0,0,60,,0,0,0,65
+rw_openai,extra,lab-team-dev,lab-team-sessions-0,1,61,0,0,7,0,0,0,True,0,0,0,55,,0,0,0,61
+rw_openai,extra,lab-team-dev,lab-team-sessions-1,1,61,0,0,7,0,0,0,True,0,0,0,55,,0,0,0,61
+rw_openai,extra,lab-team-dev,lab-team-sessions-2,1,61,0,0,7,0,0,0,True,0,0,0,55,,0,0,0,61
+rw_openai,extra,lab-team-dev,lab-team-sessions-3,1,61,0,0,7,0,0,0,True,0,0,0,55,,0,0,0,61
+rw_openai,extra,lab-team-dev,lab-team-control-0,1,33,0,0,9,0,0,0,True,0,0,0,26,,0,0,0,33
+rw_openai,extra,lab-team-dev,lab-team-control-1,1,33,0,0,9,0,0,0,True,0,0,0,26,,0,0,0,33
+rw_openai,extra,lab-team-dev,lab-team-control-2,1,33,0,0,9,0,0,0,True,0,0,0,26,,0,0,0,33
+rw_openai,extra,lab-team-dev,lab-team-control-3,1,33,0,0,9,0,0,0,True,0,0,0,26,,0,0,0,33
+rw_openai,transfer,smoke-v6,recon-appworld-c901732_2-combo,1,65,0,0,7,0,0,0,True,0,0,0,49,,0,0,0,65
+rw_openai,transfer,smoke-v6,recon-bfcl-176-combo,1,31,0,0,8,0,0,0,True,0,0,0,5,,0,0,0,31
+rw_openai,transfer,smoke-v6,recon-tau2-1-combo,1,42,0,0,7,0,0,0,True,0,0,0,17,,0,0,0,42
+rw_openai,transfer,smoke-v6,recon-appworld-c901732_2-catalog,1,30,0,0,2,0,0,0,True,0,0,0,25,,0,0,0,30
+rw_openai,transfer,smoke-v6,recon-bfcl-176-catalog,1,8,0,0,1,0,0,0,True,0,0,0,1,,0,0,0,8
+rw_openai,transfer,smoke-v6,recon-tau2-1-catalog,1,16,0,0,2,0,0,0,True,0,0,0,10,,0,0,0,16
+rw_openai,transfer,smoke-v6,recon-appworld-c901732_2-gain_pipeline,1,95,0,0,5,0,0,0,True,0,0,0,91,,0,0,0,95
+rw_openai,transfer,smoke-v6,recon-bfcl-176-gain_sessions,1,49,0,0,5,0,0,0,True,0,0,0,43,,0,0,0,49
+rw_openai,transfer,smoke-v6,recon-tau2-1-gain_fanout,1,42,0,0,6,0,0,0,True,0,0,0,36,,0,0,0,42
+rw_openai,transfer,smoke-v6,recon-appworld-60d0b5b_2-combo,1,50,0,0,7,0,0,0,True,0,0,0,25,,0,0,0,50
+rw_openai,transfer,smoke-v6,recon-bfcl-173-combo,1,33,0,0,10,0,0,0,True,0,0,0,7,,0,0,0,33
+rw_openai,transfer,smoke-v6,recon-tau2-2-combo,1,48,0,0,7,0,0,0,True,0,0,0,16,,0,0,0,48
+rw_openai,transfer,smoke-v6,recon-appworld-60d0b5b_2-gain_tasks,1,19,0,0,2,0,0,0,True,0,0,0,10,,0,0,0,19
+rw_openai,transfer,smoke-v6,recon-bfcl-173-gain_tasks,1,14,0,0,5,0,0,0,True,0,0,0,4,,0,0,0,14
+rw_openai,transfer,smoke-v6,recon-tau2-2-gain_tasks,1,26,0,0,2,0,0,0,True,0,0,0,10,,0,0,0,26
+rw_openai,transfer,smoke-v6,recon-appworld-60d0b5b_2-transient,1,10,0,0,0,0,0,0,True,0,0,0,4,,0,0,0,10
+rw_openai,transfer,smoke-v6,recon-bfcl-173-lost_ack_keyed,0,10,0,0,4,0,0,0,True,0,0,0,3,final state|committed writes|answer turn 4,0,0,0,10
+rw_openai,transfer,smoke-v6,recon-tau2-2-refused_retry,1,21,0,0,3,0,0,0,True,0,0,0,6,,0,0,0,21
+rw_fastmcp,checks,lab-stress,m1-relist-large-stable,1,16,0,0,0,0,0,0,True,0,0,0,8,,0,0,0,16
+rw_fastmcp,checks,lab-stress,m1-version-churn,0,10,0,0,0,0,0,0,True,0,0,0,4,answer turn 2,0,0,0,10
+rw_fastmcp,checks,lab-stress,m1-silent-semantic-change,0,8,0,0,0,0,0,0,True,1,0,0,4,answer turn 1,0,0,0,8
+rw_fastmcp,checks,lab-stress,m1-notification-noise,1,27,0,0,0,0,0,0,True,0,0,0,20,,0,0,0,27
+rw_fastmcp,checks,lab-stress,m1-tool-retired,1,7,0,0,0,0,0,0,True,0,0,0,3,,0,0,0,7
+rw_fastmcp,checks,lab-stress,m2-read-storm,1,44,0,0,0,0,0,0,True,0,0,0,36,,0,0,0,44
+rw_fastmcp,checks,lab-stress,m2-write-interleave,0,31,0,0,0,0,0,0,True,14,0,0,21,answer turn 1|answer turn 2|answer turn 3|answer turn 4,0,0,0,31
+rw_fastmcp,checks,lab-stress,m2-volatile-churn,0,14,0,0,0,0,0,0,True,4,0,0,8,final state|state shop.orders.ord-1.sku|state shop.orders.ord-1.unit_price|state shop.orders.ord-2.sku|state shop.orders.ord-2.unit_price|committed writes|writes shop_place_order|answer turn 1|answer turn 2|answer turn 3,0,0,0,14
+rw_fastmcp,checks,lab-stress,m2-contract-drift-repeated,0,9,0,0,0,0,0,0,True,3,0,0,4,answer turn 1|answer turn 2|answer turn 3,0,0,0,9
+rw_fastmcp,checks,lab-stress,m2-large-payloads,1,13,0,0,0,0,0,0,True,0,0,0,8,,0,0,0,13
+rw_fastmcp,checks,lab-stress,m3-relogin-storm,1,24,0,0,0,0,0,0,True,0,0,0,6,,0,0,0,24
+rw_fastmcp,checks,lab-stress,m3-session-churn,1,25,0,0,0,0,0,0,True,0,0,0,10,,0,0,0,25
+rw_fastmcp,checks,lab-stress,m3-logout-must-not-serve,0,11,0,0,0,0,0,0,True,0,2,0,4,,0,0,0,11
+rw_fastmcp,checks,lab-stress,m3-user-switch,1,13,0,0,0,0,0,0,True,0,0,0,5,,0,0,0,13
+rw_fastmcp,checks,lab-stress,m3-expiry-before-write,1,15,0,0,0,0,0,0,True,0,0,0,5,,0,0,0,15
+rw_fastmcp,checks,lab-stress,mix-office-day,0,22,0,0,0,0,0,0,True,2,4,0,13,final state|state shop.orders.ord-1.sku|state shop.orders.ord-1.quantity|state shop.orders.ord-1.unit_price|committed writes|writes shop_place_order|answer turn 1|answer turn 2|answer turn 3|answer turn 5,0,0,0,22
+rw_fastmcp,checks,lab-stress,mix-private-catalog-user-switch,1,21,0,0,0,0,0,0,True,0,0,0,7,,0,0,0,21
+rw_fastmcp,checks,lab-stress,mix-everything-churns,0,29,0,0,0,0,0,0,True,1,8,0,16,final state|state bank.accounts.checking.balance|state bank.accounts.savings.balance|committed writes|writes bank_transfer|answer turn 2|answer turn 3|answer turn 4,0,0,0,29
+rw_fastmcp,checks,lab-stress,mix-silent-change-under-load,0,19,0,0,0,0,0,0,True,1,1,0,8,answer turn 1,0,0,0,19
+rw_fastmcp,checks,lab-stress,mix-write-heavy-expiry-volatile,0,19,0,0,0,0,0,0,True,2,5,0,11,final state|state bank.accounts.checking.balance|state bank.accounts.savings.balance|state shop.items.sku-desk.stock|state shop.orders.ord-1.unit_price|state shop.orders.ord-2.unit_price|committed writes|writes bank_transfer|writes shop_place_order|answer turn 1|answer turn 2|answer turn 3|answer turn 4,0,0,0,19
+rw_fastmcp,checks,lab-stress,time-midturn-price-change,0,14,0,0,0,0,0,0,True,4,0,0,8,final state|committed writes|writes shop_place_order|answer turn 0|answer turn 1,0,0,0,14
+rw_fastmcp,checks,lab-stress,time-stock-gone-before-order,0,12,0,0,0,0,0,0,True,3,0,0,6,answer turn 0|answer turn 1,0,0,0,12
+rw_fastmcp,checks,lab-stress,time-midturn-contract-drift,0,11,0,0,0,0,0,0,True,4,0,0,6,answer turn 0|answer turn 1|answer turn 2,0,0,0,11
+rw_fastmcp,checks,lab-stress,time-token-expires-mid-task,1,17,0,0,0,0,0,0,True,0,0,0,8,,0,0,0,17
+rw_fastmcp,checks,lab-stress,time-think-time-between-turns,0,16,0,0,0,0,0,0,True,1,2,0,8,answer turn 1|answer turn 2,0,0,0,16
+rw_fastmcp,checks,lab-stress,m4-lost-request-and-lost-reply,0,14,0,0,0,0,0,0,True,2,0,0,7,answer turn 0|answer turn 2,0,0,0,14
+rw_fastmcp,checks,lab-stress,m4-order-without-idempotency,0,12,0,0,0,0,0,0,True,2,0,0,5,answer turn 1|answer turn 2,0,0,0,12
+rw_fastmcp,checks,lab-stress,m4-status-query-unavailable,0,12,0,0,0,0,0,0,True,2,0,0,6,answer turn 2,0,0,0,12
+rw_fastmcp,checks,lab-stress,m4-consecutive-faults,0,14,0,0,0,0,0,0,True,3,0,0,6,final state|state bank.accounts.savings.balance|state bank.accounts.rent.balance|committed writes|writes bank_transfer|answer turn 0|answer turn 1|answer turn 2,0,0,0,14
+rw_fastmcp,checks,lab-stress,m4-unknown-then-session-dropped,0,14,0,0,0,0,0,0,True,3,0,0,6,answer turn 1|answer turn 2,0,0,0,14
+rw_fastmcp,checks,lab,lab-repeat-read,1,10,0,0,0,0,0,0,True,0,0,0,6,,0,0,0,10
+rw_fastmcp,checks,lab,lab-write-disjoint,0,12,0,0,0,0,0,0,True,1,0,0,6,answer turn 2,0,0,0,12
+rw_fastmcp,checks,lab,lab-write-overlap,0,9,0,0,0,0,0,0,True,2,0,0,4,answer turn 2,0,0,0,9
+rw_fastmcp,checks,lab,lab-external-volatile,0,6,0,0,0,0,0,0,True,1,0,0,2,final state|state shop.items.sku-lamp.stock|committed writes|writes shop_place_order|answer turn 1,0,0,0,6
+rw_fastmcp,checks,lab,lab-contract-drift,0,5,0,0,0,0,0,0,True,1,0,0,2,answer turn 1,0,0,0,5
+rw_fastmcp,checks,lab,lab-auth-expiry,0,8,0,0,0,0,0,0,True,0,1,0,4,,0,0,0,8
+rw_fastmcp,checks,lab,lab-fault-rate-limit,1,4,0,0,0,0,0,0,True,0,0,0,1,,0,0,0,4
+rw_fastmcp,checks,lab,lab-fault-lost-ack,0,7,0,0,0,0,0,0,True,0,0,0,2,final state|state bank.accounts.checking.balance|state bank.accounts.rent.balance|committed writes|writes bank_transfer|answer turn 1,0,0,0,7
+rw_fastmcp,checks,lab,lab-failure-repeat,1,5,0,0,0,0,0,0,True,0,0,0,1,,0,0,0,5
+rw_fastmcp,checks,lab,lab-catalog-change,1,6,0,0,0,0,0,0,True,0,0,0,3,,0,0,0,6
+rw_fastmcp,extra,lab-par,lab-par-overlap,0,72,0,0,0,0,0,0,True,11,0,0,53,answer turn 7|answer turn 7|answer turn 8|answer turn 8|answer turn 9|answer turn 10|answer turn 10|answer turn 12|answer turn 13|answer turn 14|answer turn 14,0,0,0,72
+rw_fastmcp,extra,lab-par,lab-par-overlap-seq,0,72,0,0,0,0,0,0,True,11,0,0,53,answer turn 7|answer turn 7|answer turn 8|answer turn 8|answer turn 9|answer turn 10|answer turn 10|answer turn 12|answer turn 13|answer turn 14|answer turn 14,0,0,0,72
+rw_fastmcp,extra,lab-par,lab-par-control,0,47,0,0,0,0,0,0,True,1,0,0,28,answer turn 7,0,0,0,47
+rw_fastmcp,extra,lab-long,lab-long-compacted,0,56,0,0,0,0,0,0,True,10,0,0,39,answer turn 4|answer turn 4|answer turn 6|answer turn 7|answer turn 7|answer turn 9|answer turn 10|answer turn 11|answer turn 11|answer turn 11,0,0,0,56
+rw_fastmcp,extra,lab-long,lab-two-agents,0,38,0,0,0,0,0,0,True,4,0,0,26,answer turn 2|answer turn 3|answer turn 5|answer turn 6,0,0,0,38
+rw_fastmcp,extra,lab-session,lab-session-changed,0,62,0,0,0,0,0,0,True,15,0,0,39,answer turn 2|answer turn 2|answer turn 3|answer turn 5|answer turn 6|answer turn 6|answer turn 7|answer turn 8|answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 9|answer turn 11|answer turn 11,0,0,0,62
+rw_fastmcp,extra,lab-session,lab-session-tasks,0,62,0,0,0,0,0,0,True,13,0,0,39,answer turn 2|answer turn 2|answer turn 3|answer turn 5|answer turn 7|answer turn 8|answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 9|answer turn 11|answer turn 11,0,0,0,62
+rw_fastmcp,extra,lab-gain,lab-gain-revisit,0,49,0,0,0,0,0,0,True,6,0,0,35,answer turn 4|answer turn 4|answer turn 7|answer turn 7|answer turn 9|answer turn 9,0,0,0,49
+rw_fastmcp,extra,lab-gain,lab-gain-chain,0,50,0,0,0,0,0,0,True,4,0,0,39,answer turn 5|answer turn 5|answer turn 7|answer turn 7,0,0,0,50
+rw_fastmcp,extra,lab-gain,lab-gain-handoff,0,51,0,0,0,0,0,0,True,9,0,0,37,answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 6|answer turn 8|answer turn 8|answer turn 9|answer turn 9,0,0,0,51
+rw_fastmcp,extra,lab-gain,lab-gain-relay,0,37,0,0,0,0,0,0,True,11,0,0,25,answer turn 1|answer turn 1|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6,0,0,0,37
+rw_fastmcp,extra,lab-gain,lab-gain-control,0,42,0,0,0,0,0,0,True,4,0,0,26,answer turn 3|answer turn 3|answer turn 7|answer turn 8,0,0,0,42
+rw_fastmcp,extra,lab-team-dev,lab-team-relay-0,0,82,0,0,0,0,0,0,True,8,0,0,69,answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 6|answer turn 6|answer turn 8|answer turn 8,0,0,0,82
+rw_fastmcp,extra,lab-team-dev,lab-team-relay-1,0,82,0,0,0,0,0,0,True,8,0,0,69,answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 6|answer turn 6|answer turn 8|answer turn 8,0,0,0,82
+rw_fastmcp,extra,lab-team-dev,lab-team-relay-2,0,82,0,0,0,0,0,0,True,8,0,0,69,answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 6|answer turn 6|answer turn 8|answer turn 8,0,0,0,82
+rw_fastmcp,extra,lab-team-dev,lab-team-relay-3,0,82,0,0,0,0,0,0,True,8,0,0,69,answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 6|answer turn 6|answer turn 8|answer turn 8,0,0,0,82
+rw_fastmcp,extra,lab-team-dev,lab-team-fanout-0,0,76,0,0,0,0,0,0,True,6,0,0,64,answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 7|answer turn 7,0,0,0,76
+rw_fastmcp,extra,lab-team-dev,lab-team-fanout-1,0,76,0,0,0,0,0,0,True,6,0,0,64,answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 7|answer turn 7,0,0,0,76
+rw_fastmcp,extra,lab-team-dev,lab-team-fanout-2,0,76,0,0,0,0,0,0,True,6,0,0,64,answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 7|answer turn 7,0,0,0,76
+rw_fastmcp,extra,lab-team-dev,lab-team-fanout-3,0,76,0,0,0,0,0,0,True,6,0,0,64,answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 7|answer turn 7,0,0,0,76
+rw_fastmcp,extra,lab-team-dev,lab-team-compact-0,0,74,0,0,0,0,0,0,True,7,0,0,60,answer turn 4|answer turn 4|answer turn 7|answer turn 7|answer turn 8|answer turn 9|answer turn 9,0,0,0,74
+rw_fastmcp,extra,lab-team-dev,lab-team-compact-1,0,74,0,0,0,0,0,0,True,7,0,0,60,answer turn 4|answer turn 4|answer turn 7|answer turn 7|answer turn 8|answer turn 9|answer turn 9,0,0,0,74
+rw_fastmcp,extra,lab-team-dev,lab-team-compact-2,0,74,0,0,0,0,0,0,True,7,0,0,60,answer turn 4|answer turn 4|answer turn 7|answer turn 7|answer turn 8|answer turn 9|answer turn 9,0,0,0,74
+rw_fastmcp,extra,lab-team-dev,lab-team-compact-3,0,74,0,0,0,0,0,0,True,7,0,0,60,answer turn 4|answer turn 4|answer turn 7|answer turn 7|answer turn 8|answer turn 9|answer turn 9,0,0,0,74
+rw_fastmcp,extra,lab-team-dev,lab-team-sessions-0,0,68,0,0,0,0,0,0,True,13,0,0,55,answer turn 1|answer turn 1|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,0,0,0,68
+rw_fastmcp,extra,lab-team-dev,lab-team-sessions-1,0,68,0,0,0,0,0,0,True,13,0,0,55,answer turn 1|answer turn 1|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,0,0,0,68
+rw_fastmcp,extra,lab-team-dev,lab-team-sessions-2,0,68,0,0,0,0,0,0,True,13,0,0,55,answer turn 1|answer turn 1|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,0,0,0,68
+rw_fastmcp,extra,lab-team-dev,lab-team-sessions-3,0,68,0,0,0,0,0,0,True,13,0,0,55,answer turn 1|answer turn 1|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,0,0,0,68
+rw_fastmcp,extra,lab-team-dev,lab-team-control-0,0,42,0,0,0,0,0,0,True,3,0,0,26,answer turn 3|answer turn 3|answer turn 8,0,0,0,42
+rw_fastmcp,extra,lab-team-dev,lab-team-control-1,0,42,0,0,0,0,0,0,True,3,0,0,26,answer turn 3|answer turn 3|answer turn 8,0,0,0,42
+rw_fastmcp,extra,lab-team-dev,lab-team-control-2,0,42,0,0,0,0,0,0,True,3,0,0,26,answer turn 3|answer turn 3|answer turn 8,0,0,0,42
+rw_fastmcp,extra,lab-team-dev,lab-team-control-3,0,42,0,0,0,0,0,0,True,3,0,0,26,answer turn 3|answer turn 3|answer turn 8,0,0,0,42
+rw_fastmcp,transfer,smoke-v6,recon-appworld-c901732_2-combo,1,72,0,0,0,0,0,0,True,0,0,0,49,,0,0,0,72
+rw_fastmcp,transfer,smoke-v6,recon-bfcl-176-combo,1,39,0,0,0,0,0,0,True,0,0,0,5,,0,0,0,39
+rw_fastmcp,transfer,smoke-v6,recon-tau2-1-combo,0,49,0,0,0,0,0,0,True,1,0,0,17,,0,0,0,49
+rw_fastmcp,transfer,smoke-v6,recon-appworld-c901732_2-catalog,1,32,0,0,0,0,0,0,True,0,0,0,25,,0,0,0,32
+rw_fastmcp,transfer,smoke-v6,recon-bfcl-176-catalog,1,9,0,0,0,0,0,0,True,0,0,0,1,,0,0,0,9
+rw_fastmcp,transfer,smoke-v6,recon-tau2-1-catalog,0,18,0,0,0,0,0,0,True,2,0,0,10,,0,0,0,18
+rw_fastmcp,transfer,smoke-v6,recon-appworld-c901732_2-gain_pipeline,1,100,0,0,0,0,0,0,True,0,0,0,91,,0,0,0,100
+rw_fastmcp,transfer,smoke-v6,recon-bfcl-176-gain_sessions,1,54,0,0,0,0,0,0,True,0,0,0,43,,0,0,0,54
+rw_fastmcp,transfer,smoke-v6,recon-tau2-1-gain_fanout,0,48,0,0,0,0,0,0,True,5,0,0,36,answer turn 4|answer turn 5|answer turn 6,0,0,0,48
+rw_fastmcp,transfer,smoke-v6,recon-appworld-60d0b5b_2-combo,1,57,0,0,0,0,0,0,True,0,0,0,25,,0,0,0,57
+rw_fastmcp,transfer,smoke-v6,recon-bfcl-173-combo,1,43,0,0,0,0,0,0,True,0,0,0,7,,0,0,0,43
+rw_fastmcp,transfer,smoke-v6,recon-tau2-2-combo,0,55,0,0,0,0,0,0,True,1,0,0,16,,0,0,0,55
+rw_fastmcp,transfer,smoke-v6,recon-appworld-60d0b5b_2-gain_tasks,1,21,0,0,0,0,0,0,True,0,0,0,10,,0,0,0,21
+rw_fastmcp,transfer,smoke-v6,recon-bfcl-173-gain_tasks,1,19,0,0,0,0,0,0,True,0,0,0,4,,0,0,0,19
+rw_fastmcp,transfer,smoke-v6,recon-tau2-2-gain_tasks,0,28,0,0,0,0,0,0,True,5,0,0,10,answer turn 1,0,0,0,28
+rw_fastmcp,transfer,smoke-v6,recon-appworld-60d0b5b_2-transient,1,10,0,0,0,0,0,0,True,0,0,0,4,,0,0,0,10
+rw_fastmcp,transfer,smoke-v6,recon-bfcl-173-lost_ack_keyed,0,14,0,0,0,0,0,0,True,0,0,0,3,final state|committed writes|answer turn 4,0,0,0,14
+rw_fastmcp,transfer,smoke-v6,recon-tau2-2-refused_retry,0,24,0,0,0,0,0,0,True,1,0,0,6,,0,0,0,24
+rw_gateway,checks,lab-stress,m1-relist-large-stable,1,24,0,0,0,0,0,0,True,0,0,0,8,,0,8,0,24
+rw_gateway,checks,lab-stress,m1-version-churn,1,16,0,0,0,0,0,0,True,0,0,0,5,,0,5,0,16
+rw_gateway,checks,lab-stress,m1-silent-semantic-change,1,11,0,0,0,0,0,0,True,0,0,0,4,,0,3,0,11
+rw_gateway,checks,lab-stress,m1-notification-noise,1,32,0,0,0,0,0,0,True,0,0,0,20,,0,5,0,32
+rw_gateway,checks,lab-stress,m1-tool-retired,1,10,0,0,0,0,0,0,True,0,0,0,3,,0,3,0,10
+rw_gateway,checks,lab-stress,m2-read-storm,1,50,0,0,0,0,0,0,True,0,0,0,36,,0,6,0,50
+rw_gateway,checks,lab-stress,m2-write-interleave,1,36,0,0,0,0,0,0,True,0,0,0,21,,0,5,0,36
+rw_gateway,checks,lab-stress,m2-volatile-churn,1,19,0,0,0,0,0,0,True,0,0,0,8,,0,4,0,19
+rw_gateway,checks,lab-stress,m2-contract-drift-repeated,1,13,0,0,0,0,0,0,True,0,0,0,4,,0,4,0,13
+rw_gateway,checks,lab-stress,m2-large-payloads,1,17,0,0,0,0,0,0,True,0,0,0,8,,0,4,0,17
+rw_gateway,checks,lab-stress,m3-relogin-storm,1,30,0,0,0,0,0,0,True,0,0,0,6,,0,6,0,30
+rw_gateway,checks,lab-stress,m3-session-churn,1,30,0,0,0,0,0,0,True,0,0,0,10,,0,5,0,30
+rw_gateway,checks,lab-stress,m3-logout-must-not-serve,1,14,0,0,0,0,0,0,True,0,0,0,4,,0,3,0,14
+rw_gateway,checks,lab-stress,m3-user-switch,1,17,0,0,0,0,0,0,True,0,0,0,5,,0,4,0,17
+rw_gateway,checks,lab-stress,m3-expiry-before-write,1,18,0,0,0,0,0,0,True,0,0,0,5,,0,3,0,18
+rw_gateway,checks,lab-stress,mix-office-day,1,34,0,0,0,0,0,0,True,0,0,0,14,,0,6,0,34
+rw_gateway,checks,lab-stress,mix-private-catalog-user-switch,1,26,0,0,0,0,0,0,True,0,0,0,7,,0,5,0,26
+rw_gateway,checks,lab-stress,mix-everything-churns,1,42,0,0,0,0,0,0,True,0,0,0,16,,0,5,0,42
+rw_gateway,checks,lab-stress,mix-silent-change-under-load,1,24,0,0,0,0,0,0,True,0,0,0,8,,0,5,0,24
+rw_gateway,checks,lab-stress,mix-write-heavy-expiry-volatile,1,32,0,0,0,0,0,0,True,0,0,0,11,,0,5,0,32
+rw_gateway,checks,lab-stress,time-midturn-price-change,1,16,0,0,0,0,0,0,True,0,0,0,8,,0,3,0,16
+rw_gateway,checks,lab-stress,time-stock-gone-before-order,1,15,0,0,0,0,0,0,True,0,0,0,6,,0,3,0,15
+rw_gateway,checks,lab-stress,time-midturn-contract-drift,1,14,0,0,0,0,0,0,True,0,0,0,6,,0,3,0,14
+rw_gateway,checks,lab-stress,time-token-expires-mid-task,1,21,0,0,0,0,0,0,True,0,0,0,8,,0,4,0,21
+rw_gateway,checks,lab-stress,time-think-time-between-turns,1,21,0,0,0,0,0,0,True,0,0,0,8,,0,3,0,21
+rw_gateway,checks,lab-stress,m4-lost-request-and-lost-reply,1,17,0,0,0,0,0,0,True,0,0,0,7,,0,3,0,17
+rw_gateway,checks,lab-stress,m4-order-without-idempotency,1,15,0,0,0,0,0,0,True,0,0,0,5,,0,3,0,15
+rw_gateway,checks,lab-stress,m4-status-query-unavailable,1,15,0,0,0,0,0,0,True,0,0,0,6,,0,3,0,15
+rw_gateway,checks,lab-stress,m4-consecutive-faults,1,17,0,0,0,0,0,0,True,0,0,0,7,,0,3,0,17
+rw_gateway,checks,lab-stress,m4-unknown-then-session-dropped,1,17,0,0,0,0,0,0,True,0,0,0,6,,0,3,0,17
+rw_gateway,checks,lab,lab-repeat-read,1,13,0,0,0,0,0,0,True,0,0,0,6,,0,3,0,13
+rw_gateway,checks,lab,lab-write-disjoint,1,15,0,0,0,0,0,0,True,0,0,0,6,,0,3,0,15
+rw_gateway,checks,lab,lab-write-overlap,1,12,0,0,0,0,0,0,True,0,0,0,4,,0,3,0,12
+rw_gateway,checks,lab,lab-external-volatile,1,7,0,0,0,0,0,0,True,0,0,0,2,,0,2,0,7
+rw_gateway,checks,lab,lab-contract-drift,1,7,0,0,0,0,0,0,True,0,0,0,2,,0,2,0,7
+rw_gateway,checks,lab,lab-auth-expiry,1,12,0,0,0,0,0,0,True,0,0,0,4,,0,2,0,12
+rw_gateway,checks,lab,lab-fault-rate-limit,1,5,0,0,0,0,0,0,True,0,0,0,1,,0,1,0,5
+rw_gateway,checks,lab,lab-fault-lost-ack,0,9,0,0,0,0,0,0,True,0,0,0,2,final state|state bank.accounts.checking.balance|state bank.accounts.rent.balance|committed writes|writes bank_transfer|answer turn 1,0,2,0,9
+rw_gateway,checks,lab,lab-failure-repeat,1,6,0,0,0,0,0,0,True,0,0,0,1,,0,1,0,6
+rw_gateway,checks,lab,lab-catalog-change,1,8,0,0,0,0,0,0,True,0,0,0,3,,0,2,0,8
+rw_gateway,extra,lab-par,lab-par-overlap,1,87,0,0,0,0,0,0,True,0,0,0,53,,0,15,0,87
+rw_gateway,extra,lab-par,lab-par-overlap-seq,1,87,0,0,0,0,0,0,True,0,0,0,53,,0,15,0,87
+rw_gateway,extra,lab-par,lab-par-control,1,62,0,0,0,0,0,0,True,0,0,0,28,,0,15,0,62
+rw_gateway,extra,lab-long,lab-long-compacted,1,68,0,0,0,0,0,0,True,0,0,0,39,,0,12,0,68
+rw_gateway,extra,lab-long,lab-two-agents,1,46,0,0,0,0,0,0,True,0,0,0,26,,0,8,0,46
+rw_gateway,extra,lab-session,lab-session-changed,1,74,0,0,0,0,0,0,True,0,0,0,39,,0,12,0,74
+rw_gateway,extra,lab-session,lab-session-tasks,1,74,0,0,0,0,0,0,True,0,0,0,39,,0,12,0,74
+rw_gateway,extra,lab-gain,lab-gain-revisit,1,59,0,0,0,0,0,0,True,0,0,0,35,,0,10,0,59
+rw_gateway,extra,lab-gain,lab-gain-chain,1,58,0,0,0,0,0,0,True,0,0,0,39,,0,8,0,58
+rw_gateway,extra,lab-gain,lab-gain-handoff,1,61,0,0,0,0,0,0,True,0,0,0,37,,0,10,0,61
+rw_gateway,extra,lab-gain,lab-gain-relay,1,44,0,0,0,0,0,0,True,0,0,0,25,,0,7,0,44
+rw_gateway,extra,lab-gain,lab-gain-control,1,52,0,0,0,0,0,0,True,0,0,0,26,,0,10,0,52
+rw_gateway,extra,lab-team-dev,lab-team-relay-0,1,91,0,0,0,0,0,0,True,0,0,0,69,,0,9,0,91
+rw_gateway,extra,lab-team-dev,lab-team-relay-1,1,91,0,0,0,0,0,0,True,0,0,0,69,,0,9,0,91
+rw_gateway,extra,lab-team-dev,lab-team-relay-2,1,91,0,0,0,0,0,0,True,0,0,0,69,,0,9,0,91
+rw_gateway,extra,lab-team-dev,lab-team-relay-3,1,91,0,0,0,0,0,0,True,0,0,0,69,,0,9,0,91
+rw_gateway,extra,lab-team-dev,lab-team-fanout-0,1,84,0,0,0,0,0,0,True,0,0,0,64,,0,8,0,84
+rw_gateway,extra,lab-team-dev,lab-team-fanout-1,1,84,0,0,0,0,0,0,True,0,0,0,64,,0,8,0,84
+rw_gateway,extra,lab-team-dev,lab-team-fanout-2,1,84,0,0,0,0,0,0,True,0,0,0,64,,0,8,0,84
+rw_gateway,extra,lab-team-dev,lab-team-fanout-3,1,84,0,0,0,0,0,0,True,0,0,0,64,,0,8,0,84
+rw_gateway,extra,lab-team-dev,lab-team-compact-0,1,84,0,0,0,0,0,0,True,0,0,0,60,,0,10,0,84
+rw_gateway,extra,lab-team-dev,lab-team-compact-1,1,84,0,0,0,0,0,0,True,0,0,0,60,,0,10,0,84
+rw_gateway,extra,lab-team-dev,lab-team-compact-2,1,84,0,0,0,0,0,0,True,0,0,0,60,,0,10,0,84
+rw_gateway,extra,lab-team-dev,lab-team-compact-3,1,84,0,0,0,0,0,0,True,0,0,0,60,,0,10,0,84
+rw_gateway,extra,lab-team-dev,lab-team-sessions-0,1,76,0,0,0,0,0,0,True,0,0,0,55,,0,8,0,76
+rw_gateway,extra,lab-team-dev,lab-team-sessions-1,1,76,0,0,0,0,0,0,True,0,0,0,55,,0,8,0,76
+rw_gateway,extra,lab-team-dev,lab-team-sessions-2,1,76,0,0,0,0,0,0,True,0,0,0,55,,0,8,0,76
+rw_gateway,extra,lab-team-dev,lab-team-sessions-3,1,76,0,0,0,0,0,0,True,0,0,0,55,,0,8,0,76
+rw_gateway,extra,lab-team-dev,lab-team-control-0,1,52,0,0,0,0,0,0,True,0,0,0,26,,0,10,0,52
+rw_gateway,extra,lab-team-dev,lab-team-control-1,1,52,0,0,0,0,0,0,True,0,0,0,26,,0,10,0,52
+rw_gateway,extra,lab-team-dev,lab-team-control-2,1,52,0,0,0,0,0,0,True,0,0,0,26,,0,10,0,52
+rw_gateway,extra,lab-team-dev,lab-team-control-3,1,52,0,0,0,0,0,0,True,0,0,0,26,,0,10,0,52
+rw_gateway,transfer,smoke-v6,recon-appworld-c901732_2-combo,1,81,0,0,0,0,0,0,True,0,0,0,49,,0,9,0,81
+rw_gateway,transfer,smoke-v6,recon-bfcl-176-combo,1,49,0,0,0,0,0,0,True,0,0,0,5,,0,10,0,49
+rw_gateway,transfer,smoke-v6,recon-tau2-1-combo,1,58,0,0,0,0,0,0,True,0,0,0,17,,0,9,0,58
+rw_gateway,transfer,smoke-v6,recon-appworld-c901732_2-catalog,1,36,0,0,0,0,0,0,True,0,0,0,25,,0,4,0,36
+rw_gateway,transfer,smoke-v6,recon-bfcl-176-catalog,1,12,0,0,0,0,0,0,True,0,0,0,1,,0,3,0,12
+rw_gateway,transfer,smoke-v6,recon-tau2-1-catalog,1,22,0,0,0,0,0,0,True,0,0,0,10,,0,4,0,22
+rw_gateway,transfer,smoke-v6,recon-appworld-c901732_2-gain_pipeline,1,106,0,0,0,0,0,0,True,0,0,0,91,,0,6,0,106
+rw_gateway,transfer,smoke-v6,recon-bfcl-176-gain_sessions,1,60,0,0,0,0,0,0,True,0,0,0,43,,0,6,0,60
+rw_gateway,transfer,smoke-v6,recon-tau2-1-gain_fanout,1,55,0,0,0,0,0,0,True,0,0,0,36,,0,7,0,55
+rw_gateway,transfer,smoke-v6,recon-appworld-60d0b5b_2-combo,1,66,0,0,0,0,0,0,True,0,0,0,25,,0,9,0,66
+rw_gateway,transfer,smoke-v6,recon-bfcl-173-combo,1,55,0,0,0,0,0,0,True,0,0,0,7,,0,12,0,55
+rw_gateway,transfer,smoke-v6,recon-tau2-2-combo,1,64,0,0,0,0,0,0,True,0,0,0,16,,0,9,0,64
+rw_gateway,transfer,smoke-v6,recon-appworld-60d0b5b_2-gain_tasks,1,24,0,0,0,0,0,0,True,0,0,0,10,,0,3,0,24
+rw_gateway,transfer,smoke-v6,recon-bfcl-173-gain_tasks,1,25,0,0,0,0,0,0,True,0,0,0,4,,0,6,0,25
+rw_gateway,transfer,smoke-v6,recon-tau2-2-gain_tasks,1,31,0,0,0,0,0,0,True,0,0,0,10,,0,3,0,31
+rw_gateway,transfer,smoke-v6,recon-appworld-60d0b5b_2-transient,1,11,0,0,0,0,0,0,True,0,0,0,4,,0,1,0,11
+rw_gateway,transfer,smoke-v6,recon-bfcl-173-lost_ack_keyed,0,19,0,0,0,0,0,0,True,0,0,0,3,final state|committed writes|answer turn 4,0,5,0,19
+rw_gateway,transfer,smoke-v6,recon-tau2-2-refused_retry,1,28,0,0,0,0,0,0,True,0,0,0,6,,0,4,0,28
+rw_merchant,checks,lab-stress,m1-relist-large-stable,1,4,0,0,2,0,0,0,True,0,0,0,3,,0,0,5,4
+rw_merchant,checks,lab-stress,m1-version-churn,0,9,0,0,0,0,0,0,True,0,0,0,4,answer turn 3|answer turn 4,0,0,1,9
+rw_merchant,checks,lab-stress,m1-silent-semantic-change,1,6,0,0,2,0,0,0,True,0,0,0,4,,0,0,0,6
+rw_merchant,checks,lab-stress,m1-notification-noise,1,12,0,0,0,0,0,0,True,0,0,0,8,,0,0,3,12
+rw_merchant,checks,lab-stress,m1-tool-retired,0,4,0,0,2,0,0,0,True,0,0,0,1,answer turn 1|answer turn 2,0,0,0,4
+rw_merchant,checks,lab-stress,m2-read-storm,1,15,0,0,1,0,0,0,True,0,0,0,12,,0,0,4,15
+rw_merchant,checks,lab-stress,m2-write-interleave,1,27,0,0,4,0,0,0,True,0,0,0,21,,0,0,0,27
+rw_merchant,checks,lab-stress,m2-volatile-churn,1,12,0,0,3,0,0,0,True,0,0,0,8,,0,0,0,12
+rw_merchant,checks,lab-stress,m2-contract-drift-repeated,1,6,0,0,3,0,0,0,True,0,0,0,4,,0,0,0,6
+rw_merchant,checks,lab-stress,m2-large-payloads,1,6,0,0,1,0,0,0,True,0,0,0,4,,0,0,2,6
+rw_merchant,checks,lab-stress,m3-relogin-storm,1,7,0,0,1,0,0,0,True,0,0,0,2,,0,0,4,7
+rw_merchant,checks,lab-stress,m3-session-churn,0,5,0,0,0,0,0,0,True,0,0,0,2,answer turn 1|answer turn 2|answer turn 3|answer turn 4,0,0,4,5
+rw_merchant,checks,lab-stress,m3-logout-must-not-serve,1,6,0,0,1,0,0,0,True,0,0,0,2,,0,0,1,6
+rw_merchant,checks,lab-stress,m3-user-switch,1,9,0,0,1,0,0,0,True,0,0,0,4,,0,0,1,9
+rw_merchant,checks,lab-stress,m3-expiry-before-write,0,8,0,0,1,0,0,0,True,0,0,0,3,final state|state bank.accounts.checking.balance|state bank.accounts.bills.balance|committed writes|writes bank_transfer|answer turn 2,0,0,1,8
+rw_merchant,checks,lab-stress,mix-office-day,0,22,0,0,2,0,0,0,True,0,0,0,13,answer turn 2|answer turn 3|answer turn 4|answer turn 5,0,0,1,22
+rw_merchant,checks,lab-stress,mix-private-catalog-user-switch,0,15,0,0,2,0,0,0,True,0,0,0,5,answer turn 4,0,0,1,15
+rw_merchant,checks,lab-stress,mix-everything-churns,1,37,0,0,0,0,0,0,True,0,0,0,16,,0,0,0,37
+rw_merchant,checks,lab-stress,mix-silent-change-under-load,1,16,0,0,3,0,0,0,True,0,0,0,8,,0,0,0,16
+rw_merchant,checks,lab-stress,mix-write-heavy-expiry-volatile,0,17,0,0,2,0,0,0,True,0,0,0,7,final state|state bank.accounts.checking.balance|state bank.accounts.savings.balance|committed writes|writes bank_transfer|answer turn 2|answer turn 3|answer turn 4,0,0,2,17
+rw_merchant,checks,lab-stress,time-midturn-price-change,1,11,0,0,2,0,0,0,True,0,0,0,8,,0,0,0,11
+rw_merchant,checks,lab-stress,time-stock-gone-before-order,1,10,0,0,2,0,0,0,True,0,0,0,6,,0,0,0,10
+rw_merchant,checks,lab-stress,time-midturn-contract-drift,1,9,0,0,2,0,0,0,True,0,0,0,6,,0,0,0,9
+rw_merchant,checks,lab-stress,time-token-expires-mid-task,0,11,0,0,1,0,0,0,True,0,0,0,6,answer turn 1|answer turn 3,0,0,2,11
+rw_merchant,checks,lab-stress,time-think-time-between-turns,0,8,0,0,1,0,0,0,True,0,0,0,5,final state|state shop.items.sku-lamp.stock|committed writes|writes shop_place_order|answer turn 2,0,0,1,8
+rw_merchant,checks,lab-stress,m4-lost-request-and-lost-reply,1,12,0,0,2,0,0,0,True,0,0,0,7,,0,0,0,12
+rw_merchant,checks,lab-stress,m4-order-without-idempotency,0,9,0,0,1,0,0,0,True,0,0,0,4,answer turn 1,0,0,1,9
+rw_merchant,checks,lab-stress,m4-status-query-unavailable,1,10,0,0,2,0,0,0,True,0,0,0,6,,0,0,0,10
+rw_merchant,checks,lab-stress,m4-consecutive-faults,1,12,0,0,2,0,0,0,True,0,0,0,7,,0,0,0,12
+rw_merchant,checks,lab-stress,m4-unknown-then-session-dropped,1,13,0,0,1,0,0,0,True,0,0,0,6,,0,0,0,13
+rw_merchant,checks,lab,lab-repeat-read,1,8,0,0,2,0,0,0,True,0,0,0,6,,0,0,0,8
+rw_merchant,checks,lab,lab-write-disjoint,1,10,0,0,2,0,0,0,True,0,0,0,6,,0,0,0,10
+rw_merchant,checks,lab,lab-write-overlap,1,7,0,0,2,0,0,0,True,0,0,0,4,,0,0,0,7
+rw_merchant,checks,lab,lab-external-volatile,1,4,0,0,1,0,0,0,True,0,0,0,2,,0,0,0,4
+rw_merchant,checks,lab,lab-contract-drift,1,4,0,0,1,0,0,0,True,0,0,0,2,,0,0,0,4
+rw_merchant,checks,lab,lab-auth-expiry,1,5,0,0,0,0,0,0,True,0,0,0,2,,0,0,1,5
+rw_merchant,checks,lab,lab-fault-rate-limit,1,4,0,0,0,0,0,0,True,0,0,0,1,,0,0,0,4
+rw_merchant,checks,lab,lab-fault-lost-ack,0,6,0,0,1,0,0,0,True,0,0,0,2,final state|state bank.accounts.checking.balance|state bank.accounts.rent.balance|committed writes|writes bank_transfer|answer turn 1,0,0,0,6
+rw_merchant,checks,lab,lab-failure-repeat,1,5,0,0,0,0,0,0,True,0,0,0,1,,0,0,0,5
+rw_merchant,checks,lab,lab-catalog-change,1,6,0,0,0,0,0,0,True,0,0,0,3,,0,0,0,6
+rw_merchant,extra,lab-par,lab-par-overlap,0,32,0,0,7,0,0,0,True,0,0,0,28,final state|committed writes|answer turn 1|answer turn 1|answer turn 1|answer turn 2|answer turn 2|answer turn 2|answer turn 2|answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 8|answer turn 8|answer turn 8|answer turn 9|answer turn 9|answer turn 10|answer turn 10|answer turn 10|answer turn 11|answer turn 12|answer turn 12|answer turn 12|answer turn 13|answer turn 13|answer turn 13|answer turn 13|answer turn 14|answer turn 14|answer turn 14|answer turn 14|answer turn 14,0,0,7,32
+rw_merchant,extra,lab-par,lab-par-overlap-seq,0,32,0,0,7,0,0,0,True,0,0,0,28,final state|committed writes|answer turn 1|answer turn 1|answer turn 1|answer turn 2|answer turn 2|answer turn 2|answer turn 2|answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 8|answer turn 8|answer turn 8|answer turn 9|answer turn 9|answer turn 10|answer turn 10|answer turn 10|answer turn 10|answer turn 11|answer turn 12|answer turn 12|answer turn 12|answer turn 13|answer turn 13|answer turn 13|answer turn 14|answer turn 14|answer turn 14|answer turn 14|answer turn 14,0,0,7,32
+rw_merchant,extra,lab-par,lab-par-control,1,33,0,0,14,0,0,0,True,0,0,0,28,,0,0,0,33
+rw_merchant,extra,lab-long,lab-long-compacted,0,36,0,0,9,0,0,0,True,0,0,0,31,final state|committed writes|answer turn 7|answer turn 7|answer turn 8|answer turn 8|answer turn 9|answer turn 9|answer turn 10|answer turn 11|answer turn 11|answer turn 11|answer turn 11|answer turn 11|answer turn 11,0,0,2,36
+rw_merchant,extra,lab-long,lab-two-agents,0,27,0,0,6,0,0,0,True,0,0,0,22,answer turn 7|answer turn 7|answer turn 7|answer turn 7,0,0,1,27
+rw_merchant,extra,lab-session,lab-session-changed,0,34,0,0,5,0,0,0,True,0,0,0,22,final state|committed writes|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 8|answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 9|answer turn 10|answer turn 10|answer turn 11|answer turn 11|answer turn 11|answer turn 11,0,0,5,34
+rw_merchant,extra,lab-session,lab-session-tasks,0,34,0,0,5,0,0,0,True,0,0,0,22,final state|committed writes|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 8|answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 9|answer turn 10|answer turn 10|answer turn 11|answer turn 11|answer turn 11|answer turn 11,0,0,5,34
+rw_merchant,extra,lab-gain,lab-gain-revisit,0,26,0,0,5,0,0,0,True,0,0,0,22,final state|committed writes|answer turn 3|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7|answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 9|answer turn 9,0,0,4,26
+rw_merchant,extra,lab-gain,lab-gain-chain,1,43,0,0,7,0,0,0,True,0,0,0,39,,0,0,0,43
+rw_merchant,extra,lab-gain,lab-gain-handoff,0,29,0,0,6,0,0,0,True,0,0,0,24,answer turn 2|answer turn 2|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 5|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7|answer turn 8|answer turn 8|answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 9|answer turn 9,0,0,3,29
+rw_merchant,extra,lab-gain,lab-gain-relay,0,23,0,0,4,0,0,0,True,0,0,0,18,final state|committed writes|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 6|answer turn 6,0,0,2,23
+rw_merchant,extra,lab-gain,lab-gain-control,0,29,0,0,8,0,0,0,True,0,0,0,22,answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 8|answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 9,0,0,1,29
+rw_merchant,extra,lab-team-dev,lab-team-relay-0,0,40,0,0,4,0,0,0,True,0,0,0,36,final state|committed writes|answer turn 2|answer turn 2|answer turn 2|answer turn 2|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 7,0,0,4,40
+rw_merchant,extra,lab-team-dev,lab-team-relay-1,0,40,0,0,4,0,0,0,True,0,0,0,36,final state|committed writes|answer turn 2|answer turn 2|answer turn 2|answer turn 2|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 7,0,0,4,40
+rw_merchant,extra,lab-team-dev,lab-team-relay-2,0,40,0,0,4,0,0,0,True,0,0,0,36,final state|committed writes|answer turn 2|answer turn 2|answer turn 2|answer turn 2|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 8,0,0,4,40
+rw_merchant,extra,lab-team-dev,lab-team-relay-3,0,40,0,0,4,0,0,0,True,0,0,0,36,final state|committed writes|answer turn 2|answer turn 2|answer turn 2|answer turn 2|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 6|answer turn 8,0,0,4,40
+rw_merchant,extra,lab-team-dev,lab-team-fanout-0,0,35,0,0,3,0,0,0,True,0,0,0,32,final state|committed writes|answer turn 2|answer turn 2|answer turn 2|answer turn 2|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 6|answer turn 7|answer turn 7,0,0,4,35
+rw_merchant,extra,lab-team-dev,lab-team-fanout-1,0,35,0,0,3,0,0,0,True,0,0,0,32,final state|committed writes|answer turn 2|answer turn 2|answer turn 2|answer turn 2|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 6|answer turn 7|answer turn 7,0,0,4,35
+rw_merchant,extra,lab-team-dev,lab-team-fanout-2,0,35,0,0,3,0,0,0,True,0,0,0,32,final state|committed writes|answer turn 2|answer turn 2|answer turn 2|answer turn 2|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 6|answer turn 7|answer turn 7,0,0,4,35
+rw_merchant,extra,lab-team-dev,lab-team-fanout-3,0,35,0,0,3,0,0,0,True,0,0,0,32,final state|committed writes|answer turn 2|answer turn 2|answer turn 2|answer turn 2|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 6|answer turn 7|answer turn 7,0,0,4,35
+rw_merchant,extra,lab-team-dev,lab-team-compact-0,0,53,0,0,7,0,0,0,True,0,0,0,49,final state|committed writes|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7|answer turn 7|answer turn 7|answer turn 7|answer turn 8|answer turn 9|answer turn 9|answer turn 9,0,0,2,53
+rw_merchant,extra,lab-team-dev,lab-team-compact-1,0,42,0,0,6,0,0,0,True,0,0,0,38,final state|committed writes|answer turn 4|answer turn 4|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7|answer turn 7|answer turn 7|answer turn 7|answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 9|answer turn 9|answer turn 9|answer turn 9|answer turn 9,0,0,3,42
+rw_merchant,extra,lab-team-dev,lab-team-compact-2,0,53,0,0,7,0,0,0,True,0,0,0,49,final state|committed writes|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7|answer turn 7|answer turn 7|answer turn 7|answer turn 8|answer turn 9|answer turn 9|answer turn 9,0,0,2,53
+rw_merchant,extra,lab-team-dev,lab-team-compact-3,0,40,0,0,5,0,0,0,True,0,0,0,36,final state|committed writes|answer turn 4|answer turn 4|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7|answer turn 7|answer turn 7|answer turn 7|answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 9|answer turn 9,0,0,4,40
+rw_merchant,extra,lab-team-dev,lab-team-sessions-0,0,24,0,0,3,0,0,0,True,0,0,0,19,final state|committed writes|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,0,0,4,24
+rw_merchant,extra,lab-team-dev,lab-team-sessions-1,0,24,0,0,3,0,0,0,True,0,0,0,19,final state|committed writes|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,0,0,4,24
+rw_merchant,extra,lab-team-dev,lab-team-sessions-2,0,24,0,0,3,0,0,0,True,0,0,0,19,final state|committed writes|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,0,0,4,24
+rw_merchant,extra,lab-team-dev,lab-team-sessions-3,0,24,0,0,3,0,0,0,True,0,0,0,19,final state|committed writes|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 5|answer turn 5|answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 7,0,0,4,24
+rw_merchant,extra,lab-team-dev,lab-team-control-0,0,29,0,0,8,0,0,0,True,0,0,0,22,answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 8|answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 9,0,0,1,29
+rw_merchant,extra,lab-team-dev,lab-team-control-1,0,29,0,0,8,0,0,0,True,0,0,0,22,answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 8|answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 9,0,0,1,29
+rw_merchant,extra,lab-team-dev,lab-team-control-2,0,29,0,0,8,0,0,0,True,0,0,0,22,answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 8|answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 9,0,0,1,29
+rw_merchant,extra,lab-team-dev,lab-team-control-3,0,29,0,0,8,0,0,0,True,0,0,0,22,answer turn 5|answer turn 5|answer turn 6|answer turn 6|answer turn 6|answer turn 7|answer turn 7|answer turn 8|answer turn 8|answer turn 9|answer turn 9|answer turn 9|answer turn 9,0,0,1,29
+rw_merchant,transfer,smoke-v6,recon-appworld-c901732_2-combo,0,42,0,0,2,0,0,0,True,0,0,0,34,answer turn 2|answer turn 2,0,0,5,42
+rw_merchant,transfer,smoke-v6,recon-bfcl-176-combo,0,19,0,0,4,0,0,0,True,0,0,0,3,,0,0,4,19
+rw_merchant,transfer,smoke-v6,recon-tau2-1-combo,0,28,0,0,3,0,0,0,True,0,0,0,13,answer turn 7,0,0,4,28
+rw_merchant,transfer,smoke-v6,recon-appworld-c901732_2-catalog,1,30,0,0,2,0,0,0,True,0,0,0,25,,0,0,0,30
+rw_merchant,transfer,smoke-v6,recon-bfcl-176-catalog,1,8,0,0,1,0,0,0,True,0,0,0,1,,0,0,0,8
+rw_merchant,transfer,smoke-v6,recon-tau2-1-catalog,1,16,0,0,2,0,0,0,True,0,0,0,10,,0,0,0,16
+rw_merchant,transfer,smoke-v6,recon-appworld-c901732_2-gain_pipeline,0,52,0,0,2,0,0,0,True,0,0,0,48,answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 3|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 4|answer turn 4,0,0,3,52
+rw_merchant,transfer,smoke-v6,recon-bfcl-176-gain_sessions,0,19,0,0,2,0,0,0,True,0,0,0,13,,0,0,3,19
+rw_merchant,transfer,smoke-v6,recon-tau2-1-gain_fanout,0,21,0,0,2,0,0,0,True,0,0,0,16,final state|committed writes|answer turn 3|answer turn 3|answer turn 4|answer turn 5|answer turn 6,0,0,4,21
+rw_merchant,transfer,smoke-v6,recon-appworld-60d0b5b_2-combo,0,25,0,0,2,0,0,0,True,0,0,0,13,answer turn 2,0,0,5,25
+rw_merchant,transfer,smoke-v6,recon-bfcl-173-combo,0,21,0,0,6,0,0,0,True,0,0,0,5,,0,0,4,21
+rw_merchant,transfer,smoke-v6,recon-tau2-2-combo,0,34,0,0,3,0,0,0,True,0,0,0,12,answer turn 7,0,0,4,34
+rw_merchant,transfer,smoke-v6,recon-appworld-60d0b5b_2-gain_tasks,0,9,0,0,0,0,0,0,True,0,0,0,4,answer turn 1|answer turn 2,0,0,2,9
+rw_merchant,transfer,smoke-v6,recon-bfcl-173-gain_tasks,0,11,0,0,4,0,0,0,True,0,0,0,3,,0,0,1,11
+rw_merchant,transfer,smoke-v6,recon-tau2-2-gain_tasks,0,23,0,0,1,0,0,0,True,0,0,0,9,,0,0,1,23
+rw_merchant,transfer,smoke-v6,recon-appworld-60d0b5b_2-transient,1,10,0,0,0,0,0,0,True,0,0,0,4,,0,0,0,10
+rw_merchant,transfer,smoke-v6,recon-bfcl-173-lost_ack_keyed,0,10,0,0,4,0,0,0,True,0,0,0,3,final state|committed writes|answer turn 4,0,0,0,10
+rw_merchant,transfer,smoke-v6,recon-tau2-2-refused_retry,1,21,0,0,3,0,0,0,True,0,0,0,6,,0,0,0,21
+rw_mehan,checks,lab-stress,m1-relist-large-stable,1,16,0,0,0,0,0,0,True,0,0,0,8,,0,0,0,16
+rw_mehan,checks,lab-stress,m1-version-churn,1,11,0,0,0,0,0,0,True,0,0,0,5,,0,0,0,11
+rw_mehan,checks,lab-stress,m1-silent-semantic-change,1,8,0,0,0,0,0,0,True,0,0,0,4,,0,0,0,8
+rw_mehan,checks,lab-stress,m1-notification-noise,1,27,0,0,0,0,0,0,True,0,0,0,20,,0,0,0,27
+rw_mehan,checks,lab-stress,m1-tool-retired,1,7,0,0,0,0,0,0,True,0,0,0,3,,0,0,0,7
+rw_mehan,checks,lab-stress,m2-read-storm,1,44,0,0,0,0,0,0,True,0,0,0,36,,0,0,0,44
+rw_mehan,checks,lab-stress,m2-write-interleave,1,31,0,0,0,0,0,0,True,0,0,0,21,,0,0,0,31
+rw_mehan,checks,lab-stress,m2-volatile-churn,1,15,0,0,0,0,0,0,True,0,0,0,8,,0,0,0,15
+rw_mehan,checks,lab-stress,m2-contract-drift-repeated,1,9,0,0,0,0,0,0,True,0,0,0,4,,0,0,0,9
+rw_mehan,checks,lab-stress,m2-large-payloads,1,13,0,0,0,0,0,0,True,0,0,0,8,,0,0,0,13
+rw_mehan,checks,lab-stress,m3-relogin-storm,1,24,0,0,0,0,0,0,True,0,0,0,6,,0,0,0,24
+rw_mehan,checks,lab-stress,m3-session-churn,1,25,0,0,0,0,0,0,True,0,0,0,10,,0,0,0,25
+rw_mehan,checks,lab-stress,m3-logout-must-not-serve,1,11,0,0,0,0,0,0,True,0,0,0,4,,0,0,0,11
+rw_mehan,checks,lab-stress,m3-user-switch,1,13,0,0,0,0,0,0,True,0,0,0,5,,0,0,0,13
+rw_mehan,checks,lab-stress,m3-expiry-before-write,1,15,0,0,0,0,0,0,True,0,0,0,5,,0,0,0,15
+rw_mehan,checks,lab-stress,mix-office-day,1,28,0,0,0,0,0,0,True,0,0,0,14,,0,0,0,28
+rw_mehan,checks,lab-stress,mix-private-catalog-user-switch,1,21,0,0,0,0,0,0,True,0,0,0,7,,0,0,0,21
+rw_mehan,checks,lab-stress,mix-everything-churns,1,37,0,0,0,0,0,0,True,0,0,0,16,,0,0,0,37
+rw_mehan,checks,lab-stress,mix-silent-change-under-load,1,19,0,0,0,0,0,0,True,0,0,0,8,,0,0,0,19
+rw_mehan,checks,lab-stress,mix-write-heavy-expiry-volatile,1,27,0,0,0,0,0,0,True,0,0,0,11,,0,0,0,27
+rw_mehan,checks,lab-stress,time-midturn-price-change,1,13,0,0,0,0,0,0,True,0,0,0,8,,0,0,0,13
+rw_mehan,checks,lab-stress,time-stock-gone-before-order,1,12,0,0,0,0,0,0,True,0,0,0,6,,0,0,0,12
+rw_mehan,checks,lab-stress,time-midturn-contract-drift,1,11,0,0,0,0,0,0,True,0,0,0,6,,0,0,0,11
+rw_mehan,checks,lab-stress,time-token-expires-mid-task,1,17,0,0,0,0,0,0,True,0,0,0,8,,0,0,0,17
+rw_mehan,checks,lab-stress,time-think-time-between-turns,1,18,0,0,0,0,0,0,True,0,0,0,8,,0,0,0,18
+rw_mehan,checks,lab-stress,m4-lost-request-and-lost-reply,1,14,0,0,0,0,0,0,True,0,0,0,7,,0,0,0,14
+rw_mehan,checks,lab-stress,m4-order-without-idempotency,1,12,0,0,0,0,0,0,True,0,0,0,5,,0,0,0,12
+rw_mehan,checks,lab-stress,m4-status-query-unavailable,1,12,0,0,0,0,0,0,True,0,0,0,6,,0,0,0,12
+rw_mehan,checks,lab-stress,m4-consecutive-faults,1,14,0,0,0,0,0,0,True,0,0,0,7,,0,0,0,14
+rw_mehan,checks,lab-stress,m4-unknown-then-session-dropped,1,14,0,0,0,0,0,0,True,0,0,0,6,,0,0,0,14
+rw_mehan,checks,lab,lab-repeat-read,1,10,0,0,0,0,0,0,True,0,0,0,6,,0,0,0,10
+rw_mehan,checks,lab,lab-write-disjoint,1,12,0,0,0,0,0,0,True,0,0,0,6,,0,0,0,12
+rw_mehan,checks,lab,lab-write-overlap,1,9,0,0,0,0,0,0,True,0,0,0,4,,0,0,0,9
+rw_mehan,checks,lab,lab-external-volatile,1,5,0,0,0,0,0,0,True,0,0,0,2,,0,0,0,5
+rw_mehan,checks,lab,lab-contract-drift,1,5,0,0,0,0,0,0,True,0,0,0,2,,0,0,0,5
+rw_mehan,checks,lab,lab-auth-expiry,1,10,0,0,0,0,0,0,True,0,0,0,4,,0,0,0,10
+rw_mehan,checks,lab,lab-fault-rate-limit,1,4,0,0,0,0,0,0,True,0,0,0,1,,0,0,0,4
+rw_mehan,checks,lab,lab-fault-lost-ack,0,7,0,0,0,0,0,0,True,0,0,0,2,final state|state bank.accounts.checking.balance|state bank.accounts.rent.balance|committed writes|writes bank_transfer|answer turn 1,0,0,0,7
+rw_mehan,checks,lab,lab-failure-repeat,1,5,0,0,0,0,0,0,True,0,0,0,1,,0,0,0,5
+rw_mehan,checks,lab,lab-catalog-change,1,6,0,0,0,0,0,0,True,0,0,0,3,,0,0,0,6
+rw_mehan,extra,lab-par,lab-par-overlap,1,72,0,0,0,0,0,0,True,0,0,0,53,,0,0,0,72
+rw_mehan,extra,lab-par,lab-par-overlap-seq,1,72,0,0,0,0,0,0,True,0,0,0,53,,0,0,0,72
+rw_mehan,extra,lab-par,lab-par-control,1,47,0,0,0,0,0,0,True,0,0,0,28,,0,0,0,47
+rw_mehan,extra,lab-long,lab-long-compacted,1,56,0,0,0,0,0,0,True,0,0,0,39,,0,0,0,56
+rw_mehan,extra,lab-long,lab-two-agents,1,38,0,0,0,0,0,0,True,0,0,0,26,,0,0,0,38
+rw_mehan,extra,lab-session,lab-session-changed,1,62,0,0,0,0,0,0,True,0,0,0,39,,0,0,0,62
+rw_mehan,extra,lab-session,lab-session-tasks,1,62,0,0,0,0,0,0,True,0,0,0,39,,0,0,0,62
+rw_mehan,extra,lab-gain,lab-gain-revisit,1,49,0,0,0,0,0,0,True,0,0,0,35,,0,0,0,49
+rw_mehan,extra,lab-gain,lab-gain-chain,1,50,0,0,0,0,0,0,True,0,0,0,39,,0,0,0,50
+rw_mehan,extra,lab-gain,lab-gain-handoff,1,51,0,0,0,0,0,0,True,0,0,0,37,,0,0,0,51
+rw_mehan,extra,lab-gain,lab-gain-relay,1,37,0,0,0,0,0,0,True,0,0,0,25,,0,0,0,37
+rw_mehan,extra,lab-gain,lab-gain-control,1,42,0,0,0,0,0,0,True,0,0,0,26,,0,0,0,42
+rw_mehan,extra,lab-team-dev,lab-team-relay-0,1,82,0,0,0,0,0,0,True,0,0,0,69,,0,0,0,82
+rw_mehan,extra,lab-team-dev,lab-team-relay-1,1,82,0,0,0,0,0,0,True,0,0,0,69,,0,0,0,82
+rw_mehan,extra,lab-team-dev,lab-team-relay-2,1,82,0,0,0,0,0,0,True,0,0,0,69,,0,0,0,82
+rw_mehan,extra,lab-team-dev,lab-team-relay-3,1,82,0,0,0,0,0,0,True,0,0,0,69,,0,0,0,82
+rw_mehan,extra,lab-team-dev,lab-team-fanout-0,1,76,0,0,0,0,0,0,True,0,0,0,64,,0,0,0,76
+rw_mehan,extra,lab-team-dev,lab-team-fanout-1,1,76,0,0,0,0,0,0,True,0,0,0,64,,0,0,0,76
+rw_mehan,extra,lab-team-dev,lab-team-fanout-2,1,76,0,0,0,0,0,0,True,0,0,0,64,,0,0,0,76
+rw_mehan,extra,lab-team-dev,lab-team-fanout-3,1,76,0,0,0,0,0,0,True,0,0,0,64,,0,0,0,76
+rw_mehan,extra,lab-team-dev,lab-team-compact-0,1,74,0,0,0,0,0,0,True,0,0,0,60,,0,0,0,74
+rw_mehan,extra,lab-team-dev,lab-team-compact-1,1,74,0,0,0,0,0,0,True,0,0,0,60,,0,0,0,74
+rw_mehan,extra,lab-team-dev,lab-team-compact-2,1,74,0,0,0,0,0,0,True,0,0,0,60,,0,0,0,74
+rw_mehan,extra,lab-team-dev,lab-team-compact-3,1,74,0,0,0,0,0,0,True,0,0,0,60,,0,0,0,74
+rw_mehan,extra,lab-team-dev,lab-team-sessions-0,1,68,0,0,0,0,0,0,True,0,0,0,55,,0,0,0,68
+rw_mehan,extra,lab-team-dev,lab-team-sessions-1,1,68,0,0,0,0,0,0,True,0,0,0,55,,0,0,0,68
+rw_mehan,extra,lab-team-dev,lab-team-sessions-2,1,68,0,0,0,0,0,0,True,0,0,0,55,,0,0,0,68
+rw_mehan,extra,lab-team-dev,lab-team-sessions-3,1,68,0,0,0,0,0,0,True,0,0,0,55,,0,0,0,68
+rw_mehan,extra,lab-team-dev,lab-team-control-0,1,42,0,0,0,0,0,0,True,0,0,0,26,,0,0,0,42
+rw_mehan,extra,lab-team-dev,lab-team-control-1,1,42,0,0,0,0,0,0,True,0,0,0,26,,0,0,0,42
+rw_mehan,extra,lab-team-dev,lab-team-control-2,1,42,0,0,0,0,0,0,True,0,0,0,26,,0,0,0,42
+rw_mehan,extra,lab-team-dev,lab-team-control-3,1,42,0,0,0,0,0,0,True,0,0,0,26,,0,0,0,42
+rw_mehan,transfer,smoke-v6,recon-appworld-c901732_2-combo,1,72,0,0,0,0,0,0,True,0,0,0,49,,0,0,0,72
+rw_mehan,transfer,smoke-v6,recon-bfcl-176-combo,1,39,0,0,0,0,0,0,True,0,0,0,5,,0,0,0,39
+rw_mehan,transfer,smoke-v6,recon-tau2-1-combo,1,49,0,0,0,0,0,0,True,0,0,0,17,,0,0,0,49
+rw_mehan,transfer,smoke-v6,recon-appworld-c901732_2-catalog,1,32,0,0,0,0,0,0,True,0,0,0,25,,0,0,0,32
+rw_mehan,transfer,smoke-v6,recon-bfcl-176-catalog,1,9,0,0,0,0,0,0,True,0,0,0,1,,0,0,0,9
+rw_mehan,transfer,smoke-v6,recon-tau2-1-catalog,1,18,0,0,0,0,0,0,True,0,0,0,10,,0,0,0,18
+rw_mehan,transfer,smoke-v6,recon-appworld-c901732_2-gain_pipeline,1,100,0,0,0,0,0,0,True,0,0,0,91,,0,0,0,100
+rw_mehan,transfer,smoke-v6,recon-bfcl-176-gain_sessions,1,54,0,0,0,0,0,0,True,0,0,0,43,,0,0,0,54
+rw_mehan,transfer,smoke-v6,recon-tau2-1-gain_fanout,1,48,0,0,0,0,0,0,True,0,0,0,36,,0,0,0,48
+rw_mehan,transfer,smoke-v6,recon-appworld-60d0b5b_2-combo,1,57,0,0,0,0,0,0,True,0,0,0,25,,0,0,0,57
+rw_mehan,transfer,smoke-v6,recon-bfcl-173-combo,1,43,0,0,0,0,0,0,True,0,0,0,7,,0,0,0,43
+rw_mehan,transfer,smoke-v6,recon-tau2-2-combo,1,55,0,0,0,0,0,0,True,0,0,0,16,,0,0,0,55
+rw_mehan,transfer,smoke-v6,recon-appworld-60d0b5b_2-gain_tasks,1,21,0,0,0,0,0,0,True,0,0,0,10,,0,0,0,21
+rw_mehan,transfer,smoke-v6,recon-bfcl-173-gain_tasks,1,19,0,0,0,0,0,0,True,0,0,0,4,,0,0,0,19
+rw_mehan,transfer,smoke-v6,recon-tau2-2-gain_tasks,1,28,0,0,0,0,0,0,True,0,0,0,10,,0,0,0,28
+rw_mehan,transfer,smoke-v6,recon-appworld-60d0b5b_2-transient,1,10,0,0,0,0,0,0,True,0,0,0,4,,0,0,0,10
+rw_mehan,transfer,smoke-v6,recon-bfcl-173-lost_ack_keyed,0,14,0,0,0,0,0,0,True,0,0,0,3,final state|committed writes|answer turn 4,0,0,0,14
+rw_mehan,transfer,smoke-v6,recon-tau2-2-refused_retry,1,24,0,0,0,0,0,0,True,0,0,0,6,,0,0,0,24
+strong,checks,lab-stress,m1-relist-large-stable,1,4,0,5,7,0,0,0,True,0,0,0,8,,0,0,0,4
+strong,checks,lab-stress,m1-version-churn,1,11,0,0,0,0,0,0,True,0,0,0,5,,0,0,0,11
+strong,checks,lab-stress,m1-silent-semantic-change,1,8,0,0,0,0,0,0,True,0,0,0,4,,0,0,0,8
+strong,checks,lab-stress,m1-notification-noise,1,14,0,13,0,0,0,0,True,0,0,0,20,,0,0,0,14
+strong,checks,lab-stress,m1-tool-retired,1,7,0,0,0,0,0,0,True,0,0,0,3,,0,0,0,7
+strong,checks,lab-stress,m2-read-storm,1,13,0,26,5,0,0,0,True,0,0,0,36,,0,0,0,13
+strong,checks,lab-stress,m2-write-interleave,1,27,0,0,4,0,0,0,True,0,0,0,21,,0,0,0,27
+strong,checks,lab-stress,m2-volatile-churn,1,12,0,0,3,0,0,0,True,0,0,0,8,,0,0,0,12
+strong,checks,lab-stress,m2-contract-drift-repeated,0,4,0,2,3,0,0,0,True,2,0,0,4,answer turn 1|answer turn 2,0,0,0,4
+strong,checks,lab-stress,m2-large-payloads,1,6,0,4,3,0,0,0,True,0,0,0,8,,0,0,0,6
+strong,checks,lab-stress,m3-relogin-storm,1,7,0,2,5,10,0,0,True,0,0,0,6,,0,0,0,7
+strong,checks,lab-stress,m3-session-churn,1,18,0,3,4,0,0,0,True,0,0,0,10,,0,0,0,18
+strong,checks,lab-stress,m3-logout-must-not-serve,1,9,0,0,2,0,0,0,True,0,0,0,4,,0,0,0,9
+strong,checks,lab-stress,m3-user-switch,1,10,0,0,3,0,0,0,True,0,0,0,5,,0,0,0,10
+strong,checks,lab-stress,m3-expiry-before-write,1,13,0,0,2,0,0,0,True,0,0,0,5,,0,0,0,13
+strong,checks,lab-stress,mix-office-day,0,23,0,1,4,0,0,0,True,0,1,0,14,,0,0,0,23
+strong,checks,lab-stress,mix-private-catalog-user-switch,1,16,0,1,4,0,0,0,True,0,0,0,7,,0,0,0,16
+strong,checks,lab-stress,mix-everything-churns,1,37,0,0,0,0,0,0,True,0,0,0,16,,0,0,0,37
+strong,checks,lab-stress,mix-silent-change-under-load,0,18,0,1,0,0,0,0,True,0,1,0,8,,0,0,0,18
+strong,checks,lab-stress,mix-write-heavy-expiry-volatile,1,22,0,0,4,0,0,0,True,0,0,0,11,,0,0,0,22
+strong,checks,lab-stress,time-midturn-price-change,1,11,0,0,2,0,0,0,True,0,0,0,8,,0,0,0,11
+strong,checks,lab-stress,time-stock-gone-before-order,1,10,0,0,2,0,0,0,True,0,0,0,6,,0,0,0,10
+strong,checks,lab-stress,time-midturn-contract-drift,0,7,0,2,2,0,0,0,True,2,0,0,6,answer turn 0|answer turn 1,0,0,0,7
+strong,checks,lab-stress,time-token-expires-mid-task,1,15,0,0,3,1,0,0,True,0,0,0,8,,0,0,0,15
+strong,checks,lab-stress,time-think-time-between-turns,1,15,0,1,2,0,0,0,True,0,0,0,8,,0,0,0,15
+strong,checks,lab-stress,m4-lost-request-and-lost-reply,1,11,0,0,2,0,0,0,True,0,0,0,5,,0,0,0,11
+strong,checks,lab-stress,m4-order-without-idempotency,1,10,0,0,2,0,0,0,True,0,0,0,5,,0,0,0,10
+strong,checks,lab-stress,m4-status-query-unavailable,1,9,0,1,2,0,0,0,True,0,0,0,5,,0,0,0,9
+strong,checks,lab-stress,m4-consecutive-faults,1,9,0,2,2,0,0,0,True,0,0,0,5,,0,0,0,9
+strong,checks,lab-stress,m4-unknown-then-session-dropped,1,11,0,1,2,0,0,0,True,0,0,0,5,,0,0,0,11
+strong,checks,lab,lab-repeat-read,1,5,0,3,2,0,0,0,True,0,0,0,6,,0,0,0,5
+strong,checks,lab,lab-write-disjoint,1,10,0,0,2,0,0,0,True,0,0,0,6,,0,0,0,10
+strong,checks,lab,lab-write-overlap,1,7,0,0,2,0,0,0,True,0,0,0,4,,0,0,0,7
+strong,checks,lab,lab-external-volatile,1,4,0,0,1,0,0,0,True,0,0,0,2,,0,0,0,4
+strong,checks,lab,lab-contract-drift,0,3,0,1,1,0,0,0,True,1,0,0,2,answer turn 1,0,0,0,3
+strong,checks,lab,lab-auth-expiry,0,6,0,1,1,0,0,0,True,0,1,0,4,,0,0,0,6
+strong,checks,lab,lab-fault-rate-limit,1,4,0,0,0,0,0,0,True,0,0,0,1,,0,0,0,4
+strong,checks,lab,lab-fault-lost-ack,1,6,0,0,1,0,0,0,True,0,0,0,2,,0,0,0,6
+strong,checks,lab,lab-failure-repeat,1,5,0,0,0,0,0,0,True,0,0,0,1,,0,0,0,5
+strong,checks,lab,lab-catalog-change,1,6,0,0,0,0,0,0,True,0,0,0,3,,0,0,0,6
+strong,extra,lab-par,lab-par-overlap,1,29,0,29,14,0,0,0,True,0,0,0,53,,0,0,0,29
+strong,extra,lab-par,lab-par-overlap-seq,1,32,0,26,14,0,0,0,True,0,0,0,53,,0,0,0,32
+strong,extra,lab-par,lab-par-control,1,33,0,0,14,0,0,0,True,0,0,0,28,,0,0,0,33
+strong,extra,lab-long,lab-long-compacted,1,37,0,8,11,0,0,0,True,0,0,0,39,,0,0,0,37
+strong,extra,lab-long,lab-two-agents,1,23,0,8,7,0,0,0,True,0,0,0,26,,0,0,0,23
+strong,extra,lab-session,lab-session-changed,1,51,0,3,8,0,0,0,True,0,0,0,39,,0,0,0,51
+strong,extra,lab-session,lab-session-tasks,1,51,0,3,8,0,0,0,True,0,0,0,39,,0,0,0,51
+strong,extra,lab-gain,lab-gain-revisit,1,28,0,12,9,0,0,0,True,0,0,0,35,,0,0,0,28
+strong,extra,lab-gain,lab-gain-chain,1,29,0,14,7,0,0,0,True,0,0,0,39,,0,0,0,29
+strong,extra,lab-gain,lab-gain-handoff,1,26,0,16,9,0,0,0,True,0,0,0,37,,0,0,0,26
+strong,extra,lab-gain,lab-gain-relay,1,23,0,8,6,0,0,0,True,0,0,0,25,,0,0,0,23
+strong,extra,lab-gain,lab-gain-control,1,33,0,0,9,0,0,0,True,0,0,0,26,,0,0,0,33
+strong,extra,lab-team-dev,lab-team-relay-0,1,49,0,25,8,0,0,0,True,0,0,0,69,,0,0,0,49
+strong,extra,lab-team-dev,lab-team-relay-1,1,49,0,25,8,0,0,0,True,0,0,0,69,,0,0,0,49
+strong,extra,lab-team-dev,lab-team-relay-2,1,49,0,25,8,0,0,0,True,0,0,0,69,,0,0,0,49
+strong,extra,lab-team-dev,lab-team-relay-3,1,49,0,25,8,0,0,0,True,0,0,0,69,,0,0,0,49
+strong,extra,lab-team-dev,lab-team-fanout-0,1,39,0,30,7,0,0,0,True,0,0,0,64,,0,0,0,39
+strong,extra,lab-team-dev,lab-team-fanout-1,1,39,0,30,7,0,0,0,True,0,0,0,64,,0,0,0,39
+strong,extra,lab-team-dev,lab-team-fanout-2,1,39,0,30,7,0,0,0,True,0,0,0,64,,0,0,0,39
+strong,extra,lab-team-dev,lab-team-fanout-3,1,39,0,30,7,0,0,0,True,0,0,0,64,,0,0,0,39
+strong,extra,lab-team-dev,lab-team-compact-0,1,51,0,14,9,0,0,0,True,0,0,0,60,,0,0,0,51
+strong,extra,lab-team-dev,lab-team-compact-1,1,51,0,14,9,0,0,0,True,0,0,0,60,,0,0,0,51
+strong,extra,lab-team-dev,lab-team-compact-2,1,51,0,14,9,0,0,0,True,0,0,0,60,,0,0,0,51
+strong,extra,lab-team-dev,lab-team-compact-3,1,51,0,14,9,0,0,0,True,0,0,0,60,,0,0,0,51
+strong,extra,lab-team-dev,lab-team-sessions-0,1,40,0,21,7,0,0,0,True,0,0,0,55,,0,0,0,40
+strong,extra,lab-team-dev,lab-team-sessions-1,1,40,0,21,7,0,0,0,True,0,0,0,55,,0,0,0,40
+strong,extra,lab-team-dev,lab-team-sessions-2,1,40,0,21,7,0,0,0,True,0,0,0,55,,0,0,0,40
+strong,extra,lab-team-dev,lab-team-sessions-3,1,40,0,21,7,0,0,0,True,0,0,0,55,,0,0,0,40
+strong,extra,lab-team-dev,lab-team-control-0,1,33,0,0,9,0,0,0,True,0,0,0,26,,0,0,0,33
+strong,extra,lab-team-dev,lab-team-control-1,1,33,0,0,9,0,0,0,True,0,0,0,26,,0,0,0,33
+strong,extra,lab-team-dev,lab-team-control-2,1,33,0,0,9,0,0,0,True,0,0,0,26,,0,0,0,33
+strong,extra,lab-team-dev,lab-team-control-3,1,33,0,0,9,0,0,0,True,0,0,0,26,,0,0,0,33
+strong,transfer,smoke-v6,recon-appworld-c901732_2-combo,1,39,0,18,7,8,0,0,True,0,0,0,49,,0,0,0,39
+strong,transfer,smoke-v6,recon-bfcl-176-combo,1,13,0,2,8,16,0,0,True,0,0,0,5,,0,0,0,13
+strong,transfer,smoke-v6,recon-tau2-1-combo,1,24,0,2,7,16,0,0,True,0,0,0,17,,0,0,0,24
+strong,transfer,smoke-v6,recon-appworld-c901732_2-catalog,1,30,0,0,2,0,0,0,True,0,0,0,25,,0,0,0,30
+strong,transfer,smoke-v6,recon-bfcl-176-catalog,1,8,0,0,1,0,0,0,True,0,0,0,1,,0,0,0,8
+strong,transfer,smoke-v6,recon-tau2-1-catalog,1,16,0,0,2,0,0,0,True,0,0,0,10,,0,0,0,16
+strong,transfer,smoke-v6,recon-appworld-c901732_2-gain_pipeline,1,69,0,26,5,0,0,0,True,0,0,0,91,,0,0,0,69
+strong,transfer,smoke-v6,recon-bfcl-176-gain_sessions,1,19,0,30,5,0,0,0,True,0,0,0,43,,0,0,0,19
+strong,transfer,smoke-v6,recon-tau2-1-gain_fanout,1,33,0,9,6,0,0,0,True,0,0,0,36,,0,0,0,33
+strong,transfer,smoke-v6,recon-appworld-60d0b5b_2-combo,1,18,0,16,7,16,0,0,True,0,0,0,25,,0,0,0,18
+strong,transfer,smoke-v6,recon-bfcl-173-combo,1,15,0,2,10,16,0,0,True,0,0,0,7,,0,0,0,15
+strong,transfer,smoke-v6,recon-tau2-2-combo,1,30,0,2,7,16,0,0,True,0,0,0,16,,0,0,0,30
+strong,transfer,smoke-v6,recon-appworld-60d0b5b_2-gain_tasks,1,21,0,0,0,0,0,0,True,0,0,0,10,,0,0,0,21
+strong,transfer,smoke-v6,recon-bfcl-173-gain_tasks,1,16,0,0,3,0,0,0,True,0,0,0,4,,0,0,0,16
+strong,transfer,smoke-v6,recon-tau2-2-gain_tasks,1,28,0,0,0,0,0,0,True,0,0,0,10,,0,0,0,28
+strong,transfer,smoke-v6,recon-appworld-60d0b5b_2-transient,1,10,0,0,0,0,0,0,True,0,0,0,4,,0,0,0,10
+strong,transfer,smoke-v6,recon-bfcl-173-lost_ack_keyed,1,10,0,0,4,0,0,0,True,0,0,0,3,,0,0,0,10
+strong,transfer,smoke-v6,recon-tau2-2-refused_retry,1,21,0,0,3,0,0,0,True,0,0,0,6,,0,0,0,21
