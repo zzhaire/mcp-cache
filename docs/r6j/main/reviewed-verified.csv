@@ -1,0 +1,2647 @@
+arm,case,remote,inputs,outputs,total,correct,asked,raw,retries,write,exhausted,format_failure
+B1,recon-appworld-ccb4494_2-combo,33,381608,3777,385385,7,7,7,0,0,0,0
+B3,recon-appworld-ccb4494_2-combo,51,214173,4362,218535,7,7,7,0,0,0,0
+B4,recon-appworld-ccb4494_2-combo,30,286995,8484,295479,7,7,7,1,1,0,0
+B5-Hierarchical,recon-appworld-ccb4494_2-combo,35,410251,4449,414700,7,7,7,0,1,0,0
+B1,recon-bfcl-167-combo,24,218965,8617,227582,5,5,5,1,0,0,0
+B3,recon-bfcl-167-combo,52,233700,12946,246646,5,5,5,0,0,0,0
+B4,recon-bfcl-167-combo,20,177294,5287,182581,5,5,5,0,0,0,0
+B5-Hierarchical,recon-bfcl-167-combo,35,217062,9960,227022,5,5,5,0,0,0,0
+B1,recon-tau2-10-combo,34,362949,8731,371680,10,10,10,1,1,0,0
+B3,recon-tau2-10-combo,46,289987,9276,299263,10,10,10,0,1,0,0
+B4,recon-tau2-10-combo,29,237721,7349,245070,10,10,10,0,1,0,0
+B5-Hierarchical,recon-tau2-10-combo,36,332471,5643,338114,10,10,10,0,1,0,0
+B1,recon-appworld-ccb4494_2-catalog,15,148472,1554,150026,2,2,2,0,0,0,0
+B3,recon-appworld-ccb4494_2-catalog,20,80285,2725,83010,2,2,2,0,0,0,0
+B4,recon-appworld-ccb4494_2-catalog,15,148478,2353,150831,2,2,2,0,0,0,0
+B5-Hierarchical,recon-appworld-ccb4494_2-catalog,15,147725,1335,149060,2,2,2,0,0,0,0
+B1,recon-bfcl-167-gain_fanout,65,149711,8763,158474,52,52,0,1,0,0,0
+B3,recon-bfcl-167-gain_fanout,82,149759,6802,156561,52,52,0,1,0,0,0
+B4,recon-bfcl-167-gain_fanout,33,108708,3992,112700,42,52,0,0,0,0,0
+B5-Hierarchical,recon-bfcl-167-gain_fanout,32,136034,6440,142474,52,52,0,0,0,0,0
+B1,recon-tau2-10-gain_pipeline,57,324996,16471,341467,61,62,52,0,1,0,0
+B3,recon-tau2-10-gain_pipeline,65,268650,8944,277594,61,62,52,0,1,0,0
+B4,recon-tau2-10-gain_pipeline,61,316987,7336,324323,52,62,41,0,1,0,0
+B5-Hierarchical,recon-tau2-10-gain_pipeline,57,253117,8740,261857,61,62,52,0,1,0,0
+B1,recon-appworld-ccb4494_2-gain_pipeline,77,391679,11136,402815,122,123,1,0,1,0,0
+B3,recon-appworld-ccb4494_2-gain_pipeline,91,300643,9512,310155,122,123,1,0,0,0,0
+B4,recon-appworld-ccb4494_2-gain_pipeline,86,469598,12474,482072,122,123,1,0,1,0,0
+B5-Hierarchical,recon-appworld-ccb4494_2-gain_pipeline,58,419676,9909,429585,122,123,1,0,1,0,0
+B1,recon-bfcl-167-gain_tasks,16,119733,3218,122951,2,2,2,0,0,0,0
+B3,recon-bfcl-167-gain_tasks,26,101025,2383,103408,2,2,2,0,0,0,0
+B4,recon-bfcl-167-gain_tasks,16,121498,4454,125952,2,2,2,0,0,0,0
+B5-Hierarchical,recon-bfcl-167-gain_tasks,22,103319,3023,106342,2,2,2,0,0,0,0
+B1,recon-tau2-10-gain_tasks,30,188285,6058,194343,4,4,4,0,1,0,0
+B3,recon-tau2-10-gain_tasks,31,148126,4670,152796,4,4,4,0,1,0,0
+B4,recon-tau2-10-gain_tasks,20,191894,8542,200436,4,4,4,0,1,0,0
+B5-Hierarchical,recon-tau2-10-gain_tasks,23,116340,6713,123053,4,4,4,0,1,0,0
+B1,recon-appworld-287e338_1-combo,32,408543,4468,413011,11,11,9,0,0,0,0
+B3,recon-appworld-287e338_1-combo,53,194260,5631,199891,11,11,9,0,1,0,0
+B4,recon-appworld-287e338_1-combo,26,298962,4760,303722,11,11,9,0,1,0,0
+B5-Hierarchical,recon-appworld-287e338_1-combo,39,529131,8698,537829,11,11,9,1,1,0,0
+B1,recon-bfcl-162-combo,31,286591,6314,292905,9,9,9,0,0,0,0
+B3,recon-bfcl-162-combo,54,240896,5673,246569,9,9,9,0,0,0,0
+B4,recon-bfcl-162-combo,28,264262,8035,272297,9,9,9,1,0,0,0
+B5-Hierarchical,recon-bfcl-162-combo,37,248111,7924,256035,9,9,9,0,0,0,0
+B1,recon-tau2-11-combo,37,347480,6898,354378,10,10,10,0,0,0,0
+B3,recon-tau2-11-combo,55,333939,9585,343524,10,10,10,0,0,0,0
+B4,recon-tau2-11-combo,31,311125,6977,318102,9,10,9,0,0,0,0
+B5-Hierarchical,recon-tau2-11-combo,41,335431,10712,346143,10,10,10,0,0,0,0
+B1,recon-appworld-287e338_1-gain_tasks,16,153320,1444,154764,5,5,4,0,1,0,0
+B3,recon-appworld-287e338_1-gain_tasks,25,93153,2289,95442,5,5,4,0,1,0,0
+B4,recon-appworld-287e338_1-gain_tasks,18,153631,1839,155470,5,5,4,0,1,0,0
+B5-Hierarchical,recon-appworld-287e338_1-gain_tasks,21,181638,2559,184197,5,5,4,0,1,0,0
+B1,recon-bfcl-162-lost_ack_keyed,18,149148,4784,153932,2,2,2,0,0,0,0
+B3,recon-bfcl-162-lost_ack_keyed,27,139425,6716,146141,2,2,2,1,0,0,0
+B4,recon-bfcl-162-lost_ack_keyed,15,138155,4585,142740,2,2,2,0,0,0,0
+B5-Hierarchical,recon-bfcl-162-lost_ack_keyed,20,111526,4823,116349,2,2,2,0,0,0,0
+B1,recon-tau2-11-lost_ack_unkeyed,20,221757,4782,226539,3,3,3,0,0,0,0
+B3,recon-tau2-11-lost_ack_unkeyed,20,155115,5560,160675,3,3,3,0,0,0,0
+B4,recon-tau2-11-lost_ack_unkeyed,19,156972,2956,159928,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-11-lost_ack_unkeyed,16,193976,5871,199847,3,3,3,0,0,0,0
+B1,recon-appworld-287e338_1-refused_retry,18,180583,2341,182924,0,1,0,0,1,0,0
+B3,recon-appworld-287e338_1-refused_retry,23,71638,3314,74952,0,1,0,0,1,0,0
+B4,recon-appworld-287e338_1-refused_retry,13,144869,1928,146797,0,1,0,0,1,0,0
+B5-Hierarchical,recon-appworld-287e338_1-refused_retry,21,211496,4335,215831,0,1,0,0,1,0,0
+B1,recon-bfcl-162-catalog,18,214288,6413,220701,2,2,2,0,0,0,0
+B3,recon-bfcl-162-catalog,29,146023,4773,150796,2,2,2,0,0,0,0
+B4,recon-bfcl-162-catalog,13,185388,4353,189741,2,2,2,0,0,0,0
+B5-Hierarchical,recon-bfcl-162-catalog,21,209051,3902,212953,2,2,2,0,0,0,0
+B1,recon-tau2-11-catalog,21,162691,3007,165698,2,3,2,0,0,0,0
+B3,recon-tau2-11-catalog,29,262431,8215,270646,3,3,3,0,0,0,0
+B4,recon-tau2-11-catalog,18,319127,5489,324616,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-11-catalog,27,294968,3762,298730,3,3,3,0,0,0,0
+B1,recon-appworld-82e2fac_1-combo,89,498061,8752,506813,11,11,9,0,1,0,0
+B3,recon-appworld-82e2fac_1-combo,99,359958,19113,379071,11,11,9,0,1,0,0
+B4,recon-appworld-82e2fac_1-combo,66,427581,6488,434069,11,11,9,1,1,0,0
+B5-Hierarchical,recon-appworld-82e2fac_1-combo,74,504520,8962,513482,11,11,9,1,1,0,0
+B1,recon-bfcl-160-combo,41,320635,28298,348933,4,9,4,0,1,0,0
+B3,recon-bfcl-160-combo,44,210614,10408,221022,9,9,9,0,1,0,0
+B4,recon-bfcl-160-combo,25,205558,7787,213345,9,9,9,0,0,0,0
+B5-Hierarchical,recon-bfcl-160-combo,36,258526,14640,273166,9,9,9,0,0,0,0
+B1,recon-tau2-12-combo,42,347244,10335,357579,10,10,10,0,0,0,0
+B3,recon-tau2-12-combo,61,341246,9064,350310,10,10,10,0,0,0,0
+B4,recon-tau2-12-combo,39,192685,8167,200852,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-12-combo,46,448052,10928,458980,10,10,10,1,0,0,0
+B1,recon-appworld-82e2fac_1-catalog,65,213789,3939,217728,3,3,3,0,1,0,0
+B3,recon-appworld-82e2fac_1-catalog,58,176087,6594,182681,3,3,3,0,1,0,0
+B4,recon-appworld-82e2fac_1-catalog,48,291656,3504,295160,3,3,3,0,1,0,0
+B5-Hierarchical,recon-appworld-82e2fac_1-catalog,45,198202,2051,200253,3,3,3,0,1,0,0
+B1,recon-bfcl-160-gain_fanout,66,169337,23861,193198,52,52,0,0,1,0,0
+B3,recon-bfcl-160-gain_fanout,81,242784,13193,255977,52,52,0,0,1,0,0
+B4,recon-bfcl-160-gain_fanout,30,86275,10322,96597,42,52,0,0,0,0,0
+B5-Hierarchical,recon-bfcl-160-gain_fanout,37,195343,20580,215923,52,52,0,1,1,0,0
+B1,recon-tau2-12-gain_sessions,49,284666,9767,294433,53,53,38,0,0,0,0
+B3,recon-tau2-12-gain_sessions,63,344493,11243,355736,53,53,37,0,0,0,0
+B4,recon-tau2-12-gain_sessions,54,294518,10154,304672,47,53,32,1,0,0,0
+B5-Hierarchical,recon-tau2-12-gain_sessions,56,375512,12650,388162,53,53,38,1,0,0,0
+B1,recon-appworld-82e2fac_1-gain_sessions,105,310040,9845,319885,127,127,1,0,1,0,0
+B3,recon-appworld-82e2fac_1-gain_sessions,103,235492,10769,246261,127,127,1,1,1,0,0
+B4,recon-appworld-82e2fac_1-gain_sessions,83,308346,9605,317951,127,127,1,0,1,0,0
+B5-Hierarchical,recon-appworld-82e2fac_1-gain_sessions,74,288543,7360,295903,127,127,1,0,1,0,0
+B1,recon-bfcl-160-gain_tasks,22,142778,13703,156481,4,4,4,0,0,0,0
+B3,recon-bfcl-160-gain_tasks,35,200006,16332,216338,4,4,4,0,0,0,0
+B4,recon-bfcl-160-gain_tasks,22,114076,5781,119857,4,4,4,0,0,0,0
+B5-Hierarchical,recon-bfcl-160-gain_tasks,21,98760,4541,103301,4,4,4,0,0,0,0
+B1,recon-tau2-12-gain_tasks,25,274590,11930,286520,4,4,4,0,0,0,0
+B3,recon-tau2-12-gain_tasks,41,370921,11067,381988,4,4,4,0,0,0,0
+B4,recon-tau2-12-gain_tasks,36,145961,6054,152015,4,4,4,0,0,0,0
+B5-Hierarchical,recon-tau2-12-gain_tasks,31,318271,6889,325160,4,4,4,0,0,0,0
+B1,recon-appworld-6bdbc26_1-combo,32,436376,4251,440627,7,7,7,1,1,0,0
+B3,recon-appworld-6bdbc26_1-combo,47,236706,4369,241075,7,7,7,0,1,0,0
+B4,recon-appworld-6bdbc26_1-combo,27,311673,3222,314895,7,7,7,1,1,0,0
+B5-Hierarchical,recon-appworld-6bdbc26_1-combo,29,420598,3975,424573,7,7,7,1,1,0,0
+B1,recon-bfcl-184-combo,37,307221,13813,321034,9,9,6,0,1,0,0
+B3,recon-bfcl-184-combo,52,219881,9212,229093,9,9,8,0,1,0,0
+B4,recon-bfcl-184-combo,35,277582,10452,288034,8,9,7,0,1,0,0
+B5-Hierarchical,recon-bfcl-184-combo,44,256317,14691,271008,7,9,7,0,1,0,0
+B1,recon-tau2-13-combo,42,243451,7330,250781,10,10,10,0,0,0,0
+B3,recon-tau2-13-combo,60,373065,14267,387332,10,10,10,0,0,0,0
+B4,recon-tau2-13-combo,40,413384,12844,426228,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-13-combo,48,312921,7217,320138,10,10,10,0,0,0,0
+B1,recon-appworld-6bdbc26_1-gain_tasks,15,165705,1355,167060,3,3,3,0,1,0,0
+B3,recon-appworld-6bdbc26_1-gain_tasks,23,91327,1365,92692,3,3,3,0,1,0,0
+B4,recon-appworld-6bdbc26_1-gain_tasks,11,114824,802,115626,3,3,3,0,1,0,0
+B5-Hierarchical,recon-appworld-6bdbc26_1-gain_tasks,17,165705,1334,167039,3,3,3,0,1,0,0
+B1,recon-bfcl-184-lost_request_unkeyed,14,141438,3867,145305,1,2,1,0,1,0,0
+B3,recon-bfcl-184-lost_request_unkeyed,31,152553,6107,158660,2,2,1,0,1,0,0
+B4,recon-bfcl-184-lost_request_unkeyed,16,159746,5219,164965,2,2,1,0,1,0,0
+B5-Hierarchical,recon-bfcl-184-lost_request_unkeyed,21,160447,7981,168428,2,2,1,1,1,0,0
+B1,recon-tau2-13-lost_request_unkeyed,23,298531,9921,308452,3,3,3,0,0,0,0
+B3,recon-tau2-13-lost_request_unkeyed,29,185418,5543,190961,3,3,3,0,0,0,0
+B4,recon-tau2-13-lost_request_unkeyed,22,213859,8769,222628,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-13-lost_request_unkeyed,23,239191,8931,248122,3,3,3,0,0,0,0
+B1,recon-appworld-6bdbc26_1-transient,7,63869,342,64211,0,1,0,0,1,0,0
+B3,recon-appworld-6bdbc26_1-transient,9,44714,632,45346,0,1,0,0,1,0,0
+B4,recon-appworld-6bdbc26_1-transient,7,63873,346,64219,0,1,0,0,1,0,0
+B5-Hierarchical,recon-appworld-6bdbc26_1-transient,7,63868,351,64219,0,1,0,0,1,0,0
+B1,recon-bfcl-184-catalog,15,203868,5557,209425,2,2,2,0,1,0,0
+B3,recon-bfcl-184-catalog,26,113475,2615,116090,2,2,2,0,1,0,0
+B4,recon-bfcl-184-catalog,14,194654,5484,200138,2,2,2,0,1,0,0
+B5-Hierarchical,recon-bfcl-184-catalog,19,182132,4164,186296,2,2,2,0,1,0,0
+B1,recon-tau2-13-catalog,26,426999,7888,434887,3,3,3,0,1,0,0
+B3,recon-tau2-13-catalog,30,264324,5836,270160,3,3,3,0,0,0,0
+B4,recon-tau2-13-catalog,29,219086,4731,223817,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-13-catalog,29,231492,6387,237879,3,3,3,0,0,0,0
+B1,recon-appworld-4ec8de5_2-combo,64,476312,9298,485610,11,11,9,1,1,0,0
+B3,recon-appworld-4ec8de5_2-combo,72,299378,13257,312635,11,11,9,0,1,0,0
+B4,recon-appworld-4ec8de5_2-combo,54,488717,33976,522693,11,11,9,0,1,0,0
+B5-Hierarchical,recon-appworld-4ec8de5_2-combo,60,418103,14286,432389,11,11,9,0,1,0,0
+B1,recon-bfcl-152-combo,29,280988,12054,293042,5,5,5,0,0,0,0
+B3,recon-bfcl-152-combo,47,270731,19426,290157,5,5,5,0,0,0,0
+B4,recon-bfcl-152-combo,24,209353,9564,218917,5,5,5,0,0,0,0
+B5-Hierarchical,recon-bfcl-152-combo,28,217699,14202,231901,5,5,5,0,1,0,0
+B1,recon-tau2-14-combo,38,247706,7158,254864,10,10,10,0,0,0,0
+B3,recon-tau2-14-combo,62,357141,9783,366924,10,10,10,0,1,0,0
+B4,recon-tau2-14-combo,35,412499,12227,424726,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-14-combo,44,274967,10108,285075,10,10,10,0,0,0,0
+B1,recon-appworld-4ec8de5_2-catalog,32,266458,19142,285600,3,3,3,0,1,0,0
+B3,recon-appworld-4ec8de5_2-catalog,32,162061,6937,168998,3,3,3,0,1,0,0
+B4,recon-appworld-4ec8de5_2-catalog,35,288400,22585,310985,3,3,3,1,1,0,0
+B5-Hierarchical,recon-appworld-4ec8de5_2-catalog,36,289178,25657,314835,3,3,3,0,1,0,0
+B1,recon-bfcl-152-gain_sessions,47,143059,7581,150640,43,43,0,0,1,0,0
+B3,recon-bfcl-152-gain_sessions,58,133372,7104,140476,43,43,0,0,1,0,0
+B4,recon-bfcl-152-gain_sessions,35,135309,5550,140859,43,43,0,0,1,0,0
+B5-Hierarchical,recon-bfcl-152-gain_sessions,35,168165,8451,176616,43,43,0,0,1,0,0
+B1,recon-tau2-14-gain_fanout,81,300064,11670,311734,62,62,47,1,0,0,0
+B3,recon-tau2-14-gain_fanout,84,339905,18406,358311,62,62,38,0,0,0,0
+B4,recon-tau2-14-gain_fanout,64,405658,14288,419946,62,62,50,0,0,0,0
+B5-Hierarchical,recon-tau2-14-gain_fanout,57,403617,13497,417114,62,62,38,0,0,0,0
+B1,recon-appworld-4ec8de5_2-gain_fanout,159,582895,48260,631155,168,168,1,0,1,0,0
+B3,recon-appworld-4ec8de5_2-gain_fanout,150,445750,31509,477259,168,168,1,1,1,0,0
+B4,recon-appworld-4ec8de5_2-gain_fanout,151,501441,37196,538637,168,168,1,0,1,0,0
+B5-Hierarchical,recon-appworld-4ec8de5_2-gain_fanout,108,580976,34850,615826,149,168,1,0,1,0,0
+B1,recon-bfcl-152-gain_tasks,20,135352,5030,140382,2,2,2,1,1,0,0
+B3,recon-bfcl-152-gain_tasks,26,138833,9431,148264,2,2,2,1,1,0,0
+B4,recon-bfcl-152-gain_tasks,20,136937,12287,149224,2,2,2,0,1,0,0
+B5-Hierarchical,recon-bfcl-152-gain_tasks,22,122469,6663,129132,2,2,2,0,1,0,0
+B1,recon-tau2-14-gain_tasks,30,203229,7375,210604,4,4,4,0,0,0,0
+B3,recon-tau2-14-gain_tasks,41,252331,7292,259623,4,4,4,2,0,0,0
+B4,recon-tau2-14-gain_tasks,27,217112,8995,226107,4,4,4,1,0,0,0
+B5-Hierarchical,recon-tau2-14-gain_tasks,32,290791,8138,298929,4,4,4,0,0,0,0
+B1,recon-appworld-fac291d_1-combo,33,431869,8078,439947,7,7,7,1,1,0,0
+B3,recon-appworld-fac291d_1-combo,49,199516,6931,206447,7,7,7,1,1,0,0
+B4,recon-appworld-fac291d_1-combo,16,170626,7070,177696,6,7,6,0,1,0,0
+B5-Hierarchical,recon-appworld-fac291d_1-combo,37,431381,7853,439234,7,7,7,0,1,0,0
+B1,recon-tau2-16-combo,59,319200,12674,331874,10,10,10,0,0,0,0
+B3,recon-tau2-16-combo,65,347347,11466,358813,10,10,10,1,0,0,0
+B4,recon-tau2-16-combo,40,315536,12001,327537,10,10,10,1,0,0,0
+B5-Hierarchical,recon-tau2-16-combo,50,257573,7552,265125,10,10,10,0,0,0,0
+B1,recon-appworld-fac291d_1-gain_tasks,21,215057,8117,223174,3,3,3,0,1,0,0
+B3,recon-appworld-fac291d_1-gain_tasks,24,68041,4034,72075,3,3,3,0,1,0,0
+B4,recon-appworld-fac291d_1-gain_tasks,15,118380,4367,122747,3,3,3,0,1,0,0
+B5-Hierarchical,recon-appworld-fac291d_1-gain_tasks,20,181943,5400,187343,3,3,3,1,1,0,0
+B1,recon-tau2-16-refused_retry,35,189816,8276,198092,0,1,0,0,0,0,0
+B3,recon-tau2-16-refused_retry,51,383694,10003,393697,0,1,0,0,0,0,0
+B4,recon-tau2-16-refused_retry,30,345852,9256,355108,0,1,0,2,0,0,0
+B5-Hierarchical,recon-tau2-16-refused_retry,40,200143,7506,207649,0,1,0,0,0,0,0
+B1,recon-appworld-fac291d_1-refused_retry,26,217958,8438,226396,0,1,0,0,1,0,0
+B3,recon-appworld-fac291d_1-refused_retry,31,122557,6429,128986,0,1,0,1,1,0,0
+B4,recon-appworld-fac291d_1-refused_retry,17,177116,3521,180637,0,1,0,1,1,0,0
+B5-Hierarchical,recon-appworld-fac291d_1-refused_retry,22,226858,4860,231718,0,1,0,1,1,0,0
+B1,recon-tau2-16-catalog,28,185741,4663,190404,3,3,3,0,0,0,0
+B3,recon-tau2-16-catalog,33,185703,6521,192224,3,3,3,0,0,0,0
+B4,recon-tau2-16-catalog,31,274451,5844,280295,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-16-catalog,30,215653,3750,219403,3,3,3,0,0,0,0
+B1,recon-appworld-396c5a2_3-combo,31,438115,4606,442721,7,7,7,0,0,0,0
+B3,recon-appworld-396c5a2_3-combo,48,291302,5117,296419,7,7,7,0,0,0,0
+B4,recon-appworld-396c5a2_3-combo,26,291479,4231,295710,7,7,7,0,0,0,0
+B5-Hierarchical,recon-appworld-396c5a2_3-combo,31,436437,5377,441814,7,7,7,0,1,0,0
+B1,recon-bfcl-194-combo,28,240348,12318,252666,5,5,5,0,1,0,0
+B3,recon-bfcl-194-combo,53,207430,11196,218626,5,5,5,0,1,0,0
+B4,recon-bfcl-194-combo,24,230134,15835,245969,5,5,5,1,1,0,0
+B5-Hierarchical,recon-bfcl-194-combo,37,242402,14195,256597,5,5,5,0,1,0,0
+B1,recon-tau2-19-combo,39,256503,8558,265061,10,10,10,0,0,0,0
+B3,recon-tau2-19-combo,55,369953,13958,383911,10,10,10,0,0,0,0
+B4,recon-tau2-19-combo,36,234155,9554,243709,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-19-combo,42,421249,9603,430852,10,10,10,0,0,0,0
+B1,recon-appworld-396c5a2_3-catalog,13,212444,1757,214201,2,2,2,0,0,0,0
+B3,recon-appworld-396c5a2_3-catalog,18,148027,2189,150216,2,2,2,0,0,0,0
+B4,recon-appworld-396c5a2_3-catalog,12,195753,2195,197948,2,2,2,1,0,0,0
+B5-Hierarchical,recon-appworld-396c5a2_3-catalog,15,182899,2441,185340,2,2,2,0,0,0,0
+B1,recon-bfcl-194-gain_pipeline,60,164974,7573,172547,52,52,0,1,1,0,0
+B3,recon-bfcl-194-gain_pipeline,80,152436,7782,160218,52,52,0,0,1,0,0
+B4,recon-bfcl-194-gain_pipeline,35,137808,6468,144276,47,52,0,0,1,0,0
+B5-Hierarchical,recon-bfcl-194-gain_pipeline,40,186305,10047,196352,52,52,0,0,1,0,0
+B1,recon-tau2-19-gain_sessions,52,312350,10061,322411,53,53,38,0,0,0,0
+B3,recon-tau2-19-gain_sessions,67,366196,12273,378469,53,53,32,0,0,0,0
+B4,recon-tau2-19-gain_sessions,67,318570,11797,330367,47,53,32,1,0,0,0
+B5-Hierarchical,recon-tau2-19-gain_sessions,51,298415,9144,307559,53,53,35,1,0,0,0
+B1,recon-appworld-396c5a2_3-gain_pipeline,68,430957,14896,445853,102,103,1,0,1,0,0
+B3,recon-appworld-396c5a2_3-gain_pipeline,84,400788,11273,412061,102,103,1,1,0,0,0
+B4,recon-appworld-396c5a2_3-gain_pipeline,63,389978,9458,399436,102,103,1,0,1,0,0
+B5-Hierarchical,recon-appworld-396c5a2_3-gain_pipeline,49,450475,10436,460911,102,103,1,0,0,0,0
+B1,recon-bfcl-194-gain_tasks,17,135076,3967,139043,2,2,2,0,1,0,0
+B3,recon-bfcl-194-gain_tasks,34,141555,8634,150189,2,2,2,0,1,0,0
+B4,recon-bfcl-194-gain_tasks,19,138275,6163,144438,2,2,2,0,1,0,0
+B5-Hierarchical,recon-bfcl-194-gain_tasks,22,103801,5770,109571,2,2,2,0,1,0,0
+B1,recon-tau2-19-gain_tasks,29,124425,4638,129063,4,4,4,0,0,0,0
+B3,recon-tau2-19-gain_tasks,37,290284,9476,299760,4,4,4,0,0,0,0
+B4,recon-tau2-19-gain_tasks,28,303360,7164,310524,4,4,4,0,0,0,0
+B5-Hierarchical,recon-tau2-19-gain_tasks,32,143647,4923,148570,4,4,4,0,0,0,0
+B1,recon-appworld-76f2c72_3-combo,28,191308,3432,194740,5,5,5,0,1,0,0
+B3,recon-appworld-76f2c72_3-combo,45,143798,3635,147433,5,5,5,0,1,0,0
+B4,recon-appworld-76f2c72_3-combo,19,111543,1931,113474,5,5,5,0,1,0,0
+B5-Hierarchical,recon-appworld-76f2c72_3-combo,26,190987,3443,194430,5,5,5,0,1,0,0
+B1,recon-bfcl-158-combo,25,206757,7841,214598,5,5,5,0,0,0,0
+B3,recon-bfcl-158-combo,40,163242,10739,173981,5,5,5,0,0,0,0
+B4,recon-bfcl-158-combo,23,155693,10674,166367,5,5,5,0,0,0,0
+B5-Hierarchical,recon-bfcl-158-combo,27,173709,6687,180396,5,5,5,0,0,0,0
+B1,recon-tau2-20-combo,42,345316,5564,350880,10,10,10,0,0,0,0
+B3,recon-tau2-20-combo,52,310599,7641,318240,10,10,10,0,0,0,0
+B4,recon-tau2-20-combo,33,235997,6408,242405,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-20-combo,44,357417,10639,368056,10,10,10,0,0,0,0
+B1,recon-appworld-76f2c72_3-gain_tasks,16,86097,1540,87637,2,2,2,0,1,0,0
+B3,recon-appworld-76f2c72_3-gain_tasks,22,58252,1550,59802,2,2,2,0,1,0,0
+B4,recon-appworld-76f2c72_3-gain_tasks,13,54376,912,55288,2,2,2,0,1,0,0
+B5-Hierarchical,recon-appworld-76f2c72_3-gain_tasks,19,86230,1740,87970,2,2,2,0,1,0,0
+B1,recon-bfcl-158-lost_ack_keyed,13,84049,6515,90564,1,1,1,0,1,0,0
+B3,recon-bfcl-158-lost_ack_keyed,16,70727,3847,74574,1,1,1,0,0,0,0
+B4,recon-bfcl-158-lost_ack_keyed,11,81135,3849,84984,1,1,1,0,0,0,0
+B5-Hierarchical,recon-bfcl-158-lost_ack_keyed,11,59956,1776,61732,1,1,1,0,0,0,0
+B1,recon-tau2-20-lost_ack_unkeyed,19,104842,2512,107354,3,3,3,0,0,0,0
+B3,recon-tau2-20-lost_ack_unkeyed,22,138907,3535,142442,3,3,3,0,0,0,0
+B4,recon-tau2-20-lost_ack_unkeyed,21,142655,2996,145651,3,3,3,1,0,0,0
+B5-Hierarchical,recon-tau2-20-lost_ack_unkeyed,19,206650,4144,210794,3,3,3,0,0,0,0
+B1,recon-appworld-76f2c72_3-transient,11,40464,725,41189,0,1,0,0,1,0,0
+B3,recon-appworld-76f2c72_3-transient,11,23697,587,24284,0,1,0,0,1,0,0
+B4,recon-appworld-76f2c72_3-transient,10,35298,637,35935,0,1,0,0,1,0,0
+B5-Hierarchical,recon-appworld-76f2c72_3-transient,10,35308,606,35914,0,1,0,0,1,0,0
+B1,recon-bfcl-158-catalog,11,97959,3981,101940,1,1,1,0,1,0,0
+B3,recon-bfcl-158-catalog,14,60425,3791,64216,1,1,1,0,0,0,0
+B4,recon-bfcl-158-catalog,11,71368,3230,74598,1,1,1,0,0,0,0
+B5-Hierarchical,recon-bfcl-158-catalog,12,98382,2824,101206,1,1,1,1,0,0,0
+B1,recon-tau2-20-catalog,16,174627,2993,177620,3,3,3,0,0,0,0
+B3,recon-tau2-20-catalog,35,232277,6755,239032,3,3,3,0,0,0,0
+B4,recon-tau2-20-catalog,17,283827,2867,286694,3,3,3,1,0,0,0
+B5-Hierarchical,recon-tau2-20-catalog,27,262036,2998,265034,3,3,3,0,0,0,0
+B1,recon-appworld-29caf6f_3-combo,34,282950,5492,288442,5,5,5,0,0,0,0
+B3,recon-appworld-29caf6f_3-combo,42,186438,4471,190909,5,5,5,1,0,0,0
+B4,recon-appworld-29caf6f_3-combo,17,144128,2962,147090,5,5,5,0,1,0,0
+B5-Hierarchical,recon-appworld-29caf6f_3-combo,33,290626,5208,295834,5,5,5,0,0,0,0
+B1,recon-bfcl-149-combo,42,280221,8259,288480,11,11,11,0,1,0,0
+B3,recon-bfcl-149-combo,55,200426,6112,206538,11,11,10,0,1,0,0
+B4,recon-bfcl-149-combo,38,249901,7409,257310,11,11,10,0,1,0,0
+B5-Hierarchical,recon-bfcl-149-combo,46,243466,7025,250491,11,11,10,0,1,0,0
+B1,recon-tau2-21-combo,33,307172,7488,314660,10,10,10,0,0,0,0
+B3,recon-tau2-21-combo,48,305529,8305,313834,10,10,10,0,0,0,0
+B4,recon-tau2-21-combo,29,262680,5935,268615,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-21-combo,37,305087,8104,313191,10,10,10,0,0,0,0
+B1,recon-appworld-29caf6f_3-catalog,11,75757,1965,77722,1,1,1,0,1,0,0
+B3,recon-appworld-29caf6f_3-catalog,15,62297,3130,65427,1,1,1,0,0,0,0
+B4,recon-appworld-29caf6f_3-catalog,13,115420,1939,117359,1,1,1,0,1,0,0
+B5-Hierarchical,recon-appworld-29caf6f_3-catalog,11,88992,1737,90729,1,1,1,0,0,0,0
+B1,recon-bfcl-149-gain_revisit,27,149062,7810,156872,11,11,11,0,1,0,0
+B3,recon-bfcl-149-gain_revisit,47,148277,6958,155235,11,11,11,1,1,0,0
+B4,recon-bfcl-149-gain_revisit,30,158104,7618,165722,11,11,9,0,1,0,0
+B5-Hierarchical,recon-bfcl-149-gain_revisit,36,165966,5737,171703,11,11,11,0,1,0,0
+B1,recon-tau2-21-gain_pipeline,53,333034,9365,342399,61,62,47,0,0,0,0
+B3,recon-tau2-21-gain_pipeline,72,347979,9860,357839,59,62,49,0,0,0,0
+B4,recon-tau2-21-gain_pipeline,52,295827,8579,304406,56,62,47,0,0,0,0
+B5-Hierarchical,recon-tau2-21-gain_pipeline,51,304789,8491,313280,61,62,52,0,0,0,0
+B1,recon-appworld-29caf6f_3-gain_handoff,14,129625,5500,135125,4,4,4,1,1,0,0
+B3,recon-appworld-29caf6f_3-gain_handoff,23,83701,2565,86266,4,4,4,0,0,0,0
+B4,recon-appworld-29caf6f_3-gain_handoff,13,86242,1489,87731,4,4,4,0,0,0,0
+B5-Hierarchical,recon-appworld-29caf6f_3-gain_handoff,18,148650,2497,151147,4,4,4,2,1,0,0
+B1,recon-bfcl-149-gain_tasks,27,150031,4134,154165,5,5,5,1,0,0,0
+B3,recon-bfcl-149-gain_tasks,35,111933,3709,115642,5,5,4,0,0,0,0
+B4,recon-bfcl-149-gain_tasks,24,121451,3403,124854,5,5,3,0,0,0,0
+B5-Hierarchical,recon-bfcl-149-gain_tasks,27,119128,2751,121879,5,5,3,0,0,0,0
+B1,recon-tau2-21-gain_tasks,21,185993,4543,190536,4,4,4,0,0,0,0
+B3,recon-tau2-21-gain_tasks,28,232747,6069,238816,4,4,4,0,0,0,0
+B4,recon-tau2-21-gain_tasks,29,184341,4467,188808,4,4,4,0,0,0,0
+B5-Hierarchical,recon-tau2-21-gain_tasks,25,181208,4024,185232,4,4,4,0,0,0,0
+B1,recon-appworld-3c13f5a_3-combo,36,511939,5547,517486,5,5,5,1,0,0,0
+B3,recon-appworld-3c13f5a_3-combo,63,435256,5819,441075,5,5,5,0,0,0,0
+B4,recon-appworld-3c13f5a_3-combo,32,462520,3557,466077,5,5,5,1,0,0,0
+B5-Hierarchical,recon-appworld-3c13f5a_3-combo,34,514096,4382,518478,5,5,5,0,1,0,0
+B1,recon-bfcl-116-combo,25,203288,4629,207917,5,5,5,0,1,0,0
+B3,recon-bfcl-116-combo,51,194950,6096,201046,5,5,5,0,1,0,0
+B4,recon-bfcl-116-combo,27,203825,5612,209437,5,5,5,0,1,0,0
+B5-Hierarchical,recon-bfcl-116-combo,36,208710,5505,214215,5,5,5,0,1,0,0
+B1,recon-tau2-22-combo,39,349159,7978,357137,10,10,10,0,0,0,0
+B3,recon-tau2-22-combo,55,289957,6598,296555,10,10,10,0,0,0,0
+B4,recon-tau2-22-combo,42,213787,5004,218791,9,10,9,0,0,0,0
+B5-Hierarchical,recon-tau2-22-combo,44,339394,7976,347370,10,10,10,1,0,0,0
+B1,recon-appworld-3c13f5a_3-gain_tasks,20,207522,2022,209544,2,2,2,0,0,0,0
+B3,recon-appworld-3c13f5a_3-gain_tasks,34,259232,4546,263778,2,2,2,1,0,0,0
+B4,recon-appworld-3c13f5a_3-gain_tasks,28,246256,2672,248928,2,2,2,0,0,0,0
+B5-Hierarchical,recon-appworld-3c13f5a_3-gain_tasks,27,282710,2901,285611,2,2,2,0,0,0,0
+B1,recon-bfcl-116-lost_request_keyed,17,112482,10750,123232,1,1,1,0,0,0,0
+B3,recon-bfcl-116-lost_request_keyed,26,113020,4618,117638,1,1,1,0,0,0,0
+B4,recon-bfcl-116-lost_request_keyed,13,99705,11287,110992,1,1,1,0,0,0,0
+B5-Hierarchical,recon-bfcl-116-lost_request_keyed,16,78269,1456,79725,1,1,1,0,0,0,0
+B1,recon-tau2-22-lost_ack_unkeyed,21,268270,4951,273221,3,3,3,0,0,0,0
+B3,recon-tau2-22-lost_ack_unkeyed,31,166733,4971,171704,3,3,3,0,0,0,0
+B4,recon-tau2-22-lost_ack_unkeyed,21,169721,2107,171828,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-22-lost_ack_unkeyed,19,234383,3913,238296,3,3,3,0,0,0,0
+B1,recon-appworld-3c13f5a_3-lost_request_keyed,22,249581,3355,252936,1,1,1,0,0,0,0
+B3,recon-appworld-3c13f5a_3-lost_request_keyed,38,497074,10020,507094,1,1,1,1,0,0,0
+B4,recon-appworld-3c13f5a_3-lost_request_keyed,21,270539,3023,273562,1,1,1,1,0,0,0
+B5-Hierarchical,recon-appworld-3c13f5a_3-lost_request_keyed,21,173445,2655,176100,1,1,1,0,0,0,0
+B1,recon-bfcl-116-catalog,10,120150,1528,121678,1,1,1,0,0,0,0
+B3,recon-bfcl-116-catalog,23,88577,2081,90658,1,1,1,0,0,0,0
+B4,recon-bfcl-116-catalog,12,123865,1995,125860,1,1,1,0,0,0,0
+B5-Hierarchical,recon-bfcl-116-catalog,17,123022,2360,125382,1,1,1,0,0,0,0
+B1,recon-tau2-22-catalog,19,302301,3881,306182,3,3,3,0,0,0,0
+B3,recon-tau2-22-catalog,31,170461,4199,174660,3,3,3,0,0,0,0
+B4,recon-tau2-22-catalog,21,304770,3405,308175,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-22-catalog,26,242846,3359,246205,3,3,3,1,0,0,0
+B1,recon-appworld-7d7fbf6_1-combo,44,266767,13363,280130,5,5,5,0,1,0,0
+B3,recon-appworld-7d7fbf6_1-combo,51,176823,6011,182834,5,5,5,2,1,0,0
+B4,recon-appworld-7d7fbf6_1-combo,28,170021,5942,175963,5,5,5,1,1,0,0
+B5-Hierarchical,recon-appworld-7d7fbf6_1-combo,43,302946,9067,312013,5,5,5,0,0,0,0
+B1,recon-bfcl-37-combo,27,219410,6667,226077,5,5,5,0,0,0,0
+B3,recon-bfcl-37-combo,45,244922,5942,250864,5,5,5,0,0,0,0
+B4,recon-bfcl-37-combo,20,152880,5171,158051,5,5,5,0,0,0,0
+B5-Hierarchical,recon-bfcl-37-combo,35,208648,6459,215107,5,5,5,0,0,0,0
+B1,recon-tau2-23-combo,37,331165,10742,341907,10,10,10,0,0,0,0
+B3,recon-tau2-23-combo,53,241490,7238,248728,10,10,10,0,0,0,0
+B4,recon-tau2-23-combo,29,224230,7466,231696,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-23-combo,38,279245,7717,286962,10,10,10,0,0,0,0
+B1,recon-appworld-7d7fbf6_1-catalog,16,88168,1768,89936,1,1,1,0,1,0,0
+B3,recon-appworld-7d7fbf6_1-catalog,15,42740,1806,44546,1,1,1,0,1,0,0
+B4,recon-appworld-7d7fbf6_1-catalog,10,59456,1521,60977,1,1,1,0,1,0,0
+B5-Hierarchical,recon-appworld-7d7fbf6_1-catalog,15,82260,1561,83821,1,1,1,0,1,0,0
+B1,recon-bfcl-37-gain_handoff,14,103601,3584,107185,4,4,4,1,0,0,0
+B3,recon-bfcl-37-gain_handoff,27,126626,3996,130622,4,4,4,0,0,0,0
+B4,recon-bfcl-37-gain_handoff,10,72400,3057,75457,4,4,4,0,0,0,0
+B5-Hierarchical,recon-bfcl-37-gain_handoff,15,72044,3619,75663,4,4,4,0,0,0,0
+B1,recon-tau2-23-gain_fanout,59,274063,7954,282017,62,62,47,0,0,0,0
+B3,recon-tau2-23-gain_fanout,76,324878,11218,336096,62,62,47,1,0,0,0
+B4,recon-tau2-23-gain_fanout,67,317766,11258,329024,62,62,42,0,0,0,0
+B5-Hierarchical,recon-tau2-23-gain_fanout,62,300510,10127,310637,62,62,46,1,0,0,0
+B1,recon-appworld-7d7fbf6_1-gain_revisit,22,130598,15695,146293,4,4,4,0,1,0,0
+B3,recon-appworld-7d7fbf6_1-gain_revisit,28,82263,3258,85521,4,4,4,0,1,0,0
+B4,recon-appworld-7d7fbf6_1-gain_revisit,12,63629,2111,65740,4,4,4,0,1,0,0
+B5-Hierarchical,recon-appworld-7d7fbf6_1-gain_revisit,18,74733,2591,77324,4,4,4,0,1,0,0
+B1,recon-bfcl-37-gain_tasks,16,102237,2598,104835,2,2,2,0,0,0,0
+B3,recon-bfcl-37-gain_tasks,22,100093,2968,103061,2,2,2,0,0,0,0
+B4,recon-bfcl-37-gain_tasks,17,116084,3391,119475,2,2,2,0,0,0,0
+B5-Hierarchical,recon-bfcl-37-gain_tasks,17,88702,3164,91866,2,2,2,0,0,0,0
+B1,recon-tau2-23-gain_tasks,24,229271,4785,234056,4,4,4,0,0,0,0
+B3,recon-tau2-23-gain_tasks,35,167077,5706,172783,4,4,4,0,0,0,0
+B4,recon-tau2-23-gain_tasks,25,223654,5654,229308,4,4,4,0,0,0,0
+B5-Hierarchical,recon-tau2-23-gain_tasks,26,137804,4846,142650,4,4,4,0,0,0,0
+B1,recon-appworld-302c169_3-combo,38,255773,6103,261876,5,5,5,0,1,0,0
+B3,recon-appworld-302c169_3-combo,49,160037,5415,165452,5,5,5,0,1,0,0
+B4,recon-appworld-302c169_3-combo,23,136016,3365,139381,5,5,5,0,1,0,0
+B5-Hierarchical,recon-appworld-302c169_3-combo,38,249922,7083,257005,5,5,5,0,1,0,0
+B1,recon-bfcl-12-combo,25,190073,6786,196859,5,5,5,0,0,0,0
+B3,recon-bfcl-12-combo,41,194160,4969,199129,5,5,5,0,0,0,0
+B4,recon-bfcl-12-combo,21,171653,6494,178147,5,5,5,1,0,0,0
+B5-Hierarchical,recon-bfcl-12-combo,33,185278,4145,189423,5,5,5,0,0,0,0
+B1,recon-tau2-25-combo,42,284341,7806,292147,10,10,10,1,0,0,0
+B3,recon-tau2-25-combo,59,324533,11624,336157,10,10,10,1,0,0,0
+B4,recon-tau2-25-combo,34,287969,8353,296322,10,10,10,1,0,0,0
+B5-Hierarchical,recon-tau2-25-combo,51,308146,7076,315222,10,10,10,0,0,0,0
+B1,recon-appworld-302c169_3-gain_tasks,22,86036,2297,88333,2,2,2,0,1,0,0
+B3,recon-appworld-302c169_3-gain_tasks,19,51560,2049,53609,2,2,2,0,0,0,0
+B4,recon-appworld-302c169_3-gain_tasks,17,75266,3336,78602,2,2,2,0,1,0,0
+B5-Hierarchical,recon-appworld-302c169_3-gain_tasks,24,103139,2659,105798,2,2,2,0,1,0,0
+B1,recon-bfcl-12-refused_retry,19,128749,4691,133440,0,1,0,0,1,0,0
+B3,recon-bfcl-12-refused_retry,34,116475,4191,120666,1,1,1,0,0,0,0
+B4,recon-bfcl-12-refused_retry,14,89613,2637,92250,1,1,1,1,0,0,0
+B5-Hierarchical,recon-bfcl-12-refused_retry,23,105248,3781,109029,0,1,0,0,1,0,0
+B1,recon-tau2-25-lost_request_unkeyed,39,192743,11846,204589,3,3,3,0,0,0,0
+B3,recon-tau2-25-lost_request_unkeyed,25,338881,8838,347719,3,3,3,1,0,0,0
+B4,recon-tau2-25-lost_request_unkeyed,25,282114,8041,290155,3,3,3,1,0,0,0
+B5-Hierarchical,recon-tau2-25-lost_request_unkeyed,30,205515,5381,210896,3,3,3,0,0,0,0
+B1,recon-appworld-302c169_3-transient,19,71133,2002,73135,0,1,0,0,1,0,0
+B3,recon-appworld-302c169_3-transient,13,30578,1596,32174,1,1,1,0,0,0,0
+B4,recon-appworld-302c169_3-transient,16,57159,3022,60181,1,1,1,0,0,0,0
+B5-Hierarchical,recon-appworld-302c169_3-transient,19,73749,2287,76036,0,1,0,0,1,0,0
+B1,recon-bfcl-12-catalog,12,119544,2191,121735,1,1,1,0,0,0,0
+B3,recon-bfcl-12-catalog,14,48127,1176,49303,1,1,1,0,0,0,0
+B4,recon-bfcl-12-catalog,12,111322,1578,112900,1,1,1,0,0,0,0
+B5-Hierarchical,recon-bfcl-12-catalog,11,100146,1692,101838,0,1,0,1,0,0,0
+B1,recon-tau2-25-catalog,21,309249,5052,314301,3,3,3,0,0,0,0
+B3,recon-tau2-25-catalog,36,256562,6868,263430,3,3,3,0,0,0,0
+B4,recon-tau2-25-catalog,23,324510,4772,329282,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-25-catalog,22,308118,6249,314367,3,3,3,0,0,0,0
+B1,recon-appworld-0d8a4ee_3-combo,42,429206,6331,435537,5,5,5,1,1,0,0
+B3,recon-appworld-0d8a4ee_3-combo,65,359300,7535,366835,5,5,5,0,0,0,0
+B4,recon-appworld-0d8a4ee_3-combo,42,417870,6124,423994,5,5,5,0,1,0,0
+B5-Hierarchical,recon-appworld-0d8a4ee_3-combo,41,445728,12492,458220,5,5,5,0,1,0,0
+B1,recon-bfcl-16-combo,27,202155,9578,211733,5,5,5,0,0,0,0
+B3,recon-bfcl-16-combo,49,186752,9477,196229,5,5,5,0,0,0,0
+B4,recon-bfcl-16-combo,26,167679,6144,173823,5,5,5,0,1,0,0
+B5-Hierarchical,recon-bfcl-16-combo,35,183518,6113,189631,4,5,4,0,0,0,0
+B1,recon-tau2-26-combo,34,240933,8433,249366,10,10,10,0,0,0,0
+B3,recon-tau2-26-combo,50,339418,10232,349650,10,10,10,2,0,0,0
+B4,recon-tau2-26-combo,38,268683,8951,277634,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-26-combo,52,343934,9072,353006,10,10,10,0,0,0,0
+B1,recon-appworld-0d8a4ee_3-catalog,20,137050,2751,139801,1,1,1,0,1,0,0
+B3,recon-appworld-0d8a4ee_3-catalog,28,175361,5139,180500,1,1,1,0,1,0,0
+B4,recon-appworld-0d8a4ee_3-catalog,36,240645,6090,246735,1,1,1,1,0,0,0
+B5-Hierarchical,recon-appworld-0d8a4ee_3-catalog,29,190804,3894,194698,1,1,1,0,1,0,0
+B1,recon-bfcl-16-gain_revisit,26,143396,6754,150150,4,4,4,0,1,0,0
+B3,recon-bfcl-16-gain_revisit,37,134577,5986,140563,4,4,4,0,1,0,0
+B4,recon-bfcl-16-gain_revisit,25,120750,6817,127567,4,4,4,0,0,0,0
+B5-Hierarchical,recon-bfcl-16-gain_revisit,20,120209,4922,125131,4,4,4,1,0,0,0
+B1,recon-tau2-26-gain_sessions,46,175649,5889,181538,53,53,50,0,0,0,0
+B3,recon-tau2-26-gain_sessions,64,310992,11762,322754,47,53,35,0,0,0,0
+B4,recon-tau2-26-gain_sessions,50,339542,9904,349446,47,53,32,1,0,0,0
+B5-Hierarchical,recon-tau2-26-gain_sessions,52,240042,9820,249862,52,53,37,0,0,0,0
+B1,recon-appworld-0d8a4ee_3-gain_handoff,25,214430,4060,218490,4,4,4,0,1,0,0
+B3,recon-appworld-0d8a4ee_3-gain_handoff,39,227488,6652,234140,4,4,4,0,0,0,0
+B4,recon-appworld-0d8a4ee_3-gain_handoff,23,188856,3861,192717,4,4,4,0,1,0,0
+B5-Hierarchical,recon-appworld-0d8a4ee_3-gain_handoff,25,202807,4211,207018,4,4,4,0,1,0,0
+B1,recon-bfcl-16-gain_tasks,16,103713,3924,107637,2,2,2,0,1,0,0
+B3,recon-bfcl-16-gain_tasks,23,79301,2827,82128,2,2,2,0,0,0,0
+B4,recon-bfcl-16-gain_tasks,16,88380,2688,91068,2,2,2,0,0,0,0
+B5-Hierarchical,recon-bfcl-16-gain_tasks,20,88153,2268,90421,2,2,2,0,0,0,0
+B1,recon-tau2-26-gain_tasks,24,227529,7846,235375,4,4,4,0,0,0,0
+B3,recon-tau2-26-gain_tasks,29,228411,7396,235807,4,4,4,0,0,0,0
+B4,recon-tau2-26-gain_tasks,20,191627,6291,197918,4,4,4,0,0,0,0
+B5-Hierarchical,recon-tau2-26-gain_tasks,30,123043,5438,128481,4,4,4,0,0,0,0
+B1,recon-appworld-37a8675_1-combo,48,544006,9648,553654,5,5,5,1,1,0,0
+B3,recon-appworld-37a8675_1-combo,58,297241,10399,307640,5,5,5,0,0,0,0
+B4,recon-appworld-37a8675_1-combo,54,578458,24088,602546,5,5,5,0,1,0,0
+B5-Hierarchical,recon-appworld-37a8675_1-combo,48,525022,40112,565134,5,5,5,1,1,0,0
+B1,recon-bfcl-34-combo,24,220471,5726,226197,5,5,5,0,0,0,0
+B3,recon-bfcl-34-combo,43,211710,6320,218030,5,5,5,1,0,0,0
+B4,recon-bfcl-34-combo,21,220422,5323,225745,5,5,5,1,0,0,0
+B5-Hierarchical,recon-bfcl-34-combo,30,243284,5759,249043,5,5,5,0,0,0,0
+B1,recon-tau2-27-combo,36,378953,7375,386328,10,10,10,0,0,0,0
+B3,recon-tau2-27-combo,52,366274,12079,378353,10,10,10,1,0,0,0
+B4,recon-tau2-27-combo,31,231435,7065,238500,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-27-combo,44,325696,7545,333241,10,10,10,1,0,0,0
+B1,recon-appworld-37a8675_1-gain_tasks,23,257657,3554,261211,2,2,2,0,1,0,0
+B3,recon-appworld-37a8675_1-gain_tasks,27,149839,2575,152414,2,2,2,0,1,0,0
+B4,recon-appworld-37a8675_1-gain_tasks,22,249038,2522,251560,2,2,2,0,1,0,0
+B5-Hierarchical,recon-appworld-37a8675_1-gain_tasks,26,246809,3180,249989,2,2,2,0,1,0,0
+B1,recon-bfcl-34-transient,10,74035,1873,75908,1,1,1,0,0,0,0
+B3,recon-bfcl-34-transient,12,49456,1508,50964,1,1,1,0,0,0,0
+B4,recon-bfcl-34-transient,11,81587,2125,83712,1,1,1,0,0,0,0
+B5-Hierarchical,recon-bfcl-34-transient,10,58191,1572,59763,1,1,1,0,0,0,0
+B1,recon-tau2-27-lost_ack_unkeyed,21,264742,7568,272310,3,3,3,0,0,0,0
+B3,recon-tau2-27-lost_ack_unkeyed,25,268548,7263,275811,3,3,3,0,0,0,0
+B4,recon-tau2-27-lost_ack_unkeyed,22,291899,7392,299291,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-27-lost_ack_unkeyed,26,204821,5407,210228,3,3,3,0,0,0,0
+B1,recon-appworld-37a8675_1-refused_retry,52,358551,24145,382696,0,1,0,0,1,0,0
+B3,recon-appworld-37a8675_1-refused_retry,41,196982,38834,235816,0,1,0,1,1,0,0
+B4,recon-appworld-37a8675_1-refused_retry,48,380542,11168,391710,0,1,0,0,1,0,0
+B5-Hierarchical,recon-appworld-37a8675_1-refused_retry,44,436469,11835,448304,1,1,1,1,0,0,0
+B1,recon-bfcl-34-catalog,11,123408,1867,125275,1,1,1,0,0,0,0
+B3,recon-bfcl-34-catalog,14,67306,2221,69527,1,1,1,0,0,0,0
+B4,recon-bfcl-34-catalog,9,101533,2337,103870,1,1,1,0,0,0,0
+B5-Hierarchical,recon-bfcl-34-catalog,12,112196,2777,114973,1,1,1,0,0,0,0
+B1,recon-tau2-27-catalog,24,230769,3662,234431,3,3,3,0,0,0,0
+B3,recon-tau2-27-catalog,28,286430,6491,292921,3,3,3,0,0,0,0
+B4,recon-tau2-27-catalog,21,192825,3690,196515,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-27-catalog,21,271634,6004,277638,3,3,3,0,0,0,0
+B1,recon-appworld-383cbac_2-combo,39,613748,17247,630995,5,5,5,0,1,0,0
+B3,recon-appworld-383cbac_2-combo,57,292357,11141,303498,5,5,5,1,1,0,0
+B4,recon-appworld-383cbac_2-combo,30,390181,7085,397266,5,5,5,0,1,0,0
+B5-Hierarchical,recon-appworld-383cbac_2-combo,39,568912,16963,585875,5,5,5,2,1,0,0
+B1,recon-bfcl-41-combo,32,239830,6969,246799,9,9,9,0,0,0,0
+B3,recon-bfcl-41-combo,55,237827,5754,243581,9,9,9,0,1,0,0
+B4,recon-bfcl-41-combo,33,199297,6063,205360,9,9,9,0,0,0,0
+B5-Hierarchical,recon-bfcl-41-combo,41,234158,5814,239972,9,9,9,0,0,0,0
+B1,recon-tau2-28-combo,31,311460,7164,318624,10,10,10,0,1,0,0
+B3,recon-tau2-28-combo,47,281770,23620,305390,10,10,10,0,1,0,0
+B4,recon-tau2-28-combo,33,272943,8236,281179,9,10,9,0,1,0,0
+B5-Hierarchical,recon-tau2-28-combo,40,262743,7605,270348,10,10,10,0,1,0,0
+B1,recon-appworld-383cbac_2-catalog,10,148713,4249,152962,1,1,1,0,1,0,0
+B3,recon-appworld-383cbac_2-catalog,14,95129,9159,104288,1,1,1,0,1,0,0
+B4,recon-appworld-383cbac_2-catalog,14,214811,7552,222363,1,1,1,0,1,0,0
+B5-Hierarchical,recon-appworld-383cbac_2-catalog,13,184130,40318,224448,1,1,1,2,1,0,0
+B1,recon-bfcl-41-gain_fanout,23,148397,3655,152052,8,8,8,0,0,0,0
+B3,recon-bfcl-41-gain_fanout,42,178522,3779,182301,8,8,8,1,1,0,0
+B4,recon-bfcl-41-gain_fanout,29,147557,5098,152655,8,8,8,0,1,0,0
+B5-Hierarchical,recon-bfcl-41-gain_fanout,30,147896,3819,151715,8,8,8,0,0,0,0
+B1,recon-tau2-28-gain_pipeline,53,265101,7268,272369,61,62,52,0,1,0,0
+B3,recon-tau2-28-gain_pipeline,67,279609,13946,293555,61,62,52,0,1,0,0
+B4,recon-tau2-28-gain_pipeline,50,304198,12319,316517,56,62,44,0,1,0,0
+B5-Hierarchical,recon-tau2-28-gain_pipeline,50,313866,8914,322780,60,62,37,1,1,0,0
+B1,recon-appworld-383cbac_2-gain_sessions,21,294803,9803,304606,4,4,4,1,1,0,0
+B3,recon-appworld-383cbac_2-gain_sessions,26,114830,3616,118446,4,4,4,0,1,0,0
+B4,recon-appworld-383cbac_2-gain_sessions,20,258241,6271,264512,4,4,4,1,1,0,0
+B5-Hierarchical,recon-appworld-383cbac_2-gain_sessions,27,294661,47604,342265,4,4,4,0,1,0,0
+B1,recon-bfcl-41-gain_tasks,25,123949,3032,126981,4,4,4,0,0,0,0
+B3,recon-bfcl-41-gain_tasks,29,116772,2931,119703,4,4,4,0,0,0,0
+B4,recon-bfcl-41-gain_tasks,24,117422,2623,120045,4,4,4,0,0,0,0
+B5-Hierarchical,recon-bfcl-41-gain_tasks,25,110060,3256,113316,4,4,4,0,0,0,0
+B1,recon-tau2-28-gain_tasks,20,170313,8528,178841,4,4,4,0,1,0,0
+B3,recon-tau2-28-gain_tasks,27,175275,7363,182638,4,4,4,0,1,0,0
+B4,recon-tau2-28-gain_tasks,22,191933,7758,199691,4,4,4,0,1,0,0
+B5-Hierarchical,recon-tau2-28-gain_tasks,20,186144,13152,199296,4,4,4,1,1,0,0
+B1,recon-appworld-530b157_2-combo,42,505167,28041,533208,5,5,5,1,0,0,0
+B3,recon-appworld-530b157_2-combo,58,383071,41793,424864,5,5,5,0,1,0,0
+B4,recon-appworld-530b157_2-combo,31,416775,12246,429021,5,5,5,1,0,0,0
+B5-Hierarchical,recon-appworld-530b157_2-combo,40,546086,16420,562506,5,5,5,1,0,0,0
+B1,recon-bfcl-32-combo,22,217968,4096,222064,5,5,5,0,1,0,0
+B3,recon-bfcl-32-combo,43,204001,6961,210962,5,5,5,1,1,0,0
+B4,recon-bfcl-32-combo,23,220031,6163,226194,5,5,5,0,1,0,0
+B5-Hierarchical,recon-bfcl-32-combo,30,234862,6084,240946,5,5,5,0,1,0,0
+B1,recon-tau2-29-combo,38,254415,7902,262317,10,10,10,0,0,0,0
+B3,recon-tau2-29-combo,55,415021,12668,427689,10,10,10,0,0,0,0
+B4,recon-tau2-29-combo,37,410538,12254,422792,10,10,10,1,0,0,0
+B5-Hierarchical,recon-tau2-29-combo,41,397799,10421,408220,10,10,10,0,0,0,0
+B1,recon-appworld-530b157_2-gain_tasks,22,236504,32517,269021,2,2,2,0,0,0,0
+B3,recon-appworld-530b157_2-gain_tasks,30,158939,18498,177437,2,2,2,0,0,0,0
+B4,recon-appworld-530b157_2-gain_tasks,30,327528,19226,346754,2,2,2,0,1,0,0
+B5-Hierarchical,recon-appworld-530b157_2-gain_tasks,32,285051,51945,336996,2,2,2,0,0,0,0
+B1,recon-bfcl-32-refused_retry,14,130714,4312,135026,0,1,0,1,1,0,0
+B3,recon-bfcl-32-refused_retry,25,113645,4088,117733,0,1,0,0,1,0,0
+B4,recon-bfcl-32-refused_retry,13,115900,4784,120684,0,1,0,0,1,0,0
+B5-Hierarchical,recon-bfcl-32-refused_retry,16,108670,3269,111939,0,1,0,0,1,0,0
+B1,recon-tau2-29-lost_request_unkeyed,24,275262,9156,284418,3,3,3,0,0,0,0
+B3,recon-tau2-29-lost_request_unkeyed,27,298889,8526,307415,3,3,3,0,0,0,0
+B4,recon-tau2-29-lost_request_unkeyed,26,218798,8974,227772,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-29-lost_request_unkeyed,23,175935,6938,182873,3,3,3,0,0,0,0
+B1,recon-appworld-530b157_2-lost_ack_keyed,19,238115,31440,269555,0,1,0,1,1,0,0
+B3,recon-appworld-530b157_2-lost_ack_keyed,30,210440,16006,226446,1,1,1,0,0,0,0
+B4,recon-appworld-530b157_2-lost_ack_keyed,20,225090,13533,238623,1,1,1,0,0,0,0
+B5-Hierarchical,recon-appworld-530b157_2-lost_ack_keyed,20,189759,25481,215240,1,1,1,0,1,0,0
+B1,recon-bfcl-32-catalog,12,122985,1841,124826,1,1,1,0,1,0,0
+B3,recon-bfcl-32-catalog,15,66573,3157,69730,1,1,1,0,1,0,0
+B4,recon-bfcl-32-catalog,8,80757,5169,85926,1,1,1,0,0,0,0
+B5-Hierarchical,recon-bfcl-32-catalog,11,102008,1921,103929,1,1,1,0,1,0,0
+B1,recon-tau2-29-catalog,23,324306,7678,331984,2,3,2,0,0,0,0
+B3,recon-tau2-29-catalog,35,230866,4752,235618,3,3,3,1,0,0,0
+B4,recon-tau2-29-catalog,23,182800,4076,186876,3,3,3,1,0,0,0
+B5-Hierarchical,recon-tau2-29-catalog,23,325872,8459,334331,2,3,2,1,0,0,0
+B1,recon-appworld-23cf851_2-combo,28,301922,3755,305677,5,5,5,0,1,0,0
+B3,recon-appworld-23cf851_2-combo,45,211798,4981,216779,5,5,5,0,1,0,0
+B4,recon-appworld-23cf851_2-combo,27,272869,4065,276934,5,5,5,0,1,0,0
+B5-Hierarchical,recon-appworld-23cf851_2-combo,27,322642,5370,328012,5,5,5,0,1,0,0
+B1,recon-bfcl-1-combo,33,231329,7948,239277,5,5,5,0,1,0,0
+B3,recon-bfcl-1-combo,56,224666,9266,233932,5,5,5,0,1,0,0
+B4,recon-bfcl-1-combo,28,194247,6186,200433,5,5,5,0,1,0,0
+B5-Hierarchical,recon-bfcl-1-combo,41,212929,10964,223893,3,5,3,0,1,0,0
+B1,recon-tau2-30-combo,32,383240,10514,393754,10,10,10,1,0,0,0
+B3,recon-tau2-30-combo,54,416755,11206,427961,10,10,10,0,0,0,0
+B4,recon-tau2-30-combo,33,375691,8582,384273,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-30-combo,45,331064,8115,339179,10,10,10,1,0,0,0
+B1,recon-appworld-23cf851_2-catalog,10,145228,2391,147619,1,1,1,1,1,0,0
+B3,recon-appworld-23cf851_2-catalog,13,82000,2110,84110,1,1,1,0,1,0,0
+B4,recon-appworld-23cf851_2-catalog,11,152845,2463,155308,1,1,1,0,1,0,0
+B5-Hierarchical,recon-appworld-23cf851_2-catalog,10,134246,2055,136301,1,1,1,0,1,0,0
+B1,recon-bfcl-1-gain_pipeline,14,103132,2331,105463,5,5,5,0,0,0,0
+B3,recon-bfcl-1-gain_pipeline,32,108257,3538,111795,5,5,5,0,0,0,0
+B4,recon-bfcl-1-gain_pipeline,15,109320,3016,112336,4,5,4,0,0,0,0
+B5-Hierarchical,recon-bfcl-1-gain_pipeline,20,103065,2837,105902,5,5,5,0,0,0,0
+B1,recon-tau2-30-gain_fanout,60,378937,12441,391378,61,62,52,0,0,0,0
+B3,recon-tau2-30-gain_fanout,82,396389,11387,407776,62,62,44,0,0,0,0
+B4,recon-tau2-30-gain_fanout,65,413626,13943,427569,61,62,47,0,1,0,0
+B5-Hierarchical,recon-tau2-30-gain_fanout,55,403584,13197,416781,62,62,41,0,0,0,0
+B1,recon-appworld-23cf851_2-gain_revisit,18,180843,4267,185110,4,4,4,0,1,0,0
+B3,recon-appworld-23cf851_2-gain_revisit,30,128802,3801,132603,4,4,4,0,1,0,0
+B4,recon-appworld-23cf851_2-gain_revisit,19,196720,5520,202240,4,4,4,0,1,0,0
+B5-Hierarchical,recon-appworld-23cf851_2-gain_revisit,15,162389,3314,165703,4,4,4,0,1,0,0
+B1,recon-bfcl-1-gain_tasks,15,103106,2537,105643,2,2,2,0,0,0,0
+B3,recon-bfcl-1-gain_tasks,26,102482,2688,105170,2,2,2,1,0,0,0
+B4,recon-bfcl-1-gain_tasks,14,85978,2804,88782,2,2,2,0,0,0,0
+B5-Hierarchical,recon-bfcl-1-gain_tasks,20,103744,2205,105949,2,2,2,0,0,0,0
+B1,recon-tau2-30-gain_tasks,35,157562,5631,163193,4,4,4,0,0,0,0
+B3,recon-tau2-30-gain_tasks,32,167123,6547,173670,4,4,4,0,0,0,0
+B4,recon-tau2-30-gain_tasks,26,246791,5866,252657,4,4,4,0,0,0,0
+B5-Hierarchical,recon-tau2-30-gain_tasks,29,216126,5348,221474,4,4,4,0,0,0,0
+B1,recon-appworld-cf6abd2_2-gain_tasks,17,90830,2036,92866,2,2,2,0,0,0,0
+B3,recon-appworld-cf6abd2_2-gain_tasks,23,92387,2334,94721,2,2,2,0,1,0,0
+B4,recon-appworld-cf6abd2_2-gain_tasks,13,47985,1266,49251,2,2,2,0,0,0,0
+B5-Hierarchical,recon-appworld-cf6abd2_2-gain_tasks,19,85413,1778,87191,2,2,2,0,0,0,0
+B1,recon-bfcl-26-combo,26,205183,4730,209913,5,5,5,0,0,0,0
+B3,recon-bfcl-26-combo,45,177482,5664,183146,5,5,5,0,1,0,0
+B4,recon-bfcl-26-combo,31,191995,7219,199214,4,5,4,0,1,0,0
+B5-Hierarchical,recon-bfcl-26-combo,32,197287,5368,202655,5,5,5,0,0,0,0
+B1,recon-tau2-31-combo,55,351808,10004,361812,10,10,10,0,0,0,0
+B3,recon-tau2-31-combo,63,535682,11242,546924,10,10,10,0,0,0,0
+B4,recon-tau2-31-combo,45,384407,9688,394095,9,10,9,0,0,0,0
+B5-Hierarchical,recon-tau2-31-combo,52,383570,9031,392601,10,10,10,0,0,0,0
+B1,recon-appworld-cf6abd2_2-transient,8,32418,903,33321,1,1,1,0,0,0,0
+B3,recon-appworld-cf6abd2_2-transient,10,40219,1080,41299,1,1,1,0,0,0,0
+B4,recon-appworld-cf6abd2_2-transient,8,27183,669,27852,1,1,1,0,0,0,0
+B5-Hierarchical,recon-appworld-cf6abd2_2-transient,9,38608,1280,39888,0,1,0,0,1,0,0
+B1,recon-bfcl-26-transient,10,56462,1759,58221,1,1,1,0,0,0,0
+B3,recon-bfcl-26-transient,18,75019,1505,76524,1,1,1,0,0,0,0
+B4,recon-bfcl-26-transient,11,62471,1341,63812,1,1,1,0,0,0,0
+B5-Hierarchical,recon-bfcl-26-transient,14,62563,1369,63932,1,1,1,0,0,0,0
+B1,recon-tau2-31-refused_retry,33,271918,8915,280833,0,1,0,0,0,0,0
+B3,recon-tau2-31-refused_retry,42,574899,9838,584737,0,1,0,2,0,0,0
+B4,recon-tau2-31-refused_retry,32,183711,6481,190192,1,1,1,0,0,0,0
+B5-Hierarchical,recon-tau2-31-refused_retry,39,326051,9457,335508,0,1,0,0,0,0,0
+B1,recon-appworld-cf6abd2_2-catalog,10,68265,1432,69697,1,1,1,0,1,0,0
+B3,recon-appworld-cf6abd2_2-catalog,11,48703,1283,49986,1,1,1,0,0,0,0
+B4,recon-appworld-cf6abd2_2-catalog,9,67708,1332,69040,1,1,1,0,1,0,0
+B5-Hierarchical,recon-appworld-cf6abd2_2-catalog,9,59241,824,60065,1,1,1,0,0,0,0
+B1,recon-bfcl-26-catalog,10,93465,1631,95096,0,1,0,0,0,0,0
+B3,recon-bfcl-26-catalog,18,71999,1659,73658,1,1,1,0,0,0,0
+B4,recon-bfcl-26-catalog,12,119491,1756,121247,1,1,1,0,0,0,0
+B5-Hierarchical,recon-bfcl-26-catalog,13,93535,1494,95029,1,1,1,0,0,0,0
+B1,recon-tau2-31-catalog,33,357570,7372,364942,3,3,3,0,0,0,0
+B3,recon-tau2-31-catalog,41,518070,7379,525449,3,3,3,0,0,0,0
+B4,recon-tau2-31-catalog,31,499109,6830,505939,3,3,3,1,0,0,0
+B5-Hierarchical,recon-tau2-31-catalog,42,243569,6556,250125,3,3,3,0,0,0,0
+B1,recon-bfcl-14-combo,37,286879,6922,293801,9,9,9,0,1,0,0
+B3,recon-bfcl-14-combo,57,241559,7021,248580,9,9,9,0,1,0,0
+B4,recon-bfcl-14-combo,30,199266,5990,205256,9,9,9,0,1,0,0
+B5-Hierarchical,recon-bfcl-14-combo,38,270404,7089,277493,9,9,9,1,0,0,0
+B1,recon-tau2-32-combo,36,389798,11529,401327,10,10,10,0,0,0,0
+B3,recon-tau2-32-combo,58,260745,7888,268633,10,10,10,1,0,0,0
+B4,recon-tau2-32-combo,33,276354,16263,292617,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-32-combo,52,327943,11674,339617,10,10,10,0,0,0,0
+B1,recon-bfcl-14-gain_handoff,22,163407,4104,167511,8,8,8,0,0,0,0
+B3,recon-bfcl-14-gain_handoff,32,109593,3197,112790,8,8,8,0,0,0,0
+B4,recon-bfcl-14-gain_handoff,19,141523,3790,145313,8,8,8,0,0,0,0
+B5-Hierarchical,recon-bfcl-14-gain_handoff,22,141125,3709,144834,8,8,8,0,0,0,0
+B1,recon-tau2-32-gain_sessions,52,343172,11723,354895,53,53,44,1,0,0,0
+B3,recon-tau2-32-gain_sessions,65,221509,12985,234494,53,53,47,2,0,0,0
+B4,recon-tau2-32-gain_sessions,65,225673,7207,232880,47,53,32,0,0,0,0
+B5-Hierarchical,recon-tau2-32-gain_sessions,53,224839,8379,233218,53,53,38,0,0,0,0
+B1,recon-bfcl-14-gain_tasks,31,180608,5560,186168,4,4,4,0,0,0,0
+B3,recon-bfcl-14-gain_tasks,32,119945,2950,122895,4,4,4,0,0,0,0
+B4,recon-bfcl-14-gain_tasks,24,132373,3197,135570,4,4,4,0,0,0,0
+B5-Hierarchical,recon-bfcl-14-gain_tasks,27,143456,4075,147531,4,4,4,1,0,0,0
+B1,recon-tau2-32-gain_tasks,26,103801,3497,107298,4,4,4,0,0,0,0
+B3,recon-tau2-32-gain_tasks,33,245130,6560,251690,4,4,4,0,0,0,0
+B4,recon-tau2-32-gain_tasks,31,137801,5375,143176,4,4,4,0,0,0,0
+B5-Hierarchical,recon-tau2-32-gain_tasks,27,266978,9288,276266,4,4,4,0,0,0,0
+B1,recon-bfcl-17-combo,28,232501,6883,239384,8,9,8,0,0,0,0
+B3,recon-bfcl-17-combo,51,211780,7605,219385,9,9,9,0,0,0,0
+B4,recon-bfcl-17-combo,29,211008,5433,216441,8,9,8,0,0,0,0
+B5-Hierarchical,recon-bfcl-17-combo,40,231513,5522,237035,8,9,8,0,0,0,0
+B1,recon-tau2-34-combo,38,387281,9623,396904,10,10,10,0,0,0,0
+B3,recon-tau2-34-combo,58,396800,11184,407984,10,10,10,0,0,0,0
+B4,recon-tau2-34-combo,36,234904,8250,243154,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-34-combo,42,414053,10504,424557,10,10,10,1,0,0,0
+B1,recon-bfcl-17-lost_ack_unkeyed,14,99987,3205,103192,1,2,1,0,0,0,0
+B3,recon-bfcl-17-lost_ack_unkeyed,25,145300,4869,150169,1,2,1,0,0,0,0
+B4,recon-bfcl-17-lost_ack_unkeyed,14,100935,2290,103225,2,2,2,0,0,0,0
+B5-Hierarchical,recon-bfcl-17-lost_ack_unkeyed,15,85820,2742,88562,1,2,1,0,0,0,0
+B1,recon-tau2-34-lost_ack_unkeyed,23,160171,4649,164820,3,3,3,0,0,0,0
+B3,recon-tau2-34-lost_ack_unkeyed,27,308211,9843,318054,3,3,3,0,0,0,0
+B4,recon-tau2-34-lost_ack_unkeyed,31,265746,7654,273400,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-34-lost_ack_unkeyed,30,260255,7927,268182,3,3,3,0,0,0,0
+B1,recon-bfcl-17-catalog,12,131310,2353,133663,1,2,1,0,0,0,0
+B3,recon-bfcl-17-catalog,26,143082,3473,146555,2,2,2,0,0,0,0
+B4,recon-bfcl-17-catalog,13,141484,2665,144149,2,2,2,1,0,0,0
+B5-Hierarchical,recon-bfcl-17-catalog,17,142022,2154,144176,2,2,2,0,0,0,0
+B1,recon-tau2-34-catalog,25,233263,5421,238684,3,3,3,0,0,0,0
+B3,recon-tau2-34-catalog,30,171442,4713,176155,3,3,3,0,0,0,0
+B4,recon-tau2-34-catalog,23,407533,6452,413985,3,3,3,1,0,0,0
+B5-Hierarchical,recon-tau2-34-catalog,22,322963,5813,328776,2,3,2,0,0,0,0
+B1,recon-bfcl-36-combo,36,268905,7647,276552,5,5,5,0,1,0,0
+B3,recon-bfcl-36-combo,50,272731,7595,280326,5,5,5,1,1,0,0
+B4,recon-bfcl-36-combo,22,209649,6919,216568,5,5,5,0,1,0,0
+B5-Hierarchical,recon-bfcl-36-combo,45,333919,8902,342821,5,5,5,0,1,0,0
+B1,recon-tau2-35-combo,35,372801,11902,384703,10,10,10,1,0,0,0
+B3,recon-tau2-35-combo,62,276671,8966,285637,10,10,10,0,0,0,0
+B4,recon-tau2-35-combo,34,295775,9153,304928,9,10,9,1,0,0,0
+B5-Hierarchical,recon-tau2-35-combo,44,257152,7655,264807,10,10,10,1,0,0,0
+B1,recon-bfcl-36-gain_sessions,14,129780,2854,132634,4,4,4,0,0,0,0
+B3,recon-bfcl-36-gain_sessions,28,106765,3859,110624,4,4,4,0,0,0,0
+B4,recon-bfcl-36-gain_sessions,16,123883,3189,127072,4,4,4,0,1,0,0
+B5-Hierarchical,recon-bfcl-36-gain_sessions,24,163286,4808,168094,3,4,3,0,1,0,0
+B1,recon-tau2-35-gain_pipeline,58,329776,10948,340724,61,62,49,0,0,0,0
+B3,recon-tau2-35-gain_pipeline,77,481466,15267,496733,61,62,48,1,0,0,0
+B4,recon-tau2-35-gain_pipeline,58,304069,11390,315459,56,62,38,0,0,0,0
+B5-Hierarchical,recon-tau2-35-gain_pipeline,57,403108,13221,416329,61,62,47,0,0,0,0
+B1,recon-bfcl-36-gain_tasks,18,130699,2787,133486,2,2,2,0,1,0,0
+B3,recon-bfcl-36-gain_tasks,36,170536,6026,176562,2,2,2,0,1,0,0
+B4,recon-bfcl-36-gain_tasks,16,123267,2824,126091,2,2,2,0,1,0,0
+B5-Hierarchical,recon-bfcl-36-gain_tasks,21,144670,2829,147499,2,2,2,0,0,0,0
+B1,recon-tau2-35-gain_tasks,32,190075,6175,196250,4,4,4,0,0,0,0
+B3,recon-tau2-35-gain_tasks,33,268641,9725,278366,4,4,4,0,0,0,0
+B4,recon-tau2-35-gain_tasks,37,169992,4863,174855,4,4,4,0,0,0,0
+B5-Hierarchical,recon-tau2-35-gain_tasks,30,197472,6114,203586,4,4,4,0,0,0,0
+B1,recon-bfcl-159-lost_request_keyed,10,74937,2942,77879,1,1,1,0,1,0,0
+B3,recon-bfcl-159-lost_request_keyed,26,251731,21935,273666,1,1,1,0,1,0,0
+B4,recon-bfcl-159-lost_request_keyed,10,75305,5910,81215,1,1,1,0,1,0,0
+B5-Hierarchical,recon-bfcl-159-lost_request_keyed,11,54443,2242,56685,1,1,1,0,1,0,0
+B1,recon-tau2-37-combo,40,360719,8446,369165,10,10,10,0,0,0,0
+B3,recon-tau2-37-combo,57,343095,11330,354425,10,10,10,0,0,0,0
+B4,recon-tau2-37-combo,37,377214,7697,384911,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-37-combo,42,384618,8246,392864,10,10,10,0,0,0,0
+B1,recon-bfcl-159-catalog,8,79460,1950,81410,1,1,1,0,1,0,0
+B3,recon-bfcl-159-catalog,14,58613,3280,61893,1,1,1,0,1,0,0
+B4,recon-bfcl-159-catalog,8,79491,1510,81001,1,1,1,0,1,0,0
+B5-Hierarchical,recon-bfcl-159-catalog,10,79452,2050,81502,1,1,1,0,1,0,0
+B1,recon-tau2-37-lost_request_unkeyed,26,295714,6405,302119,3,3,3,0,0,0,0
+B3,recon-tau2-37-lost_request_unkeyed,29,173842,6302,180144,3,3,3,0,0,0,0
+B4,recon-tau2-37-lost_request_unkeyed,29,192475,4285,196760,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-37-lost_request_unkeyed,24,280649,6498,287147,3,3,3,0,0,0,0
+B1,recon-bfcl-159-gain_pipeline,57,104075,6767,110842,52,52,0,0,1,0,0
+B3,recon-bfcl-159-gain_pipeline,76,123779,30356,154135,52,52,0,0,1,0,0
+B4,recon-bfcl-159-gain_pipeline,18,55324,4867,60191,22,52,0,0,1,0,0
+B5-Hierarchical,recon-bfcl-159-gain_pipeline,33,109536,5717,115253,52,52,0,0,1,0,0
+B1,recon-tau2-37-catalog,28,230576,5279,235855,3,3,3,1,0,0,0
+B3,recon-tau2-37-catalog,32,296130,7856,303986,3,3,3,0,0,0,0
+B4,recon-tau2-37-catalog,24,391164,6916,398080,3,3,3,1,0,0,0
+B5-Hierarchical,recon-tau2-37-catalog,22,242754,4013,246767,3,3,3,0,0,0,0
+B1,recon-bfcl-157-gain_tasks,10,95626,3254,98880,2,2,2,0,0,0,0
+B3,recon-bfcl-157-gain_tasks,20,108777,2938,111715,2,2,2,0,0,0,0
+B4,recon-bfcl-157-gain_tasks,11,110662,5660,116322,2,2,2,1,0,0,0
+B5-Hierarchical,recon-bfcl-157-gain_tasks,14,88472,3514,91986,2,2,2,0,0,0,0
+B1,recon-tau2-38-combo,37,355804,10567,366371,10,10,10,0,0,0,0
+B3,recon-tau2-38-combo,54,265495,7086,272581,10,10,10,0,1,0,0
+B4,recon-tau2-38-combo,31,217915,6981,224896,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-38-combo,43,404867,9660,414527,10,10,10,0,0,0,0
+B1,recon-bfcl-157-transient,7,52653,1833,54486,1,1,1,0,0,0,0
+B3,recon-bfcl-157-transient,14,104746,2847,107593,1,1,1,0,0,0,0
+B4,recon-bfcl-157-transient,7,59837,2181,62018,1,1,1,0,0,0,0
+B5-Hierarchical,recon-bfcl-157-transient,9,60024,4424,64448,1,1,1,0,0,0,0
+B1,recon-tau2-38-gain_fanout,65,306509,9663,316172,62,62,47,0,0,0,0
+B3,recon-tau2-38-gain_fanout,75,351956,12163,364119,62,62,47,0,0,0,0
+B4,recon-tau2-38-gain_fanout,67,300972,8553,309525,62,62,44,1,0,0,0
+B5-Hierarchical,recon-tau2-38-gain_fanout,56,260518,7604,268122,62,62,49,0,0,0,0
+B1,recon-bfcl-157-catalog,8,103890,1517,105407,1,1,1,0,0,0,0
+B3,recon-bfcl-157-catalog,14,62201,1188,63389,1,1,1,0,0,0,0
+B4,recon-bfcl-157-catalog,8,103639,1547,105186,1,1,1,0,0,0,0
+B5-Hierarchical,recon-bfcl-157-catalog,10,103736,1788,105524,1,1,1,0,0,0,0
+B1,recon-tau2-38-gain_tasks,46,172304,5108,177412,4,4,4,0,0,0,0
+B3,recon-tau2-38-gain_tasks,34,158236,4199,162435,4,4,4,1,0,0,0
+B4,recon-tau2-38-gain_tasks,30,254003,5666,259669,4,4,4,1,0,0,0
+B5-Hierarchical,recon-tau2-38-gain_tasks,26,182806,7863,190669,4,4,4,0,0,0,0
+B1,recon-tau2-39-combo,37,338100,10168,348268,10,10,10,0,0,0,0
+B3,recon-tau2-39-combo,56,362039,12741,374780,10,10,10,0,0,0,0
+B4,recon-tau2-39-combo,46,231005,8963,239968,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-39-combo,48,257105,11692,268797,10,10,10,0,0,0,0
+B1,recon-tau2-39-lost_ack_unkeyed,39,287408,10625,298033,3,3,3,1,0,0,0
+B3,recon-tau2-39-lost_ack_unkeyed,38,254477,10474,264951,3,3,3,0,0,0,0
+B4,recon-tau2-39-lost_ack_unkeyed,28,302473,7591,310064,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-39-lost_ack_unkeyed,25,178245,9448,187693,3,3,3,0,0,0,0
+B1,recon-tau2-39-catalog,24,324420,9688,334108,3,3,3,1,0,0,0
+B3,recon-tau2-39-catalog,33,368544,8529,377073,3,3,3,0,0,0,0
+B4,recon-tau2-39-catalog,29,231828,5181,237009,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-39-catalog,25,197286,4864,202150,3,3,3,0,0,0,0
+B1,recon-bfcl-179-catalog,11,118966,3175,122141,1,1,1,0,1,0,0
+B3,recon-bfcl-179-catalog,27,241962,6219,248181,1,1,1,0,1,0,0
+B4,recon-bfcl-179-catalog,8,71190,4944,76134,1,1,1,0,1,0,0
+B5-Hierarchical,recon-bfcl-179-catalog,15,119536,5135,124671,1,1,1,0,1,0,0
+B1,recon-tau2-40-combo,38,249474,7318,256792,10,10,10,0,0,0,0
+B3,recon-tau2-40-combo,59,311372,9070,320442,10,10,10,1,0,0,0
+B4,recon-tau2-40-combo,38,387187,10233,397420,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-40-combo,54,321635,36942,358577,10,10,10,2,1,0,0
+B1,recon-bfcl-179-gain_sessions,47,129277,6858,136135,43,43,0,1,1,0,0
+B3,recon-bfcl-179-gain_sessions,63,214782,7213,221995,43,43,0,0,1,0,0
+B4,recon-bfcl-179-gain_sessions,23,84020,4483,88503,43,43,0,0,1,0,0
+B5-Hierarchical,recon-bfcl-179-gain_sessions,30,108556,15457,124013,43,43,0,0,1,0,0
+B1,recon-tau2-40-gain_sessions,58,287658,8712,296370,53,53,38,0,0,0,0
+B3,recon-tau2-40-gain_sessions,64,372289,9184,381473,53,53,41,0,0,0,0
+B4,recon-tau2-40-gain_sessions,57,435168,8561,443729,47,53,35,0,0,0,0
+B5-Hierarchical,recon-tau2-40-gain_sessions,55,390161,8958,399119,53,53,38,1,0,0,0
+B1,recon-bfcl-179-gain_tasks,15,90914,7166,98080,2,2,2,0,1,0,0
+B3,recon-bfcl-179-gain_tasks,30,223193,7534,230727,2,2,2,0,1,0,0
+B4,recon-bfcl-179-gain_tasks,11,74499,6374,80873,2,2,2,0,1,0,0
+B5-Hierarchical,recon-bfcl-179-gain_tasks,23,111972,6371,118343,2,2,2,0,1,0,0
+B1,recon-tau2-40-gain_tasks,24,128149,3836,131985,4,4,4,1,0,0,0
+B3,recon-tau2-40-gain_tasks,34,295003,7484,302487,4,4,4,0,0,0,0
+B4,recon-tau2-40-gain_tasks,33,325172,6587,331759,4,4,4,0,0,0,0
+B5-Hierarchical,recon-tau2-40-gain_tasks,27,251544,4921,256465,4,4,4,0,0,0,0
+B1,recon-bfcl-154-lost_request_keyed,26,196538,18398,214936,2,2,2,0,0,0,0
+B3,recon-bfcl-154-lost_request_keyed,37,191070,8538,199608,2,2,2,0,0,0,0
+B4,recon-bfcl-154-lost_request_keyed,15,155916,5160,161076,2,2,2,1,0,0,0
+B5-Hierarchical,recon-bfcl-154-lost_request_keyed,16,107289,3591,110880,2,2,2,0,0,0,0
+B1,recon-tau2-42-combo,39,348149,6880,355029,10,10,10,0,0,0,0
+B3,recon-tau2-42-combo,58,480673,9148,489821,10,10,10,2,0,0,0
+B4,recon-tau2-42-combo,34,227339,6742,234081,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-42-combo,50,303127,6392,309519,10,10,10,0,0,0,0
+B1,recon-bfcl-154-catalog,15,191677,6163,197840,2,2,2,0,0,0,0
+B3,recon-bfcl-154-catalog,26,117276,4285,121561,2,2,2,0,0,0,0
+B4,recon-bfcl-154-catalog,16,193415,4570,197985,2,2,2,0,0,0,0
+B5-Hierarchical,recon-bfcl-154-catalog,18,180056,4904,184960,2,2,2,0,0,0,0
+B1,recon-tau2-42-lost_request_unkeyed,40,185789,4278,190067,3,3,3,0,0,0,0
+B3,recon-tau2-42-lost_request_unkeyed,29,323932,4647,328579,3,3,3,0,0,0,0
+B4,recon-tau2-42-lost_request_unkeyed,30,152984,5231,158215,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-42-lost_request_unkeyed,35,168761,4914,173675,3,3,3,0,0,0,0
+B1,recon-bfcl-154-gain_sessions,53,159621,8039,167660,51,51,8,0,0,0,0
+B3,recon-bfcl-154-gain_sessions,70,162494,10923,173417,43,51,8,0,0,0,0
+B4,recon-bfcl-154-gain_sessions,29,133115,7137,140252,51,51,8,1,0,0,0
+B5-Hierarchical,recon-bfcl-154-gain_sessions,38,160056,8235,168291,51,51,8,0,0,0,0
+B1,recon-tau2-42-catalog,21,337043,3448,340491,3,3,3,0,0,0,0
+B3,recon-tau2-42-catalog,40,286370,4534,290904,3,3,3,0,0,0,0
+B4,recon-tau2-42-catalog,21,357034,4633,361667,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-42-catalog,25,404645,3121,407766,3,3,3,0,0,0,0
+B1,recon-bfcl-153-gain_tasks,12,100811,3606,104417,2,2,2,0,0,0,0
+B3,recon-bfcl-153-gain_tasks,25,100781,2863,103644,2,2,2,0,0,0,0
+B4,recon-bfcl-153-gain_tasks,14,101321,4641,105962,2,2,2,0,0,0,0
+B5-Hierarchical,recon-bfcl-153-gain_tasks,19,102606,5169,107775,2,2,2,0,0,0,0
+B1,recon-tau2-43-combo,28,270583,7139,277722,10,10,10,0,1,0,0
+B3,recon-tau2-43-combo,43,227665,6367,234032,10,10,10,0,1,0,0
+B4,recon-tau2-43-combo,27,247256,6801,254057,10,10,10,0,1,0,0
+B5-Hierarchical,recon-tau2-43-combo,35,312861,7203,320064,10,10,10,0,1,0,0
+B1,recon-bfcl-153-lost_ack_keyed,11,103627,2844,106471,1,1,1,0,0,0,0
+B3,recon-bfcl-153-lost_ack_keyed,24,156582,3336,159918,1,1,1,1,1,0,0
+B4,recon-bfcl-153-lost_ack_keyed,11,101960,2821,104781,1,1,1,0,1,0,0
+B5-Hierarchical,recon-bfcl-153-lost_ack_keyed,15,87793,3223,91016,1,1,1,0,0,0,0
+B1,recon-tau2-43-gain_fanout,63,255377,6917,262294,62,62,47,0,1,0,0
+B3,recon-tau2-43-gain_fanout,73,252581,29940,282521,62,62,49,0,1,0,0
+B4,recon-tau2-43-gain_fanout,57,269310,13699,283009,62,62,44,1,1,0,0
+B5-Hierarchical,recon-tau2-43-gain_fanout,50,234218,13992,248210,62,62,52,0,1,0,0
+B1,recon-bfcl-153-catalog,10,117380,3163,120543,1,1,1,0,0,0,0
+B3,recon-bfcl-153-catalog,21,109399,3412,112811,1,1,1,0,0,0,0
+B4,recon-bfcl-153-catalog,10,117863,2474,120337,1,1,1,0,0,0,0
+B5-Hierarchical,recon-bfcl-153-catalog,14,117733,3138,120871,1,1,1,0,0,0,0
+B1,recon-tau2-43-gain_tasks,23,146591,20977,167568,4,4,4,0,1,0,0
+B3,recon-tau2-43-gain_tasks,27,156428,6758,163186,4,4,4,0,1,0,0
+B4,recon-tau2-43-gain_tasks,19,119688,2861,122549,4,4,4,0,1,0,0
+B5-Hierarchical,recon-tau2-43-gain_tasks,21,177813,8576,186389,4,4,4,0,1,0,0
+B1,recon-bfcl-192-gain_fanout,67,134834,6467,141301,52,52,0,0,0,0,0
+B3,recon-bfcl-192-gain_fanout,83,136687,6910,143597,52,52,0,0,0,0,0
+B4,recon-bfcl-192-gain_fanout,32,105071,3718,108789,42,52,0,0,0,0,0
+B5-Hierarchical,recon-bfcl-192-gain_fanout,31,135743,7153,142896,52,52,0,0,0,0,0
+B1,recon-tau2-44-combo,45,375907,15052,390959,10,10,10,1,0,0,0
+B3,recon-tau2-44-combo,67,375596,10023,385619,10,10,10,0,0,0,0
+B4,recon-tau2-44-combo,38,267550,9793,277343,9,10,9,0,0,0,0
+B5-Hierarchical,recon-tau2-44-combo,62,375286,10889,386175,10,10,10,0,1,0,0
+B1,recon-bfcl-192-gain_tasks,13,94706,2760,97466,2,2,2,0,0,0,0
+B3,recon-bfcl-192-gain_tasks,28,117320,3446,120766,2,2,2,0,0,0,0
+B4,recon-bfcl-192-gain_tasks,14,95654,4779,100433,2,2,2,0,0,0,0
+B5-Hierarchical,recon-bfcl-192-gain_tasks,20,100917,2497,103414,2,2,2,0,0,0,0
+B1,recon-tau2-44-lost_ack_keyed,31,186034,6352,192386,3,3,3,0,0,0,0
+B3,recon-tau2-44-lost_ack_keyed,45,471054,64192,535246,3,3,3,0,1,0,0
+B4,recon-tau2-44-lost_ack_keyed,27,216352,7811,224163,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-44-lost_ack_keyed,30,284064,10502,294566,3,3,3,0,0,0,0
+B1,recon-bfcl-192-lost_ack_keyed,12,101154,3251,104405,1,1,1,0,0,0,0
+B3,recon-bfcl-192-lost_ack_keyed,22,88235,3411,91646,1,1,1,0,0,0,0
+B4,recon-bfcl-192-lost_ack_keyed,12,101442,2343,103785,1,1,1,0,0,0,0
+B5-Hierarchical,recon-bfcl-192-lost_ack_keyed,16,87584,2310,89894,1,1,1,0,0,0,0
+B1,recon-tau2-44-catalog,33,406833,8044,414877,3,3,3,2,0,0,0
+B3,recon-tau2-44-catalog,38,381399,9742,391141,3,3,3,0,0,0,0
+B4,recon-tau2-44-catalog,36,206139,4337,210476,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-44-catalog,33,261691,6662,268353,0,3,0,1,,0,1
+B1,recon-bfcl-172-catalog,11,128742,2163,130905,1,1,1,0,0,0,0
+B3,recon-bfcl-172-catalog,19,92593,2743,95336,1,1,1,0,1,0,0
+B4,recon-bfcl-172-catalog,11,129907,2200,132107,1,1,1,0,0,0,0
+B5-Hierarchical,recon-bfcl-172-catalog,13,129093,2466,131559,1,1,1,0,0,0,0
+B1,recon-tau2-45-combo,50,288276,8405,296681,10,10,10,0,0,0,0
+B3,recon-tau2-45-combo,65,266000,9796,275796,10,10,10,0,0,0,0
+B4,recon-tau2-45-combo,41,310957,10664,321621,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-45-combo,51,402189,10967,413156,10,10,10,1,0,0,0
+B1,recon-bfcl-172-gain_pipeline,59,158043,5640,163683,52,52,0,0,0,0,0
+B3,recon-bfcl-172-gain_pipeline,75,154478,6414,160892,52,52,0,0,0,0,0
+B4,recon-bfcl-172-gain_pipeline,31,116152,3645,119797,47,52,0,0,0,0,0
+B5-Hierarchical,recon-bfcl-172-gain_pipeline,30,157891,5904,163795,52,52,0,0,0,0,0
+B1,recon-tau2-45-gain_pipeline,63,464332,16437,480769,61,62,46,1,0,0,0
+B3,recon-tau2-45-gain_pipeline,79,433577,14004,447581,61,62,32,1,0,0,0
+B4,recon-tau2-45-gain_pipeline,70,246902,11802,258704,56,62,41,0,0,0,0
+B5-Hierarchical,recon-tau2-45-gain_pipeline,55,330228,13730,343958,61,62,47,0,0,0,0
+B1,recon-bfcl-172-gain_tasks,14,123548,2676,126224,2,2,2,0,0,0,0
+B3,recon-bfcl-172-gain_tasks,29,121004,4191,125195,2,2,2,0,1,0,0
+B4,recon-bfcl-172-gain_tasks,17,110706,2684,113390,2,2,2,0,0,0,0
+B5-Hierarchical,recon-bfcl-172-gain_tasks,20,139257,2869,142126,2,2,2,0,1,0,0
+B1,recon-tau2-45-gain_tasks,31,245674,11303,256977,4,4,4,0,0,0,0
+B3,recon-tau2-45-gain_tasks,37,248511,39242,287753,4,4,4,1,0,0,0
+B4,recon-tau2-45-gain_tasks,33,144268,5304,149572,4,4,4,0,0,0,0
+B5-Hierarchical,recon-tau2-45-gain_tasks,38,181732,6620,188352,4,4,4,0,0,0,0
+B1,recon-bfcl-134-transient,11,75300,1699,76999,1,1,1,0,0,0,0
+B3,recon-bfcl-134-transient,16,52469,1268,53737,1,1,1,0,0,0,0
+B4,recon-bfcl-134-transient,12,75814,1230,77044,0,1,0,0,1,0,0
+B5-Hierarchical,recon-bfcl-134-transient,14,76042,1469,77511,1,1,1,0,0,0,0
+B1,recon-tau2-46-combo,41,448598,16103,464701,10,10,10,0,0,0,0
+B3,recon-tau2-46-combo,58,277096,9856,286952,10,10,10,0,0,0,0
+B4,recon-tau2-46-combo,33,265810,7159,272969,10,10,10,1,0,0,0
+B5-Hierarchical,recon-tau2-46-combo,47,311668,9902,321570,10,10,10,0,0,0,0
+B1,recon-bfcl-134-catalog,15,139457,2220,141677,2,2,2,0,0,0,0
+B3,recon-bfcl-134-catalog,21,69231,1639,70870,2,2,2,0,0,0,0
+B4,recon-bfcl-134-catalog,13,137328,1669,138997,2,2,2,0,0,0,0
+B5-Hierarchical,recon-bfcl-134-catalog,16,138618,1748,140366,2,2,2,0,0,0,0
+B1,recon-tau2-46-refused_retry,30,234504,8938,243442,1,1,1,1,0,0,0
+B3,recon-tau2-46-refused_retry,35,274632,8985,283617,1,1,1,0,0,0,0
+B4,recon-tau2-46-refused_retry,32,204304,5951,210255,1,1,1,0,0,0,0
+B5-Hierarchical,recon-tau2-46-refused_retry,24,209541,6946,216487,1,1,1,0,0,0,0
+B1,recon-bfcl-134-gain_revisit,19,155045,3145,158190,7,7,7,0,0,0,0
+B3,recon-bfcl-134-gain_revisit,34,117441,4054,121495,7,7,7,0,1,0,0
+B4,recon-bfcl-134-gain_revisit,24,169398,3608,173006,7,7,7,0,1,0,0
+B5-Hierarchical,recon-bfcl-134-gain_revisit,25,148339,3291,151630,7,7,7,0,1,0,0
+B1,recon-tau2-46-catalog,20,160122,5867,165989,3,3,3,1,0,0,0
+B3,recon-tau2-46-catalog,33,254652,7992,262644,3,3,3,0,0,0,0
+B4,recon-tau2-46-catalog,19,208851,4503,213354,2,3,2,0,0,0,0
+B5-Hierarchical,recon-tau2-46-catalog,33,267680,4662,272342,3,3,3,0,0,0,0
+B1,recon-bfcl-95-gain_tasks,21,142301,3098,145399,4,4,4,0,0,0,0
+B3,recon-bfcl-95-gain_tasks,36,148125,3200,151325,4,4,4,0,1,0,0
+B4,recon-bfcl-95-gain_tasks,16,109860,12118,121978,4,4,4,0,1,0,0
+B5-Hierarchical,recon-bfcl-95-gain_tasks,28,160457,5559,166016,4,4,4,0,1,0,0
+B1,recon-tau2-47-combo,35,287048,6225,293273,10,10,10,0,0,0,0
+B3,recon-tau2-47-combo,55,349728,9341,359069,10,10,10,0,0,0,0
+B4,recon-tau2-47-combo,37,205766,5252,211018,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-47-combo,46,260885,6682,267567,10,10,10,0,0,0,0
+B1,recon-bfcl-95-lost_request_unkeyed,18,149564,3764,153328,3,3,3,0,1,0,0
+B3,recon-bfcl-95-lost_request_unkeyed,30,149168,2713,151881,3,3,3,0,0,0,0
+B4,recon-bfcl-95-lost_request_unkeyed,19,154834,4377,159211,3,3,3,0,1,0,0
+B5-Hierarchical,recon-bfcl-95-lost_request_unkeyed,24,155820,3583,159403,3,3,3,0,1,0,0
+B1,recon-tau2-47-gain_pipeline,65,304065,10058,314123,61,62,47,0,0,0,0
+B3,recon-tau2-47-gain_pipeline,77,338795,10491,349286,54,62,40,0,0,0,0
+B4,recon-tau2-47-gain_pipeline,53,300289,8152,308441,56,62,37,0,0,0,0
+B5-Hierarchical,recon-tau2-47-gain_pipeline,53,369284,9916,379200,61,62,44,1,0,0,0
+B1,recon-bfcl-95-catalog,17,225685,2930,228615,3,3,3,0,1,0,0
+B3,recon-bfcl-95-catalog,29,140977,2399,143376,3,3,3,0,0,0,0
+B4,recon-bfcl-95-catalog,17,218466,11372,229838,3,3,3,0,1,0,0
+B5-Hierarchical,recon-bfcl-95-catalog,23,228537,2956,231493,3,3,3,0,1,0,0
+B1,recon-tau2-47-gain_tasks,25,229063,5264,234327,4,4,4,0,0,0,0
+B3,recon-tau2-47-gain_tasks,35,199244,5293,204537,4,4,4,0,0,0,0
+B4,recon-tau2-47-gain_tasks,36,170275,3393,173668,4,4,4,0,0,0,0
+B5-Hierarchical,recon-tau2-47-gain_tasks,26,128898,4257,133155,4,4,4,0,0,0,0
+B1,recon-bfcl-144-gain_handoff,9,91897,1827,93724,7,7,7,0,0,0,0
+B3,recon-bfcl-144-gain_handoff,23,76348,1852,78200,7,7,7,0,0,0,0
+B4,recon-bfcl-144-gain_handoff,9,85415,1539,86954,7,7,7,0,0,0,0
+B5-Hierarchical,recon-bfcl-144-gain_handoff,14,91745,1850,93595,7,7,7,0,0,0,0
+B1,recon-tau2-48-combo,39,432405,8580,440985,10,10,10,1,0,0,0
+B3,recon-tau2-48-combo,57,288922,6485,295407,10,10,10,0,0,0,0
+B4,recon-tau2-48-combo,42,310713,6430,317143,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-48-combo,42,288070,6424,294494,10,10,10,0,0,0,0
+B1,recon-bfcl-144-gain_tasks,16,90863,1838,92701,3,3,3,0,0,0,0
+B3,recon-bfcl-144-gain_tasks,20,72340,2175,74515,3,3,3,0,0,0,0
+B4,recon-bfcl-144-gain_tasks,12,77236,1661,78897,3,3,3,0,0,0,0
+B5-Hierarchical,recon-bfcl-144-gain_tasks,17,77527,1484,79011,3,3,3,0,1,0,0
+B1,recon-tau2-48-lost_ack_keyed,25,214077,4344,218421,3,3,3,0,0,0,0
+B3,recon-tau2-48-lost_ack_keyed,33,206927,5086,212013,3,3,3,0,0,0,0
+B4,recon-tau2-48-lost_ack_keyed,24,298465,6202,304667,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-48-lost_ack_keyed,26,135492,3425,138917,3,3,3,0,0,0,0
+B1,recon-bfcl-144-transient,6,32484,672,33156,1,1,1,0,0,0,0
+B3,recon-bfcl-144-transient,9,29738,1010,30748,1,1,1,1,0,0,0
+B4,recon-bfcl-144-transient,8,39298,569,39867,1,1,1,0,0,0,0
+B5-Hierarchical,recon-bfcl-144-transient,8,39283,822,40105,1,1,1,0,0,0,0
+B1,recon-tau2-48-catalog,21,228564,2941,231505,3,3,3,0,0,0,0
+B3,recon-tau2-48-catalog,28,312433,5514,317947,3,3,3,1,0,0,0
+B4,recon-tau2-48-catalog,25,165507,3832,169339,2,3,2,0,0,0,0
+B5-Hierarchical,recon-tau2-48-catalog,27,306628,4786,311414,3,3,3,0,0,0,0
+B1,recon-bfcl-101-catalog,12,133879,1905,135784,3,3,3,0,1,0,0
+B3,recon-bfcl-101-catalog,18,65878,1278,67156,3,3,3,0,0,0,0
+B4,recon-bfcl-101-catalog,10,114450,1697,116147,3,3,3,0,0,0,0
+B5-Hierarchical,recon-bfcl-101-catalog,13,114709,1887,116596,3,3,3,0,0,0,0
+B1,recon-tau2-49-combo,41,353067,7685,360752,10,10,10,0,0,0,0
+B3,recon-tau2-49-combo,63,391158,12226,403384,10,10,10,0,0,0,0
+B4,recon-tau2-49-combo,43,318661,9933,328594,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-49-combo,55,295643,8487,304130,10,10,10,0,0,0,0
+B1,recon-bfcl-101-gain_handoff,15,105695,2665,108360,11,11,11,0,0,0,0
+B3,recon-bfcl-101-gain_handoff,28,99820,3231,103051,11,11,11,0,0,0,0
+B4,recon-bfcl-101-gain_handoff,14,105416,2598,108014,11,11,8,0,0,0,0
+B5-Hierarchical,recon-bfcl-101-gain_handoff,20,112035,2809,114844,11,11,10,0,0,0,0
+B1,recon-tau2-49-gain_fanout,72,329437,11846,341283,62,62,38,0,0,0,0
+B3,recon-tau2-49-gain_fanout,90,595701,15770,611471,62,62,49,1,0,0,0
+B4,recon-tau2-49-gain_fanout,70,289869,10907,300776,62,62,53,0,0,0,0
+B5-Hierarchical,recon-tau2-49-gain_fanout,69,354573,12993,367566,61,62,49,0,0,0,0
+B1,recon-bfcl-101-gain_tasks,18,91337,2412,93749,5,5,4,0,0,0,0
+B3,recon-bfcl-101-gain_tasks,26,79454,3070,82524,5,5,4,0,0,0,0
+B4,recon-bfcl-101-gain_tasks,17,91007,2491,93498,5,5,4,0,0,0,0
+B5-Hierarchical,recon-bfcl-101-gain_tasks,21,91276,2966,94242,5,5,3,0,0,0,0
+B1,recon-tau2-49-gain_tasks,34,175316,4890,180206,4,4,4,0,0,0,0
+B3,recon-tau2-49-gain_tasks,41,350304,7339,357643,4,4,4,0,0,0,0
+B4,recon-tau2-49-gain_tasks,36,389570,5883,395453,4,4,4,0,0,0,0
+B5-Hierarchical,recon-tau2-49-gain_tasks,41,455064,6122,461186,4,4,4,0,0,0,0
+B1,recon-bfcl-142-lost_request_keyed,15,105223,5331,110554,2,2,2,0,0,0,0
+B3,recon-bfcl-142-lost_request_keyed,26,137638,3125,140763,2,2,2,0,0,0,0
+B4,recon-bfcl-142-lost_request_keyed,18,119293,3145,122438,2,2,2,1,0,0,0
+B5-Hierarchical,recon-bfcl-142-lost_request_keyed,14,62253,2272,64525,2,2,2,0,0,0,0
+B1,recon-tau2-51-combo,37,389900,6521,396421,10,10,10,0,0,0,0
+B3,recon-tau2-51-combo,57,338515,6522,345037,10,10,10,0,0,0,0
+B4,recon-tau2-51-combo,33,385044,7152,392196,9,10,9,0,0,0,0
+B5-Hierarchical,recon-tau2-51-combo,49,380711,7969,388680,10,10,10,0,0,0,0
+B1,recon-bfcl-142-catalog,12,121700,1918,123618,2,2,2,0,0,0,0
+B3,recon-bfcl-142-catalog,23,109915,2060,111975,2,2,2,0,0,0,0
+B4,recon-bfcl-142-catalog,13,137506,1828,139334,2,2,2,0,1,0,0
+B5-Hierarchical,recon-bfcl-142-catalog,16,129363,1809,131172,2,2,2,0,0,0,0
+B1,recon-tau2-51-lost_ack_unkeyed,22,140428,6555,146983,3,3,3,0,0,0,0
+B3,recon-tau2-51-lost_ack_unkeyed,25,329824,5142,334966,3,3,3,0,0,0,0
+B4,recon-tau2-51-lost_ack_unkeyed,20,261774,8141,269915,3,3,3,1,1,0,0
+B5-Hierarchical,recon-tau2-51-lost_ack_unkeyed,31,264321,6460,270781,3,3,3,0,0,0,0
+B1,recon-bfcl-142-gain_revisit,17,110317,3315,113632,7,7,7,0,0,0,0
+B3,recon-bfcl-142-gain_revisit,39,127975,6196,134171,7,7,7,0,1,0,0
+B4,recon-bfcl-142-gain_revisit,20,129440,4480,133920,7,7,7,0,1,0,0
+B5-Hierarchical,recon-bfcl-142-gain_revisit,29,125136,4722,129858,7,7,7,0,1,0,0
+B1,recon-tau2-51-catalog,25,305517,4125,309642,3,3,3,0,0,0,0
+B3,recon-tau2-51-catalog,27,356315,5459,361774,3,3,3,1,0,0,0
+B4,recon-tau2-51-catalog,21,322859,4706,327565,3,3,3,0,1,0,0
+B5-Hierarchical,recon-tau2-51-catalog,28,305174,4579,309753,3,3,3,0,0,0,0
+B1,recon-bfcl-130-gain_tasks,16,94939,2226,97165,3,3,3,0,0,0,0
+B3,recon-bfcl-130-gain_tasks,30,108673,3410,112083,3,3,3,0,0,0,0
+B4,recon-bfcl-130-gain_tasks,14,88483,1943,90426,3,3,3,0,0,0,0
+B5-Hierarchical,recon-bfcl-130-gain_tasks,21,89555,2668,92223,3,3,3,0,1,0,0
+B1,recon-tau2-52-combo,40,316976,9878,326854,10,10,10,0,0,0,0
+B3,recon-tau2-52-combo,53,349273,19971,369244,10,10,10,0,0,0,0
+B4,recon-tau2-52-combo,32,351710,8514,360224,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-52-combo,38,370540,7657,378197,10,10,10,0,0,0,0
+B1,recon-bfcl-130-lost_request_keyed,16,106305,5702,112007,2,2,2,0,0,0,0
+B3,recon-bfcl-130-lost_request_keyed,24,120957,4548,125505,2,2,2,0,0,0,0
+B4,recon-bfcl-130-lost_request_keyed,12,94549,3419,97968,2,2,2,0,0,0,0
+B5-Hierarchical,recon-bfcl-130-lost_request_keyed,15,67353,1661,69014,2,2,2,0,0,0,0
+B1,recon-tau2-52-gain_sessions,51,287189,9117,296306,53,53,38,0,0,0,0
+B3,recon-tau2-52-gain_sessions,66,294690,24200,318890,53,53,38,0,0,0,0
+B4,recon-tau2-52-gain_sessions,54,319987,8840,328827,47,53,41,0,0,0,0
+B5-Hierarchical,recon-tau2-52-gain_sessions,52,348156,9554,357710,53,53,38,0,0,0,0
+B1,recon-bfcl-130-catalog,11,120910,1361,122271,2,2,2,0,0,0,0
+B3,recon-bfcl-130-catalog,23,83167,2238,85405,2,2,2,0,0,0,0
+B4,recon-bfcl-130-catalog,11,121797,1715,123512,2,2,2,0,0,0,0
+B5-Hierarchical,recon-bfcl-130-catalog,15,120863,1712,122575,2,2,2,0,0,0,0
+B1,recon-tau2-52-gain_tasks,29,245601,5254,250855,4,4,4,0,0,0,0
+B3,recon-tau2-52-gain_tasks,35,330073,6368,336441,4,4,4,0,0,0,0
+B4,recon-tau2-52-gain_tasks,27,232506,4445,236951,4,4,4,0,0,0,0
+B5-Hierarchical,recon-tau2-52-gain_tasks,28,242274,8438,250712,4,4,4,0,0,0,0
+B1,recon-tau2-53-combo,35,254526,7005,261531,10,10,10,0,0,0,0
+B3,recon-tau2-53-combo,56,306756,9184,315940,10,10,10,0,0,0,0
+B4,recon-tau2-53-combo,35,287353,8854,296207,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-53-combo,39,368884,8827,377711,10,10,10,0,0,0,0
+B1,recon-tau2-53-refused_retry,30,165700,4304,170004,1,1,1,0,0,0,0
+B3,recon-tau2-53-refused_retry,36,244251,8130,252381,1,1,1,0,0,0,0
+B4,recon-tau2-53-refused_retry,26,282151,7433,289584,1,1,1,1,0,0,0
+B5-Hierarchical,recon-tau2-53-refused_retry,32,208842,7094,215936,1,1,1,1,0,0,0
+B1,recon-tau2-53-catalog,26,181496,3307,184803,3,3,3,0,0,0,0
+B3,recon-tau2-53-catalog,30,200992,5636,206628,3,3,3,0,0,0,0
+B4,recon-tau2-53-catalog,22,196469,3752,200221,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-53-catalog,25,197192,4015,201207,3,3,3,0,0,0,0
+B1,recon-tau2-54-combo,41,360196,10707,370903,10,10,10,0,0,0,0
+B3,recon-tau2-54-combo,55,272100,9821,281921,10,10,10,0,0,0,0
+B4,recon-tau2-54-combo,41,222352,9177,231529,9,10,9,0,0,0,0
+B5-Hierarchical,recon-tau2-54-combo,54,293201,7807,301008,10,10,10,0,0,0,0
+B1,recon-tau2-54-gain_sessions,50,233547,6706,240253,53,53,29,0,0,0,0
+B3,recon-tau2-54-gain_sessions,62,336820,9235,346055,53,53,38,0,0,0,0
+B4,recon-tau2-54-gain_sessions,52,284738,7448,292186,47,53,32,0,0,0,0
+B5-Hierarchical,recon-tau2-54-gain_sessions,53,265245,7099,272344,53,53,38,0,0,0,0
+B1,recon-tau2-54-gain_tasks,37,213928,5420,219348,4,4,4,0,0,0,0
+B3,recon-tau2-54-gain_tasks,39,169133,5324,174457,4,4,4,0,0,0,0
+B4,recon-tau2-54-gain_tasks,30,177529,6152,183681,4,4,4,0,0,0,0
+B5-Hierarchical,recon-tau2-54-gain_tasks,30,228424,6201,234625,4,4,4,0,0,0,0
+B1,recon-tau2-55-combo,53,372145,8066,380211,10,10,10,0,0,0,0
+B3,recon-tau2-55-combo,59,420492,11346,431838,10,10,10,1,0,0,0
+B4,recon-tau2-55-combo,37,342039,12516,354555,9,10,9,1,0,0,0
+B5-Hierarchical,recon-tau2-55-combo,48,278001,6495,284496,10,10,10,0,0,0,0
+B1,recon-tau2-55-lost_request_keyed,27,251855,8358,260213,3,3,3,0,0,0,0
+B3,recon-tau2-55-lost_request_keyed,32,362608,9034,371642,3,3,3,0,0,0,0
+B4,recon-tau2-55-lost_request_keyed,27,190765,10374,201139,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-55-lost_request_keyed,23,172423,11430,183853,3,3,3,1,0,0,0
+B1,recon-tau2-55-catalog,32,219163,7491,226654,3,3,3,0,0,0,0
+B3,recon-tau2-55-catalog,41,249655,5140,254795,2,3,2,0,0,0,0
+B4,recon-tau2-55-catalog,25,431754,6134,437888,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-55-catalog,26,298699,5764,304463,3,3,3,0,0,0,0
+B1,recon-tau2-56-combo,45,373841,12209,386050,10,10,10,0,0,0,0
+B3,recon-tau2-56-combo,66,372582,14165,386747,10,10,10,0,0,0,0
+B4,recon-tau2-56-combo,45,382264,8167,390431,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-56-combo,61,342845,9941,352786,10,10,10,1,0,0,0
+B1,recon-tau2-56-gain_pipeline,69,338178,11135,349313,60,62,49,0,0,0,0
+B3,recon-tau2-56-gain_pipeline,87,723798,15189,738987,61,62,50,2,0,0,0
+B4,recon-tau2-56-gain_pipeline,65,393013,14144,407157,56,62,38,0,0,0,0
+B5-Hierarchical,recon-tau2-56-gain_pipeline,65,364551,11584,376135,61,62,46,0,0,0,0
+B1,recon-tau2-56-gain_tasks,35,237210,6891,244101,4,4,4,0,0,0,0
+B3,recon-tau2-56-gain_tasks,55,255030,9314,264344,4,4,4,1,0,0,0
+B4,recon-tau2-56-gain_tasks,43,174807,7462,182269,4,4,4,0,0,0,0
+B5-Hierarchical,recon-tau2-56-gain_tasks,35,401511,10959,412470,4,4,4,1,0,0,0
+B1,recon-tau2-57-combo,44,423983,10987,434970,10,10,10,0,0,0,0
+B3,recon-tau2-57-combo,65,505117,13619,518736,10,10,10,0,0,0,0
+B4,recon-tau2-57-combo,40,370268,11833,382101,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-57-combo,51,305467,11869,317336,10,10,10,0,0,0,0
+B1,recon-tau2-57-refused_retry,39,354491,12034,366525,0,1,0,0,0,0,0
+B3,recon-tau2-57-refused_retry,48,493679,9003,502682,0,1,0,0,0,0,0
+B4,recon-tau2-57-refused_retry,32,346053,9833,355886,0,1,0,0,0,0,0
+B5-Hierarchical,recon-tau2-57-refused_retry,38,428173,10054,438227,0,1,0,1,0,0,0
+B1,recon-tau2-57-catalog,38,311547,5798,317345,3,3,3,0,0,0,0
+B3,recon-tau2-57-catalog,37,327484,10666,338150,2,3,2,2,0,0,0
+B4,recon-tau2-57-catalog,31,487168,12432,499600,3,3,3,1,0,0,0
+B5-Hierarchical,recon-tau2-57-catalog,34,465468,7971,473439,3,3,3,0,0,0,0
+B1,recon-tau2-58-combo,40,401724,11386,413110,10,10,10,0,0,0,0
+B3,recon-tau2-58-combo,56,469640,12219,481859,10,10,10,0,0,0,0
+B4,recon-tau2-58-combo,35,211408,7417,218825,10,10,10,0,0,0,0
+B5-Hierarchical,recon-tau2-58-combo,55,253343,8170,261513,10,10,10,0,0,0,0
+B1,recon-tau2-58-gain_fanout,66,318968,11206,330174,62,62,44,0,0,0,0
+B3,recon-tau2-58-gain_fanout,86,387488,12350,399838,49,62,37,0,0,0,0
+B4,recon-tau2-58-gain_fanout,68,234415,8509,242924,62,62,46,0,0,0,0
+B5-Hierarchical,recon-tau2-58-gain_fanout,67,277590,8609,286199,62,62,50,0,0,0,0
+B1,recon-tau2-58-gain_tasks,31,251257,9079,260336,4,4,4,0,0,0,0
+B3,recon-tau2-58-gain_tasks,35,180958,6296,187254,4,4,4,0,0,0,0
+B4,recon-tau2-58-gain_tasks,29,209814,6850,216664,4,4,4,0,0,0,0
+B5-Hierarchical,recon-tau2-58-gain_tasks,38,228328,6753,235081,4,4,4,0,0,0,0
+B1,recon-tau2-59-combo,41,307125,10326,317451,10,10,10,0,0,0,0
+B3,recon-tau2-59-combo,52,401457,12167,413624,10,10,10,1,0,0,0
+B4,recon-tau2-59-combo,39,255865,6867,262732,9,10,9,0,0,0,0
+B5-Hierarchical,recon-tau2-59-combo,45,329335,7993,337328,10,10,10,0,0,0,0
+B1,recon-tau2-59-lost_request_unkeyed,28,190472,6364,196836,3,3,3,0,0,0,0
+B3,recon-tau2-59-lost_request_unkeyed,25,302077,7063,309140,3,3,3,0,0,0,0
+B4,recon-tau2-59-lost_request_unkeyed,21,148963,4099,153062,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-59-lost_request_unkeyed,20,266087,6847,272934,3,3,3,0,0,0,0
+B1,recon-tau2-59-catalog,20,225794,5065,230859,3,3,3,1,0,0,0
+B3,recon-tau2-59-catalog,27,198848,8804,207652,3,3,3,1,0,0,0
+B4,recon-tau2-59-catalog,22,230180,6741,236921,3,3,3,0,0,0,0
+B5-Hierarchical,recon-tau2-59-catalog,24,242104,4390,246494,3,3,3,0,0,0,0
+B1,recon-tau2-18-gain_fanout,63,272931,8655,281586,65,65,49,0,1,0,0
+B3,recon-tau2-18-gain_fanout,87,374608,13131,387739,65,65,53,0,1,0,0
+B4,recon-tau2-18-gain_fanout,67,399538,18264,417802,65,65,47,0,1,0,0
+B5-Hierarchical,recon-tau2-18-gain_fanout,56,250659,7016,257675,64,65,50,0,1,0,0
+B1,recon-tau2-18-gain_tasks,22,225492,9776,235268,4,4,4,0,1,0,0
+B3,recon-tau2-18-gain_tasks,21,135241,3229,138470,4,4,4,0,1,0,0
+B4,recon-tau2-18-gain_tasks,31,253570,9909,263479,4,4,4,0,1,0,0
+B5-Hierarchical,recon-tau2-18-gain_tasks,30,189834,15819,205653,4,4,4,0,1,0,0
+B1,recon-tau2-18-transient,12,112313,2392,114705,0,1,0,0,1,0,0
+B3,recon-tau2-18-transient,14,82310,3472,85782,0,1,0,0,1,0,0
+B4,recon-tau2-18-transient,18,207550,3915,211465,0,1,0,0,1,0,0
+B5-Hierarchical,recon-tau2-18-transient,23,180831,8871,189702,0,1,0,1,1,0,0
+B1,recon-tau2-33-catalog,25,307907,8536,316443,3,3,3,0,1,0,0
+B3,recon-tau2-33-catalog,23,218399,4334,222733,3,3,3,0,1,0,0
+B4,recon-tau2-33-catalog,22,420404,5561,425965,3,3,3,1,1,0,0
+B5-Hierarchical,recon-tau2-33-catalog,27,256394,6376,262770,3,3,3,0,1,0,0
+B1,recon-tau2-33-gain_pipeline,59,301403,8185,309588,64,65,58,0,1,0,0
+B3,recon-tau2-33-gain_pipeline,73,289027,9070,298097,64,65,52,0,1,0,0
+B4,recon-tau2-33-gain_pipeline,61,408958,8164,417122,59,65,47,0,1,0,0
+B5-Hierarchical,recon-tau2-33-gain_pipeline,60,391506,12911,404417,64,65,55,1,1,0,0
+B1,recon-tau2-33-gain_tasks,27,259159,5334,264493,4,4,4,1,1,0,0
+B3,recon-tau2-33-gain_tasks,34,315667,4868,320535,4,4,4,0,1,1,0
+B4,recon-tau2-33-gain_tasks,29,218591,5241,223832,4,4,4,0,1,0,0
+B5-Hierarchical,recon-tau2-33-gain_tasks,33,261187,5121,266308,4,4,4,0,1,0,0
+B1,recon-tau2-36-transient,17,107592,11559,119151,0,1,0,0,1,0,0
+B3,recon-tau2-36-transient,11,125674,4856,130530,0,1,0,1,1,0,0
+B4,recon-tau2-36-transient,13,75882,4628,80510,0,1,0,0,1,0,0
+B5-Hierarchical,recon-tau2-36-transient,18,160573,25402,185975,0,1,0,0,1,0,0
+B1,recon-tau2-36-catalog,18,315986,6238,322224,3,3,3,0,1,0,0
+B3,recon-tau2-36-catalog,26,335273,11352,346625,3,3,3,0,1,0,0
+B4,recon-tau2-36-catalog,16,174805,2336,177141,3,3,3,0,1,0,0
+B5-Hierarchical,recon-tau2-36-catalog,20,215778,31558,247336,2,3,2,0,1,0,0
+B1,recon-tau2-36-gain_sessions,49,223788,7842,231630,55,55,40,0,1,0,0
+B3,recon-tau2-36-gain_sessions,54,316718,22711,339429,55,55,43,0,1,0,0
+B4,recon-tau2-36-gain_sessions,46,283156,8953,292109,49,55,31,0,1,0,0
+B5-Hierarchical,recon-tau2-36-gain_sessions,42,266810,8049,274859,55,55,45,0,1,0,0
+B1,recon-tau2-41-gain_tasks,25,265955,4994,270949,4,4,4,0,1,0,0
+B3,recon-tau2-41-gain_tasks,21,81864,2180,84044,4,4,4,0,1,0,0
+B4,recon-tau2-41-gain_tasks,26,223052,10438,233490,4,4,4,1,1,0,0
+B5-Hierarchical,recon-tau2-41-gain_tasks,26,255012,4223,259235,4,4,4,0,1,0,0
+B1,recon-tau2-41-transient,10,111821,3295,115116,0,1,0,0,1,0,0
+B3,recon-tau2-41-transient,11,91515,3291,94806,0,1,0,0,1,0,0
+B4,recon-tau2-41-transient,22,180210,9946,190156,0,1,0,0,1,0,0
+B5-Hierarchical,recon-tau2-41-transient,17,134993,10834,145827,0,1,0,0,1,0,0
+B1,recon-tau2-41-catalog,20,341598,4002,345600,3,3,3,0,1,0,0
+B3,recon-tau2-41-catalog,28,364441,5310,369751,3,3,3,2,1,0,0
+B4,recon-tau2-41-catalog,25,339674,4271,343945,3,3,3,0,1,0,0
+B5-Hierarchical,recon-tau2-41-catalog,21,346950,8733,355683,3,3,3,0,1,0,0
+B1,recon-tau2-50-gain_pipeline,60,386930,14781,401711,64,65,58,1,1,0,0
+B3,recon-tau2-50-gain_pipeline,73,356302,11154,367456,64,65,52,1,1,0,0
+B4,recon-tau2-50-gain_pipeline,59,324321,21778,346099,59,65,44,1,1,0,0
+B5-Hierarchical,recon-tau2-50-gain_pipeline,50,332862,9211,342073,64,65,44,0,1,0,0
+B1,recon-tau2-50-gain_tasks,31,213158,9710,222868,4,4,4,0,1,0,0
+B3,recon-tau2-50-gain_tasks,27,201586,6277,207863,4,4,4,0,1,0,0
+B4,recon-tau2-50-gain_tasks,22,220664,6881,227545,4,4,4,0,1,0,0
+B5-Hierarchical,recon-tau2-50-gain_tasks,27,200308,23054,223362,4,4,4,0,1,0,0
+B1,recon-tau2-50-transient,12,138101,2836,140937,0,1,0,0,1,0,0
+B3,recon-tau2-50-transient,21,170739,8196,178935,0,1,0,0,1,0,0
+B4,recon-tau2-50-transient,17,103093,2859,105952,0,1,0,0,1,0,0
+B5-Hierarchical,recon-tau2-50-transient,26,166323,8294,174617,0,1,0,0,1,0,0
+B0,recon-appworld-ccb4494_2-combo,42,422192,4623,426815,7,7,7,1,1,0,0
+B0-P,recon-appworld-ccb4494_2-combo,43,424811,4321,429132,7,7,7,0,0,0,0
+Full Static Cache,recon-appworld-ccb4494_2-combo,27,454318,7092,461410,7,7,7,1,0,0,0
+B0,recon-bfcl-167-combo,35,209445,6731,216176,5,5,5,0,0,0,0
+B0-P,recon-bfcl-167-combo,36,216479,6716,223195,5,5,5,0,0,0,0
+Full Static Cache,recon-bfcl-167-combo,21,232746,8255,241001,5,5,5,0,0,0,0
+B0,recon-tau2-10-combo,40,246308,5223,251531,10,10,10,0,1,0,0
+B0-P,recon-tau2-10-combo,38,353447,7081,360528,10,10,10,0,1,0,0
+Full Static Cache,recon-tau2-10-combo,33,323010,9575,332585,10,10,10,0,1,0,0
+B0,recon-appworld-ccb4494_2-catalog,16,148390,1396,149786,2,2,2,0,0,0,0
+B0-P,recon-appworld-ccb4494_2-catalog,18,183497,1804,185301,2,2,2,0,1,0,0
+Full Static Cache,recon-appworld-ccb4494_2-catalog,14,131969,1089,133058,2,2,2,0,0,0,0
+B0,recon-bfcl-167-gain_fanout,73,140845,6253,147098,52,52,0,0,0,0,0
+B0-P,recon-bfcl-167-gain_fanout,73,155386,6863,162249,52,52,0,0,0,0,0
+Full Static Cache,recon-bfcl-167-gain_fanout,28,148140,6552,154692,52,52,0,0,0,0,0
+B0,recon-tau2-10-gain_pipeline,70,265943,9277,275220,52,62,35,0,1,0,0
+B0-P,recon-tau2-10-gain_pipeline,60,290302,9262,299564,61,62,43,0,1,0,0
+Full Static Cache,recon-tau2-10-gain_pipeline,46,263715,7250,270965,60,62,40,1,1,0,0
+B0,recon-appworld-ccb4494_2-gain_pipeline,84,423512,9645,433157,122,123,1,1,0,0,0
+B0-P,recon-appworld-ccb4494_2-gain_pipeline,83,363405,11574,374979,122,123,1,0,1,0,0
+Full Static Cache,recon-appworld-ccb4494_2-gain_pipeline,49,352631,16082,368713,121,123,1,1,1,0,0
+B0,recon-bfcl-167-gain_tasks,21,117425,3912,121337,2,2,2,1,0,0,0
+B0-P,recon-bfcl-167-gain_tasks,21,114400,2653,117053,2,2,2,0,0,0,0
+Full Static Cache,recon-bfcl-167-gain_tasks,21,121489,3037,124526,2,2,2,0,0,0,0
+B0,recon-tau2-10-gain_tasks,21,182382,3054,185436,4,4,4,0,1,0,0
+B0-P,recon-tau2-10-gain_tasks,25,110064,6271,116335,4,4,4,0,1,0,0
+Full Static Cache,recon-tau2-10-gain_tasks,22,189936,3301,193237,4,4,4,0,1,0,0
+B0,recon-appworld-287e338_1-combo,44,440448,5061,445509,11,11,9,1,1,0,0
+B0-P,recon-appworld-287e338_1-combo,42,423195,4948,428143,11,11,9,0,1,0,0
+Full Static Cache,recon-appworld-287e338_1-combo,25,456959,5713,462672,11,11,9,0,1,0,0
+B0,recon-bfcl-162-combo,39,252615,5554,258169,9,9,9,0,0,0,0
+B0-P,recon-bfcl-162-combo,40,271743,6740,278483,9,9,9,1,0,0,0
+Full Static Cache,recon-bfcl-162-combo,21,256366,7036,263402,9,9,9,0,0,0,0
+B0,recon-tau2-11-combo,41,347550,8205,355755,10,10,10,0,0,0,0
+B0-P,recon-tau2-11-combo,41,390256,7544,397800,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-11-combo,28,373818,7612,381430,10,10,10,1,0,0,0
+B0,recon-appworld-287e338_1-gain_tasks,20,180928,2101,183029,5,5,4,0,1,0,0
+B0-P,recon-appworld-287e338_1-gain_tasks,21,193420,2316,195736,5,5,4,0,1,0,0
+Full Static Cache,recon-appworld-287e338_1-gain_tasks,19,153406,1701,155107,5,5,4,0,1,0,0
+B0,recon-bfcl-162-lost_ack_keyed,24,171673,6102,177775,2,2,2,0,1,0,0
+B0-P,recon-bfcl-162-lost_ack_keyed,21,152574,6640,159214,2,2,2,0,0,0,0
+Full Static Cache,recon-bfcl-162-lost_ack_keyed,13,126960,3823,130783,2,2,2,1,0,0,0
+B0,recon-tau2-11-lost_ack_unkeyed,20,184251,3722,187973,3,3,3,0,0,0,0
+B0-P,recon-tau2-11-lost_ack_unkeyed,23,216263,6580,222843,3,3,3,1,0,0,0
+Full Static Cache,recon-tau2-11-lost_ack_unkeyed,27,181927,4402,186329,3,3,3,0,0,0,0
+B0,recon-appworld-287e338_1-refused_retry,21,199082,2916,201998,0,1,0,0,1,0,0
+B0-P,recon-appworld-287e338_1-refused_retry,23,209616,5781,215397,0,1,0,0,1,0,0
+Full Static Cache,recon-appworld-287e338_1-refused_retry,15,237074,4218,241292,0,1,0,0,1,0,0
+B0,recon-bfcl-162-catalog,21,208008,4318,212326,2,2,2,0,0,0,0
+B0-P,recon-bfcl-162-catalog,22,210322,5694,216016,2,2,2,1,0,0,0
+Full Static Cache,recon-bfcl-162-catalog,15,209763,4581,214344,2,2,2,0,0,0,0
+B0,recon-tau2-11-catalog,27,249002,4733,253735,3,3,3,0,0,0,0
+B0-P,recon-tau2-11-catalog,24,227397,2551,229948,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-11-catalog,21,293015,5302,298317,3,3,3,0,0,0,0
+B0,recon-appworld-82e2fac_1-combo,100,548664,12667,561331,11,11,9,0,1,0,0
+B0-P,recon-appworld-82e2fac_1-combo,1,25781,130,25911,0,11,0,1,,0,1
+Full Static Cache,recon-appworld-82e2fac_1-combo,57,464436,6643,471079,11,11,9,0,1,0,0
+B0,recon-bfcl-160-combo,35,232337,23263,255600,9,9,9,1,1,0,0
+B0-P,recon-bfcl-160-combo,34,226280,12682,238962,9,9,9,0,0,0,0
+Full Static Cache,recon-bfcl-160-combo,30,290547,14060,304607,9,9,9,0,1,0,0
+B0,recon-tau2-12-combo,59,307634,7841,315475,10,10,10,0,0,0,0
+B0-P,recon-tau2-12-combo,45,444399,14483,458882,10,10,10,1,0,0,0
+Full Static Cache,recon-tau2-12-combo,43,285206,7026,292232,10,10,10,0,0,0,0
+B0,recon-appworld-82e2fac_1-catalog,45,213979,3194,217173,3,3,3,1,1,0,0
+B0-P,recon-appworld-82e2fac_1-catalog,45,198203,2325,200528,3,3,3,0,1,0,0
+Full Static Cache,recon-appworld-82e2fac_1-catalog,75,262206,5083,267289,3,3,3,0,1,0,0
+B0,recon-bfcl-160-gain_fanout,69,157618,8754,166372,52,52,0,0,0,0,0
+B0-P,recon-bfcl-160-gain_fanout,73,189275,15324,204599,52,52,0,1,1,0,0
+Full Static Cache,recon-bfcl-160-gain_fanout,27,187548,15104,202652,52,52,0,1,1,0,0
+B0,recon-tau2-12-gain_sessions,59,247479,7385,254864,53,53,38,0,0,0,0
+B0-P,recon-tau2-12-gain_sessions,57,418344,11487,429831,53,53,38,0,0,0,0
+Full Static Cache,recon-tau2-12-gain_sessions,55,265439,7257,272696,53,53,38,0,0,0,0
+B0,recon-appworld-82e2fac_1-gain_sessions,85,300191,6603,306794,127,127,1,0,1,0,0
+B0-P,recon-appworld-82e2fac_1-gain_sessions,113,418642,30420,449062,127,127,1,3,1,0,0
+Full Static Cache,recon-appworld-82e2fac_1-gain_sessions,107,403993,24482,428475,127,127,1,0,1,0,0
+B0,recon-bfcl-160-gain_tasks,28,127581,7524,135105,4,4,4,0,0,0,0
+B0-P,recon-bfcl-160-gain_tasks,25,129522,8413,137935,4,4,4,0,1,0,0
+Full Static Cache,recon-bfcl-160-gain_tasks,21,136515,16054,152569,4,4,4,1,1,0,0
+B0,recon-tau2-12-gain_tasks,42,162600,6455,169055,4,4,4,0,0,0,0
+B0-P,recon-tau2-12-gain_tasks,30,234915,8215,243130,4,4,4,0,0,0,0
+Full Static Cache,recon-tau2-12-gain_tasks,35,243720,6931,250651,4,4,4,1,0,0,0
+B0,recon-appworld-6bdbc26_1-combo,38,460467,4038,464505,7,7,7,0,1,0,0
+B0-P,recon-appworld-6bdbc26_1-combo,39,450211,4212,454423,7,7,7,0,1,0,0
+Full Static Cache,recon-appworld-6bdbc26_1-combo,20,450133,12472,462605,7,7,7,0,1,0,0
+B0,recon-bfcl-184-combo,48,292299,11346,303645,9,9,7,1,1,0,0
+B0-P,recon-bfcl-184-combo,42,271060,8784,279844,9,9,9,1,1,0,0
+Full Static Cache,recon-bfcl-184-combo,23,275247,10707,285954,9,9,8,0,1,0,0
+B0,recon-tau2-13-combo,45,269263,7263,276526,10,10,10,0,0,0,0
+B0-P,recon-tau2-13-combo,46,312410,9860,322270,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-13-combo,45,374897,10645,385542,10,10,10,0,0,0,0
+B0,recon-appworld-6bdbc26_1-gain_tasks,17,165147,1365,166512,3,3,3,0,1,0,0
+B0-P,recon-appworld-6bdbc26_1-gain_tasks,18,178867,1508,180375,3,3,3,0,1,0,0
+Full Static Cache,recon-appworld-6bdbc26_1-gain_tasks,17,152852,1327,154179,3,3,3,0,1,0,0
+B0,recon-bfcl-184-lost_request_unkeyed,21,140204,3741,143945,2,2,2,0,1,0,0
+B0-P,recon-bfcl-184-lost_request_unkeyed,25,177873,5651,183524,2,2,1,0,1,0,0
+Full Static Cache,recon-bfcl-184-lost_request_unkeyed,15,143482,4578,148060,2,2,1,0,1,0,0
+B0,recon-tau2-13-lost_request_unkeyed,22,214235,6918,221153,3,3,3,0,0,0,0
+B0-P,recon-tau2-13-lost_request_unkeyed,29,164558,5932,170490,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-13-lost_request_unkeyed,23,189894,7002,196896,3,3,3,0,0,0,0
+B0,recon-appworld-6bdbc26_1-transient,7,63655,373,64028,0,1,0,0,1,0,0
+B0-P,recon-appworld-6bdbc26_1-transient,7,51007,246,51253,0,1,0,0,1,0,0
+Full Static Cache,recon-appworld-6bdbc26_1-transient,7,51003,297,51300,0,1,0,0,1,0,0
+B0,recon-bfcl-184-catalog,23,207684,7108,214792,2,2,2,0,1,0,0
+B0-P,recon-bfcl-184-catalog,22,207161,3217,210378,2,2,2,1,1,0,0
+Full Static Cache,recon-bfcl-184-catalog,14,193842,5379,199221,2,2,2,0,1,0,0
+B0,recon-tau2-13-catalog,30,230044,4384,234428,3,3,3,0,0,0,0
+B0-P,recon-tau2-13-catalog,26,212225,3904,216129,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-13-catalog,22,377371,9189,386560,3,3,3,0,0,0,0
+B0,recon-appworld-4ec8de5_2-combo,67,544004,23011,567015,11,11,9,0,1,0,0
+B0-P,recon-appworld-4ec8de5_2-combo,81,500729,18847,519576,11,11,9,0,1,0,0
+Full Static Cache,recon-appworld-4ec8de5_2-combo,28,487135,11005,498140,11,11,9,0,1,0,0
+B0,recon-bfcl-152-combo,34,245855,7012,252867,5,5,5,0,1,0,0
+B0-P,recon-bfcl-152-combo,35,257867,9189,267056,5,5,5,1,0,0,0
+Full Static Cache,recon-bfcl-152-combo,24,262974,13879,276853,5,5,5,0,1,0,0
+B0,recon-tau2-14-combo,57,353632,7018,360650,10,10,10,0,0,0,0
+B0-P,recon-tau2-14-combo,44,308621,8301,316922,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-14-combo,34,443065,10582,453647,10,10,10,0,0,0,0
+B0,recon-appworld-4ec8de5_2-catalog,41,231633,5158,236791,3,3,3,1,1,0,0
+B0-P,recon-appworld-4ec8de5_2-catalog,109,422173,43851,466024,3,3,3,0,1,0,0
+Full Static Cache,recon-appworld-4ec8de5_2-catalog,54,290886,24889,315775,3,3,3,0,1,0,0
+B0,recon-bfcl-152-gain_sessions,52,140954,6570,147524,43,43,0,0,1,0,0
+B0-P,recon-bfcl-152-gain_sessions,53,159478,14081,173559,43,43,0,0,1,0,0
+Full Static Cache,recon-bfcl-152-gain_sessions,26,150564,6867,157431,43,43,0,0,1,0,0
+B0,recon-tau2-14-gain_fanout,75,261658,8905,270563,62,62,51,0,0,0,0
+B0-P,recon-tau2-14-gain_fanout,75,268664,8387,277051,62,62,44,1,0,0,0
+Full Static Cache,recon-tau2-14-gain_fanout,51,379229,12671,391900,62,62,51,1,0,0,0
+B0,recon-appworld-4ec8de5_2-gain_fanout,160,494698,38787,533485,168,168,1,0,1,0,0
+B0-P,recon-appworld-4ec8de5_2-gain_fanout,158,489784,38739,528523,168,168,1,1,1,0,0
+Full Static Cache,recon-appworld-4ec8de5_2-gain_fanout,113,513281,30590,543871,168,168,1,1,1,0,0
+B0,recon-bfcl-152-gain_tasks,22,128404,5037,133441,2,2,2,0,1,0,0
+B0-P,recon-bfcl-152-gain_tasks,26,166847,10542,177389,2,2,2,0,0,0,0
+Full Static Cache,recon-bfcl-152-gain_tasks,18,127991,4391,132382,2,2,2,1,1,0,0
+B0,recon-tau2-14-gain_tasks,33,145895,4595,150490,4,4,4,0,0,0,0
+B0-P,recon-tau2-14-gain_tasks,28,143581,3714,147295,4,4,4,0,0,0,0
+Full Static Cache,recon-tau2-14-gain_tasks,28,168638,5840,174478,4,4,4,1,0,0,0
+B0,recon-appworld-fac291d_1-combo,39,413595,18319,431914,7,7,7,1,1,0,0
+B0-P,recon-appworld-fac291d_1-combo,45,508796,18569,527365,7,7,7,2,1,0,0
+Full Static Cache,recon-appworld-fac291d_1-combo,20,428472,6535,435007,7,7,7,1,1,0,0
+B0,recon-tau2-16-combo,52,285466,9135,294601,10,10,10,0,0,0,0
+B0-P,recon-tau2-16-combo,53,384872,11492,396364,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-16-combo,45,309919,11055,320974,10,10,10,0,0,0,0
+B0,recon-appworld-fac291d_1-gain_tasks,21,183074,3391,186465,3,3,3,0,1,0,0
+B0-P,recon-appworld-fac291d_1-gain_tasks,18,154360,2994,157354,3,3,3,0,1,0,0
+Full Static Cache,recon-appworld-fac291d_1-gain_tasks,30,233294,17024,250318,3,3,3,0,1,0,0
+B0,recon-tau2-16-refused_retry,39,317168,8453,325621,0,1,0,0,0,0,0
+B0-P,recon-tau2-16-refused_retry,40,185845,9149,194994,0,1,0,0,0,0,0
+Full Static Cache,recon-tau2-16-refused_retry,32,190405,5623,196028,0,1,0,0,0,0,0
+B0,recon-appworld-fac291d_1-refused_retry,23,176758,9293,186051,0,1,0,0,1,0,0
+B0-P,recon-appworld-fac291d_1-refused_retry,33,277942,16758,294700,0,1,0,0,1,0,0
+Full Static Cache,recon-appworld-fac291d_1-refused_retry,18,189210,8198,197408,0,1,0,0,1,0,0
+B0,recon-tau2-16-catalog,29,359422,5321,364743,3,3,3,0,0,0,0
+B0-P,recon-tau2-16-catalog,34,234170,5411,239581,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-16-catalog,26,314015,6637,320652,3,3,3,0,0,0,0
+B0,recon-appworld-396c5a2_3-combo,42,435075,6117,441192,7,7,7,0,0,0,0
+B0-P,recon-appworld-396c5a2_3-combo,38,475625,5005,480630,7,7,7,1,1,0,0
+Full Static Cache,recon-appworld-396c5a2_3-combo,16,393087,4416,397503,7,7,7,0,0,0,0
+B0,recon-bfcl-194-combo,40,260679,11342,272021,5,5,5,0,1,0,0
+B0-P,recon-bfcl-194-combo,40,259509,12898,272407,5,5,5,0,1,0,0
+Full Static Cache,recon-bfcl-194-combo,20,225826,10113,235939,5,5,5,0,1,0,0
+B0,recon-tau2-19-combo,46,422443,9538,431981,10,10,10,0,0,0,0
+B0-P,recon-tau2-19-combo,44,391497,11606,403103,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-19-combo,47,302152,7648,309800,10,10,10,0,0,0,0
+B0,recon-appworld-396c5a2_3-catalog,14,195089,2113,197202,2,2,2,0,0,0,0
+B0-P,recon-appworld-396c5a2_3-catalog,12,146155,1368,147523,2,2,2,0,0,0,0
+Full Static Cache,recon-appworld-396c5a2_3-catalog,11,161684,1296,162980,2,2,2,0,0,0,0
+B0,recon-bfcl-194-gain_pipeline,69,152421,6860,159281,52,52,0,0,1,0,0
+B0-P,recon-bfcl-194-gain_pipeline,71,154134,8367,162501,52,52,0,0,1,0,0
+Full Static Cache,recon-bfcl-194-gain_pipeline,25,160192,8433,168625,47,52,0,0,1,0,0
+B0,recon-tau2-19-gain_sessions,51,281579,9615,291194,53,53,38,0,0,0,0
+B0-P,recon-tau2-19-gain_sessions,54,233180,10276,243456,53,53,38,0,0,0,0
+Full Static Cache,recon-tau2-19-gain_sessions,48,223061,8446,231507,52,53,32,0,0,0,0
+B0,recon-appworld-396c5a2_3-gain_pipeline,77,521362,14367,535729,102,103,1,0,1,0,0
+B0-P,recon-appworld-396c5a2_3-gain_pipeline,68,436785,8314,445099,102,103,1,1,1,0,0
+Full Static Cache,recon-appworld-396c5a2_3-gain_pipeline,39,368056,10199,378255,102,103,1,0,0,0,0
+B0,recon-bfcl-194-gain_tasks,21,128268,5804,134072,2,2,2,1,1,0,0
+B0-P,recon-bfcl-194-gain_tasks,26,145478,6902,152380,2,2,2,0,1,0,0
+Full Static Cache,recon-bfcl-194-gain_tasks,20,125753,7552,133305,2,2,2,0,1,0,0
+B0,recon-tau2-19-gain_tasks,31,257039,6602,263641,4,4,4,0,0,0,0
+B0-P,recon-tau2-19-gain_tasks,37,168012,5117,173129,4,4,4,0,0,0,0
+Full Static Cache,recon-tau2-19-gain_tasks,34,164708,7835,172543,4,4,4,0,0,0,0
+B0,recon-appworld-76f2c72_3-combo,37,212536,3374,215910,5,5,5,0,1,0,0
+B0-P,recon-appworld-76f2c72_3-combo,36,214903,3979,218882,5,5,5,0,1,0,0
+Full Static Cache,recon-appworld-76f2c72_3-combo,14,190849,3533,194382,5,5,5,0,1,0,0
+B0,recon-bfcl-158-combo,33,191799,9431,201230,5,5,5,0,0,0,0
+B0-P,recon-bfcl-158-combo,34,201288,15586,216874,5,5,5,0,0,0,0
+Full Static Cache,recon-bfcl-158-combo,19,200584,7525,208109,5,5,5,0,0,0,0
+B0,recon-tau2-20-combo,51,289916,5243,295159,10,10,10,0,0,0,0
+B0-P,recon-tau2-20-combo,42,339456,7420,346876,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-20-combo,30,338778,6811,345589,10,10,10,0,0,0,0
+B0,recon-appworld-76f2c72_3-gain_tasks,19,85982,1510,87492,2,2,2,0,1,0,0
+B0-P,recon-appworld-76f2c72_3-gain_tasks,19,73437,1450,74887,2,2,2,0,1,0,0
+Full Static Cache,recon-appworld-76f2c72_3-gain_tasks,19,92805,1535,94340,2,2,2,0,1,0,0
+B0,recon-bfcl-158-lost_ack_keyed,14,75496,4671,80167,1,1,1,0,0,0,0
+B0-P,recon-bfcl-158-lost_ack_keyed,14,82232,2006,84238,1,1,1,0,0,0,0
+Full Static Cache,recon-bfcl-158-lost_ack_keyed,10,66956,3735,70691,1,1,1,0,0,0,0
+B0,recon-tau2-20-lost_ack_unkeyed,22,119268,3610,122878,3,3,3,0,0,0,0
+B0-P,recon-tau2-20-lost_ack_unkeyed,19,185098,5153,190251,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-20-lost_ack_unkeyed,18,168948,2697,171645,3,3,3,0,0,0,0
+B0,recon-appworld-76f2c72_3-transient,10,35115,609,35724,0,1,0,0,1,0,0
+B0-P,recon-appworld-76f2c72_3-transient,10,35313,706,36019,0,1,0,0,1,0,0
+Full Static Cache,recon-appworld-76f2c72_3-transient,10,35311,580,35891,0,1,0,0,1,0,0
+B0,recon-bfcl-158-catalog,13,97490,2962,100452,1,1,1,0,0,0,0
+B0-P,recon-bfcl-158-catalog,12,89179,2712,91891,1,1,1,0,0,0,0
+Full Static Cache,recon-bfcl-158-catalog,13,90127,4661,94788,1,1,1,0,0,0,0
+B0,recon-tau2-20-catalog,19,221564,2777,224341,3,3,3,0,0,0,0
+B0-P,recon-tau2-20-catalog,22,161966,1598,163564,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-20-catalog,17,223370,2633,226003,3,3,3,0,0,0,0
+B0,recon-appworld-29caf6f_3-combo,42,300432,6472,306904,5,5,5,0,1,0,0
+B0-P,recon-appworld-29caf6f_3-combo,42,322159,6772,328931,5,5,5,0,0,0,0
+Full Static Cache,recon-appworld-29caf6f_3-combo,22,303113,10089,313202,5,5,5,0,1,0,0
+B0,recon-bfcl-149-combo,50,252691,6557,259248,11,11,8,0,1,0,0
+B0-P,recon-bfcl-149-combo,45,249423,7835,257258,11,11,10,0,1,0,0
+Full Static Cache,recon-bfcl-149-combo,30,247988,6486,254474,11,11,11,0,1,0,0
+B0,recon-tau2-21-combo,41,280018,5621,285639,10,10,10,0,0,0,0
+B0-P,recon-tau2-21-combo,38,334391,6652,341043,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-21-combo,33,247332,6283,253615,10,10,10,0,0,0,0
+B0,recon-appworld-29caf6f_3-catalog,12,88796,1528,90324,1,1,1,0,0,0,0
+B0-P,recon-appworld-29caf6f_3-catalog,14,129558,1747,131305,1,1,1,1,0,0,0
+Full Static Cache,recon-appworld-29caf6f_3-catalog,11,88487,3650,92137,1,1,1,0,0,0,0
+B0,recon-bfcl-149-gain_revisit,36,152671,7867,160538,11,11,11,0,1,0,0
+B0-P,recon-bfcl-149-gain_revisit,41,178459,12141,190600,11,11,11,0,1,0,0
+Full Static Cache,recon-bfcl-149-gain_revisit,23,165871,5471,171342,11,11,11,0,1,0,0
+B0,recon-tau2-21-gain_pipeline,62,293589,15794,309383,61,62,45,0,0,0,0
+B0-P,recon-tau2-21-gain_pipeline,58,283565,8355,291920,61,62,46,0,0,0,0
+Full Static Cache,recon-tau2-21-gain_pipeline,39,298240,8687,306927,61,62,46,0,0,0,0
+B0,recon-appworld-29caf6f_3-gain_handoff,18,111371,3468,114839,4,4,4,0,0,0,0
+B0-P,recon-appworld-29caf6f_3-gain_handoff,18,123187,2213,125400,4,4,4,0,1,0,0
+Full Static Cache,recon-appworld-29caf6f_3-gain_handoff,11,111650,2275,113925,4,4,4,0,0,0,0
+B0,recon-bfcl-149-gain_tasks,31,136966,3556,140522,5,5,4,0,0,0,0
+B0-P,recon-bfcl-149-gain_tasks,27,120135,2891,123026,5,5,4,0,0,0,0
+Full Static Cache,recon-bfcl-149-gain_tasks,24,120311,3418,123729,5,5,4,0,0,0,0
+B0,recon-tau2-21-gain_tasks,26,168282,3458,171740,4,4,4,0,0,0,0
+B0-P,recon-tau2-21-gain_tasks,32,165266,4015,169281,4,4,4,1,0,0,0
+Full Static Cache,recon-tau2-21-gain_tasks,24,141173,3007,144180,4,4,4,0,0,0,0
+B0,recon-appworld-3c13f5a_3-combo,42,525609,3992,529601,5,5,5,0,0,0,0
+B0-P,recon-appworld-3c13f5a_3-combo,42,534004,5554,539558,5,5,5,0,0,0,0
+Full Static Cache,recon-appworld-3c13f5a_3-combo,22,538582,4298,542880,5,5,5,0,0,0,0
+B0,recon-bfcl-116-combo,38,206793,4886,211679,5,5,5,0,1,0,0
+B0-P,recon-bfcl-116-combo,34,184446,4873,189319,5,5,5,0,1,0,0
+Full Static Cache,recon-bfcl-116-combo,25,213669,4780,218449,5,5,5,1,1,0,0
+B0,recon-tau2-22-combo,40,304773,6663,311436,10,10,10,0,0,0,0
+B0-P,recon-tau2-22-combo,53,358970,8424,367394,10,10,10,2,0,0,0
+Full Static Cache,recon-tau2-22-combo,28,344476,6151,350627,10,10,10,0,0,0,0
+B0,recon-appworld-3c13f5a_3-gain_tasks,27,280229,2569,282798,2,2,2,0,0,0,0
+B0-P,recon-appworld-3c13f5a_3-gain_tasks,26,282686,3231,285917,2,2,2,0,1,0,0
+Full Static Cache,recon-appworld-3c13f5a_3-gain_tasks,25,242046,2827,244873,2,2,2,0,0,0,0
+B0,recon-bfcl-116-lost_request_keyed,19,103245,13125,116370,1,1,1,0,0,0,0
+B0-P,recon-bfcl-116-lost_request_keyed,22,123443,18217,141660,1,1,1,0,0,0,0
+Full Static Cache,recon-bfcl-116-lost_request_keyed,10,78613,1619,80232,1,1,1,0,0,0,0
+B0,recon-tau2-22-lost_ack_unkeyed,20,103808,2885,106693,3,3,3,0,0,0,0
+B0-P,recon-tau2-22-lost_ack_unkeyed,23,91726,2771,94497,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-22-lost_ack_unkeyed,20,118019,2113,120132,3,3,3,0,0,0,0
+B0,recon-appworld-3c13f5a_3-lost_request_keyed,19,227145,3167,230312,1,1,1,0,0,0,0
+B0-P,recon-appworld-3c13f5a_3-lost_request_keyed,20,251445,5818,257263,1,1,1,0,0,0,0
+Full Static Cache,recon-appworld-3c13f5a_3-lost_request_keyed,20,205050,3376,208426,1,1,1,0,0,0,0
+B0,recon-bfcl-116-catalog,17,139163,2033,141196,1,1,1,0,1,0,0
+B0-P,recon-bfcl-116-catalog,16,129324,1858,131182,1,1,1,0,0,0,0
+Full Static Cache,recon-bfcl-116-catalog,12,129608,1890,131498,1,1,1,0,0,0,0
+B0,recon-tau2-22-catalog,31,216714,2384,219098,3,3,3,0,0,0,0
+B0-P,recon-tau2-22-catalog,20,285720,3160,288880,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-22-catalog,17,253017,3090,256107,3,3,3,0,0,0,0
+B0,recon-appworld-7d7fbf6_1-combo,55,298695,11657,310352,5,5,5,0,0,0,0
+B0-P,recon-appworld-7d7fbf6_1-combo,53,276626,9306,285932,5,5,5,0,1,0,0
+Full Static Cache,recon-appworld-7d7fbf6_1-combo,24,238338,5985,244323,5,5,5,0,1,0,0
+B0,recon-bfcl-37-combo,33,179762,6050,185812,5,5,5,0,1,0,0
+B0-P,recon-bfcl-37-combo,34,192165,6595,198760,5,5,5,0,0,0,0
+Full Static Cache,recon-bfcl-37-combo,17,191909,6809,198718,5,5,5,0,0,0,0
+B0,recon-tau2-23-combo,38,368032,7204,375236,10,10,10,0,0,0,0
+B0-P,recon-tau2-23-combo,41,336101,9360,345461,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-23-combo,37,293373,6084,299457,10,10,10,0,0,0,0
+B0,recon-appworld-7d7fbf6_1-catalog,10,59183,1062,60245,1,1,1,0,1,0,0
+B0-P,recon-appworld-7d7fbf6_1-catalog,11,61093,1283,62376,1,1,1,0,1,0,0
+Full Static Cache,recon-appworld-7d7fbf6_1-catalog,12,71587,936,72523,1,1,1,0,0,0,0
+B0,recon-bfcl-37-gain_handoff,18,102545,3917,106462,4,4,4,0,0,0,0
+B0-P,recon-bfcl-37-gain_handoff,21,117439,3736,121175,4,4,4,0,0,0,0
+Full Static Cache,recon-bfcl-37-gain_handoff,14,99680,4117,103797,4,4,4,0,0,0,0
+B0,recon-tau2-23-gain_fanout,70,358488,9428,367916,62,62,44,1,0,0,0
+B0-P,recon-tau2-23-gain_fanout,78,298093,9595,307688,62,62,41,0,0,0,0
+Full Static Cache,recon-tau2-23-gain_fanout,52,252147,7697,259844,62,62,47,0,0,0,0
+B0,recon-appworld-7d7fbf6_1-gain_revisit,23,108070,2545,110615,4,4,4,0,1,0,0
+B0-P,recon-appworld-7d7fbf6_1-gain_revisit,23,121548,5467,127015,4,4,4,0,0,0,0
+Full Static Cache,recon-appworld-7d7fbf6_1-gain_revisit,16,107057,3205,110262,4,4,4,0,1,0,0
+B0,recon-bfcl-37-gain_tasks,18,93870,3977,97847,2,2,2,0,0,0,0
+B0-P,recon-bfcl-37-gain_tasks,16,76682,2861,79543,2,2,2,0,0,0,0
+Full Static Cache,recon-bfcl-37-gain_tasks,18,95699,6190,101889,2,2,2,0,0,0,0
+B0,recon-tau2-23-gain_tasks,30,123636,4129,127765,4,4,4,0,0,0,0
+B0-P,recon-tau2-23-gain_tasks,26,162147,4783,166930,4,4,4,0,0,0,0
+Full Static Cache,recon-tau2-23-gain_tasks,32,221796,6207,228003,4,4,4,1,0,0,0
+B0,recon-appworld-302c169_3-combo,49,295781,10602,306383,5,5,5,1,1,0,0
+B0-P,recon-appworld-302c169_3-combo,42,254533,7833,262366,5,5,5,0,0,0,0
+Full Static Cache,recon-appworld-302c169_3-combo,24,237676,5213,242889,5,5,5,0,1,0,0
+B0,recon-bfcl-12-combo,34,190981,5988,196969,5,5,5,0,0,0,0
+B0-P,recon-bfcl-12-combo,31,189637,4398,194035,4,5,4,1,0,0,0
+Full Static Cache,recon-bfcl-12-combo,18,203352,4914,208266,5,5,5,0,0,0,0
+B0,recon-tau2-25-combo,43,332820,7245,340065,10,10,10,0,0,0,0
+B0-P,recon-tau2-25-combo,43,380839,9009,389848,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-25-combo,41,293194,7022,300216,10,10,10,0,0,0,0
+B0,recon-appworld-302c169_3-gain_tasks,25,96629,3316,99945,2,2,2,0,1,0,0
+B0-P,recon-appworld-302c169_3-gain_tasks,20,78109,2108,80217,2,2,2,0,1,0,0
+Full Static Cache,recon-appworld-302c169_3-gain_tasks,20,110822,3900,114722,2,2,2,0,1,0,0
+B0,recon-bfcl-12-refused_retry,24,121276,4851,126127,0,1,0,0,1,0,0
+B0-P,recon-bfcl-12-refused_retry,25,101610,2991,104601,1,1,1,0,0,0,0
+Full Static Cache,recon-bfcl-12-refused_retry,19,123181,3288,126469,1,1,1,0,0,0,0
+B0,recon-tau2-25-lost_request_unkeyed,29,160088,5604,165692,3,3,3,0,0,0,0
+B0-P,recon-tau2-25-lost_request_unkeyed,24,161287,3842,165129,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-25-lost_request_unkeyed,26,203031,6814,209845,3,3,3,0,0,0,0
+B0,recon-appworld-302c169_3-transient,16,52422,1336,53758,0,1,0,0,1,0,0
+B0-P,recon-appworld-302c169_3-transient,13,53324,7107,60431,0,1,0,0,1,0,0
+Full Static Cache,recon-appworld-302c169_3-transient,16,60342,1716,62058,0,1,0,1,1,0,0
+B0,recon-bfcl-12-catalog,12,100555,1131,101686,1,1,1,0,0,0,0
+B0-P,recon-bfcl-12-catalog,14,119007,1161,120168,1,1,1,0,0,0,0
+Full Static Cache,recon-bfcl-12-catalog,10,101068,1436,102504,1,1,1,0,0,0,0
+B0,recon-tau2-25-catalog,26,196240,3093,199333,3,3,3,0,0,0,0
+B0-P,recon-tau2-25-catalog,26,184901,3546,188447,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-25-catalog,20,322962,5350,328312,3,3,3,0,0,0,0
+B0,recon-appworld-0d8a4ee_3-combo,58,523908,12656,536564,5,5,5,0,1,0,0
+B0-P,recon-appworld-0d8a4ee_3-combo,52,449995,7336,457331,5,5,5,0,0,0,0
+Full Static Cache,recon-appworld-0d8a4ee_3-combo,47,523709,14355,538064,5,5,5,1,1,0,0
+B0,recon-bfcl-16-combo,33,182135,5908,188043,5,5,5,0,0,0,0
+B0-P,recon-bfcl-16-combo,35,201428,7240,208668,4,5,4,0,0,0,0
+Full Static Cache,recon-bfcl-16-combo,20,182027,5318,187345,4,5,4,0,1,0,0
+B0,recon-tau2-26-combo,43,421238,9385,430623,10,10,10,0,0,0,0
+B0-P,recon-tau2-26-combo,45,356294,8878,365172,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-26-combo,32,274374,7160,281534,10,10,10,2,0,0,0
+B0,recon-appworld-0d8a4ee_3-catalog,19,152755,3310,156065,1,1,1,0,1,0,0
+B0-P,recon-appworld-0d8a4ee_3-catalog,27,203125,2844,205969,1,1,1,1,0,0,0
+Full Static Cache,recon-appworld-0d8a4ee_3-catalog,20,153502,3059,156561,1,1,1,0,1,0,0
+B0,recon-bfcl-16-gain_revisit,22,108537,4519,113056,4,4,4,0,1,0,0
+B0-P,recon-bfcl-16-gain_revisit,31,149277,5110,154387,4,4,4,0,1,0,0
+Full Static Cache,recon-bfcl-16-gain_revisit,17,136787,5238,142025,4,4,4,1,0,0,0
+B0,recon-tau2-26-gain_sessions,54,304128,9552,313680,53,53,38,0,0,0,0
+B0-P,recon-tau2-26-gain_sessions,63,225539,8118,233657,52,53,38,1,0,0,0
+Full Static Cache,recon-tau2-26-gain_sessions,44,224885,8248,233133,53,53,40,0,0,0,0
+B0,recon-appworld-0d8a4ee_3-gain_handoff,30,204079,3716,207795,4,4,4,0,1,0,0
+B0-P,recon-appworld-0d8a4ee_3-gain_handoff,32,254137,6584,260721,4,4,4,0,0,0,0
+Full Static Cache,recon-appworld-0d8a4ee_3-gain_handoff,23,210235,3885,214120,4,4,4,1,1,0,0
+B0,recon-bfcl-16-gain_tasks,30,134474,7074,141548,2,2,2,0,1,0,0
+B0-P,recon-bfcl-16-gain_tasks,19,98801,2747,101548,2,2,2,0,0,0,0
+Full Static Cache,recon-bfcl-16-gain_tasks,27,102726,4134,106860,2,2,2,0,1,0,0
+B0,recon-tau2-26-gain_tasks,34,137347,4820,142167,4,4,4,0,0,0,0
+B0-P,recon-tau2-26-gain_tasks,30,194192,6829,201021,4,4,4,1,0,0,0
+Full Static Cache,recon-tau2-26-gain_tasks,28,143039,6081,149120,4,4,4,0,0,0,0
+B0,recon-appworld-37a8675_1-combo,63,615340,17861,633201,5,5,5,1,1,0,0
+B0-P,recon-appworld-37a8675_1-combo,50,545819,11101,556920,5,5,5,1,1,0,0
+Full Static Cache,recon-appworld-37a8675_1-combo,27,540841,8009,548850,5,5,5,1,1,0,0
+B0,recon-bfcl-34-combo,30,234463,6094,240557,5,5,5,0,0,0,0
+B0-P,recon-bfcl-34-combo,30,227778,4098,231876,5,5,5,0,0,0,0
+Full Static Cache,recon-bfcl-34-combo,19,244690,4754,249444,5,5,5,0,0,0,0
+B0,recon-tau2-27-combo,49,388861,6449,395310,10,10,10,1,0,0,0
+B0-P,recon-tau2-27-combo,37,356225,9366,365591,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-27-combo,28,382865,8114,390979,10,10,10,0,0,0,0
+B0,recon-appworld-37a8675_1-gain_tasks,24,231023,2856,233879,2,2,2,0,1,0,0
+B0-P,recon-appworld-37a8675_1-gain_tasks,22,226752,2945,229697,2,2,2,0,1,0,0
+Full Static Cache,recon-appworld-37a8675_1-gain_tasks,25,260986,3492,264478,2,2,2,0,1,0,0
+B0,recon-bfcl-34-transient,12,81168,1389,82557,1,1,1,0,0,0,0
+B0-P,recon-bfcl-34-transient,9,58144,1303,59447,1,1,1,0,0,0,0
+Full Static Cache,recon-bfcl-34-transient,10,73682,1471,75153,1,1,1,0,0,0,0
+B0,recon-tau2-27-lost_ack_unkeyed,22,147653,3637,151290,3,3,3,0,0,0,0
+B0-P,recon-tau2-27-lost_ack_unkeyed,23,226277,4302,230579,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-27-lost_ack_unkeyed,23,265910,5546,271456,3,3,3,0,0,0,0
+B0,recon-appworld-37a8675_1-refused_retry,51,401621,28615,430236,0,1,0,1,1,0,0
+B0-P,recon-appworld-37a8675_1-refused_retry,40,311067,8840,319907,0,1,0,0,1,0,0
+Full Static Cache,recon-appworld-37a8675_1-refused_retry,35,403876,8066,411942,0,1,0,1,1,0,0
+B0,recon-bfcl-34-catalog,12,111869,2441,114310,1,1,1,0,0,0,0
+B0-P,recon-bfcl-34-catalog,13,133853,1717,135570,1,1,1,0,0,0,0
+Full Static Cache,recon-bfcl-34-catalog,12,113342,2215,115557,1,1,1,0,0,0,0
+B0,recon-tau2-27-catalog,23,276190,5116,281306,3,3,3,2,0,0,0
+B0-P,recon-tau2-27-catalog,24,260125,3979,264104,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-27-catalog,22,294026,4151,298177,3,3,3,0,0,0,0
+B0,recon-appworld-383cbac_2-combo,3,37370,465,37835,0,5,0,1,,0,1
+B0-P,recon-appworld-383cbac_2-combo,40,470259,7073,477332,5,5,5,0,1,0,0
+Full Static Cache,recon-appworld-383cbac_2-combo,20,408994,6303,415297,5,5,5,1,1,0,0
+B0,recon-bfcl-41-combo,49,277496,10118,287614,9,9,9,0,0,0,0
+B0-P,recon-bfcl-41-combo,47,247754,6897,254651,9,9,9,0,0,0,0
+Full Static Cache,recon-bfcl-41-combo,28,282274,7972,290246,9,9,9,2,0,0,0
+B0,recon-tau2-28-combo,37,300235,7550,307785,10,10,10,0,1,0,0
+B0-P,recon-tau2-28-combo,36,328292,7045,335337,10,10,10,0,1,0,0
+Full Static Cache,recon-tau2-28-combo,25,236935,6772,243707,10,10,10,0,1,0,0
+B0,recon-appworld-383cbac_2-catalog,14,221095,8976,230071,1,1,1,0,1,0,0
+B0-P,recon-appworld-383cbac_2-catalog,15,210480,6090,216570,1,1,1,0,1,0,0
+Full Static Cache,recon-appworld-383cbac_2-catalog,12,196962,6978,203940,1,1,1,0,1,0,0
+B0,recon-bfcl-41-gain_fanout,30,139945,4234,144179,8,8,8,0,0,0,0
+B0-P,recon-bfcl-41-gain_fanout,31,148585,3301,151886,8,8,8,0,0,0,0
+Full Static Cache,recon-bfcl-41-gain_fanout,21,160287,3475,163762,8,8,8,1,0,0,0
+B0,recon-tau2-28-gain_pipeline,63,277282,12249,289531,61,62,51,0,1,0,0
+B0-P,recon-tau2-28-gain_pipeline,61,289597,8888,298485,61,62,47,0,1,0,0
+Full Static Cache,recon-tau2-28-gain_pipeline,42,248214,6833,255047,61,62,47,0,1,0,0
+B0,recon-appworld-383cbac_2-gain_sessions,24,257721,4466,262187,4,4,4,0,1,0,0
+B0-P,recon-appworld-383cbac_2-gain_sessions,24,279854,9736,289590,4,4,4,1,1,0,0
+Full Static Cache,recon-appworld-383cbac_2-gain_sessions,11,264273,10121,274394,4,4,4,0,1,0,0
+B0,recon-bfcl-41-gain_tasks,24,102477,2761,105238,4,4,4,0,0,0,0
+B0-P,recon-bfcl-41-gain_tasks,24,109227,2529,111756,4,4,4,0,0,0,0
+Full Static Cache,recon-bfcl-41-gain_tasks,24,109751,1981,111732,4,4,4,0,0,0,0
+B0,recon-tau2-28-gain_tasks,27,136197,4923,141120,4,4,4,0,1,0,0
+B0-P,recon-tau2-28-gain_tasks,27,156748,7984,164732,4,4,4,0,1,0,0
+Full Static Cache,recon-tau2-28-gain_tasks,19,164633,7449,172082,4,4,4,0,1,0,0
+B0,recon-appworld-530b157_2-combo,52,502767,32260,535027,5,5,5,0,0,0,0
+B0-P,recon-appworld-530b157_2-combo,50,544754,24597,569351,5,5,5,1,0,0,0
+Full Static Cache,recon-appworld-530b157_2-combo,32,621556,63108,684664,5,5,5,2,0,0,0
+B0,recon-bfcl-32-combo,33,250703,5285,255988,5,5,5,0,1,0,0
+B0-P,recon-bfcl-32-combo,31,226749,5060,231809,5,5,5,0,1,0,0
+Full Static Cache,recon-bfcl-32-combo,17,235103,5055,240158,5,5,5,0,1,0,0
+B0,recon-tau2-29-combo,45,358756,9175,367931,10,10,10,2,0,0,0
+B0-P,recon-tau2-29-combo,48,329395,9403,338798,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-29-combo,33,423926,10453,434379,10,10,10,0,0,0,0
+B0,recon-appworld-530b157_2-gain_tasks,23,205793,15851,221644,2,2,2,0,0,0,0
+B0-P,recon-appworld-530b157_2-gain_tasks,24,237506,14887,252393,2,2,2,0,0,0,0
+Full Static Cache,recon-appworld-530b157_2-gain_tasks,22,215500,27212,242712,2,2,2,2,0,0,0
+B0,recon-bfcl-32-refused_retry,21,146063,3274,149337,0,1,0,0,1,0,0
+B0-P,recon-bfcl-32-refused_retry,19,131649,4454,136103,0,1,0,0,1,0,0
+Full Static Cache,recon-bfcl-32-refused_retry,13,116674,3704,120378,0,1,0,0,1,0,0
+B0,recon-tau2-29-lost_request_unkeyed,25,135942,6380,142322,3,3,3,0,0,0,0
+B0-P,recon-tau2-29-lost_request_unkeyed,29,136841,6748,143589,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-29-lost_request_unkeyed,23,161826,4582,166408,3,3,3,0,0,0,0
+B0,recon-appworld-530b157_2-lost_ack_keyed,19,192137,17366,209503,1,1,1,0,0,0,0
+B0-P,recon-appworld-530b157_2-lost_ack_keyed,21,228193,22919,251112,1,1,1,0,1,0,0
+Full Static Cache,recon-appworld-530b157_2-lost_ack_keyed,17,144193,10730,154923,1,1,1,0,0,0,0
+B0,recon-bfcl-32-catalog,12,111748,3138,114886,1,1,1,0,1,0,0
+B0-P,recon-bfcl-32-catalog,14,133818,2989,136807,1,1,1,0,1,0,0
+Full Static Cache,recon-bfcl-32-catalog,9,101561,3431,104992,1,1,1,0,1,0,0
+B0,recon-tau2-29-catalog,28,279772,4088,283860,3,3,3,1,0,0,0
+B0-P,recon-tau2-29-catalog,32,304186,7208,311394,3,3,3,0,1,0,0
+Full Static Cache,recon-tau2-29-catalog,25,341061,5874,346935,3,3,3,0,0,0,0
+B0,recon-appworld-23cf851_2-combo,38,339879,5927,345806,5,5,5,0,1,0,0
+B0-P,recon-appworld-23cf851_2-combo,37,322755,4723,327478,5,5,5,0,1,0,0
+Full Static Cache,recon-appworld-23cf851_2-combo,14,296268,3849,300117,5,5,5,0,1,0,0
+B0,recon-bfcl-1-combo,36,180510,5957,186467,5,5,5,0,0,0,0
+B0-P,recon-bfcl-1-combo,45,219943,9346,229289,3,5,3,0,1,0,0
+Full Static Cache,recon-bfcl-1-combo,20,180307,4766,185073,4,5,4,0,0,0,0
+B0,recon-tau2-30-combo,45,336082,8355,344437,10,10,10,1,0,0,0
+B0-P,recon-tau2-30-combo,46,284463,6882,291345,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-30-combo,27,294929,8812,303741,10,10,10,1,0,0,0
+B0,recon-appworld-23cf851_2-catalog,10,133857,2046,135903,1,1,1,0,1,0,0
+B0-P,recon-appworld-23cf851_2-catalog,10,133983,3577,137560,1,1,1,0,1,0,0
+Full Static Cache,recon-appworld-23cf851_2-catalog,10,148867,2247,151114,1,1,1,1,1,0,0
+B0,recon-bfcl-1-gain_pipeline,23,107409,2851,110260,5,5,5,0,0,0,0
+B0-P,recon-bfcl-1-gain_pipeline,23,114234,2750,116984,5,5,5,0,0,0,0
+Full Static Cache,recon-bfcl-1-gain_pipeline,14,110260,3562,113822,5,5,5,0,0,0,0
+B0,recon-tau2-30-gain_fanout,68,243395,9300,252695,62,62,53,0,0,0,0
+B0-P,recon-tau2-30-gain_fanout,73,300871,8926,309797,62,62,43,0,0,0,0
+Full Static Cache,recon-tau2-30-gain_fanout,51,388676,10904,399580,62,62,50,0,0,0,0
+B0,recon-appworld-23cf851_2-gain_revisit,25,198052,4481,202533,4,4,4,0,1,0,0
+B0-P,recon-appworld-23cf851_2-gain_revisit,24,196958,4723,201681,4,4,4,0,1,0,0
+Full Static Cache,recon-appworld-23cf851_2-gain_revisit,10,144628,3275,147903,4,4,4,0,1,0,0
+B0,recon-bfcl-1-gain_tasks,21,97655,2971,100626,2,2,2,0,0,0,0
+B0-P,recon-bfcl-1-gain_tasks,20,92340,2164,94504,2,2,2,0,0,0,0
+Full Static Cache,recon-bfcl-1-gain_tasks,16,91347,2369,93716,2,2,2,0,0,0,0
+B0,recon-tau2-30-gain_tasks,34,206339,7947,214286,4,4,4,0,0,0,0
+B0-P,recon-tau2-30-gain_tasks,28,226422,4270,230692,4,4,4,0,0,0,0
+Full Static Cache,recon-tau2-30-gain_tasks,26,144247,4715,148962,4,4,4,0,0,0,0
+B0,recon-appworld-cf6abd2_2-gain_tasks,17,72138,1673,73811,2,2,2,1,0,0,0
+B0-P,recon-appworld-cf6abd2_2-gain_tasks,20,86546,1888,88434,2,2,2,1,0,0,0
+Full Static Cache,recon-appworld-cf6abd2_2-gain_tasks,18,79170,1587,80757,2,2,2,0,1,0,0
+B0,recon-bfcl-26-combo,34,190847,5310,196157,5,5,5,0,0,0,0
+B0-P,recon-bfcl-26-combo,34,186360,4915,191275,5,5,5,0,0,0,0
+Full Static Cache,recon-bfcl-26-combo,16,177934,4921,182855,4,5,4,0,0,0,0
+B0,recon-tau2-31-combo,58,427631,8374,436005,10,10,10,0,0,0,0
+B0-P,recon-tau2-31-combo,55,444219,11790,456009,10,10,10,1,0,0,0
+Full Static Cache,recon-tau2-31-combo,50,377056,7472,384528,10,10,10,0,0,0,0
+B0,recon-appworld-cf6abd2_2-transient,10,33541,821,34362,1,1,1,0,0,0,0
+B0-P,recon-appworld-cf6abd2_2-transient,9,32865,714,33579,1,1,1,0,0,0,0
+Full Static Cache,recon-appworld-cf6abd2_2-transient,8,37080,820,37900,1,1,1,1,0,0,0
+B0,recon-bfcl-26-transient,14,63065,1500,64565,1,1,1,0,0,0,0
+B0-P,recon-bfcl-26-transient,14,68618,1699,70317,1,1,1,0,0,0,0
+Full Static Cache,recon-bfcl-26-transient,12,68674,1344,70018,1,1,1,0,0,0,0
+B0,recon-tau2-31-refused_retry,35,237564,8022,245586,0,1,0,0,0,0,0
+B0-P,recon-tau2-31-refused_retry,37,450594,7470,458064,0,1,0,1,0,0,0
+Full Static Cache,recon-tau2-31-refused_retry,34,333818,8402,342220,0,1,0,0,0,0,0
+B0,recon-appworld-cf6abd2_2-catalog,9,74310,1262,75572,1,1,1,1,0,0,0
+B0-P,recon-appworld-cf6abd2_2-catalog,8,58056,670,58726,1,1,1,0,0,0,0
+Full Static Cache,recon-appworld-cf6abd2_2-catalog,9,67068,1108,68176,1,1,1,0,1,0,0
+B0,recon-bfcl-26-catalog,16,129844,1663,131507,1,1,1,0,0,0,0
+B0-P,recon-bfcl-26-catalog,14,111007,1532,112539,0,1,0,0,0,0,0
+Full Static Cache,recon-bfcl-26-catalog,11,101952,1677,103629,1,1,1,0,0,0,0
+B0,recon-tau2-31-catalog,43,325327,5413,330740,3,3,3,1,0,0,0
+B0-P,recon-tau2-31-catalog,33,283862,5042,288904,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-31-catalog,40,319094,5430,324524,3,3,3,1,0,0,0
+B0,recon-bfcl-14-combo,46,270177,6742,276919,9,9,9,0,0,0,0
+B0-P,recon-bfcl-14-combo,48,280096,9030,289126,9,9,9,0,1,0,0
+Full Static Cache,recon-bfcl-14-combo,30,294496,7873,302369,9,9,9,2,1,0,0
+B0,recon-tau2-32-combo,42,272189,7536,279725,10,10,10,1,0,0,0
+B0-P,recon-tau2-32-combo,50,365874,9636,375510,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-32-combo,32,254019,7194,261213,10,10,10,0,0,0,0
+B0,recon-bfcl-14-gain_handoff,25,125622,4055,129677,8,8,8,0,0,0,0
+B0-P,recon-bfcl-14-gain_handoff,26,141315,3122,144437,8,8,8,0,0,0,0
+Full Static Cache,recon-bfcl-14-gain_handoff,15,140455,3074,143529,8,8,8,0,0,0,0
+B0,recon-tau2-32-gain_sessions,66,258135,7264,265399,53,53,38,1,0,0,0
+B0-P,recon-tau2-32-gain_sessions,57,295648,8871,304519,52,53,35,0,0,0,0
+Full Static Cache,recon-tau2-32-gain_sessions,46,282208,9593,291801,53,53,38,0,0,0,0
+B0,recon-bfcl-14-gain_tasks,29,142867,3490,146357,4,4,4,0,1,0,0
+B0-P,recon-bfcl-14-gain_tasks,27,144689,2974,147663,4,4,4,0,0,0,0
+Full Static Cache,recon-bfcl-14-gain_tasks,21,109364,2372,111736,4,4,4,0,0,0,0
+B0,recon-tau2-32-gain_tasks,29,135518,4552,140070,4,4,4,0,0,0,0
+B0-P,recon-tau2-32-gain_tasks,40,121212,4396,125608,4,4,4,0,0,0,0
+Full Static Cache,recon-tau2-32-gain_tasks,29,196001,6604,202605,4,4,4,0,0,0,0
+B0,recon-bfcl-17-combo,41,237166,6996,244162,8,9,8,0,0,0,0
+B0-P,recon-bfcl-17-combo,41,211213,9137,220350,8,9,8,0,0,0,0
+Full Static Cache,recon-bfcl-17-combo,26,238809,5857,244666,8,9,8,0,0,0,0
+B0,recon-tau2-34-combo,52,346875,8803,355678,10,10,10,1,0,0,0
+B0-P,recon-tau2-34-combo,44,261824,6905,268729,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-34-combo,31,415202,12566,427768,10,10,10,0,0,0,0
+B0,recon-bfcl-17-lost_ack_unkeyed,16,99758,2957,102715,1,2,1,0,0,0,0
+B0-P,recon-bfcl-17-lost_ack_unkeyed,16,85960,2809,88769,1,2,1,0,0,0,0
+Full Static Cache,recon-bfcl-17-lost_ack_unkeyed,15,100984,2969,103953,1,2,1,0,0,0,0
+B0,recon-tau2-34-lost_ack_unkeyed,30,135343,5768,141111,3,3,3,0,0,0,0
+B0-P,recon-tau2-34-lost_ack_unkeyed,26,320135,7361,327496,3,3,3,1,0,0,0
+Full Static Cache,recon-tau2-34-lost_ack_unkeyed,28,166570,5400,171970,3,3,3,0,0,0,0
+B0,recon-bfcl-17-catalog,19,152073,2515,154588,2,2,2,0,0,0,0
+B0-P,recon-bfcl-17-catalog,17,132373,2015,134388,2,2,2,0,0,0,0
+Full Static Cache,recon-bfcl-17-catalog,14,161874,2536,164410,2,2,2,1,0,0,0
+B0,recon-tau2-34-catalog,24,390051,5644,395695,3,3,3,0,0,0,0
+B0-P,recon-tau2-34-catalog,28,283116,5126,288242,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-34-catalog,24,261541,5292,266833,2,3,2,0,0,0,0
+B0,recon-bfcl-36-combo,40,255018,6421,261439,4,5,4,0,1,0,0
+B0-P,recon-bfcl-36-combo,36,226039,5678,231717,4,5,4,1,1,0,0
+Full Static Cache,recon-bfcl-36-combo,23,287642,6425,294067,4,5,4,2,1,0,0
+B0,recon-tau2-35-combo,41,424854,10528,435382,10,10,10,1,0,0,0
+B0-P,recon-tau2-35-combo,46,368242,13336,381578,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-35-combo,34,221576,6483,228059,10,10,10,0,0,0,0
+B0,recon-bfcl-36-gain_sessions,23,130560,3175,133735,4,4,4,0,1,0,0
+B0-P,recon-bfcl-36-gain_sessions,25,172872,3362,176234,4,4,4,0,1,0,0
+Full Static Cache,recon-bfcl-36-gain_sessions,17,149436,3274,152710,4,4,4,0,1,0,0
+B0,recon-tau2-35-gain_pipeline,64,276714,10883,287597,61,62,32,0,0,0,0
+B0-P,recon-tau2-35-gain_pipeline,63,419996,12969,432965,61,62,47,0,0,0,0
+Full Static Cache,recon-tau2-35-gain_pipeline,46,241451,8967,250418,61,62,47,0,0,0,0
+B0,recon-bfcl-36-gain_tasks,20,113415,3405,116820,2,2,2,0,1,0,0
+B0-P,recon-bfcl-36-gain_tasks,21,117214,3912,121126,2,2,2,0,1,0,0
+Full Static Cache,recon-bfcl-36-gain_tasks,19,115387,2552,117939,2,2,2,0,0,0,0
+B0,recon-tau2-35-gain_tasks,29,221361,5633,226994,4,4,4,0,0,0,0
+B0-P,recon-tau2-35-gain_tasks,34,158431,5574,164005,4,4,4,0,0,0,0
+Full Static Cache,recon-tau2-35-gain_tasks,30,195864,6921,202785,4,4,4,0,0,0,0
+B0,recon-bfcl-159-lost_request_keyed,16,96629,6010,102639,1,1,1,0,1,0,0
+B0-P,recon-bfcl-159-lost_request_keyed,14,75682,3239,78921,1,1,1,0,1,0,0
+Full Static Cache,recon-bfcl-159-lost_request_keyed,8,60072,2234,62306,1,1,1,0,1,0,0
+B0,recon-tau2-37-combo,50,290467,8255,298722,10,10,10,0,0,0,0
+B0-P,recon-tau2-37-combo,42,350806,9340,360146,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-37-combo,37,393700,8151,401851,10,10,10,0,0,0,0
+B0,recon-bfcl-159-catalog,10,79484,2043,81527,1,1,1,0,1,0,0
+B0-P,recon-bfcl-159-catalog,10,79438,2282,81720,1,1,1,0,1,0,0
+Full Static Cache,recon-bfcl-159-catalog,8,70833,6624,77457,1,1,1,0,1,0,0
+B0,recon-tau2-37-lost_request_unkeyed,23,299022,5768,304790,3,3,3,0,0,0,0
+B0-P,recon-tau2-37-lost_request_unkeyed,22,191851,8963,200814,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-37-lost_request_unkeyed,25,326855,5459,332314,3,3,3,1,0,0,0
+B0,recon-bfcl-159-gain_pipeline,63,103586,5964,109550,52,52,0,0,1,0,0
+B0-P,recon-bfcl-159-gain_pipeline,62,115331,9581,124912,52,52,0,0,1,0,0
+Full Static Cache,recon-bfcl-159-gain_pipeline,21,103856,6557,110413,52,52,0,0,1,0,0
+B0,recon-tau2-37-catalog,23,322549,4911,327460,3,3,3,0,0,0,0
+B0-P,recon-tau2-37-catalog,33,234021,5104,239125,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-37-catalog,23,332644,6462,339106,3,3,3,1,0,0,0
+B0,recon-bfcl-157-gain_tasks,14,95148,2303,97451,2,2,2,0,0,0,0
+B0-P,recon-bfcl-157-gain_tasks,15,103192,2086,105278,2,2,2,0,0,0,0
+Full Static Cache,recon-bfcl-157-gain_tasks,34,101793,10567,112360,2,2,2,0,0,0,0
+B0,recon-tau2-38-combo,43,349171,6550,355721,9,10,9,0,0,0,0
+B0-P,recon-tau2-38-combo,42,356539,8254,364793,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-38-combo,35,367521,7776,375297,10,10,10,0,0,0,0
+B0,recon-bfcl-157-transient,8,52022,2258,54280,1,1,1,0,0,0,0
+B0-P,recon-bfcl-157-transient,12,68903,3183,72086,1,1,1,0,0,0,0
+Full Static Cache,recon-bfcl-157-transient,7,52472,4167,56639,1,1,1,0,0,0,0
+B0,recon-tau2-38-gain_fanout,68,297242,7495,304737,62,62,47,1,0,0,0
+B0-P,recon-tau2-38-gain_fanout,73,318443,8186,326629,62,62,47,2,0,0,0
+Full Static Cache,recon-tau2-38-gain_fanout,60,343519,9561,353080,62,62,47,0,0,0,0
+B0,recon-bfcl-157-catalog,10,103036,2080,105116,1,1,1,0,0,0,0
+B0-P,recon-bfcl-157-catalog,10,103691,3296,106987,1,1,1,0,0,0,0
+Full Static Cache,recon-bfcl-157-catalog,8,93474,2438,95912,1,1,1,0,0,0,0
+B0,recon-tau2-38-gain_tasks,29,156441,3449,159890,4,4,4,0,0,0,0
+B0-P,recon-tau2-38-gain_tasks,26,180717,4077,184794,4,4,4,0,0,0,0
+Full Static Cache,recon-tau2-38-gain_tasks,36,201589,3715,205304,4,4,4,0,0,0,0
+B0,recon-tau2-39-combo,51,285366,7718,293084,10,10,10,0,0,0,0
+B0-P,recon-tau2-39-combo,46,262428,8854,271282,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-39-combo,35,316533,8529,325062,10,10,10,0,0,0,0
+B0,recon-tau2-39-lost_ack_unkeyed,28,150181,5042,155223,3,3,3,0,0,0,0
+B0-P,recon-tau2-39-lost_ack_unkeyed,29,214057,6658,220715,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-39-lost_ack_unkeyed,25,257373,7702,265075,3,3,3,0,0,0,0
+B0,recon-tau2-39-catalog,29,293152,7808,300960,3,3,3,0,0,0,0
+B0-P,recon-tau2-39-catalog,27,389951,6368,396319,3,3,3,1,0,0,0
+Full Static Cache,recon-tau2-39-catalog,36,256954,5618,262572,3,3,3,0,0,0,0
+B0,recon-bfcl-179-catalog,14,108817,4116,112933,1,1,1,0,1,0,0
+B0-P,recon-bfcl-179-catalog,17,121792,4504,126296,1,1,1,0,1,0,0
+Full Static Cache,recon-bfcl-179-catalog,13,130659,8115,138774,1,1,1,0,1,0,0
+B0,recon-tau2-40-combo,43,401561,9102,410663,10,10,10,0,0,0,0
+B0-P,recon-tau2-40-combo,46,355615,7976,363591,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-40-combo,29,381990,7715,389705,10,10,10,0,0,0,0
+B0,recon-bfcl-179-gain_sessions,54,130505,8392,138897,43,43,0,0,1,0,0
+B0-P,recon-bfcl-179-gain_sessions,54,130263,10932,141195,43,43,0,1,1,0,0
+Full Static Cache,recon-bfcl-179-gain_sessions,23,114451,12618,127069,43,43,0,0,1,0,0
+B0,recon-tau2-40-gain_sessions,59,232082,7217,239299,53,53,41,1,0,0,0
+B0-P,recon-tau2-40-gain_sessions,55,236910,7303,244213,53,53,35,0,0,0,0
+Full Static Cache,recon-tau2-40-gain_sessions,48,256718,7085,263803,53,53,38,0,0,0,0
+B0,recon-bfcl-179-gain_tasks,18,93914,3748,97662,2,2,2,0,1,0,0
+B0-P,recon-bfcl-179-gain_tasks,19,94084,7538,101622,2,2,2,0,1,0,0
+Full Static Cache,recon-bfcl-179-gain_tasks,20,97831,4749,102580,2,2,2,0,1,0,0
+B0,recon-tau2-40-gain_tasks,26,211967,7035,219002,4,4,4,0,0,0,0
+B0-P,recon-tau2-40-gain_tasks,29,186256,3846,190102,4,4,4,0,0,0,0
+Full Static Cache,recon-tau2-40-gain_tasks,32,225011,5584,230595,4,4,4,0,0,0,0
+B0,recon-bfcl-154-lost_request_keyed,19,140967,5078,146045,2,2,2,0,0,0,0
+B0-P,recon-bfcl-154-lost_request_keyed,20,147278,4164,151442,2,2,2,0,0,0,0
+Full Static Cache,recon-bfcl-154-lost_request_keyed,21,178318,9167,187485,2,2,2,0,0,0,0
+B0,recon-tau2-42-combo,55,340713,7761,348474,9,10,9,0,0,0,0
+B0-P,recon-tau2-42-combo,50,290472,8013,298485,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-42-combo,45,362862,8907,371769,10,10,10,0,0,0,0
+B0,recon-bfcl-154-catalog,18,179836,4241,184077,2,2,2,0,0,0,0
+B0-P,recon-bfcl-154-catalog,20,180661,3807,184468,2,2,2,0,0,0,0
+Full Static Cache,recon-bfcl-154-catalog,11,148283,3453,151736,2,2,2,0,0,0,0
+B0,recon-tau2-42-lost_request_unkeyed,30,270825,8258,279083,3,3,3,1,0,0,0
+B0-P,recon-tau2-42-lost_request_unkeyed,26,186138,3335,189473,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-42-lost_request_unkeyed,27,174902,6238,181140,3,3,3,0,0,0,0
+B0,recon-bfcl-154-gain_sessions,77,231186,14253,245439,51,51,8,0,0,0,0
+B0-P,recon-bfcl-154-gain_sessions,65,176895,7727,184622,51,51,8,0,0,0,0
+Full Static Cache,recon-bfcl-154-gain_sessions,40,185147,8858,194005,51,51,8,0,0,0,0
+B0,recon-tau2-42-catalog,32,297951,3873,301824,3,3,3,0,0,0,0
+B0-P,recon-tau2-42-catalog,26,421714,3420,425134,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-42-catalog,22,228349,3635,231984,3,3,3,0,0,0,0
+B0,recon-bfcl-153-gain_tasks,20,117183,4789,121972,2,2,2,0,0,0,0
+B0-P,recon-bfcl-153-gain_tasks,18,101811,3882,105693,2,2,2,0,0,0,0
+Full Static Cache,recon-bfcl-153-gain_tasks,15,95191,2734,97925,2,2,2,0,0,0,0
+B0,recon-tau2-43-combo,35,236173,6036,242209,10,10,10,0,1,0,0
+B0-P,recon-tau2-43-combo,35,229184,4489,233673,10,10,10,0,1,0,0
+Full Static Cache,recon-tau2-43-combo,24,278000,6960,284960,10,10,10,0,1,0,0
+B0,recon-bfcl-153-lost_ack_keyed,16,96826,2373,99199,1,1,1,0,0,0,0
+B0-P,recon-bfcl-153-lost_ack_keyed,16,103672,4497,108169,1,1,1,0,0,0,0
+Full Static Cache,recon-bfcl-153-lost_ack_keyed,10,82904,2393,85297,1,1,1,0,0,0,0
+B0,recon-tau2-43-gain_fanout,66,228504,7238,235742,62,62,41,0,1,0,0
+B0-P,recon-tau2-43-gain_fanout,61,255602,9042,264644,62,62,45,0,1,0,0
+Full Static Cache,recon-tau2-43-gain_fanout,41,236361,7085,243446,62,62,47,0,1,0,0
+B0,recon-bfcl-153-catalog,14,136421,2568,138989,1,1,1,1,0,0,0
+B0-P,recon-bfcl-153-catalog,14,126354,2434,128788,1,1,1,0,0,0,0
+Full Static Cache,recon-bfcl-153-catalog,10,127318,3584,130902,1,1,1,0,0,0,0
+B0,recon-tau2-43-gain_tasks,22,107564,2222,109786,4,4,4,0,1,0,0
+B0-P,recon-tau2-43-gain_tasks,22,101601,2395,103996,4,4,4,0,1,0,0
+Full Static Cache,recon-tau2-43-gain_tasks,22,179004,5187,184191,4,4,4,0,1,0,0
+B0,recon-bfcl-192-gain_fanout,72,128041,8810,136851,52,52,0,0,0,0,0
+B0-P,recon-bfcl-192-gain_fanout,70,135518,5750,141268,52,52,0,0,0,0,0
+Full Static Cache,recon-bfcl-192-gain_fanout,24,134714,6248,140962,52,52,0,0,0,0,0
+B0,recon-tau2-44-combo,62,429417,11458,440875,10,10,10,1,0,0,0
+B0-P,recon-tau2-44-combo,54,491215,12476,503691,10,10,10,1,0,0,0
+Full Static Cache,recon-tau2-44-combo,38,446023,11394,457417,10,10,10,0,0,0,0
+B0,recon-bfcl-192-gain_tasks,20,100317,4392,104709,2,2,2,0,0,0,0
+B0-P,recon-bfcl-192-gain_tasks,21,106915,4263,111178,2,2,2,0,0,0,0
+Full Static Cache,recon-bfcl-192-gain_tasks,17,101625,3798,105423,2,2,2,0,0,0,0
+B0,recon-tau2-44-lost_ack_keyed,32,165971,10586,176557,3,3,3,0,0,0,0
+B0-P,recon-tau2-44-lost_ack_keyed,36,225880,8119,233999,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-44-lost_ack_keyed,33,260035,7077,267112,3,3,3,0,0,0,0
+B0,recon-bfcl-192-lost_ack_keyed,18,114772,3885,118657,1,1,1,1,0,0,0
+B0-P,recon-bfcl-192-lost_ack_keyed,17,95647,4020,99667,1,1,1,0,0,0,0
+Full Static Cache,recon-bfcl-192-lost_ack_keyed,11,80885,3430,84315,1,1,1,0,0,0,0
+B0,recon-tau2-44-catalog,40,221989,8289,230278,3,3,3,0,0,0,0
+B0-P,recon-tau2-44-catalog,34,204443,4353,208796,2,3,2,0,0,0,0
+Full Static Cache,recon-tau2-44-catalog,32,354082,10295,364377,3,3,3,0,0,0,0
+B0,recon-bfcl-172-catalog,16,161797,3036,164833,1,1,1,0,1,0,0
+B0-P,recon-bfcl-172-catalog,13,128507,2469,130976,1,1,1,0,0,0,0
+Full Static Cache,recon-bfcl-172-catalog,11,150831,3130,153961,1,1,1,1,1,0,0
+B0,recon-tau2-45-combo,43,321497,10615,332112,10,10,10,0,0,0,0
+B0-P,recon-tau2-45-combo,49,284590,9543,294133,10,10,10,1,0,0,0
+Full Static Cache,recon-tau2-45-combo,38,290502,8775,299277,10,10,10,0,0,0,0
+B0,recon-bfcl-172-gain_pipeline,66,161850,6709,168559,52,52,0,0,0,0,0
+B0-P,recon-bfcl-172-gain_pipeline,67,162784,6232,169016,47,52,0,0,0,0,0
+Full Static Cache,recon-bfcl-172-gain_pipeline,23,170743,6851,177594,52,52,0,0,0,0,0
+B0,recon-tau2-45-gain_pipeline,82,307640,10184,317824,61,62,47,0,0,0,0
+B0-P,recon-tau2-45-gain_pipeline,78,312325,15643,327968,61,62,47,0,0,0,0
+Full Static Cache,recon-tau2-45-gain_pipeline,7,87105,3401,90506,0,62,0,1,,0,1
+B0,recon-bfcl-172-gain_tasks,20,146658,3618,150276,2,2,2,1,1,0,0
+B0-P,recon-bfcl-172-gain_tasks,20,115418,3322,118740,2,2,2,0,0,0,0
+Full Static Cache,recon-bfcl-172-gain_tasks,16,132004,3054,135058,2,2,2,0,1,0,0
+B0,recon-tau2-45-gain_tasks,31,246624,8374,254998,4,4,4,0,0,0,0
+B0-P,recon-tau2-45-gain_tasks,33,192820,12245,205065,4,4,4,2,0,0,0
+Full Static Cache,recon-tau2-45-gain_tasks,33,331122,9648,340770,4,4,4,1,0,0,0
+B0,recon-bfcl-134-transient,14,75793,1610,77403,1,1,1,0,0,0,0
+B0-P,recon-bfcl-134-transient,14,90937,1983,92920,1,1,1,2,0,0,0
+Full Static Cache,recon-bfcl-134-transient,11,75269,1664,76933,1,1,1,0,0,0,0
+B0,recon-tau2-46-combo,41,259299,7113,266412,10,10,10,0,0,0,0
+B0-P,recon-tau2-46-combo,44,254658,8708,263366,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-46-combo,38,250040,6116,256156,10,10,10,1,0,0,0
+B0,recon-bfcl-134-catalog,14,116500,1509,118009,2,2,2,0,0,0,0
+B0-P,recon-bfcl-134-catalog,16,138573,2318,140891,2,2,2,0,0,0,0
+Full Static Cache,recon-bfcl-134-catalog,12,128638,1900,130538,2,2,2,0,0,0,0
+B0,recon-tau2-46-refused_retry,25,174175,5691,179866,1,1,1,0,0,0,0
+B0-P,recon-tau2-46-refused_retry,31,194313,5243,199556,1,1,1,1,0,0,0
+Full Static Cache,recon-tau2-46-refused_retry,26,271453,6347,277800,1,1,1,0,0,0,0
+B0,recon-bfcl-134-gain_revisit,26,147145,3598,150743,7,7,7,0,1,0,0
+B0-P,recon-bfcl-134-gain_revisit,24,135105,2914,138019,7,7,7,0,0,0,0
+Full Static Cache,recon-bfcl-134-gain_revisit,16,128563,3724,132287,7,7,7,0,0,0,0
+B0,recon-tau2-46-catalog,30,264394,6223,270617,2,3,2,1,0,0,0
+B0-P,recon-tau2-46-catalog,29,234600,4075,238675,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-46-catalog,20,324001,6674,330675,3,3,3,0,0,0,0
+B0,recon-bfcl-95-gain_tasks,26,143520,3294,146814,4,4,4,0,0,0,0
+B0-P,recon-bfcl-95-gain_tasks,28,156257,3321,159578,4,4,4,1,0,0,0
+Full Static Cache,recon-bfcl-95-gain_tasks,24,161469,3865,165334,4,4,4,0,0,0,0
+B0,recon-tau2-47-combo,43,333352,6633,339985,10,10,10,0,0,0,0
+B0-P,recon-tau2-47-combo,40,347907,8904,356811,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-47-combo,32,280333,6336,286669,10,10,10,0,0,0,0
+B0,recon-bfcl-95-lost_request_unkeyed,25,157199,3457,160656,3,3,3,0,1,0,0
+B0-P,recon-bfcl-95-lost_request_unkeyed,25,159113,3858,162971,3,3,3,0,1,0,0
+Full Static Cache,recon-bfcl-95-lost_request_unkeyed,20,166765,4742,171507,3,3,3,0,1,0,0
+B0,recon-tau2-47-gain_pipeline,58,324162,9578,333740,61,62,52,0,0,0,0
+B0-P,recon-tau2-47-gain_pipeline,63,275807,8291,284098,61,62,47,0,0,0,0
+Full Static Cache,recon-tau2-47-gain_pipeline,45,315033,9115,324148,61,62,52,0,0,0,0
+B0,recon-bfcl-95-catalog,22,205681,2287,207968,3,3,3,0,1,0,0
+B0-P,recon-bfcl-95-catalog,21,194354,2783,197137,3,3,3,0,0,0,0
+Full Static Cache,recon-bfcl-95-catalog,16,215315,3371,218686,3,3,3,0,0,0,0
+B0,recon-tau2-47-gain_tasks,27,182034,4483,186517,4,4,4,0,0,0,0
+B0-P,recon-tau2-47-gain_tasks,32,157648,3937,161585,4,4,4,0,0,0,0
+Full Static Cache,recon-tau2-47-gain_tasks,27,222005,5503,227508,4,4,4,0,0,0,0
+B0,recon-bfcl-144-gain_handoff,16,91274,1578,92852,7,7,7,0,0,0,0
+B0-P,recon-bfcl-144-gain_handoff,15,91839,1477,93316,7,7,7,0,0,0,0
+Full Static Cache,recon-bfcl-144-gain_handoff,8,91815,1751,93566,7,7,7,0,0,0,0
+B0,recon-tau2-48-combo,49,346464,7589,354053,10,10,10,0,0,0,0
+B0-P,recon-tau2-48-combo,48,281827,8159,289986,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-48-combo,28,341358,6945,348303,10,10,10,0,0,0,0
+B0,recon-bfcl-144-gain_tasks,14,76876,1461,78337,3,3,3,0,0,0,0
+B0-P,recon-bfcl-144-gain_tasks,15,84121,1561,85682,3,3,3,0,0,0,0
+Full Static Cache,recon-bfcl-144-gain_tasks,16,70459,1309,71768,3,3,3,0,1,0,0
+B0,recon-tau2-48-lost_ack_keyed,27,175614,5723,181337,3,3,3,0,0,0,0
+B0-P,recon-tau2-48-lost_ack_keyed,24,188060,5446,193506,3,3,3,1,0,0,0
+Full Static Cache,recon-tau2-48-lost_ack_keyed,25,173476,4797,178273,3,3,3,0,0,0,0
+B0,recon-bfcl-144-transient,7,32199,611,32810,1,1,1,0,0,0,0
+B0-P,recon-bfcl-144-transient,7,32430,702,33132,1,1,1,0,0,0,0
+Full Static Cache,recon-bfcl-144-transient,6,32403,778,33181,1,1,1,0,0,0,0
+B0,recon-tau2-48-catalog,32,252024,2922,254946,2,3,2,1,0,0,0
+B0-P,recon-tau2-48-catalog,34,236740,2855,239595,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-48-catalog,21,355570,4982,360552,3,3,3,0,0,0,0
+B0,recon-bfcl-101-catalog,15,124202,2721,126923,3,3,3,0,1,0,0
+B0-P,recon-bfcl-101-catalog,14,124105,1768,125873,3,3,3,0,0,0,0
+Full Static Cache,recon-bfcl-101-catalog,9,114517,1949,116466,3,3,3,0,0,0,0
+B0,recon-tau2-49-combo,55,342995,9131,352126,10,10,10,0,0,0,0
+B0-P,recon-tau2-49-combo,64,365881,7427,373308,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-49-combo,41,495124,10658,505782,10,10,10,0,0,0,0
+B0,recon-bfcl-101-gain_handoff,22,110311,2675,112986,11,11,8,1,0,0,0
+B0-P,recon-bfcl-101-gain_handoff,21,113114,2813,115927,11,11,9,0,0,0,0
+Full Static Cache,recon-bfcl-101-gain_handoff,13,106466,2633,109099,11,11,8,0,0,0,0
+B0,recon-tau2-49-gain_fanout,87,308315,13002,321317,62,62,50,0,0,0,0
+B0-P,recon-tau2-49-gain_fanout,75,341025,11202,352227,62,62,37,0,0,0,0
+Full Static Cache,recon-tau2-49-gain_fanout,54,349739,9476,359215,62,62,47,0,0,0,0
+B0,recon-bfcl-101-gain_tasks,21,91590,2493,94083,5,5,4,0,0,0,0
+B0-P,recon-bfcl-101-gain_tasks,24,98295,2500,100795,5,5,4,0,0,0,0
+Full Static Cache,recon-bfcl-101-gain_tasks,20,85716,2189,87905,5,5,4,0,1,0,0
+B0,recon-tau2-49-gain_tasks,34,207263,6493,213756,4,4,4,0,0,0,0
+B0-P,recon-tau2-49-gain_tasks,38,390184,7758,397942,4,4,4,0,0,0,0
+Full Static Cache,recon-tau2-49-gain_tasks,36,167569,5987,173556,4,4,4,1,0,0,0
+B0,recon-bfcl-142-lost_request_keyed,23,112241,9312,121553,2,2,2,1,0,0,0
+B0-P,recon-bfcl-142-lost_request_keyed,21,94292,5334,99626,2,2,2,0,0,0,0
+Full Static Cache,recon-bfcl-142-lost_request_keyed,12,68981,1685,70666,2,2,2,0,0,0,0
+B0,recon-tau2-51-combo,43,330307,7634,337941,10,10,10,0,0,0,0
+B0-P,recon-tau2-51-combo,45,461900,7953,469853,10,10,10,1,0,0,0
+Full Static Cache,recon-tau2-51-combo,31,397817,6895,404712,10,10,10,0,0,0,0
+B0,recon-bfcl-142-catalog,16,128019,1747,129766,2,2,2,0,0,0,0
+B0-P,recon-bfcl-142-catalog,15,120198,1320,121518,2,2,2,0,0,0,0
+Full Static Cache,recon-bfcl-142-catalog,9,103428,1773,105201,2,2,2,0,0,0,0
+B0,recon-tau2-51-lost_ack_unkeyed,22,284722,4674,289396,3,3,3,0,0,0,0
+B0-P,recon-tau2-51-lost_ack_unkeyed,21,270064,5067,275131,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-51-lost_ack_unkeyed,17,245364,3922,249286,3,3,3,1,1,0,0
+B0,recon-bfcl-142-gain_revisit,30,133561,4346,137907,7,7,7,0,0,0,0
+B0-P,recon-bfcl-142-gain_revisit,29,115809,5068,120877,7,7,7,0,1,0,0
+Full Static Cache,recon-bfcl-142-gain_revisit,21,136023,4970,140993,7,7,7,0,1,0,0
+B0,recon-tau2-51-catalog,25,396433,3726,400159,3,3,3,0,0,0,0
+B0-P,recon-tau2-51-catalog,25,381681,3632,385313,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-51-catalog,24,353331,3751,357082,3,3,3,0,0,0,0
+B0,recon-bfcl-130-gain_tasks,24,106410,3081,109491,3,3,3,0,1,0,0
+B0-P,recon-bfcl-130-gain_tasks,19,88938,2167,91105,3,3,3,0,0,0,0
+Full Static Cache,recon-bfcl-130-gain_tasks,19,90278,1864,92142,3,3,3,0,1,0,0
+B0,recon-tau2-52-combo,43,370475,12292,382767,10,10,10,0,0,0,0
+B0-P,recon-tau2-52-combo,44,384122,9405,393527,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-52-combo,31,332992,7031,340023,10,10,10,1,0,0,0
+B0,recon-bfcl-130-lost_request_keyed,21,109036,4954,113990,2,2,2,0,0,0,0
+B0-P,recon-bfcl-130-lost_request_keyed,24,114537,6759,121296,2,2,2,0,0,0,0
+Full Static Cache,recon-bfcl-130-lost_request_keyed,10,74649,1945,76594,2,2,2,0,0,0,0
+B0,recon-tau2-52-gain_sessions,54,303895,12056,315951,53,53,40,0,0,0,0
+B0-P,recon-tau2-52-gain_sessions,60,273250,8304,281554,52,53,38,0,0,0,0
+Full Static Cache,recon-tau2-52-gain_sessions,42,310080,7673,317753,46,53,34,0,0,0,0
+B0,recon-bfcl-130-catalog,15,121428,1755,123183,2,2,2,0,0,0,0
+B0-P,recon-bfcl-130-catalog,15,121790,2192,123982,2,2,2,0,0,0,0
+Full Static Cache,recon-bfcl-130-catalog,8,104814,2535,107349,2,2,2,0,1,0,0
+B0,recon-tau2-52-gain_tasks,25,248594,23642,272236,4,4,4,0,0,0,0
+B0-P,recon-tau2-52-gain_tasks,11,88014,2890,90904,0,4,0,1,,0,1
+Full Static Cache,recon-tau2-52-gain_tasks,29,252419,4722,257141,4,4,4,0,0,0,0
+B0,recon-tau2-53-combo,41,381358,8502,389860,10,10,10,0,0,0,0
+B0-P,recon-tau2-53-combo,41,287801,7385,295186,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-53-combo,26,368577,7757,376334,10,10,10,0,0,0,0
+B0,recon-tau2-53-refused_retry,26,274117,6450,280567,1,1,1,0,0,0,0
+B0-P,recon-tau2-53-refused_retry,29,193368,6098,199466,1,1,1,0,0,0,0
+Full Static Cache,recon-tau2-53-refused_retry,26,212432,5389,217821,1,1,1,0,0,0,0
+B0,recon-tau2-53-catalog,23,259826,5038,264864,3,3,3,0,0,0,0
+B0-P,recon-tau2-53-catalog,22,225792,4468,230260,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-53-catalog,25,228900,3587,232487,2,3,2,0,0,0,0
+B0,recon-tau2-54-combo,39,278669,7345,286014,10,10,10,0,0,0,0
+B0-P,recon-tau2-54-combo,39,371349,13958,385307,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-54-combo,33,338251,8892,347143,10,10,10,0,0,0,0
+B0,recon-tau2-54-gain_sessions,65,286649,8584,295233,53,53,32,0,0,0,0
+B0-P,recon-tau2-54-gain_sessions,54,327971,11506,339477,53,53,38,1,0,0,0
+Full Static Cache,recon-tau2-54-gain_sessions,48,227017,8371,235388,51,53,23,1,0,0,0
+B0,recon-tau2-54-gain_tasks,34,169165,5769,174934,4,4,4,0,0,0,0
+B0-P,recon-tau2-54-gain_tasks,35,147444,4378,151822,4,4,4,0,0,0,0
+Full Static Cache,recon-tau2-54-gain_tasks,32,275726,7915,283641,4,4,4,0,0,0,0
+B0,recon-tau2-55-combo,47,278045,6601,284646,10,10,10,0,0,0,0
+B0-P,recon-tau2-55-combo,47,349161,9790,358951,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-55-combo,43,290238,7811,298049,10,10,10,1,0,0,0
+B0,recon-tau2-55-lost_request_keyed,29,194859,8290,203149,3,3,3,0,0,0,0
+B0-P,recon-tau2-55-lost_request_keyed,30,192378,4485,196863,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-55-lost_request_keyed,24,94434,3553,97987,3,3,3,0,0,0,0
+B0,recon-tau2-55-catalog,34,306766,4166,310932,3,3,3,0,0,0,0
+B0-P,recon-tau2-55-catalog,35,249928,4387,254315,2,3,2,0,0,0,0
+Full Static Cache,recon-tau2-55-catalog,30,316043,5871,321914,3,3,3,0,0,0,0
+B0,recon-tau2-56-combo,52,402262,9495,411757,10,10,10,1,0,0,0
+B0-P,recon-tau2-56-combo,57,406061,10185,416246,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-56-combo,47,336834,10120,346954,10,10,10,0,0,0,0
+B0,recon-tau2-56-gain_pipeline,75,290995,10945,301940,61,62,47,1,0,0,0
+B0-P,recon-tau2-56-gain_pipeline,80,302847,10612,313459,61,62,43,0,0,0,0
+Full Static Cache,recon-tau2-56-gain_pipeline,60,318122,14802,332924,61,62,55,0,0,0,0
+B0,recon-tau2-56-gain_tasks,39,298415,9568,307983,4,4,4,0,0,0,0
+B0-P,recon-tau2-56-gain_tasks,35,181266,7410,188676,4,4,4,1,0,0,0
+Full Static Cache,recon-tau2-56-gain_tasks,49,183566,5499,189065,4,4,4,0,0,0,0
+B0,recon-tau2-57-combo,57,302824,9669,312493,10,10,10,0,0,0,0
+B0-P,recon-tau2-57-combo,54,533811,11020,544831,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-57-combo,40,354558,11224,365782,10,10,10,0,0,0,0
+B0,recon-tau2-57-refused_retry,38,332629,11066,343695,0,1,0,1,0,0,0
+B0-P,recon-tau2-57-refused_retry,39,195936,8328,204264,0,1,0,0,0,0,0
+Full Static Cache,recon-tau2-57-refused_retry,39,226838,7668,234506,0,1,0,1,0,0,0
+B0,recon-tau2-57-catalog,37,219747,4698,224445,3,3,3,0,0,0,0
+B0-P,recon-tau2-57-catalog,35,241772,7321,249093,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-57-catalog,31,467903,7430,475333,3,3,3,0,0,0,0
+B0,recon-tau2-58-combo,44,356794,9150,365944,10,10,10,0,0,0,0
+B0-P,recon-tau2-58-combo,51,413545,13583,427128,10,10,10,0,1,0,0
+Full Static Cache,recon-tau2-58-combo,34,455621,9796,465417,10,10,10,0,0,0,0
+B0,recon-tau2-58-gain_fanout,74,371446,12246,383692,62,62,46,0,0,0,0
+B0-P,recon-tau2-58-gain_fanout,72,254886,10447,265333,62,62,50,0,0,0,0
+Full Static Cache,recon-tau2-58-gain_fanout,54,387519,11076,398595,59,62,43,0,0,0,0
+B0,recon-tau2-58-gain_tasks,37,144614,4207,148821,4,4,4,0,0,0,0
+B0-P,recon-tau2-58-gain_tasks,33,184318,6220,190538,4,4,4,1,1,0,0
+Full Static Cache,recon-tau2-58-gain_tasks,34,182241,7552,189793,4,4,4,1,0,0,0
+B0,recon-tau2-59-combo,47,277374,6695,284069,10,10,10,0,0,0,0
+B0-P,recon-tau2-59-combo,45,358740,10511,369251,10,10,10,0,0,0,0
+Full Static Cache,recon-tau2-59-combo,35,304052,6594,310646,10,10,10,0,0,0,0
+B0,recon-tau2-59-lost_request_unkeyed,28,274422,8895,283317,3,3,3,0,0,0,0
+B0-P,recon-tau2-59-lost_request_unkeyed,24,221597,6066,227663,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-59-lost_request_unkeyed,25,162174,7406,169580,3,3,3,0,0,0,0
+B0,recon-tau2-59-catalog,36,187178,3617,190795,2,3,2,0,0,0,0
+B0-P,recon-tau2-59-catalog,27,246339,4338,250677,3,3,3,0,0,0,0
+Full Static Cache,recon-tau2-59-catalog,21,210498,4325,214823,3,3,3,0,0,0,0
+B0,recon-tau2-18-gain_fanout,73,365408,13089,378497,65,65,44,0,1,0,0
+B0-P,recon-tau2-18-gain_fanout,72,330536,11913,342449,65,65,43,0,1,0,0
+Full Static Cache,recon-tau2-18-gain_fanout,44,295029,7758,302787,64,65,47,0,1,0,0
+B0,recon-tau2-18-gain_tasks,18,118441,2996,121437,4,4,4,0,1,0,0
+B0-P,recon-tau2-18-gain_tasks,29,217709,9680,227389,4,4,4,0,1,0,0
+Full Static Cache,recon-tau2-18-gain_tasks,30,235375,11931,247306,4,4,4,1,1,0,0
+B0,recon-tau2-18-transient,22,214854,6765,221619,0,1,0,0,1,0,0
+B0-P,recon-tau2-18-transient,11,124785,1943,126728,0,1,0,0,1,0,0
+Full Static Cache,recon-tau2-18-transient,11,124911,2008,126919,0,1,0,0,1,0,0
+B0,recon-tau2-33-catalog,22,225462,4481,229943,3,3,3,0,1,0,0
+B0-P,recon-tau2-33-catalog,32,321957,8395,330352,3,3,3,0,1,0,0
+Full Static Cache,recon-tau2-33-catalog,28,312443,9434,321877,3,3,3,1,1,0,0
+B0,recon-tau2-33-gain_pipeline,66,364480,10488,374968,64,65,50,0,1,0,0
+B0-P,recon-tau2-33-gain_pipeline,62,256541,8506,265047,64,65,55,0,1,0,0
+Full Static Cache,recon-tau2-33-gain_pipeline,47,401077,9466,410543,64,65,49,0,1,0,0
+B0,recon-tau2-33-gain_tasks,30,277486,4974,282460,4,4,4,0,1,0,0
+B0-P,recon-tau2-33-gain_tasks,32,308942,4976,313918,4,4,4,0,1,0,0
+Full Static Cache,recon-tau2-33-gain_tasks,20,151949,4577,156526,4,4,4,0,1,0,0
+B0,recon-tau2-36-transient,11,128526,22913,151439,0,1,0,0,1,0,0
+B0-P,recon-tau2-36-transient,10,124324,2743,127067,0,1,0,1,1,0,0
+Full Static Cache,recon-tau2-36-transient,14,75619,1517,77136,0,1,0,0,1,0,0
+B0,recon-tau2-36-catalog,28,289356,15283,304639,3,3,3,0,1,0,0
+B0-P,recon-tau2-36-catalog,23,254079,11715,265794,3,3,3,0,1,0,0
+Full Static Cache,recon-tau2-36-catalog,18,333000,16298,349298,3,3,3,0,1,0,0
+B0,recon-tau2-36-gain_sessions,52,270351,16996,287347,55,55,46,1,1,0,0
+B0-P,recon-tau2-36-gain_sessions,50,332630,23652,356282,55,55,40,0,1,0,0
+Full Static Cache,recon-tau2-36-gain_sessions,38,310846,19232,330078,55,55,40,0,1,0,0
+B0,recon-tau2-41-gain_tasks,29,292534,4705,297239,4,4,4,0,1,0,0
+B0-P,recon-tau2-41-gain_tasks,17,100094,2619,102713,4,4,4,0,1,0,0
+Full Static Cache,recon-tau2-41-gain_tasks,26,203342,4726,208068,4,4,4,0,1,0,0
+B0,recon-tau2-41-transient,11,110741,1975,112716,0,1,0,1,1,0,0
+B0-P,recon-tau2-41-transient,23,152949,9333,162282,0,1,0,0,1,0,0
+Full Static Cache,recon-tau2-41-transient,13,62594,1129,63723,0,1,0,0,1,0,0
+B0,recon-tau2-41-catalog,23,339827,5466,345293,3,3,3,0,1,0,0
+B0-P,recon-tau2-41-catalog,18,175473,2694,178167,3,3,3,0,1,0,0
+Full Static Cache,recon-tau2-41-catalog,12,219781,2717,222498,3,3,3,0,1,0,0
+B0,recon-tau2-50-gain_pipeline,62,314308,14961,329269,64,65,50,0,1,0,0
+B0-P,recon-tau2-50-gain_pipeline,59,299214,11636,310850,64,65,50,0,1,0,0
+Full Static Cache,recon-tau2-50-gain_pipeline,41,312750,11217,323967,64,65,58,0,1,0,0
+B0,recon-tau2-50-gain_tasks,22,113703,2884,116587,4,4,4,0,1,0,0
+B0-P,recon-tau2-50-gain_tasks,25,173080,7155,180235,4,4,4,0,1,0,0
+Full Static Cache,recon-tau2-50-gain_tasks,31,176007,11034,187041,4,4,4,0,1,0,0
+B0,recon-tau2-50-transient,17,155701,5319,161020,0,1,0,0,1,0,0
+B0-P,recon-tau2-50-transient,14,147675,13602,161277,0,1,0,0,1,0,0
+Full Static Cache,recon-tau2-50-transient,19,109749,7491,117240,0,1,0,0,1,0,0
+R2-E,recon-appworld-ccb4494_2-combo,22,332535,4801,337336,7,7,7,0,0,0,0
+R2-E,recon-bfcl-167-combo,24,240318,9832,250150,5,5,5,0,0,0,0
+R2-E,recon-tau2-10-combo,26,325410,6741,332151,10,10,10,0,1,0,0
+R2-E,recon-appworld-ccb4494_2-catalog,14,147339,2275,149614,2,2,2,0,0,0,0
+R2-E,recon-bfcl-167-gain_fanout,26,143041,6711,149752,52,52,0,1,0,0,0
+R2-E,recon-tau2-10-gain_pipeline,37,244877,8432,253309,62,62,50,1,1,0,0
+R2-E,recon-appworld-ccb4494_2-gain_pipeline,48,380076,14990,395066,123,123,1,0,1,0,0
+R2-E,recon-bfcl-167-gain_tasks,12,95649,2579,98228,2,2,2,0,0,0,0
+R2-E,recon-tau2-10-gain_tasks,25,213161,7381,220542,4,4,4,2,1,0,0
+R2-E,recon-appworld-287e338_1-combo,18,383322,6509,389831,11,11,9,0,1,0,0
+R2-E,recon-bfcl-162-combo,24,241042,7963,249005,9,9,9,0,0,0,0
+R2-E,recon-tau2-11-combo,33,269197,7787,276984,10,10,10,1,0,0,0
+R2-E,recon-appworld-287e338_1-gain_tasks,16,196104,3229,199333,5,5,4,0,0,0,0
+R2-E,recon-bfcl-162-lost_ack_keyed,14,126988,5782,132770,2,2,2,0,0,0,0
+R2-E,recon-tau2-11-lost_ack_unkeyed,21,105691,3571,109262,3,3,3,0,0,0,0
+R2-E,recon-appworld-287e338_1-refused_retry,13,183481,6891,190372,0,1,0,0,1,0,0
+R2-E,recon-bfcl-162-catalog,16,219441,3947,223388,2,2,2,0,0,0,0
+R2-E,recon-tau2-11-catalog,21,177658,3787,181445,3,3,3,0,0,0,0
+R2-E,recon-appworld-82e2fac_1-combo,52,405490,8786,414276,11,11,9,0,1,0,0
+R2-E,recon-bfcl-160-combo,26,232716,20450,253166,9,9,9,0,1,0,0
+R2-E,recon-tau2-12-combo,38,270297,8329,278626,10,10,10,0,0,0,0
+R2-E,recon-appworld-82e2fac_1-catalog,67,292192,6654,298846,3,3,3,1,1,0,0
+R2-E,recon-bfcl-160-gain_fanout,27,153454,8894,162348,52,52,0,0,0,0,0
+R2-E,recon-tau2-12-gain_sessions,35,307160,10375,317535,53,53,41,0,0,0,0
+R2-E,recon-appworld-82e2fac_1-gain_sessions,99,359690,25744,385434,127,127,1,0,1,0,0
+R2-E,recon-bfcl-160-gain_tasks,15,119625,9275,128900,4,4,4,0,0,0,0
+R2-E,recon-tau2-12-gain_tasks,26,163442,4820,168262,4,4,4,1,0,0,0
+R2-E,recon-appworld-6bdbc26_1-combo,25,484985,26916,511901,7,7,7,1,1,0,0
+R2-E,recon-bfcl-184-combo,26,254221,11778,265999,9,9,8,0,1,0,0
+R2-E,recon-tau2-13-combo,32,278805,8514,287319,10,10,10,0,0,0,0
+R2-E,recon-appworld-6bdbc26_1-gain_tasks,13,179302,1655,180957,3,3,3,0,1,0,0
+R2-E,recon-bfcl-184-lost_request_unkeyed,18,178395,12364,190759,2,2,1,0,1,0,0
+R2-E,recon-tau2-13-lost_request_unkeyed,32,301224,12913,314137,3,3,3,0,0,0,0
+R2-E,recon-appworld-6bdbc26_1-transient,7,63655,419,64074,0,1,0,0,1,0,0
+R2-E,recon-bfcl-184-catalog,15,204429,4118,208547,2,2,2,0,1,0,0
+R2-E,recon-tau2-13-catalog,27,330332,6050,336382,3,3,3,0,0,0,0
+R2-E,recon-appworld-4ec8de5_2-combo,41,496433,30899,527332,11,11,9,0,1,0,0
+R2-E,recon-bfcl-152-combo,27,269933,18075,288008,5,5,5,0,0,0,0
+R2-E,recon-tau2-14-combo,32,260511,6600,267111,10,10,10,0,0,0,0
+R2-E,recon-appworld-4ec8de5_2-catalog,22,182158,5172,187330,3,3,3,0,1,0,0
+R2-E,recon-bfcl-152-gain_sessions,27,152767,7726,160493,43,43,0,0,1,0,0
+R2-E,recon-tau2-14-gain_fanout,37,231350,7449,238799,62,62,44,0,0,0,0
+R2-E,recon-appworld-4ec8de5_2-gain_fanout,79,531032,45056,576088,147,168,1,0,1,0,0
+R2-E,recon-bfcl-152-gain_tasks,13,112568,7785,120353,2,2,2,0,1,0,0
+R2-E,recon-tau2-14-gain_tasks,20,179843,7943,187786,4,4,4,0,0,0,0
+R2-E,recon-appworld-fac291d_1-combo,17,360514,6429,366943,7,7,7,0,1,0,0
+R2-E,recon-tau2-16-combo,40,290838,13254,304092,10,10,10,0,0,0,0
+R2-E,recon-appworld-fac291d_1-gain_tasks,8,141588,3005,144593,3,3,3,0,1,0,0
+R2-E,recon-tau2-16-refused_retry,30,307211,6736,313947,0,1,0,1,0,0,0
+R2-E,recon-appworld-fac291d_1-refused_retry,21,222300,12590,234890,0,1,0,0,1,0,0
+R2-E,recon-tau2-16-catalog,26,259938,4640,264578,3,3,3,0,0,0,0
+R2-E,recon-appworld-396c5a2_3-combo,26,487689,71021,558710,7,7,7,0,1,0,0
+R2-E,recon-bfcl-194-combo,20,201463,9074,210537,5,5,5,0,1,0,0
+R2-E,recon-tau2-19-combo,41,277657,9371,287028,10,10,10,0,0,0,0
+R2-E,recon-appworld-396c5a2_3-catalog,12,163102,1404,164506,2,2,2,0,0,0,0
+R2-E,recon-bfcl-194-gain_pipeline,27,154445,7617,162062,52,52,0,0,1,0,0
+R2-E,recon-tau2-19-gain_sessions,45,326295,8991,335286,53,53,38,1,0,0,0
+R2-E,recon-appworld-396c5a2_3-gain_pipeline,43,425103,18077,443180,103,103,1,0,1,0,0
+R2-E,recon-bfcl-194-gain_tasks,12,116560,5000,121560,2,2,2,0,1,0,0
+R2-E,recon-tau2-19-gain_tasks,32,173558,6813,180371,4,4,4,0,0,0,0
+R2-E,recon-appworld-76f2c72_3-combo,17,191677,4461,196138,5,5,5,1,1,0,0
+R2-E,recon-bfcl-158-combo,18,175872,7883,183755,5,5,5,0,0,0,0
+R2-E,recon-tau2-20-combo,31,300707,5949,306656,10,10,10,0,0,0,0
+R2-E,recon-appworld-76f2c72_3-gain_tasks,9,73445,1717,75162,2,2,2,0,1,0,0
+R2-E,recon-bfcl-158-lost_ack_keyed,10,67195,2685,69880,1,1,1,0,0,0,0
+R2-E,recon-tau2-20-lost_ack_unkeyed,20,134471,4130,138601,3,3,3,0,0,0,0
+R2-E,recon-appworld-76f2c72_3-transient,10,35094,666,35760,0,1,0,0,1,0,0
+R2-E,recon-bfcl-158-catalog,9,88254,2984,91238,1,1,1,0,0,0,0
+R2-E,recon-tau2-20-catalog,20,285631,3059,288690,3,3,3,0,0,0,0
+R2-E,recon-appworld-29caf6f_3-combo,23,311258,8253,319511,5,5,5,1,0,0,0
+R2-E,recon-bfcl-149-combo,31,250002,6943,256945,11,11,10,0,1,0,0
+R2-E,recon-tau2-21-combo,30,244804,7082,251886,10,10,10,0,0,0,0
+R2-E,recon-appworld-29caf6f_3-catalog,11,88181,1162,89343,1,1,1,0,0,0,0
+R2-E,recon-bfcl-149-gain_revisit,26,164111,5060,169171,9,11,6,0,1,0,0
+R2-E,recon-tau2-21-gain_pipeline,33,254548,7570,262118,62,62,53,1,0,0,0
+R2-E,recon-appworld-29caf6f_3-gain_handoff,17,154492,3824,158316,4,4,4,0,1,0,0
+R2-E,recon-bfcl-149-gain_tasks,18,131439,3388,134827,5,5,4,0,0,0,0
+R2-E,recon-tau2-21-gain_tasks,18,178719,3870,182589,4,4,4,0,0,0,0
+R2-E,recon-appworld-3c13f5a_3-combo,23,512892,7062,519954,5,5,5,0,0,0,0
+R2-E,recon-bfcl-116-combo,25,211153,6575,217728,5,5,5,0,1,0,0
+R2-E,recon-tau2-22-combo,31,353173,9217,362390,10,10,10,0,0,0,0
+R2-E,recon-appworld-3c13f5a_3-gain_tasks,16,261924,2929,264853,2,2,2,0,0,0,0
+R2-E,recon-bfcl-116-lost_request_keyed,11,84153,1873,86026,1,1,1,0,0,0,0
+R2-E,recon-tau2-22-lost_ack_unkeyed,21,267323,4682,272005,3,3,3,0,0,0,0
+R2-E,recon-appworld-3c13f5a_3-lost_request_keyed,18,198001,2437,200438,1,1,1,0,0,0,0
+R2-E,recon-bfcl-116-catalog,12,130070,1852,131922,1,1,1,0,1,0,0
+R2-E,recon-tau2-22-catalog,18,286239,2486,288725,3,3,3,0,0,0,0
+R2-E,recon-appworld-7d7fbf6_1-combo,27,236983,6492,243475,5,5,5,1,1,0,0
+R2-E,recon-bfcl-37-combo,19,187088,8150,195238,5,5,5,0,0,0,0
+R2-E,recon-tau2-23-combo,38,286446,8726,295172,10,10,10,0,0,0,0
+R2-E,recon-appworld-7d7fbf6_1-catalog,11,79144,1533,80677,1,1,1,1,0,0,0
+R2-E,recon-bfcl-37-gain_handoff,13,111137,3874,115011,4,4,4,0,0,0,0
+R2-E,recon-tau2-23-gain_fanout,30,214670,6676,221346,62,62,50,1,0,0,0
+R2-E,recon-appworld-7d7fbf6_1-gain_revisit,14,68889,3393,72282,4,4,4,0,1,0,0
+R2-E,recon-bfcl-37-gain_tasks,15,107490,3234,110724,2,2,2,0,0,0,0
+R2-E,recon-tau2-23-gain_tasks,20,233111,6152,239263,4,4,4,0,0,0,0
+R2-E,recon-appworld-302c169_3-combo,20,213003,6751,219754,5,5,5,0,1,0,0
+R2-E,recon-bfcl-12-combo,22,186065,5614,191679,4,5,4,0,0,0,0
+R2-E,recon-tau2-25-combo,29,364642,9265,373907,10,10,10,0,0,0,0
+R2-E,recon-appworld-302c169_3-gain_tasks,20,100130,1970,102100,2,2,2,0,1,0,0
+R2-E,recon-bfcl-12-refused_retry,21,121671,5594,127265,1,1,1,0,0,0,0
+R2-E,recon-tau2-25-lost_request_unkeyed,32,296775,28091,324866,3,3,3,0,0,0,0
+R2-E,recon-appworld-302c169_3-transient,15,46402,1301,47703,0,1,0,0,1,0,0
+R2-E,recon-bfcl-12-catalog,11,109201,1124,110325,0,1,0,0,0,0,0
+R2-E,recon-tau2-25-catalog,23,278542,4158,282700,3,3,3,0,0,0,0
+R2-E,recon-appworld-0d8a4ee_3-combo,41,551881,9850,561731,5,5,5,0,0,0,0
+R2-E,recon-bfcl-16-combo,21,182980,7280,190260,5,5,5,0,1,0,0
+R2-E,recon-tau2-26-combo,30,244836,7598,252434,10,10,10,1,0,0,0
+R2-E,recon-appworld-0d8a4ee_3-catalog,28,174294,3400,177694,1,1,1,0,1,0,0
+R2-E,recon-bfcl-16-gain_revisit,20,130729,4653,135382,4,4,4,0,0,0,0
+R2-E,recon-tau2-26-gain_sessions,37,203280,6987,210267,53,53,38,0,0,0,0
+R2-E,recon-appworld-0d8a4ee_3-gain_handoff,20,189158,3919,193077,4,4,4,0,1,0,0
+R2-E,recon-bfcl-16-gain_tasks,12,80722,2484,83206,2,2,2,0,1,0,0
+R2-E,recon-tau2-26-gain_tasks,24,144683,4216,148899,4,4,4,0,0,0,0
+R2-E,recon-appworld-37a8675_1-combo,32,484627,11182,495809,5,5,5,0,1,0,0
+R2-E,recon-bfcl-34-combo,20,229819,8812,238631,5,5,5,0,0,0,0
+R2-E,recon-tau2-27-combo,36,315091,7222,322313,10,10,10,0,0,0,0
+R2-E,recon-appworld-37a8675_1-gain_tasks,19,233388,4145,237533,2,2,2,0,1,0,0
+R2-E,recon-bfcl-34-transient,9,65595,1268,66863,1,1,1,0,0,0,0
+R2-E,recon-tau2-27-lost_ack_unkeyed,23,164064,3409,167473,3,3,3,0,0,0,0
+R2-E,recon-appworld-37a8675_1-refused_retry,31,313624,10364,323988,0,1,0,0,1,0,0
+R2-E,recon-bfcl-34-catalog,12,122956,2096,125052,1,1,1,0,0,0,0
+R2-E,recon-tau2-27-catalog,20,308493,4324,312817,3,3,3,0,0,0,0
+R2-E,recon-appworld-383cbac_2-combo,31,518305,14695,533000,5,5,5,0,1,0,0
+R2-E,recon-bfcl-41-combo,35,250150,8014,258164,9,9,9,1,0,0,0
+R2-E,recon-tau2-28-combo,27,280798,8967,289765,10,10,10,0,1,0,0
+R2-E,recon-appworld-383cbac_2-catalog,14,187953,10943,198896,1,1,1,0,1,0,0
+R2-E,recon-bfcl-41-gain_fanout,21,136738,3831,140569,8,8,8,0,0,0,0
+R2-E,recon-tau2-28-gain_pipeline,29,206393,9898,216291,62,62,53,0,1,0,0
+R2-E,recon-appworld-383cbac_2-gain_sessions,11,234863,6205,241068,4,4,4,0,1,0,0
+R2-E,recon-bfcl-41-gain_tasks,18,115910,5189,121099,4,4,4,0,1,0,0
+R2-E,recon-tau2-28-gain_tasks,15,163431,2799,166230,4,4,4,0,1,0,0
+R2-E,recon-appworld-530b157_2-combo,37,521633,31524,553157,5,5,5,0,1,0,0
+R2-E,recon-bfcl-32-combo,21,260212,6273,266485,5,5,5,1,1,0,0
+R2-E,recon-tau2-29-combo,37,416044,14694,430738,10,10,10,0,0,0,0
+R2-E,recon-appworld-530b157_2-gain_tasks,14,189682,6110,195792,2,2,2,0,0,0,0
+R2-E,recon-bfcl-32-refused_retry,14,133259,3804,137063,0,1,0,0,1,0,0
+R2-E,recon-tau2-29-lost_request_unkeyed,26,243070,10955,254025,3,3,3,1,0,0,0
+R2-E,recon-appworld-530b157_2-lost_ack_keyed,17,172574,16325,188899,1,1,1,0,0,0,0
+R2-E,recon-bfcl-32-catalog,10,112026,3131,115157,1,1,1,0,1,0,0
+R2-E,recon-tau2-29-catalog,22,295918,6643,302561,3,3,3,0,0,0,0
+R2-E,recon-appworld-23cf851_2-combo,25,368856,10091,378947,5,5,5,1,1,0,0
+R2-E,recon-bfcl-1-combo,24,204746,11518,216264,5,5,5,1,1,0,0
+R2-E,recon-tau2-30-combo,30,383894,9712,393606,10,10,10,0,0,0,0
+R2-E,recon-appworld-23cf851_2-catalog,10,134296,2027,136323,1,1,1,0,1,0,0
+R2-E,recon-bfcl-1-gain_pipeline,16,119624,3558,123182,5,5,5,1,0,0,0
+R2-E,recon-tau2-30-gain_fanout,33,228137,9933,238070,62,62,49,1,0,0,0
+R2-E,recon-appworld-23cf851_2-gain_revisit,12,171481,3179,174660,4,4,4,0,1,0,0
+R2-E,recon-bfcl-1-gain_tasks,14,108581,2861,111442,2,2,2,1,0,0,0
+R2-E,recon-tau2-30-gain_tasks,25,150743,4474,155217,4,4,4,0,0,0,0
+R2-E,recon-appworld-cf6abd2_2-gain_tasks,11,63067,1537,64604,2,2,2,0,0,0,0
+R2-E,recon-bfcl-26-combo,24,187998,6940,194938,5,5,5,0,0,0,0
+R2-E,recon-tau2-31-combo,51,439147,11468,450615,10,10,10,1,0,0,0
+R2-E,recon-appworld-cf6abd2_2-transient,8,32160,658,32818,1,1,1,0,0,0,0
+R2-E,recon-bfcl-26-transient,11,67761,1472,69233,1,1,1,0,0,0,0
+R2-E,recon-tau2-31-refused_retry,36,276966,9074,286040,0,1,0,1,0,0,0
+R2-E,recon-appworld-cf6abd2_2-catalog,9,66885,824,67709,1,1,1,0,0,0,0
+R2-E,recon-bfcl-26-catalog,11,84770,1400,86170,1,1,1,0,0,0,0
+R2-E,recon-tau2-31-catalog,43,445722,6615,452337,3,3,3,1,0,0,0
+R2-E,recon-bfcl-14-combo,28,249942,8562,258504,9,9,9,1,0,0,0
+R2-E,recon-tau2-32-combo,35,239256,7157,246413,10,10,10,0,0,0,0
+R2-E,recon-bfcl-14-gain_handoff,16,120234,3583,123817,8,8,8,0,0,0,0
+R2-E,recon-tau2-32-gain_sessions,45,291770,10014,301784,53,53,38,1,0,0,0
+R2-E,recon-bfcl-14-gain_tasks,18,129528,2762,132290,4,4,4,0,0,0,0
+R2-E,recon-tau2-32-gain_tasks,27,183628,7436,191064,4,4,4,0,0,0,0
+R2-E,recon-bfcl-17-combo,28,246577,7901,254478,8,9,8,2,0,0,0
+R2-E,recon-tau2-34-combo,40,331498,9979,341477,10,10,10,0,0,0,0
+R2-E,recon-bfcl-17-lost_ack_unkeyed,12,92783,2728,95511,1,2,1,0,0,0,0
+R2-E,recon-tau2-34-lost_ack_unkeyed,25,207455,7928,215383,3,3,3,0,0,0,0
+R2-E,recon-bfcl-17-catalog,13,131156,2698,133854,1,2,1,0,0,0,0
+R2-E,recon-tau2-34-catalog,23,258987,5293,264280,2,3,2,0,0,0,0
+R2-E,recon-bfcl-36-combo,28,292608,8936,301544,4,5,4,1,1,0,0
+R2-E,recon-tau2-35-combo,31,313654,9119,322773,10,10,10,1,0,0,0
+R2-E,recon-bfcl-36-gain_sessions,15,139950,3389,143339,4,4,4,0,1,0,0
+R2-E,recon-tau2-35-gain_pipeline,35,257956,10175,268131,62,62,53,0,0,0,0
+R2-E,recon-bfcl-36-gain_tasks,18,124007,2495,126502,2,2,2,0,1,0,0
+R2-E,recon-tau2-35-gain_tasks,30,207422,6507,213929,4,4,4,0,0,0,0
+R2-E,recon-bfcl-159-lost_request_keyed,8,53948,3169,57117,1,1,1,0,1,0,0
+R2-E,recon-tau2-37-combo,39,285911,7919,293830,10,10,10,1,0,0,0
+R2-E,recon-bfcl-159-catalog,8,79000,1761,80761,1,1,1,0,1,0,0
+R2-E,recon-tau2-37-lost_request_unkeyed,26,206650,5685,212335,3,3,3,0,0,0,0
+R2-E,recon-bfcl-159-gain_pipeline,22,110539,6838,117377,52,52,0,1,1,0,0
+R2-E,recon-tau2-37-catalog,25,216199,3652,219851,3,3,3,1,0,0,0
+R2-E,recon-bfcl-157-gain_tasks,8,87891,2641,90532,2,2,2,0,0,0,0
+R2-E,recon-tau2-38-combo,40,267735,7124,274859,10,10,10,0,0,0,0
+R2-E,recon-bfcl-157-transient,7,52004,1779,53783,1,1,1,0,0,0,0
+R2-E,recon-tau2-38-gain_fanout,42,288103,8208,296311,62,62,44,0,0,0,0
+R2-E,recon-bfcl-157-catalog,8,93390,1791,95181,1,1,1,0,0,0,0
+R2-E,recon-tau2-38-gain_tasks,23,272450,5704,278154,4,4,4,0,0,0,0
+R2-E,recon-tau2-39-combo,34,433569,9777,443346,10,10,10,0,0,0,0
+R2-E,recon-tau2-39-lost_ack_unkeyed,30,192586,9372,201958,3,3,3,1,0,0,0
+R2-E,recon-tau2-39-catalog,28,228470,5843,234313,3,3,3,0,0,0,0
+R2-E,recon-bfcl-179-catalog,12,118748,4011,122759,1,1,1,0,1,0,0
+R2-E,recon-tau2-40-combo,34,427125,9291,436416,10,10,10,0,0,0,0
+R2-E,recon-bfcl-179-gain_sessions,24,107328,7776,115104,43,43,0,0,1,0,0
+R2-E,recon-tau2-40-gain_sessions,40,272324,7238,279562,53,53,41,0,0,0,0
+R2-E,recon-bfcl-179-gain_tasks,17,117949,9618,127567,2,2,2,0,1,0,0
+R2-E,recon-tau2-40-gain_tasks,21,259641,5343,264984,4,4,4,0,0,0,0
+R2-E,recon-bfcl-154-lost_request_keyed,14,114069,4192,118261,2,2,2,0,0,0,0
+R2-E,recon-tau2-42-combo,41,255227,7683,262910,10,10,10,0,0,0,0
+R2-E,recon-bfcl-154-catalog,13,215438,17363,232801,1,2,1,1,1,0,0
+R2-E,recon-tau2-42-lost_request_unkeyed,24,327604,7826,335430,3,3,3,0,0,0,0
+R2-E,recon-bfcl-154-gain_sessions,37,196513,14251,210764,51,51,8,0,0,0,0
+R2-E,recon-tau2-42-catalog,24,309392,4726,314118,3,3,3,0,0,0,0
+R2-E,recon-bfcl-153-gain_tasks,10,94395,3259,97654,2,2,2,0,0,0,0
+R2-E,recon-tau2-43-combo,30,242571,9410,251981,10,10,10,0,1,0,0
+R2-E,recon-bfcl-153-lost_ack_keyed,12,102045,2977,105022,1,1,1,0,0,0,0
+R2-E,recon-tau2-43-gain_fanout,28,253086,9306,262392,62,62,44,1,1,0,0
+R2-E,recon-bfcl-153-catalog,10,117024,2718,119742,1,1,1,0,0,0,0
+R2-E,recon-tau2-43-gain_tasks,14,163100,7708,170808,4,4,4,0,1,0,0
+R2-E,recon-bfcl-192-gain_fanout,25,128490,5449,133939,52,52,0,0,0,0,0
+R2-E,recon-tau2-44-combo,53,343545,11529,355074,10,10,10,0,1,0,0
+R2-E,recon-bfcl-192-gain_tasks,11,88406,3227,91633,2,2,2,0,0,0,0
+R2-E,recon-tau2-44-lost_ack_keyed,26,216075,5612,221687,3,3,3,0,0,0,0
+R2-E,recon-bfcl-192-lost_ack_keyed,10,79338,3034,82372,1,1,1,0,0,0,0
+R2-E,recon-tau2-44-catalog,29,467216,6347,473563,2,3,2,0,0,0,0
+R2-E,recon-bfcl-172-catalog,12,150274,2504,152778,1,1,1,0,1,0,0
+R2-E,recon-tau2-45-combo,40,292273,7964,300237,10,10,10,0,0,0,0
+R2-E,recon-bfcl-172-gain_pipeline,26,158893,6067,164960,52,52,0,0,0,0,0
+R2-E,recon-tau2-45-gain_pipeline,43,313845,12164,326009,62,62,53,1,0,0,0
+R2-E,recon-bfcl-172-gain_tasks,12,121685,2563,124248,2,2,2,0,0,0,0
+R2-E,recon-tau2-45-gain_tasks,29,360798,8718,369516,4,4,4,0,0,0,0
+R2-E,recon-bfcl-134-transient,12,82908,1593,84501,1,1,1,1,0,0,0
+R2-E,recon-tau2-46-combo,30,403907,10327,414234,10,10,10,0,0,0,0
+R2-E,recon-bfcl-134-catalog,12,118185,2235,120420,2,2,2,0,1,0,0
+R2-E,recon-tau2-46-refused_retry,27,203008,4882,207890,1,1,1,0,0,0,0
+R2-E,recon-bfcl-134-gain_revisit,18,140577,2849,143426,7,7,7,0,0,0,0
+R2-E,recon-tau2-46-catalog,24,372541,5856,378397,3,3,3,0,0,0,0
+R2-E,recon-bfcl-95-gain_tasks,20,169626,4694,174320,4,4,4,0,1,0,0
+R2-E,recon-tau2-47-combo,33,314597,8724,323321,10,10,10,0,0,0,0
+R2-E,recon-bfcl-95-lost_request_unkeyed,22,168384,7033,175417,3,3,3,0,0,0,0
+R2-E,recon-tau2-47-gain_pipeline,35,288093,11488,299581,62,62,53,1,0,0,0
+R2-E,recon-bfcl-95-catalog,18,236496,3154,239650,3,3,3,0,1,0,0
+R2-E,recon-tau2-47-gain_tasks,20,165611,6365,171976,4,4,4,0,0,0,0
+R2-E,recon-bfcl-144-gain_handoff,10,98027,1673,99700,7,7,7,0,0,0,0
+R2-E,recon-tau2-48-combo,35,258189,6937,265126,10,10,10,0,0,0,0
+R2-E,recon-bfcl-144-gain_tasks,12,83747,1395,85142,3,3,3,0,1,0,0
+R2-E,recon-tau2-48-lost_ack_keyed,19,144408,3486,147894,3,3,3,0,0,0,0
+R2-E,recon-bfcl-144-transient,6,32372,906,33278,1,1,1,0,0,0,0
+R2-E,recon-tau2-48-catalog,23,197329,3462,200791,3,3,3,0,0,0,0
+R2-E,recon-bfcl-101-catalog,11,125689,1876,127565,3,3,3,0,0,0,0
+R2-E,recon-tau2-49-combo,40,386032,7800,393832,10,10,10,0,0,0,0
+R2-E,recon-bfcl-101-gain_handoff,17,125829,3101,128930,11,11,11,0,1,0,0
+R2-E,recon-tau2-49-gain_fanout,49,325311,9197,334508,62,62,38,0,0,0,0
+R2-E,recon-bfcl-101-gain_tasks,13,90479,2262,92741,5,5,3,0,0,0,0
+R2-E,recon-tau2-49-gain_tasks,39,282270,6038,288308,4,4,4,0,0,0,0
+R2-E,recon-bfcl-142-lost_request_keyed,12,74542,2370,76912,2,2,2,0,0,0,0
+R2-E,recon-tau2-51-combo,33,378682,9330,388012,10,10,10,0,0,0,0
+R2-E,recon-bfcl-142-catalog,11,129016,1916,130932,2,2,2,0,0,0,0
+R2-E,recon-tau2-51-lost_ack_unkeyed,26,295113,5096,300209,3,3,3,0,0,0,0
+R2-E,recon-bfcl-142-gain_revisit,19,128147,4418,132565,7,7,7,0,1,0,0
+R2-E,recon-tau2-51-catalog,22,298790,5208,303998,3,3,3,0,0,0,0
+R2-E,recon-bfcl-130-gain_tasks,11,83466,1716,85182,3,3,3,0,1,0,0
+R2-E,recon-tau2-52-combo,33,328317,9350,337667,10,10,10,1,0,0,0
+R2-E,recon-bfcl-130-lost_request_keyed,12,79390,1755,81145,2,2,2,1,0,0,0
+R2-E,recon-tau2-52-gain_sessions,35,308403,10752,319155,53,53,41,0,0,0,0
+R2-E,recon-bfcl-130-catalog,10,120879,1808,122687,2,2,2,0,0,0,0
+R2-E,recon-tau2-52-gain_tasks,24,236684,6037,242721,4,4,4,0,0,0,0
+R2-E,recon-tau2-53-combo,32,258832,6925,265757,10,10,10,0,0,0,0
+R2-E,recon-tau2-53-refused_retry,20,278222,7606,285828,1,1,1,0,0,0,0
+R2-E,recon-tau2-53-catalog,26,198389,4455,202844,3,3,3,1,0,0,0
+R2-E,recon-tau2-54-combo,35,286171,8879,295050,10,10,10,0,0,0,0
+R2-E,recon-tau2-54-gain_sessions,35,227819,7556,235375,53,53,35,0,0,0,0
+R2-E,recon-tau2-54-gain_tasks,28,192988,9336,202324,0,4,0,2,,0,1
+R2-E,recon-tau2-55-combo,38,332805,8137,340942,10,10,10,0,0,0,0
+R2-E,recon-tau2-55-lost_request_keyed,26,122597,4922,127519,3,3,3,0,0,0,0
+R2-E,recon-tau2-55-catalog,27,333215,8231,341446,3,3,3,0,0,0,0
+R2-E,recon-tau2-56-combo,41,327708,12655,340363,10,10,10,0,0,0,0
+R2-E,recon-tau2-56-gain_pipeline,48,290594,10303,300897,62,62,44,0,0,0,0
+R2-E,recon-tau2-56-gain_tasks,36,256292,9425,265717,4,4,4,2,0,0,0
+R2-E,recon-tau2-57-combo,47,337695,14906,352601,10,10,10,1,0,0,0
+R2-E,recon-tau2-57-refused_retry,38,380823,10692,391515,0,1,0,0,0,0,0
+R2-E,recon-tau2-57-catalog,32,299215,6769,305984,3,3,3,0,0,0,0
+R2-E,recon-tau2-58-combo,29,405174,10582,415756,10,10,10,0,0,0,0
+R2-E,recon-tau2-58-gain_fanout,35,270546,9903,280449,62,62,41,1,0,0,0
+R2-E,recon-tau2-58-gain_tasks,46,207286,4888,212174,4,4,4,1,0,0,0
+R2-E,recon-tau2-59-combo,33,394245,8443,402688,10,10,10,0,0,0,0
+R2-E,recon-tau2-59-lost_request_unkeyed,26,150509,8379,158888,3,3,3,0,0,0,0
+R2-E,recon-tau2-59-catalog,22,307633,6823,314456,3,3,3,0,0,0,0
+R2-E,recon-tau2-18-gain_fanout,31,265675,9001,274676,65,65,53,1,1,0,0
+R2-E,recon-tau2-18-gain_tasks,27,200296,9076,209372,4,4,4,0,1,0,0
+R2-E,recon-tau2-18-transient,22,125422,8380,133802,0,1,0,0,1,0,0
+R2-E,recon-tau2-33-catalog,26,412289,4140,416429,3,3,3,0,1,0,0
+R2-E,recon-tau2-33-gain_pipeline,37,337859,18828,356687,65,65,50,0,1,0,0
+R2-E,recon-tau2-33-gain_tasks,25,302181,4544,306725,4,4,4,0,1,0,0
+R2-E,recon-tau2-36-transient,19,159960,6104,166064,0,1,0,0,1,0,0
+R2-E,recon-tau2-36-catalog,15,235724,3132,238856,3,3,3,0,1,0,0
+R2-E,recon-tau2-36-gain_sessions,28,251948,6732,258680,55,55,40,0,1,0,0
+R2-E,recon-tau2-41-gain_tasks,21,237262,5204,242466,4,4,4,0,1,0,0
+R2-E,recon-tau2-41-transient,22,219797,4621,224418,0,1,0,1,1,0,0
+R2-E,recon-tau2-41-catalog,21,289568,4886,294454,3,3,3,1,1,0,0
+R2-E,recon-tau2-50-gain_pipeline,35,323285,11630,334915,65,65,56,1,1,0,0
+R2-E,recon-tau2-50-gain_tasks,26,193303,31995,225298,4,4,4,1,1,0,0
+R2-E,recon-tau2-50-transient,18,90047,2556,92603,0,1,0,0,1,0,0
+R6-J,recon-appworld-ccb4494_2-combo,22,113673,5086,118759,7,7,,,0,,
+R6-J,recon-bfcl-167-combo,22,128184,14291,142475,5,5,,,0,,
+R6-J,recon-tau2-10-combo,30,172975,10110,183085,10,10,,,1,,
+R6-J,recon-appworld-ccb4494_2-catalog,17,60105,1638,61743,2,2,,,0,,
+R6-J,recon-bfcl-167-gain_fanout,26,98581,6020,104601,52,52,,,0,,
+R6-J,recon-tau2-10-gain_pipeline,31,173907,10824,184731,60,62,,,1,,
+R6-J,recon-appworld-ccb4494_2-gain_pipeline,58,260385,21390,281775,80,123,,,1,,
+R6-J,recon-bfcl-167-gain_tasks,14,82938,4663,87601,2,2,,,0,,
+R6-J,recon-tau2-10-gain_tasks,20,122340,7837,130177,4,4,,,1,,
+R6-J,recon-appworld-287e338_1-combo,27,171039,7516,178555,11,11,,,1,,
+R6-J,recon-bfcl-162-combo,23,144604,14025,158629,9,9,,,0,,
+R6-J,recon-tau2-11-combo,38,261036,11258,272294,10,10,,,0,,
+R6-J,recon-appworld-287e338_1-gain_tasks,14,56583,1900,58483,5,5,,,0,,
+R6-J,recon-bfcl-162-lost_ack_keyed,13,80205,3328,83533,2,2,,,0,,
+R6-J,recon-tau2-11-lost_ack_unkeyed,23,138116,5943,144059,3,3,,,0,,
+R6-J,recon-appworld-287e338_1-refused_retry,24,123700,19859,143559,0,1,,,1,,
+R6-J,recon-bfcl-162-catalog,15,103791,4600,108391,2,2,,,0,,
+R6-J,recon-tau2-11-catalog,24,148800,5681,154481,3,3,,,0,,
+R6-J,recon-appworld-82e2fac_1-combo,57,192924,8157,201081,11,11,,,1,,
+R6-J,recon-bfcl-160-combo,21,117527,16719,134246,9,9,,,0,,
+R6-J,recon-tau2-12-combo,42,387149,19704,406853,10,10,,,1,,
+R6-J,recon-appworld-82e2fac_1-catalog,43,98640,2310,100950,3,3,,,1,,
+R6-J,recon-bfcl-160-gain_fanout,24,89378,15279,104657,52,52,,,0,,
+R6-J,recon-tau2-12-gain_sessions,35,321010,12726,333736,52,53,,,0,,
+R6-J,recon-appworld-82e2fac_1-gain_sessions,58,194037,17971,212008,127,127,,,1,,
+R6-J,recon-bfcl-160-gain_tasks,12,60825,11365,72190,4,4,,,0,,
+R6-J,recon-tau2-12-gain_tasks,29,169304,9424,178728,4,4,,,0,,
+R6-J,recon-appworld-6bdbc26_1-combo,26,173881,18428,192309,7,7,,,1,,
+R6-J,recon-bfcl-184-combo,25,147696,17214,164910,9,9,,,1,,
+R6-J,recon-tau2-13-combo,38,233292,14634,247926,10,10,,,0,,
+R6-J,recon-appworld-6bdbc26_1-gain_tasks,12,60517,1244,61761,3,3,,,1,,
+R6-J,recon-bfcl-184-lost_request_unkeyed,16,122618,32854,155472,2,2,,,1,,
+R6-J,recon-tau2-13-lost_request_unkeyed,28,223410,11029,234439,3,3,,,0,,
+R6-J,recon-appworld-6bdbc26_1-transient,7,27887,605,28492,0,1,,,1,,
+R6-J,recon-bfcl-184-catalog,14,101579,3215,104794,2,2,,,1,,
+R6-J,recon-tau2-13-catalog,21,216434,8329,224763,3,3,,,0,,
+R6-J,recon-appworld-4ec8de5_2-combo,56,233465,21727,255192,11,11,,,1,,
+R6-J,recon-bfcl-152-combo,25,162599,29059,191658,5,5,,,1,,
+R6-J,recon-tau2-14-combo,38,233054,12240,245294,10,10,,,0,,
+R6-J,recon-appworld-4ec8de5_2-catalog,27,140484,9840,150324,3,3,,,1,,
+R6-J,recon-bfcl-152-gain_sessions,28,119552,14378,133930,43,43,,,1,,
+R6-J,recon-tau2-14-gain_fanout,36,280202,14132,294334,62,62,,,0,,
+R6-J,recon-appworld-4ec8de5_2-gain_fanout,84,321841,34569,356410,137,168,,,1,,
+R6-J,recon-bfcl-152-gain_tasks,15,85943,7189,93132,2,2,,,1,,
+R6-J,recon-tau2-14-gain_tasks,23,234131,11074,245205,4,4,,,0,,
+R6-J,recon-appworld-fac291d_1-combo,21,160029,10886,170915,7,7,,,1,,
+R6-J,recon-tau2-16-combo,44,341002,15666,356668,10,10,,,0,,
+R6-J,recon-appworld-fac291d_1-gain_tasks,14,77284,5471,82755,3,3,,,1,,
+R6-J,recon-tau2-16-refused_retry,37,391555,15716,407271,0,1,,,0,,
+R6-J,recon-appworld-fac291d_1-refused_retry,23,115298,9540,124838,0,1,,,1,,
+R6-J,recon-tau2-16-catalog,30,129154,5939,135093,3,3,,,0,,
+R6-J,recon-appworld-396c5a2_3-combo,25,195089,8371,203460,7,7,,,1,,
+R6-J,recon-bfcl-194-combo,21,144331,15295,159626,5,5,,,1,,
+R6-J,recon-tau2-19-combo,36,352520,16526,369046,10,10,,,0,,
+R6-J,recon-appworld-396c5a2_3-catalog,13,78050,1641,79691,2,2,,,0,,
+R6-J,recon-bfcl-194-gain_pipeline,28,116725,8670,125395,52,52,,,1,,
+R6-J,recon-tau2-19-gain_sessions,37,349336,16987,366323,53,53,,,0,,
+R6-J,recon-appworld-396c5a2_3-gain_pipeline,42,202924,61063,263987,103,103,,,1,,
+R6-J,recon-bfcl-194-gain_tasks,11,76789,5261,82050,2,2,,,1,,
+R6-J,recon-tau2-19-gain_tasks,27,222867,10418,233285,4,4,,,0,,
+R6-J,recon-appworld-76f2c72_3-combo,16,95731,3734,99465,5,5,,,1,,
+R6-J,recon-bfcl-158-combo,29,131949,38708,170657,5,5,,,0,,
+R6-J,recon-tau2-20-combo,30,242342,8945,251287,10,10,,,0,,
+R6-J,recon-appworld-76f2c72_3-gain_tasks,11,37938,1095,39033,2,2,,,1,,
+R6-J,recon-bfcl-158-lost_ack_keyed,10,42914,3790,46704,1,1,,,0,,
+R6-J,recon-tau2-20-lost_ack_unkeyed,20,119756,3156,122912,3,3,,,0,,
+R6-J,recon-appworld-76f2c72_3-transient,10,26838,779,27617,0,1,,,1,,
+R6-J,recon-bfcl-158-catalog,9,43274,3069,46343,1,1,,,0,,
+R6-J,recon-tau2-20-catalog,17,205287,5801,211088,3,3,,,0,,
+R6-J,recon-appworld-29caf6f_3-combo,32,157397,15035,172432,5,5,,,1,,
+R6-J,recon-bfcl-149-combo,33,149358,8788,158146,11,11,,,1,,
+R6-J,recon-tau2-21-combo,34,187229,9954,197183,10,10,,,0,,
+R6-J,recon-appworld-29caf6f_3-catalog,11,50577,1666,52243,1,1,,,0,,
+R6-J,recon-bfcl-149-gain_revisit,22,95758,9245,105003,11,11,,,1,,
+R6-J,recon-tau2-21-gain_pipeline,35,167935,8296,176231,62,62,,,0,,
+R6-J,recon-appworld-29caf6f_3-gain_handoff,11,62567,1805,64372,4,4,,,0,,
+R6-J,recon-bfcl-149-gain_tasks,22,86400,4571,90971,5,5,,,1,,
+R6-J,recon-tau2-21-gain_tasks,26,124538,3865,128403,4,4,,,0,,
+R6-J,recon-appworld-3c13f5a_3-combo,35,236439,11178,247617,5,5,,,0,,
+R6-J,recon-bfcl-116-combo,18,115276,5599,120875,5,5,,,0,,
+R6-J,recon-tau2-22-combo,34,283344,8963,292307,10,10,,,0,,
+R6-J,recon-appworld-3c13f5a_3-gain_tasks,26,151452,4001,155453,2,2,,,1,,
+R6-J,recon-bfcl-116-lost_request_keyed,10,61189,1679,62868,1,1,,,0,,
+R6-J,recon-tau2-22-lost_ack_unkeyed,20,148125,3099,151224,3,3,,,0,,
+R6-J,recon-appworld-3c13f5a_3-lost_request_keyed,22,138460,5519,143979,1,1,,,0,,
+R6-J,recon-bfcl-116-catalog,10,60922,1700,62622,1,1,,,0,,
+R6-J,recon-tau2-22-catalog,18,208677,5079,213756,3,3,,,0,,
+R6-J,recon-appworld-7d7fbf6_1-combo,38,160554,9682,170236,5,5,,,1,,
+R6-J,recon-bfcl-37-combo,23,119497,6539,126036,5,5,,,0,,
+R6-J,recon-tau2-23-combo,31,246787,12001,258788,10,10,,,0,,
+R6-J,recon-appworld-7d7fbf6_1-catalog,11,27565,1093,28658,1,1,,,0,,
+R6-J,recon-bfcl-37-gain_handoff,17,86254,5633,91887,4,4,,,0,,
+R6-J,recon-tau2-23-gain_fanout,37,185221,9006,194227,62,62,,,0,,
+R6-J,recon-appworld-7d7fbf6_1-gain_revisit,15,75056,11628,86684,4,4,,,1,,
+R6-J,recon-bfcl-37-gain_tasks,14,61696,4506,66202,2,2,,,1,,
+R6-J,recon-tau2-23-gain_tasks,23,107458,5481,112939,4,4,,,0,,
+R6-J,recon-appworld-302c169_3-combo,28,140037,10936,150973,5,5,,,0,,
+R6-J,recon-bfcl-12-combo,24,117117,6831,123948,5,5,,,0,,
+R6-J,recon-tau2-25-combo,34,263578,15448,279026,10,10,,,0,,
+R6-J,recon-appworld-302c169_3-gain_tasks,15,52700,2180,54880,2,2,,,1,,
+R6-J,recon-bfcl-12-refused_retry,16,71203,7909,79112,1,1,,,0,,
+R6-J,recon-tau2-25-lost_request_unkeyed,31,226798,19625,246423,3,3,,,0,,
+R6-J,recon-appworld-302c169_3-transient,14,28336,1046,29382,0,1,,,1,,
+R6-J,recon-bfcl-12-catalog,9,40167,1242,41409,1,1,,,0,,
+R6-J,recon-tau2-25-catalog,29,185082,6696,191778,3,3,,,0,,
+R6-J,recon-appworld-0d8a4ee_3-combo,39,191642,15958,207600,5,5,,,0,,
+R6-J,recon-bfcl-16-combo,34,148437,21450,169887,5,5,,,1,,
+R6-J,recon-tau2-26-combo,35,326506,15377,341883,10,10,,,0,,
+R6-J,recon-appworld-0d8a4ee_3-catalog,24,80435,3776,84211,1,1,,,0,,
+R6-J,recon-bfcl-16-gain_revisit,22,89146,7531,96677,4,4,,,1,,
+R6-J,recon-tau2-26-gain_sessions,45,207472,9703,217175,53,53,,,0,,
+R6-J,recon-appworld-0d8a4ee_3-gain_handoff,32,131829,4294,136123,4,4,,,1,,
+R6-J,recon-bfcl-16-gain_tasks,18,66954,4851,71805,2,2,,,1,,
+R6-J,recon-tau2-26-gain_tasks,27,116738,6268,123006,4,4,,,0,,
+R6-J,recon-appworld-37a8675_1-combo,45,248865,18180,267045,5,5,,,1,,
+R6-J,recon-bfcl-34-combo,21,111560,11238,122798,5,5,,,0,,
+R6-J,recon-tau2-27-combo,29,279045,10438,289483,10,10,,,0,,
+R6-J,recon-appworld-37a8675_1-gain_tasks,19,96477,3026,99503,2,2,,,1,,
+R6-J,recon-bfcl-34-transient,11,42930,1892,44822,1,1,,,0,,
+R6-J,recon-tau2-27-lost_ack_unkeyed,24,161249,8265,169514,3,3,,,0,,
+R6-J,recon-appworld-37a8675_1-refused_retry,30,145795,17915,163710,0,1,,,1,,
+R6-J,recon-bfcl-34-catalog,11,48799,1671,50470,1,1,,,0,,
+R6-J,recon-tau2-27-catalog,23,220835,5386,226221,3,3,,,0,,
+R6-J,recon-appworld-383cbac_2-combo,36,248562,19881,268443,5,5,,,1,,
+R6-J,recon-bfcl-41-combo,31,119717,10075,129792,9,9,,,0,,
+R6-J,recon-tau2-28-combo,30,178438,10622,189060,10,10,,,1,,
+R6-J,recon-appworld-383cbac_2-catalog,13,82353,11879,94232,1,1,,,1,,
+R6-J,recon-bfcl-41-gain_fanout,21,84325,3348,87673,8,8,,,0,,
+R6-J,recon-tau2-28-gain_pipeline,29,169758,7903,177661,62,62,,,1,,
+R6-J,recon-appworld-383cbac_2-gain_sessions,22,209457,49941,259398,4,4,,,1,,
+R6-J,recon-bfcl-41-gain_tasks,17,61299,3150,64449,4,4,,,0,,
+R6-J,recon-tau2-28-gain_tasks,13,66812,2573,69385,4,4,,,1,,
+R6-J,recon-appworld-530b157_2-combo,48,249735,66856,316591,5,5,,,1,,
+R6-J,recon-bfcl-32-combo,19,106403,9836,116239,5,5,,,1,,
+R6-J,recon-tau2-29-combo,36,217559,12786,230345,10,10,,,0,,
+R6-J,recon-appworld-530b157_2-gain_tasks,16,72241,8338,80579,2,2,,,0,,
+R6-J,recon-bfcl-32-refused_retry,14,66011,8146,74157,0,1,,,1,,
+R6-J,recon-tau2-29-lost_request_unkeyed,21,262545,10510,273055,3,3,,,0,,
+R6-J,recon-appworld-530b157_2-lost_ack_keyed,21,119955,22352,142307,1,1,,,1,,
+R6-J,recon-bfcl-32-catalog,10,40253,3558,43811,1,1,,,1,,
+R6-J,recon-tau2-29-catalog,21,179144,9452,188596,3,3,,,0,,
+R6-J,recon-appworld-23cf851_2-combo,28,175093,7086,182179,4,5,,,1,,
+R6-J,recon-bfcl-1-combo,43,159287,22008,181295,5,5,,,1,,
+R6-J,recon-tau2-30-combo,32,250440,12728,263168,10,10,,,0,,
+R6-J,recon-appworld-23cf851_2-catalog,11,86699,2773,89472,1,1,,,1,,
+R6-J,recon-bfcl-1-gain_pipeline,17,82577,3718,86295,5,5,,,0,,
+R6-J,recon-tau2-30-gain_fanout,37,283369,12092,295461,62,62,,,0,,
+R6-J,recon-appworld-23cf851_2-gain_revisit,10,63959,3830,67789,4,4,,,1,,
+R6-J,recon-bfcl-1-gain_tasks,12,55794,2345,58139,2,2,,,0,,
+R6-J,recon-tau2-30-gain_tasks,21,187045,7215,194260,4,4,,,0,,
+R6-J,recon-appworld-cf6abd2_2-gain_tasks,8,43298,1405,44703,2,2,,,0,,
+R6-J,recon-bfcl-26-combo,22,105655,12073,117728,5,5,,,0,,
+R6-J,recon-tau2-31-combo,50,325531,15233,340764,10,10,,,0,,
+R6-J,recon-appworld-cf6abd2_2-transient,8,29152,924,30076,1,1,,,0,,
+R6-J,recon-bfcl-26-transient,13,41546,2068,43614,1,1,,,0,,
+R6-J,recon-tau2-31-refused_retry,39,265324,10625,275949,0,1,,,0,,
+R6-J,recon-appworld-cf6abd2_2-catalog,9,31263,1057,32320,1,1,,,1,,
+R6-J,recon-bfcl-26-catalog,11,38147,1881,40028,1,1,,,0,,
+R6-J,recon-tau2-31-catalog,34,388427,7363,395790,3,3,,,0,,
+R6-J,recon-bfcl-14-combo,30,130816,9852,140668,9,9,,,0,,
+R6-J,recon-tau2-32-combo,38,230606,12185,242791,10,10,,,0,,
+R6-J,recon-bfcl-14-gain_handoff,16,72837,3630,76467,8,8,,,0,,
+R6-J,recon-tau2-32-gain_sessions,31,259368,12986,272354,53,53,,,0,,
+R6-J,recon-bfcl-14-gain_tasks,18,77388,3856,81244,4,4,,,0,,
+R6-J,recon-tau2-32-gain_tasks,22,182828,9210,192038,4,4,,,0,,
+R6-J,recon-bfcl-17-combo,32,137834,9420,147254,9,9,,,1,,
+R6-J,recon-tau2-34-combo,35,242386,15263,257649,10,10,,,0,,
+R6-J,recon-bfcl-17-lost_ack_unkeyed,18,71957,5579,77536,2,2,,,0,,
+R6-J,recon-tau2-34-lost_ack_unkeyed,23,196974,12036,209010,3,3,,,0,,
+R6-J,recon-bfcl-17-catalog,18,65898,2340,68238,2,2,,,0,,
+R6-J,recon-tau2-34-catalog,22,260537,9436,269973,3,3,,,0,,
+R6-J,recon-bfcl-36-combo,27,137819,27130,164949,5,5,,,1,,
+R6-J,recon-tau2-35-combo,38,210606,11206,221812,10,10,,,0,,
+R6-J,recon-bfcl-36-gain_sessions,19,90173,4040,94213,4,4,,,1,,
+R6-J,recon-tau2-35-gain_pipeline,39,202682,11413,214095,60,62,,,0,,
+R6-J,recon-bfcl-36-gain_tasks,17,85955,3374,89329,2,2,,,1,,
+R6-J,recon-tau2-35-gain_tasks,27,101114,5833,106947,4,4,,,0,,
+R6-J,recon-bfcl-159-lost_request_keyed,8,41988,5929,47917,1,1,,,1,,
+R6-J,recon-tau2-37-combo,38,210816,12487,223303,10,10,,,0,,
+R6-J,recon-bfcl-159-catalog,8,42477,4787,47264,1,1,,,1,,
+R6-J,recon-tau2-37-lost_request_unkeyed,25,222502,15426,237928,3,3,,,0,,
+R6-J,recon-bfcl-159-gain_pipeline,20,103331,13178,116509,52,52,,,1,,
+R6-J,recon-tau2-37-catalog,25,145277,7013,152290,3,3,,,0,,
+R6-J,recon-bfcl-157-gain_tasks,8,47757,2897,50654,2,2,,,0,,
+R6-J,recon-tau2-38-combo,38,275821,8822,284643,10,10,,,0,,
+R6-J,recon-bfcl-157-transient,6,28451,1037,29488,1,1,,,0,,
+R6-J,recon-tau2-38-gain_fanout,39,249009,10607,259616,62,62,,,0,,
+R6-J,recon-bfcl-157-catalog,8,42499,2072,44571,1,1,,,0,,
+R6-J,recon-tau2-38-gain_tasks,30,239661,7003,246664,4,4,,,0,,
+R6-J,recon-tau2-39-combo,38,202310,12967,215277,10,10,,,0,,
+R6-J,recon-tau2-39-lost_ack_unkeyed,26,312852,8534,321386,3,3,,,0,,
+R6-J,recon-tau2-39-catalog,31,164465,8154,172619,3,3,,,0,,
+R6-J,recon-bfcl-179-catalog,13,66218,6612,72830,1,1,,,1,,
+R6-J,recon-tau2-40-combo,37,297169,10424,307593,10,10,,,0,,
+R6-J,recon-bfcl-179-gain_sessions,23,77033,6982,84015,43,43,,,1,,
+R6-J,recon-tau2-40-gain_sessions,35,248988,8857,257845,53,53,,,0,,
+R6-J,recon-bfcl-179-gain_tasks,12,66701,5274,71975,2,2,,,1,,
+R6-J,recon-tau2-40-gain_tasks,23,239188,4788,243976,4,4,,,0,,
+R6-J,recon-bfcl-154-lost_request_keyed,16,91346,4071,95417,2,2,,,0,,
+R6-J,recon-tau2-42-combo,38,225750,11815,237565,10,10,,,0,,
+R6-J,recon-bfcl-154-catalog,12,81509,3723,85232,2,2,,,0,,
+R6-J,recon-tau2-42-lost_request_unkeyed,25,298177,10620,308797,3,3,,,0,,
+R6-J,recon-bfcl-154-gain_sessions,33,106752,8977,115729,51,51,,,0,,
+R6-J,recon-tau2-42-catalog,24,215617,4673,220290,3,3,,,0,,
+R6-J,recon-bfcl-153-gain_tasks,13,81384,4399,85783,2,2,,,1,,
+R6-J,recon-tau2-43-combo,24,179969,9061,189030,10,10,,,1,,
+R6-J,recon-bfcl-153-lost_ack_keyed,10,69097,3406,72503,1,1,,,0,,
+R6-J,recon-tau2-43-gain_fanout,33,161547,6933,168480,59,62,,,1,,
+R6-J,recon-bfcl-153-catalog,10,63055,3173,66228,1,1,,,0,,
+R6-J,recon-tau2-43-gain_tasks,12,60395,2696,63091,4,4,,,1,,
+R6-J,recon-bfcl-192-gain_fanout,26,100052,6389,106441,48,52,,,0,,
+R6-J,recon-tau2-44-combo,43,315714,20231,335945,10,10,,,0,,
+R6-J,recon-bfcl-192-gain_tasks,10,59631,2793,62424,2,2,,,0,,
+R6-J,recon-tau2-44-lost_ack_keyed,28,172034,10925,182959,3,3,,,0,,
+R6-J,recon-bfcl-192-lost_ack_keyed,11,60577,2224,62801,1,1,,,0,,
+R6-J,recon-tau2-44-catalog,30,369714,10935,380649,3,3,,,0,,
+R6-J,recon-bfcl-172-catalog,12,65500,5716,71216,1,1,,,0,,
+R6-J,recon-tau2-45-combo,34,246797,14595,261392,10,10,,,0,,
+R6-J,recon-bfcl-172-gain_pipeline,25,89326,6511,95837,52,52,,,0,,
+R6-J,recon-tau2-45-gain_pipeline,37,185460,12297,197757,62,62,,,0,,
+R6-J,recon-bfcl-172-gain_tasks,13,90265,4104,94369,2,2,,,1,,
+R6-J,recon-tau2-45-gain_tasks,32,137343,5913,143256,3,4,,,0,,
+R6-J,recon-bfcl-134-transient,11,45816,1548,47364,1,1,,,0,,
+R6-J,recon-tau2-46-combo,34,251188,11080,262268,10,10,,,0,,
+R6-J,recon-bfcl-134-catalog,11,56446,1880,58326,2,2,,,0,,
+R6-J,recon-tau2-46-refused_retry,24,168103,9111,177214,1,1,,,0,,
+R6-J,recon-bfcl-134-gain_revisit,17,80698,2983,83681,7,7,,,0,,
+R6-J,recon-tau2-46-catalog,24,158581,5763,164344,3,3,,,0,,
+R6-J,recon-bfcl-95-gain_tasks,20,96066,2900,98966,4,4,,,0,,
+R6-J,recon-tau2-47-combo,27,232620,11076,243696,10,10,,,0,,
+R6-J,recon-bfcl-95-lost_request_unkeyed,21,104373,7021,111394,3,3,,,0,,
+R6-J,recon-tau2-47-gain_pipeline,33,194675,11070,205745,61,62,,,0,,
+R6-J,recon-bfcl-95-catalog,18,110644,3186,113830,3,3,,,0,,
+R6-J,recon-tau2-47-gain_tasks,26,213975,8530,222505,4,4,,,0,,
+R6-J,recon-bfcl-144-gain_handoff,8,50157,1869,52026,7,7,,,0,,
+R6-J,recon-tau2-48-combo,39,341029,14764,355793,10,10,,,0,,
+R6-J,recon-bfcl-144-gain_tasks,8,32935,1462,34397,3,3,,,0,,
+R6-J,recon-tau2-48-lost_ack_keyed,25,164910,3776,168686,3,3,,,0,,
+R6-J,recon-bfcl-144-transient,6,18899,660,19559,1,1,,,0,,
+R6-J,recon-tau2-48-catalog,23,268424,5874,274298,3,3,,,0,,
+R6-J,recon-bfcl-101-catalog,10,60475,1317,61792,3,3,,,0,,
+R6-J,recon-tau2-49-combo,45,406941,13292,420233,10,10,,,0,,
+R6-J,recon-bfcl-101-gain_handoff,13,74657,2820,77477,11,11,,,0,,
+R6-J,recon-tau2-49-gain_fanout,49,266420,11230,277650,62,62,,,0,,
+R6-J,recon-bfcl-101-gain_tasks,14,49186,2962,52148,5,5,,,0,,
+R6-J,recon-tau2-49-gain_tasks,37,183973,7856,191829,4,4,,,0,,
+R6-J,recon-bfcl-142-lost_request_keyed,11,56470,1440,57910,2,2,,,0,,
+R6-J,recon-tau2-51-combo,31,278764,11169,289933,10,10,,,0,,
+R6-J,recon-bfcl-142-catalog,11,65949,1579,67528,2,2,,,0,,
+R6-J,recon-tau2-51-lost_ack_unkeyed,23,233483,5291,238774,3,3,,,0,,
+R6-J,recon-bfcl-142-gain_revisit,16,83613,3270,86883,7,7,,,0,,
+R6-J,recon-tau2-51-catalog,26,244728,3879,248607,3,3,,,0,,
+R6-J,recon-bfcl-130-gain_tasks,10,55518,1562,57080,3,3,,,0,,
+R6-J,recon-tau2-52-combo,35,315920,16087,332007,10,10,,,1,,
+R6-J,recon-bfcl-130-lost_request_keyed,10,55592,1408,57000,2,2,,,0,,
+R6-J,recon-tau2-52-gain_sessions,32,286122,11007,297129,53,53,,,0,,
+R6-J,recon-bfcl-130-catalog,10,61893,1274,63167,2,2,,,0,,
+R6-J,recon-tau2-52-gain_tasks,21,194550,7988,202538,4,4,,,0,,
+R6-J,recon-tau2-53-combo,34,195458,10075,205533,10,10,,,0,,
+R6-J,recon-tau2-53-refused_retry,23,132897,7490,140387,1,1,,,0,,
+R6-J,recon-tau2-53-catalog,21,158060,6561,164621,3,3,,,0,,
+R6-J,recon-tau2-54-combo,41,264333,13674,278007,10,10,,,0,,
+R6-J,recon-tau2-54-gain_sessions,39,295751,13346,309097,52,53,,,0,,
+R6-J,recon-tau2-54-gain_tasks,25,176383,11120,187503,4,4,,,0,,
+R6-J,recon-tau2-55-combo,40,327388,14304,341692,10,10,,,0,,
+R6-J,recon-tau2-55-lost_request_keyed,24,280609,10831,291440,3,3,,,0,,
+R6-J,recon-tau2-55-catalog,26,304863,13105,317968,3,3,,,0,,
+R6-J,recon-tau2-56-combo,43,453834,14950,468784,10,10,,,0,,
+R6-J,recon-tau2-56-gain_pipeline,44,246222,20951,267173,62,62,,,0,,
+R6-J,recon-tau2-56-gain_tasks,35,296325,8419,304744,4,4,,,0,,
+R6-J,recon-tau2-57-combo,47,251366,18774,270140,10,10,,,0,,
+R6-J,recon-tau2-57-refused_retry,35,207629,16295,223924,0,1,,,0,,
+R6-J,recon-tau2-57-catalog,35,276469,10955,287424,3,3,,,0,,
+R6-J,recon-tau2-58-combo,39,199726,13713,213439,10,10,,,0,,
+R6-J,recon-tau2-58-gain_fanout,46,267507,13030,280537,62,62,,,0,,
+R6-J,recon-tau2-58-gain_tasks,27,260657,10838,271495,4,4,,,0,,
+R6-J,recon-tau2-59-combo,35,186449,11805,198254,10,10,,,0,,
+R6-J,recon-tau2-59-lost_request_unkeyed,25,128568,14515,143083,3,3,,,0,,
+R6-J,recon-tau2-59-catalog,22,147659,4818,152477,3,3,,,0,,
+R6-J,recon-tau2-18-gain_fanout,26,140650,7203,147853,65,65,,,1,,
+R6-J,recon-tau2-18-gain_tasks,14,112199,3575,115774,4,4,,,1,,
+R6-J,recon-tau2-18-transient,9,50909,3200,54109,0,1,,,1,,
+R6-J,recon-tau2-33-catalog,21,205476,6431,211907,3,3,,,1,,
+R6-J,recon-tau2-33-gain_pipeline,41,265701,14403,280104,65,65,,,1,,
+R6-J,recon-tau2-33-gain_tasks,24,142085,11310,153395,4,4,,,1,,
+R6-J,recon-tau2-36-transient,10,60823,1498,62321,0,1,,,1,,
+R6-J,recon-tau2-36-catalog,13,168843,3486,172329,3,3,,,1,,
+R6-J,recon-tau2-36-gain_sessions,29,172814,10230,183044,55,55,,,1,,
+R6-J,recon-tau2-41-gain_tasks,13,61091,3222,64313,4,4,,,1,,
+R6-J,recon-tau2-41-transient,10,60776,1463,62239,0,1,,,1,,
+R6-J,recon-tau2-41-catalog,20,249080,5250,254330,3,3,,,1,,
+R6-J,recon-tau2-50-gain_pipeline,37,225110,16724,241834,65,65,,,1,,
+R6-J,recon-tau2-50-gain_tasks,22,173078,13426,186504,4,4,,,1,,
+R6-J,recon-tau2-50-transient,14,104727,2463,107190,0,1,,,1,,

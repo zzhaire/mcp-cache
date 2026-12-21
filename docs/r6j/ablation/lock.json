@@ -1,0 +1,5434 @@
+{
+  "shared": {
+    "model": "DeepSeek-V4.1-Flash",
+    "channel": "C1",
+    "environment": "ebd4a8820935970d815cd7a46e601de9199e91e3c709ccae3c511281a9cd63df",
+    "adapters": {
+      "dev_adapter.py": "f989e9bc9219f2b69ad20b186f45237d498d77b72b8ca8f8b1d95e72cde6f77c",
+      "scripts/flash_opencode.py": "8da2001928fe3198a54ab2282b94e1e71b12c9d6e98dd1a916632182fb6603e2",
+      "scripts/paratera_claude.py": "1429309a60b9524aa79918274f177e8f092ecdf1f8a1fa49cf42597b53cfc3f6",
+      "rc_policy.py": "022179b3a081d825b4c5e43942e3c95c5512595c225aba2e84d5f7e14e2fcb2f",
+      "flash_c1.py": "00aa7c0c20b343a98e5c84dd1fe182e2fea3e187fff671d84aa53fdce5a6e8be"
+    },
+    "params": {
+      "max_steps": "reference",
+      "delay_ms": 20,
+      "jitter_ms": 5,
+      "seed": 20261116
+    },
+    "code": "48303dcda6f9eeb60d3a9d1db3125f89d74e4a30025b6ef1a787d019efb46959",
+    "suite": "1033b354ab918d09c2afe2d02c9cd3969e9fe0144a3508decb4a09f6f12fb238",
+    "audit": true,
+    "observe_reads": true
+  },
+  "policies": {
+    "Ours": {
+      "arm": "ours",
+      "label": "\u672c\u6587\u65b9\u6cd5",
+      "description": "M1\u2013M4\uff0b\u51b3\u7b56\u524d\u6709\u6548\u6027\u5f15\u7528\u4e0e\u64cd\u4f5c\u72b6\u6001\u63d0\u4f9b\uff1b\u5f00\u53d1\u7b56\u7565\u53ef\u663e\u5f0f\u8986\u76d6\u3002",
+      "disabled_modules": [],
+      "m4_failure_only": false,
+      "server_cache_ttl": 0,
+      "ttl_seconds": 60,
+      "publish_read_results": true,
+      "publish_budget_bytes": 8192,
+      "publish_operations": true,
+      "context_dedup": false,
+      "catalog_disclosure": "full",
+      "scheduler": {
+        "version": "scheduler-v0",
+        "preset": "unified_team",
+        "locked": {
+          "retry_max_attempts": 2,
+          "strict_never_cached": true,
+          "uncertain_write_never_replayed": true,
+          "untagged_write_min_granularity": "app",
+          "m2_cross_task": false,
+          "undeclared_read_cacheable": false
+        },
+        "ttl": {
+          "unit": "steps",
+          "static": null,
+          "slow": 24,
+          "volatile": 0,
+          "m4_completed": 64,
+          "wall_clock_cap_s": 600,
+          "fresh_class_overrides": {},
+          "catalog_default": null,
+          "adaptive": {
+            "enabled": false,
+            "verify_sample_rate": 0.1,
+            "target_stale_rate": 0.02,
+            "step": 0.5,
+            "min_scale": 0.1,
+            "max_scale": 4
+          },
+          "renew_reasked": "recheck",
+          "refresh_in_turn": "requested"
+        },
+        "invalidation": {
+          "granularity": "resource",
+          "quarantine_on_unknown_write": true,
+          "on_refused_write": true
+        },
+        "coupling": {
+          "enabled_rules": [
+            "auth_upgrade_keeps_m2",
+            "catalog_change_scoped",
+            "credential_scope_superset"
+          ],
+          "catalog_auth_scoped": false,
+          "partition_by_principal": true,
+          "refresh_margin_s": 30
+        },
+        "capacity": {
+          "total_bytes": 0,
+          "share": {
+            "M1": 0.3,
+            "M2": 0.55,
+            "M3": 0.05,
+            "M4": 0.1
+          },
+          "borrow": true,
+          "max_entries": {
+            "M1": 0,
+            "M2": 0,
+            "M3": 0,
+            "M4": 0
+          },
+          "max_entry_bytes": 0
+        },
+        "admission": {
+          "min_refetch_cost_ms": 0
+        },
+        "eviction": {
+          "policy": "gdsf",
+          "w_lat": 1,
+          "w_bytes": 0.1,
+          "w_tok": 1,
+          "freq_exponent": 1
+        },
+        "forget": {
+          "idle_steps": 0,
+          "on_turn_end": "keep"
+        },
+        "tiers": {
+          "M1": "session",
+          "M2": "task",
+          "M3": "session",
+          "M4": "task"
+        },
+        "retry": {
+          "backoff_base_ms": 200,
+          "backoff_factor": 2,
+          "backoff_cap_ms": 4000,
+          "honor_retry_after": true,
+          "jitter": "full"
+        },
+        "recovery": {
+          "auth": "refresh_then_retry_once",
+          "unknown_write": "idempotent_retry",
+          "reuse_same_condition_failure": true,
+          "failure_index": "identity",
+          "allow_revalidate": false,
+          "breaker": {
+            "threshold": 0,
+            "cooldown_steps": 4
+          },
+          "failure_ages": true,
+          "failure_ttl": 4,
+          "repeat_write": "confirm_once"
+        },
+        "publish": {
+          "read_results": true,
+          "operations": true,
+          "mode": "key_values",
+          "select": "replaces_call",
+          "budget_bytes": 8192,
+          "max_items": 24,
+          "full_max_bytes": 1024,
+          "ops_first": false,
+          "context_dedup": false,
+          "large_repeat_min_bytes": 0,
+          "failure_form": "verbatim",
+          "focus": "related",
+          "block": "tail",
+          "completed_writes": "others",
+          "serve_hits": true,
+          "intent_selector": "scoped"
+        },
+        "prefetch": {
+          "enabled": false,
+          "max_per_decision": 3,
+          "after_write": true,
+          "follow": false,
+          "skip_seen": false,
+          "recall_max": 1,
+          "pause_after": 1,
+          "shadow_first": true
+        },
+        "session": {
+          "across_tasks": "revalidate",
+          "confirm_sign_in": "turn"
+        }
+      }
+    },
+    "FullCatalog": {
+      "arm": "ours",
+      "label": "\u672c\u6587\u65b9\u6cd5",
+      "description": "M1\u2013M4\uff0b\u51b3\u7b56\u524d\u6709\u6548\u6027\u5f15\u7528\u4e0e\u64cd\u4f5c\u72b6\u6001\u63d0\u4f9b\uff1b\u5f00\u53d1\u7b56\u7565\u53ef\u663e\u5f0f\u8986\u76d6\u3002",
+      "disabled_modules": [],
+      "m4_failure_only": false,
+      "server_cache_ttl": 0,
+      "ttl_seconds": 60,
+      "publish_read_results": true,
+      "publish_budget_bytes": 8192,
+      "publish_operations": true,
+      "context_dedup": false,
+      "catalog_disclosure": "full",
+      "scheduler": {
+        "version": "scheduler-v0",
+        "preset": "unified_team",
+        "locked": {
+          "retry_max_attempts": 2,
+          "strict_never_cached": true,
+          "uncertain_write_never_replayed": true,
+          "untagged_write_min_granularity": "app",
+          "m2_cross_task": false,
+          "undeclared_read_cacheable": false
+        },
+        "ttl": {
+          "unit": "steps",
+          "static": null,
+          "slow": 24,
+          "volatile": 0,
+          "m4_completed": 64,
+          "wall_clock_cap_s": 600,
+          "fresh_class_overrides": {},
+          "catalog_default": null,
+          "adaptive": {
+            "enabled": false,
+            "verify_sample_rate": 0.1,
+            "target_stale_rate": 0.02,
+            "step": 0.5,
+            "min_scale": 0.1,
+            "max_scale": 4
+          },
+          "renew_reasked": "recheck",
+          "refresh_in_turn": "requested"
+        },
+        "invalidation": {
+          "granularity": "resource",
+          "quarantine_on_unknown_write": true,
+          "on_refused_write": true
+        },
+        "coupling": {
+          "enabled_rules": [
+            "auth_upgrade_keeps_m2",
+            "catalog_change_scoped",
+            "credential_scope_superset"
+          ],
+          "catalog_auth_scoped": false,
+          "partition_by_principal": true,
+          "refresh_margin_s": 30
+        },
+        "capacity": {
+          "total_bytes": 0,
+          "share": {
+            "M1": 0.3,
+            "M2": 0.55,
+            "M3": 0.05,
+            "M4": 0.1
+          },
+          "borrow": true,
+          "max_entries": {
+            "M1": 0,
+            "M2": 0,
+            "M3": 0,
+            "M4": 0
+          },
+          "max_entry_bytes": 0
+        },
+        "admission": {
+          "min_refetch_cost_ms": 0
+        },
+        "eviction": {
+          "policy": "gdsf",
+          "w_lat": 1,
+          "w_bytes": 0.1,
+          "w_tok": 1,
+          "freq_exponent": 1
+        },
+        "forget": {
+          "idle_steps": 0,
+          "on_turn_end": "keep"
+        },
+        "tiers": {
+          "M1": "session",
+          "M2": "task",
+          "M3": "session",
+          "M4": "task"
+        },
+        "retry": {
+          "backoff_base_ms": 200,
+          "backoff_factor": 2,
+          "backoff_cap_ms": 4000,
+          "honor_retry_after": true,
+          "jitter": "full"
+        },
+        "recovery": {
+          "auth": "refresh_then_retry_once",
+          "unknown_write": "idempotent_retry",
+          "reuse_same_condition_failure": true,
+          "failure_index": "identity",
+          "allow_revalidate": false,
+          "breaker": {
+            "threshold": 0,
+            "cooldown_steps": 4
+          },
+          "failure_ages": true,
+          "failure_ttl": 4,
+          "repeat_write": "confirm_once"
+        },
+        "publish": {
+          "read_results": true,
+          "operations": true,
+          "mode": "key_values",
+          "select": "replaces_call",
+          "budget_bytes": 8192,
+          "max_items": 24,
+          "full_max_bytes": 1024,
+          "ops_first": false,
+          "context_dedup": false,
+          "large_repeat_min_bytes": 0,
+          "failure_form": "verbatim",
+          "focus": "related",
+          "block": "tail",
+          "completed_writes": "others",
+          "serve_hits": true,
+          "intent_selector": "scoped"
+        },
+        "prefetch": {
+          "enabled": false,
+          "max_per_decision": 3,
+          "after_write": true,
+          "follow": false,
+          "skip_seen": false,
+          "recall_max": 1,
+          "pause_after": 1,
+          "shadow_first": true
+        },
+        "session": {
+          "across_tasks": "revalidate",
+          "confirm_sign_in": "turn"
+        }
+      },
+      "e2_catalog": "FullCatalog"
+    },
+    "CacheOnly": {
+      "arm": "ours",
+      "label": "\u672c\u6587\u65b9\u6cd5",
+      "description": "M1\u2013M4\uff0b\u51b3\u7b56\u524d\u6709\u6548\u6027\u5f15\u7528\u4e0e\u64cd\u4f5c\u72b6\u6001\u63d0\u4f9b\uff1b\u5f00\u53d1\u7b56\u7565\u53ef\u663e\u5f0f\u8986\u76d6\u3002",
+      "disabled_modules": [],
+      "m4_failure_only": false,
+      "server_cache_ttl": 0,
+      "ttl_seconds": 60,
+      "publish_read_results": false,
+      "publish_budget_bytes": 8192,
+      "publish_operations": true,
+      "context_dedup": false,
+      "catalog_disclosure": "full",
+      "scheduler": {
+        "version": "scheduler-v0",
+        "preset": "unified_team",
+        "locked": {
+          "retry_max_attempts": 2,
+          "strict_never_cached": true,
+          "uncertain_write_never_replayed": true,
+          "untagged_write_min_granularity": "app",
+          "m2_cross_task": false,
+          "undeclared_read_cacheable": false
+        },
+        "ttl": {
+          "unit": "steps",
+          "static": null,
+          "slow": 24,
+          "volatile": 0,
+          "m4_completed": 64,
+          "wall_clock_cap_s": 600,
+          "fresh_class_overrides": {},
+          "catalog_default": null,
+          "adaptive": {
+            "enabled": false,
+            "verify_sample_rate": 0.1,
+            "target_stale_rate": 0.02,
+            "step": 0.5,
+            "min_scale": 0.1,
+            "max_scale": 4
+          },
+          "renew_reasked": "recheck",
+          "refresh_in_turn": "requested"
+        },
+        "invalidation": {
+          "granularity": "resource",
+          "quarantine_on_unknown_write": true,
+          "on_refused_write": true
+        },
+        "coupling": {
+          "enabled_rules": [
+            "auth_upgrade_keeps_m2",
+            "catalog_change_scoped",
+            "credential_scope_superset"
+          ],
+          "catalog_auth_scoped": false,
+          "partition_by_principal": true,
+          "refresh_margin_s": 30
+        },
+        "capacity": {
+          "total_bytes": 0,
+          "share": {
+            "M1": 0.3,
+            "M2": 0.55,
+            "M3": 0.05,
+            "M4": 0.1
+          },
+          "borrow": true,
+          "max_entries": {
+            "M1": 0,
+            "M2": 0,
+            "M3": 0,
+            "M4": 0
+          },
+          "max_entry_bytes": 0
+        },
+        "admission": {
+          "min_refetch_cost_ms": 0
+        },
+        "eviction": {
+          "policy": "gdsf",
+          "w_lat": 1,
+          "w_bytes": 0.1,
+          "w_tok": 1,
+          "freq_exponent": 1
+        },
+        "forget": {
+          "idle_steps": 0,
+          "on_turn_end": "keep"
+        },
+        "tiers": {
+          "M1": "session",
+          "M2": "task",
+          "M3": "session",
+          "M4": "task"
+        },
+        "retry": {
+          "backoff_base_ms": 200,
+          "backoff_factor": 2,
+          "backoff_cap_ms": 4000,
+          "honor_retry_after": true,
+          "jitter": "full"
+        },
+        "recovery": {
+          "auth": "refresh_then_retry_once",
+          "unknown_write": "idempotent_retry",
+          "reuse_same_condition_failure": true,
+          "failure_index": "identity",
+          "allow_revalidate": false,
+          "breaker": {
+            "threshold": 0,
+            "cooldown_steps": 4
+          },
+          "failure_ages": true,
+          "failure_ttl": 4,
+          "repeat_write": "confirm_once"
+        },
+        "publish": {
+          "read_results": false,
+          "operations": true,
+          "mode": "key_values",
+          "select": "replaces_call",
+          "budget_bytes": 8192,
+          "max_items": 24,
+          "full_max_bytes": 1024,
+          "ops_first": false,
+          "context_dedup": false,
+          "large_repeat_min_bytes": 0,
+          "failure_form": "verbatim",
+          "focus": "related",
+          "block": "tail",
+          "completed_writes": "others",
+          "serve_hits": true,
+          "intent_selector": "scoped"
+        },
+        "prefetch": {
+          "enabled": false,
+          "max_per_decision": 3,
+          "after_write": true,
+          "follow": false,
+          "skip_seen": false,
+          "recall_max": 1,
+          "pause_after": 1,
+          "shadow_first": true
+        },
+        "session": {
+          "across_tasks": "revalidate",
+          "confirm_sign_in": "turn"
+        }
+      }
+    },
+    "DiscloseOnly": {
+      "arm": "ours",
+      "label": "\u672c\u6587\u65b9\u6cd5",
+      "description": "M1\u2013M4\uff0b\u51b3\u7b56\u524d\u6709\u6548\u6027\u5f15\u7528\u4e0e\u64cd\u4f5c\u72b6\u6001\u63d0\u4f9b\uff1b\u5f00\u53d1\u7b56\u7565\u53ef\u663e\u5f0f\u8986\u76d6\u3002",
+      "disabled_modules": [],
+      "m4_failure_only": false,
+      "server_cache_ttl": 0,
+      "ttl_seconds": 60,
+      "publish_read_results": true,
+      "publish_budget_bytes": 8192,
+      "publish_operations": true,
+      "context_dedup": false,
+      "catalog_disclosure": "full",
+      "scheduler": {
+        "version": "scheduler-v0",
+        "preset": "unified_team",
+        "locked": {
+          "retry_max_attempts": 2,
+          "strict_never_cached": true,
+          "uncertain_write_never_replayed": true,
+          "untagged_write_min_granularity": "app",
+          "m2_cross_task": false,
+          "undeclared_read_cacheable": false
+        },
+        "ttl": {
+          "unit": "steps",
+          "static": null,
+          "slow": 24,
+          "volatile": 0,
+          "m4_completed": 64,
+          "wall_clock_cap_s": 600,
+          "fresh_class_overrides": {},
+          "catalog_default": null,
+          "adaptive": {
+            "enabled": false,
+            "verify_sample_rate": 0.1,
+            "target_stale_rate": 0.02,
+            "step": 0.5,
+            "min_scale": 0.1,
+            "max_scale": 4
+          },
+          "renew_reasked": "recheck",
+          "refresh_in_turn": "requested"
+        },
+        "invalidation": {
+          "granularity": "resource",
+          "quarantine_on_unknown_write": true,
+          "on_refused_write": true
+        },
+        "coupling": {
+          "enabled_rules": [
+            "auth_upgrade_keeps_m2",
+            "catalog_change_scoped",
+            "credential_scope_superset"
+          ],
+          "catalog_auth_scoped": false,
+          "partition_by_principal": true,
+          "refresh_margin_s": 30
+        },
+        "capacity": {
+          "total_bytes": 0,
+          "share": {
+            "M1": 0.3,
+            "M2": 0.55,
+            "M3": 0.05,
+            "M4": 0.1
+          },
+          "borrow": true,
+          "max_entries": {
+            "M1": 0,
+            "M2": 0,
+            "M3": 0,
+            "M4": 0
+          },
+          "max_entry_bytes": 0
+        },
+        "admission": {
+          "min_refetch_cost_ms": 0
+        },
+        "eviction": {
+          "policy": "gdsf",
+          "w_lat": 1,
+          "w_bytes": 0.1,
+          "w_tok": 1,
+          "freq_exponent": 1
+        },
+        "forget": {
+          "idle_steps": 0,
+          "on_turn_end": "keep"
+        },
+        "tiers": {
+          "M1": "session",
+          "M2": "task",
+          "M3": "session",
+          "M4": "task"
+        },
+        "retry": {
+          "backoff_base_ms": 200,
+          "backoff_factor": 2,
+          "backoff_cap_ms": 4000,
+          "honor_retry_after": true,
+          "jitter": "full"
+        },
+        "recovery": {
+          "auth": "refresh_then_retry_once",
+          "unknown_write": "idempotent_retry",
+          "reuse_same_condition_failure": true,
+          "failure_index": "identity",
+          "allow_revalidate": false,
+          "breaker": {
+            "threshold": 0,
+            "cooldown_steps": 4
+          },
+          "failure_ages": true,
+          "failure_ttl": 4,
+          "repeat_write": "confirm_once"
+        },
+        "publish": {
+          "read_results": true,
+          "operations": true,
+          "mode": "key_values",
+          "select": "replaces_call",
+          "budget_bytes": 8192,
+          "max_items": 24,
+          "full_max_bytes": 1024,
+          "ops_first": false,
+          "context_dedup": false,
+          "large_repeat_min_bytes": 0,
+          "failure_form": "verbatim",
+          "focus": "related",
+          "block": "tail",
+          "completed_writes": "others",
+          "serve_hits": false,
+          "intent_selector": "scoped"
+        },
+        "prefetch": {
+          "enabled": false,
+          "max_per_decision": 3,
+          "after_write": true,
+          "follow": false,
+          "skip_seen": false,
+          "recall_max": 1,
+          "pause_after": 1,
+          "shadow_first": true
+        },
+        "session": {
+          "across_tasks": "revalidate",
+          "confirm_sign_in": "turn"
+        }
+      }
+    },
+    "Neither": {
+      "arm": "ours",
+      "label": "\u672c\u6587\u65b9\u6cd5",
+      "description": "M1\u2013M4\uff0b\u51b3\u7b56\u524d\u6709\u6548\u6027\u5f15\u7528\u4e0e\u64cd\u4f5c\u72b6\u6001\u63d0\u4f9b\uff1b\u5f00\u53d1\u7b56\u7565\u53ef\u663e\u5f0f\u8986\u76d6\u3002",
+      "disabled_modules": [],
+      "m4_failure_only": false,
+      "server_cache_ttl": 0,
+      "ttl_seconds": 60,
+      "publish_read_results": false,
+      "publish_budget_bytes": 8192,
+      "publish_operations": true,
+      "context_dedup": false,
+      "catalog_disclosure": "full",
+      "scheduler": {
+        "version": "scheduler-v0",
+        "preset": "unified_team",
+        "locked": {
+          "retry_max_attempts": 2,
+          "strict_never_cached": true,
+          "uncertain_write_never_replayed": true,
+          "untagged_write_min_granularity": "app",
+          "m2_cross_task": false,
+          "undeclared_read_cacheable": false
+        },
+        "ttl": {
+          "unit": "steps",
+          "static": null,
+          "slow": 24,
+          "volatile": 0,
+          "m4_completed": 64,
+          "wall_clock_cap_s": 600,
+          "fresh_class_overrides": {},
+          "catalog_default": null,
+          "adaptive": {
+            "enabled": false,
+            "verify_sample_rate": 0.1,
+            "target_stale_rate": 0.02,
+            "step": 0.5,
+            "min_scale": 0.1,
+            "max_scale": 4
+          },
+          "renew_reasked": "recheck",
+          "refresh_in_turn": "requested"
+        },
+        "invalidation": {
+          "granularity": "resource",
+          "quarantine_on_unknown_write": true,
+          "on_refused_write": true
+        },
+        "coupling": {
+          "enabled_rules": [
+            "auth_upgrade_keeps_m2",
+            "catalog_change_scoped",
+            "credential_scope_superset"
+          ],
+          "catalog_auth_scoped": false,
+          "partition_by_principal": true,
+          "refresh_margin_s": 30
+        },
+        "capacity": {
+          "total_bytes": 0,
+          "share": {
+            "M1": 0.3,
+            "M2": 0.55,
+            "M3": 0.05,
+            "M4": 0.1
+          },
+          "borrow": true,
+          "max_entries": {
+            "M1": 0,
+            "M2": 0,
+            "M3": 0,
+            "M4": 0
+          },
+          "max_entry_bytes": 0
+        },
+        "admission": {
+          "min_refetch_cost_ms": 0
+        },
+        "eviction": {
+          "policy": "gdsf",
+          "w_lat": 1,
+          "w_bytes": 0.1,
+          "w_tok": 1,
+          "freq_exponent": 1
+        },
+        "forget": {
+          "idle_steps": 0,
+          "on_turn_end": "keep"
+        },
+        "tiers": {
+          "M1": "session",
+          "M2": "task",
+          "M3": "session",
+          "M4": "task"
+        },
+        "retry": {
+          "backoff_base_ms": 200,
+          "backoff_factor": 2,
+          "backoff_cap_ms": 4000,
+          "honor_retry_after": true,
+          "jitter": "full"
+        },
+        "recovery": {
+          "auth": "refresh_then_retry_once",
+          "unknown_write": "idempotent_retry",
+          "reuse_same_condition_failure": true,
+          "failure_index": "identity",
+          "allow_revalidate": false,
+          "breaker": {
+            "threshold": 0,
+            "cooldown_steps": 4
+          },
+          "failure_ages": true,
+          "failure_ttl": 4,
+          "repeat_write": "confirm_once"
+        },
+        "publish": {
+          "read_results": false,
+          "operations": true,
+          "mode": "key_values",
+          "select": "replaces_call",
+          "budget_bytes": 8192,
+          "max_items": 24,
+          "full_max_bytes": 1024,
+          "ops_first": false,
+          "context_dedup": false,
+          "large_repeat_min_bytes": 0,
+          "failure_form": "verbatim",
+          "focus": "related",
+          "block": "tail",
+          "completed_writes": "others",
+          "serve_hits": false,
+          "intent_selector": "scoped"
+        },
+        "prefetch": {
+          "enabled": false,
+          "max_per_decision": 3,
+          "after_write": true,
+          "follow": false,
+          "skip_seen": false,
+          "recall_max": 1,
+          "pause_after": 1,
+          "shadow_first": true
+        },
+        "session": {
+          "across_tasks": "revalidate",
+          "confirm_sign_in": "turn"
+        }
+      }
+    },
+    "FullState": {
+      "arm": "ours",
+      "label": "\u672c\u6587\u65b9\u6cd5",
+      "description": "M1\u2013M4\uff0b\u51b3\u7b56\u524d\u6709\u6548\u6027\u5f15\u7528\u4e0e\u64cd\u4f5c\u72b6\u6001\u63d0\u4f9b\uff1b\u5f00\u53d1\u7b56\u7565\u53ef\u663e\u5f0f\u8986\u76d6\u3002",
+      "disabled_modules": [],
+      "m4_failure_only": false,
+      "server_cache_ttl": 0,
+      "ttl_seconds": 60,
+      "publish_read_results": true,
+      "publish_budget_bytes": 8192,
+      "publish_operations": true,
+      "context_dedup": false,
+      "catalog_disclosure": "full",
+      "scheduler": {
+        "version": "scheduler-v0",
+        "preset": "unified_team",
+        "locked": {
+          "retry_max_attempts": 2,
+          "strict_never_cached": true,
+          "uncertain_write_never_replayed": true,
+          "untagged_write_min_granularity": "app",
+          "m2_cross_task": false,
+          "undeclared_read_cacheable": false
+        },
+        "ttl": {
+          "unit": "steps",
+          "static": null,
+          "slow": 24,
+          "volatile": 0,
+          "m4_completed": 64,
+          "wall_clock_cap_s": 600,
+          "fresh_class_overrides": {},
+          "catalog_default": null,
+          "adaptive": {
+            "enabled": false,
+            "verify_sample_rate": 0.1,
+            "target_stale_rate": 0.02,
+            "step": 0.5,
+            "min_scale": 0.1,
+            "max_scale": 4
+          },
+          "renew_reasked": "recheck",
+          "refresh_in_turn": "requested"
+        },
+        "invalidation": {
+          "granularity": "resource",
+          "quarantine_on_unknown_write": true,
+          "on_refused_write": true
+        },
+        "coupling": {
+          "enabled_rules": [
+            "auth_upgrade_keeps_m2",
+            "catalog_change_scoped",
+            "credential_scope_superset"
+          ],
+          "catalog_auth_scoped": false,
+          "partition_by_principal": true,
+          "refresh_margin_s": 30
+        },
+        "capacity": {
+          "total_bytes": 0,
+          "share": {
+            "M1": 0.3,
+            "M2": 0.55,
+            "M3": 0.05,
+            "M4": 0.1
+          },
+          "borrow": true,
+          "max_entries": {
+            "M1": 0,
+            "M2": 0,
+            "M3": 0,
+            "M4": 0
+          },
+          "max_entry_bytes": 0
+        },
+        "admission": {
+          "min_refetch_cost_ms": 0
+        },
+        "eviction": {
+          "policy": "gdsf",
+          "w_lat": 1,
+          "w_bytes": 0.1,
+          "w_tok": 1,
+          "freq_exponent": 1
+        },
+        "forget": {
+          "idle_steps": 0,
+          "on_turn_end": "keep"
+        },
+        "tiers": {
+          "M1": "session",
+          "M2": "task",
+          "M3": "session",
+          "M4": "task"
+        },
+        "retry": {
+          "backoff_base_ms": 200,
+          "backoff_factor": 2,
+          "backoff_cap_ms": 4000,
+          "honor_retry_after": true,
+          "jitter": "full"
+        },
+        "recovery": {
+          "auth": "refresh_then_retry_once",
+          "unknown_write": "idempotent_retry",
+          "reuse_same_condition_failure": true,
+          "failure_index": "identity",
+          "allow_revalidate": false,
+          "breaker": {
+            "threshold": 0,
+            "cooldown_steps": 4
+          },
+          "failure_ages": true,
+          "failure_ttl": 4,
+          "repeat_write": "confirm_once"
+        },
+        "publish": {
+          "read_results": true,
+          "operations": true,
+          "mode": "key_values",
+          "select": "replaces_call",
+          "budget_bytes": 8192,
+          "max_items": 24,
+          "full_max_bytes": 1024,
+          "ops_first": false,
+          "context_dedup": false,
+          "large_repeat_min_bytes": 0,
+          "failure_form": "verbatim",
+          "focus": "related",
+          "block": "tail",
+          "completed_writes": "others",
+          "serve_hits": true,
+          "intent_selector": "full"
+        },
+        "prefetch": {
+          "enabled": false,
+          "max_per_decision": 3,
+          "after_write": true,
+          "follow": false,
+          "skip_seen": false,
+          "recall_max": 1,
+          "pause_after": 1,
+          "shadow_first": true
+        },
+        "session": {
+          "across_tasks": "revalidate",
+          "confirm_sign_in": "turn"
+        }
+      }
+    },
+    "Compact": {
+      "arm": "ours",
+      "label": "\u672c\u6587\u65b9\u6cd5",
+      "description": "M1\u2013M4\uff0b\u51b3\u7b56\u524d\u6709\u6548\u6027\u5f15\u7528\u4e0e\u64cd\u4f5c\u72b6\u6001\u63d0\u4f9b\uff1b\u5f00\u53d1\u7b56\u7565\u53ef\u663e\u5f0f\u8986\u76d6\u3002",
+      "disabled_modules": [],
+      "m4_failure_only": false,
+      "server_cache_ttl": 0,
+      "ttl_seconds": 60,
+      "publish_read_results": true,
+      "publish_budget_bytes": 8192,
+      "publish_operations": true,
+      "context_dedup": false,
+      "catalog_disclosure": "full",
+      "scheduler": {
+        "version": "scheduler-v0",
+        "preset": "unified_team",
+        "locked": {
+          "retry_max_attempts": 2,
+          "strict_never_cached": true,
+          "uncertain_write_never_replayed": true,
+          "untagged_write_min_granularity": "app",
+          "m2_cross_task": false,
+          "undeclared_read_cacheable": false
+        },
+        "ttl": {
+          "unit": "steps",
+          "static": null,
+          "slow": 24,
+          "volatile": 0,
+          "m4_completed": 64,
+          "wall_clock_cap_s": 600,
+          "fresh_class_overrides": {},
+          "catalog_default": null,
+          "adaptive": {
+            "enabled": false,
+            "verify_sample_rate": 0.1,
+            "target_stale_rate": 0.02,
+            "step": 0.5,
+            "min_scale": 0.1,
+            "max_scale": 4
+          },
+          "renew_reasked": "recheck",
+          "refresh_in_turn": "requested"
+        },
+        "invalidation": {
+          "granularity": "resource",
+          "quarantine_on_unknown_write": true,
+          "on_refused_write": true
+        },
+        "coupling": {
+          "enabled_rules": [
+            "auth_upgrade_keeps_m2",
+            "catalog_change_scoped",
+            "credential_scope_superset"
+          ],
+          "catalog_auth_scoped": false,
+          "partition_by_principal": true,
+          "refresh_margin_s": 30
+        },
+        "capacity": {
+          "total_bytes": 0,
+          "share": {
+            "M1": 0.3,
+            "M2": 0.55,
+            "M3": 0.05,
+            "M4": 0.1
+          },
+          "borrow": true,
+          "max_entries": {
+            "M1": 0,
+            "M2": 0,
+            "M3": 0,
+            "M4": 0
+          },
+          "max_entry_bytes": 0
+        },
+        "admission": {
+          "min_refetch_cost_ms": 0
+        },
+        "eviction": {
+          "policy": "gdsf",
+          "w_lat": 1,
+          "w_bytes": 0.1,
+          "w_tok": 1,
+          "freq_exponent": 1
+        },
+        "forget": {
+          "idle_steps": 0,
+          "on_turn_end": "keep"
+        },
+        "tiers": {
+          "M1": "session",
+          "M2": "task",
+          "M3": "session",
+          "M4": "task"
+        },
+        "retry": {
+          "backoff_base_ms": 200,
+          "backoff_factor": 2,
+          "backoff_cap_ms": 4000,
+          "honor_retry_after": true,
+          "jitter": "full"
+        },
+        "recovery": {
+          "auth": "refresh_then_retry_once",
+          "unknown_write": "idempotent_retry",
+          "reuse_same_condition_failure": true,
+          "failure_index": "identity",
+          "allow_revalidate": false,
+          "breaker": {
+            "threshold": 0,
+            "cooldown_steps": 4
+          },
+          "failure_ages": true,
+          "failure_ttl": 4,
+          "repeat_write": "confirm_once"
+        },
+        "publish": {
+          "read_results": true,
+          "operations": true,
+          "mode": "key_values",
+          "select": "replaces_call",
+          "budget_bytes": 8192,
+          "max_items": 24,
+          "full_max_bytes": 1024,
+          "ops_first": false,
+          "context_dedup": false,
+          "large_repeat_min_bytes": 0,
+          "failure_form": "verbatim",
+          "focus": "related",
+          "block": "tail",
+          "completed_writes": "others",
+          "serve_hits": true,
+          "intent_selector": "scoped"
+        },
+        "prefetch": {
+          "enabled": false,
+          "max_per_decision": 3,
+          "after_write": true,
+          "follow": false,
+          "skip_seen": false,
+          "recall_max": 1,
+          "pause_after": 1,
+          "shadow_first": true
+        },
+        "session": {
+          "across_tasks": "revalidate",
+          "confirm_sign_in": "turn"
+        }
+      },
+      "e2_catalog": "Compact"
+    },
+    "Fixed": {
+      "arm": "ours",
+      "label": "\u672c\u6587\u65b9\u6cd5",
+      "description": "M1\u2013M4\uff0b\u51b3\u7b56\u524d\u6709\u6548\u6027\u5f15\u7528\u4e0e\u64cd\u4f5c\u72b6\u6001\u63d0\u4f9b\uff1b\u5f00\u53d1\u7b56\u7565\u53ef\u663e\u5f0f\u8986\u76d6\u3002",
+      "disabled_modules": [],
+      "m4_failure_only": false,
+      "server_cache_ttl": 0,
+      "ttl_seconds": 60,
+      "publish_read_results": true,
+      "publish_budget_bytes": 8192,
+      "publish_operations": true,
+      "context_dedup": false,
+      "catalog_disclosure": "full",
+      "scheduler": {
+        "version": "scheduler-v0",
+        "preset": "unified_team",
+        "locked": {
+          "retry_max_attempts": 2,
+          "strict_never_cached": true,
+          "uncertain_write_never_replayed": true,
+          "untagged_write_min_granularity": "app",
+          "m2_cross_task": false,
+          "undeclared_read_cacheable": false
+        },
+        "ttl": {
+          "unit": "steps",
+          "static": null,
+          "slow": 24,
+          "volatile": 0,
+          "m4_completed": 64,
+          "wall_clock_cap_s": 600,
+          "fresh_class_overrides": {},
+          "catalog_default": null,
+          "adaptive": {
+            "enabled": false,
+            "verify_sample_rate": 0.1,
+            "target_stale_rate": 0.02,
+            "step": 0.5,
+            "min_scale": 0.1,
+            "max_scale": 4
+          },
+          "renew_reasked": "recheck",
+          "refresh_in_turn": "requested"
+        },
+        "invalidation": {
+          "granularity": "resource",
+          "quarantine_on_unknown_write": true,
+          "on_refused_write": true
+        },
+        "coupling": {
+          "enabled_rules": [
+            "auth_upgrade_keeps_m2",
+            "catalog_change_scoped",
+            "credential_scope_superset"
+          ],
+          "catalog_auth_scoped": false,
+          "partition_by_principal": true,
+          "refresh_margin_s": 30
+        },
+        "capacity": {
+          "total_bytes": 0,
+          "share": {
+            "M1": 0.3,
+            "M2": 0.55,
+            "M3": 0.05,
+            "M4": 0.1
+          },
+          "borrow": true,
+          "max_entries": {
+            "M1": 0,
+            "M2": 0,
+            "M3": 0,
+            "M4": 0
+          },
+          "max_entry_bytes": 0
+        },
+        "admission": {
+          "min_refetch_cost_ms": 0
+        },
+        "eviction": {
+          "policy": "gdsf",
+          "w_lat": 1,
+          "w_bytes": 0.1,
+          "w_tok": 1,
+          "freq_exponent": 1
+        },
+        "forget": {
+          "idle_steps": 0,
+          "on_turn_end": "keep"
+        },
+        "tiers": {
+          "M1": "session",
+          "M2": "task",
+          "M3": "session",
+          "M4": "task"
+        },
+        "retry": {
+          "backoff_base_ms": 200,
+          "backoff_factor": 2,
+          "backoff_cap_ms": 4000,
+          "honor_retry_after": true,
+          "jitter": "full"
+        },
+        "recovery": {
+          "auth": "refresh_then_retry_once",
+          "unknown_write": "idempotent_retry",
+          "reuse_same_condition_failure": true,
+          "failure_index": "identity",
+          "allow_revalidate": false,
+          "breaker": {
+            "threshold": 0,
+            "cooldown_steps": 4
+          },
+          "failure_ages": true,
+          "failure_ttl": 4,
+          "repeat_write": "confirm_once"
+        },
+        "publish": {
+          "read_results": true,
+          "operations": true,
+          "mode": "key_values",
+          "select": "replaces_call",
+          "budget_bytes": 8192,
+          "max_items": 24,
+          "full_max_bytes": 1024,
+          "ops_first": false,
+          "context_dedup": false,
+          "large_repeat_min_bytes": 0,
+          "failure_form": "verbatim",
+          "focus": "related",
+          "block": "tail",
+          "completed_writes": "others",
+          "serve_hits": true,
+          "intent_selector": "scoped"
+        },
+        "prefetch": {
+          "enabled": false,
+          "max_per_decision": 3,
+          "after_write": true,
+          "follow": false,
+          "skip_seen": false,
+          "recall_max": 1,
+          "pause_after": 1,
+          "shadow_first": true
+        },
+        "session": {
+          "across_tasks": "revalidate",
+          "confirm_sign_in": "turn"
+        }
+      },
+      "e2_catalog": "Fixed"
+    },
+    "NoM1": {
+      "arm": "ours",
+      "label": "\u672c\u6587\u65b9\u6cd5",
+      "description": "M1\u2013M4\uff0b\u51b3\u7b56\u524d\u6709\u6548\u6027\u5f15\u7528\u4e0e\u64cd\u4f5c\u72b6\u6001\u63d0\u4f9b\uff1b\u5f00\u53d1\u7b56\u7565\u53ef\u663e\u5f0f\u8986\u76d6\u3002",
+      "disabled_modules": [
+        "M1"
+      ],
+      "m4_failure_only": false,
+      "server_cache_ttl": 0,
+      "ttl_seconds": 60,
+      "publish_read_results": true,
+      "publish_budget_bytes": 8192,
+      "publish_operations": true,
+      "context_dedup": false,
+      "catalog_disclosure": "full",
+      "scheduler": {
+        "version": "scheduler-v0",
+        "preset": "unified_team",
+        "locked": {
+          "retry_max_attempts": 2,
+          "strict_never_cached": true,
+          "uncertain_write_never_replayed": true,
+          "untagged_write_min_granularity": "app",
+          "m2_cross_task": false,
+          "undeclared_read_cacheable": false
+        },
+        "ttl": {
+          "unit": "steps",
+          "static": null,
+          "slow": 24,
+          "volatile": 0,
+          "m4_completed": 64,
+          "wall_clock_cap_s": 600,
+          "fresh_class_overrides": {},
+          "catalog_default": null,
+          "adaptive": {
+            "enabled": false,
+            "verify_sample_rate": 0.1,
+            "target_stale_rate": 0.02,
+            "step": 0.5,
+            "min_scale": 0.1,
+            "max_scale": 4
+          },
+          "renew_reasked": "recheck",
+          "refresh_in_turn": "requested"
+        },
+        "invalidation": {
+          "granularity": "resource",
+          "quarantine_on_unknown_write": true,
+          "on_refused_write": true
+        },
+        "coupling": {
+          "enabled_rules": [
+            "auth_upgrade_keeps_m2",
+            "catalog_change_scoped",
+            "credential_scope_superset"
+          ],
+          "catalog_auth_scoped": false,
+          "partition_by_principal": true,
+          "refresh_margin_s": 30
+        },
+        "capacity": {
+          "total_bytes": 0,
+          "share": {
+            "M1": 0.3,
+            "M2": 0.55,
+            "M3": 0.05,
+            "M4": 0.1
+          },
+          "borrow": true,
+          "max_entries": {
+            "M1": 0,
+            "M2": 0,
+            "M3": 0,
+            "M4": 0
+          },
+          "max_entry_bytes": 0
+        },
+        "admission": {
+          "min_refetch_cost_ms": 0
+        },
+        "eviction": {
+          "policy": "gdsf",
+          "w_lat": 1,
+          "w_bytes": 0.1,
+          "w_tok": 1,
+          "freq_exponent": 1
+        },
+        "forget": {
+          "idle_steps": 0,
+          "on_turn_end": "keep"
+        },
+        "tiers": {
+          "M1": "session",
+          "M2": "task",
+          "M3": "session",
+          "M4": "task"
+        },
+        "retry": {
+          "backoff_base_ms": 200,
+          "backoff_factor": 2,
+          "backoff_cap_ms": 4000,
+          "honor_retry_after": true,
+          "jitter": "full"
+        },
+        "recovery": {
+          "auth": "refresh_then_retry_once",
+          "unknown_write": "idempotent_retry",
+          "reuse_same_condition_failure": true,
+          "failure_index": "identity",
+          "allow_revalidate": false,
+          "breaker": {
+            "threshold": 0,
+            "cooldown_steps": 4
+          },
+          "failure_ages": true,
+          "failure_ttl": 4,
+          "repeat_write": "confirm_once"
+        },
+        "publish": {
+          "read_results": true,
+          "operations": true,
+          "mode": "key_values",
+          "select": "replaces_call",
+          "budget_bytes": 8192,
+          "max_items": 24,
+          "full_max_bytes": 1024,
+          "ops_first": false,
+          "context_dedup": false,
+          "large_repeat_min_bytes": 0,
+          "failure_form": "verbatim",
+          "focus": "related",
+          "block": "tail",
+          "completed_writes": "others",
+          "serve_hits": true,
+          "intent_selector": "scoped"
+        },
+        "prefetch": {
+          "enabled": false,
+          "max_per_decision": 3,
+          "after_write": true,
+          "follow": false,
+          "skip_seen": false,
+          "recall_max": 1,
+          "pause_after": 1,
+          "shadow_first": true
+        },
+        "session": {
+          "across_tasks": "revalidate",
+          "confirm_sign_in": "turn"
+        }
+      }
+    },
+    "NoM2": {
+      "arm": "ours",
+      "label": "\u672c\u6587\u65b9\u6cd5",
+      "description": "M1\u2013M4\uff0b\u51b3\u7b56\u524d\u6709\u6548\u6027\u5f15\u7528\u4e0e\u64cd\u4f5c\u72b6\u6001\u63d0\u4f9b\uff1b\u5f00\u53d1\u7b56\u7565\u53ef\u663e\u5f0f\u8986\u76d6\u3002",
+      "disabled_modules": [
+        "M2"
+      ],
+      "m4_failure_only": false,
+      "server_cache_ttl": 0,
+      "ttl_seconds": 60,
+      "publish_read_results": false,
+      "publish_budget_bytes": 8192,
+      "publish_operations": true,
+      "context_dedup": false,
+      "catalog_disclosure": "full",
+      "scheduler": {
+        "version": "scheduler-v0",
+        "preset": "unified_team",
+        "locked": {
+          "retry_max_attempts": 2,
+          "strict_never_cached": true,
+          "uncertain_write_never_replayed": true,
+          "untagged_write_min_granularity": "app",
+          "m2_cross_task": false,
+          "undeclared_read_cacheable": false
+        },
+        "ttl": {
+          "unit": "steps",
+          "static": null,
+          "slow": 24,
+          "volatile": 0,
+          "m4_completed": 64,
+          "wall_clock_cap_s": 600,
+          "fresh_class_overrides": {},
+          "catalog_default": null,
+          "adaptive": {
+            "enabled": false,
+            "verify_sample_rate": 0.1,
+            "target_stale_rate": 0.02,
+            "step": 0.5,
+            "min_scale": 0.1,
+            "max_scale": 4
+          },
+          "renew_reasked": "recheck",
+          "refresh_in_turn": "requested"
+        },
+        "invalidation": {
+          "granularity": "resource",
+          "quarantine_on_unknown_write": true,
+          "on_refused_write": true
+        },
+        "coupling": {
+          "enabled_rules": [
+            "auth_upgrade_keeps_m2",
+            "catalog_change_scoped",
+            "credential_scope_superset"
+          ],
+          "catalog_auth_scoped": false,
+          "partition_by_principal": true,
+          "refresh_margin_s": 30
+        },
+        "capacity": {
+          "total_bytes": 0,
+          "share": {
+            "M1": 0.3,
+            "M2": 0.55,
+            "M3": 0.05,
+            "M4": 0.1
+          },
+          "borrow": true,
+          "max_entries": {
+            "M1": 0,
+            "M2": 0,
+            "M3": 0,
+            "M4": 0
+          },
+          "max_entry_bytes": 0
+        },
+        "admission": {
+          "min_refetch_cost_ms": 0
+        },
+        "eviction": {
+          "policy": "gdsf",
+          "w_lat": 1,
+          "w_bytes": 0.1,
+          "w_tok": 1,
+          "freq_exponent": 1
+        },
+        "forget": {
+          "idle_steps": 0,
+          "on_turn_end": "keep"
+        },
+        "tiers": {
+          "M1": "session",
+          "M2": "task",
+          "M3": "session",
+          "M4": "task"
+        },
+        "retry": {
+          "backoff_base_ms": 200,
+          "backoff_factor": 2,
+          "backoff_cap_ms": 4000,
+          "honor_retry_after": true,
+          "jitter": "full"
+        },
+        "recovery": {
+          "auth": "refresh_then_retry_once",
+          "unknown_write": "idempotent_retry",
+          "reuse_same_condition_failure": true,
+          "failure_index": "identity",
+          "allow_revalidate": false,
+          "breaker": {
+            "threshold": 0,
+            "cooldown_steps": 4
+          },
+          "failure_ages": true,
+          "failure_ttl": 4,
+          "repeat_write": "confirm_once"
+        },
+        "publish": {
+          "read_results": false,
+          "operations": true,
+          "mode": "key_values",
+          "select": "replaces_call",
+          "budget_bytes": 8192,
+          "max_items": 24,
+          "full_max_bytes": 1024,
+          "ops_first": false,
+          "context_dedup": false,
+          "large_repeat_min_bytes": 0,
+          "failure_form": "verbatim",
+          "focus": "related",
+          "block": "tail",
+          "completed_writes": "others",
+          "serve_hits": false,
+          "intent_selector": "scoped"
+        },
+        "prefetch": {
+          "enabled": false,
+          "max_per_decision": 3,
+          "after_write": true,
+          "follow": false,
+          "skip_seen": false,
+          "recall_max": 1,
+          "pause_after": 1,
+          "shadow_first": true
+        },
+        "session": {
+          "across_tasks": "revalidate",
+          "confirm_sign_in": "turn"
+        }
+      }
+    },
+    "NoM3": {
+      "arm": "ours",
+      "label": "\u672c\u6587\u65b9\u6cd5",
+      "description": "M1\u2013M4\uff0b\u51b3\u7b56\u524d\u6709\u6548\u6027\u5f15\u7528\u4e0e\u64cd\u4f5c\u72b6\u6001\u63d0\u4f9b\uff1b\u5f00\u53d1\u7b56\u7565\u53ef\u663e\u5f0f\u8986\u76d6\u3002",
+      "disabled_modules": [
+        "M3"
+      ],
+      "m4_failure_only": false,
+      "server_cache_ttl": 0,
+      "ttl_seconds": 60,
+      "publish_read_results": true,
+      "publish_budget_bytes": 8192,
+      "publish_operations": true,
+      "context_dedup": false,
+      "catalog_disclosure": "full",
+      "scheduler": {
+        "version": "scheduler-v0",
+        "preset": "unified_team",
+        "locked": {
+          "retry_max_attempts": 2,
+          "strict_never_cached": true,
+          "uncertain_write_never_replayed": true,
+          "untagged_write_min_granularity": "app",
+          "m2_cross_task": false,
+          "undeclared_read_cacheable": false
+        },
+        "ttl": {
+          "unit": "steps",
+          "static": null,
+          "slow": 24,
+          "volatile": 0,
+          "m4_completed": 64,
+          "wall_clock_cap_s": 600,
+          "fresh_class_overrides": {},
+          "catalog_default": null,
+          "adaptive": {
+            "enabled": false,
+            "verify_sample_rate": 0.1,
+            "target_stale_rate": 0.02,
+            "step": 0.5,
+            "min_scale": 0.1,
+            "max_scale": 4
+          },
+          "renew_reasked": "recheck",
+          "refresh_in_turn": "requested"
+        },
+        "invalidation": {
+          "granularity": "resource",
+          "quarantine_on_unknown_write": true,
+          "on_refused_write": true
+        },
+        "coupling": {
+          "enabled_rules": [
+            "auth_upgrade_keeps_m2",
+            "catalog_change_scoped",
+            "credential_scope_superset"
+          ],
+          "catalog_auth_scoped": false,
+          "partition_by_principal": true,
+          "refresh_margin_s": 30
+        },
+        "capacity": {
+          "total_bytes": 0,
+          "share": {
+            "M1": 0.3,
+            "M2": 0.55,
+            "M3": 0.05,
+            "M4": 0.1
+          },
+          "borrow": true,
+          "max_entries": {
+            "M1": 0,
+            "M2": 0,
+            "M3": 0,
+            "M4": 0
+          },
+          "max_entry_bytes": 0
+        },
+        "admission": {
+          "min_refetch_cost_ms": 0
+        },
+        "eviction": {
+          "policy": "gdsf",
+          "w_lat": 1,
+          "w_bytes": 0.1,
+          "w_tok": 1,
+          "freq_exponent": 1
+        },
+        "forget": {
+          "idle_steps": 0,
+          "on_turn_end": "keep"
+        },
+        "tiers": {
+          "M1": "session",
+          "M2": "task",
+          "M3": "session",
+          "M4": "task"
+        },
+        "retry": {
+          "backoff_base_ms": 200,
+          "backoff_factor": 2,
+          "backoff_cap_ms": 4000,
+          "honor_retry_after": true,
+          "jitter": "full"
+        },
+        "recovery": {
+          "auth": "refresh_then_retry_once",
+          "unknown_write": "idempotent_retry",
+          "reuse_same_condition_failure": true,
+          "failure_index": "identity",
+          "allow_revalidate": false,
+          "breaker": {
+            "threshold": 0,
+            "cooldown_steps": 4
+          },
+          "failure_ages": true,
+          "failure_ttl": 4,
+          "repeat_write": "confirm_once"
+        },
+        "publish": {
+          "read_results": true,
+          "operations": true,
+          "mode": "key_values",
+          "select": "replaces_call",
+          "budget_bytes": 8192,
+          "max_items": 24,
+          "full_max_bytes": 1024,
+          "ops_first": false,
+          "context_dedup": false,
+          "large_repeat_min_bytes": 0,
+          "failure_form": "verbatim",
+          "focus": "related",
+          "block": "tail",
+          "completed_writes": "others",
+          "serve_hits": true,
+          "intent_selector": "scoped"
+        },
+        "prefetch": {
+          "enabled": false,
+          "max_per_decision": 3,
+          "after_write": true,
+          "follow": false,
+          "skip_seen": false,
+          "recall_max": 1,
+          "pause_after": 1,
+          "shadow_first": true
+        },
+        "session": {
+          "across_tasks": "revalidate",
+          "confirm_sign_in": "turn"
+        }
+      }
+    },
+    "NoM4": {
+      "arm": "ours",
+      "label": "\u672c\u6587\u65b9\u6cd5",
+      "description": "M1\u2013M4\uff0b\u51b3\u7b56\u524d\u6709\u6548\u6027\u5f15\u7528\u4e0e\u64cd\u4f5c\u72b6\u6001\u63d0\u4f9b\uff1b\u5f00\u53d1\u7b56\u7565\u53ef\u663e\u5f0f\u8986\u76d6\u3002",
+      "disabled_modules": [
+        "M4"
+      ],
+      "m4_failure_only": false,
+      "server_cache_ttl": 0,
+      "ttl_seconds": 60,
+      "publish_read_results": true,
+      "publish_budget_bytes": 8192,
+      "publish_operations": false,
+      "context_dedup": false,
+      "catalog_disclosure": "full",
+      "scheduler": {
+        "version": "scheduler-v0",
+        "preset": "unified_team",
+        "locked": {
+          "retry_max_attempts": 2,
+          "strict_never_cached": true,
+          "uncertain_write_never_replayed": true,
+          "untagged_write_min_granularity": "app",
+          "m2_cross_task": false,
+          "undeclared_read_cacheable": false
+        },
+        "ttl": {
+          "unit": "steps",
+          "static": null,
+          "slow": 24,
+          "volatile": 0,
+          "m4_completed": 64,
+          "wall_clock_cap_s": 600,
+          "fresh_class_overrides": {},
+          "catalog_default": null,
+          "adaptive": {
+            "enabled": false,
+            "verify_sample_rate": 0.1,
+            "target_stale_rate": 0.02,
+            "step": 0.5,
+            "min_scale": 0.1,
+            "max_scale": 4
+          },
+          "renew_reasked": "recheck",
+          "refresh_in_turn": "requested"
+        },
+        "invalidation": {
+          "granularity": "resource",
+          "quarantine_on_unknown_write": true,
+          "on_refused_write": true
+        },
+        "coupling": {
+          "enabled_rules": [
+            "auth_upgrade_keeps_m2",
+            "catalog_change_scoped",
+            "credential_scope_superset"
+          ],
+          "catalog_auth_scoped": false,
+          "partition_by_principal": true,
+          "refresh_margin_s": 30
+        },
+        "capacity": {
+          "total_bytes": 0,
+          "share": {
+            "M1": 0.3,
+            "M2": 0.55,
+            "M3": 0.05,
+            "M4": 0.1
+          },
+          "borrow": true,
+          "max_entries": {
+            "M1": 0,
+            "M2": 0,
+            "M3": 0,
+            "M4": 0
+          },
+          "max_entry_bytes": 0
+        },
+        "admission": {
+          "min_refetch_cost_ms": 0
+        },
+        "eviction": {
+          "policy": "gdsf",
+          "w_lat": 1,
+          "w_bytes": 0.1,
+          "w_tok": 1,
+          "freq_exponent": 1
+        },
+        "forget": {
+          "idle_steps": 0,
+          "on_turn_end": "keep"
+        },
+        "tiers": {
+          "M1": "session",
+          "M2": "task",
+          "M3": "session",
+          "M4": "task"
+        },
+        "retry": {
+          "backoff_base_ms": 200,
+          "backoff_factor": 2,
+          "backoff_cap_ms": 4000,
+          "honor_retry_after": true,
+          "jitter": "full"
+        },
+        "recovery": {
+          "auth": "refresh_then_retry_once",
+          "unknown_write": "idempotent_retry",
+          "reuse_same_condition_failure": true,
+          "failure_index": "identity",
+          "allow_revalidate": false,
+          "breaker": {
+            "threshold": 0,
+            "cooldown_steps": 4
+          },
+          "failure_ages": true,
+          "failure_ttl": 4,
+          "repeat_write": "confirm_once"
+        },
+        "publish": {
+          "read_results": true,
+          "operations": false,
+          "mode": "key_values",
+          "select": "replaces_call",
+          "budget_bytes": 8192,
+          "max_items": 24,
+          "full_max_bytes": 1024,
+          "ops_first": false,
+          "context_dedup": false,
+          "large_repeat_min_bytes": 0,
+          "failure_form": "verbatim",
+          "focus": "related",
+          "block": "tail",
+          "completed_writes": "others",
+          "serve_hits": true,
+          "intent_selector": "scoped"
+        },
+        "prefetch": {
+          "enabled": false,
+          "max_per_decision": 3,
+          "after_write": true,
+          "follow": false,
+          "skip_seen": false,
+          "recall_max": 1,
+          "pause_after": 1,
+          "shadow_first": true
+        },
+        "session": {
+          "across_tasks": "revalidate",
+          "confirm_sign_in": "turn"
+        }
+      }
+    }
+  },
+  "policy_hash": {
+    "Ours": "dc0e0850b137478876e2f6bb73e8adbaeacb20b285d325b7612b02c4ba944244",
+    "FullCatalog": "aca6b85123ff501ac9328bdb4e55233a390629771cc82998fdbdeff2e6757f27",
+    "CacheOnly": "1c6d4e85cc953f178770b78baff87b181d25d5320b75fe1d53b3c66bcd8e6f33",
+    "DiscloseOnly": "3e79873185b51e7b5653a6fd75452f76d51f007e4b4a20269f44584f5fbaa6a5",
+    "Neither": "f77fd9b7b184876d882c80bbd8e69525016f52656d3fd6dd17946e3981e5bd17",
+    "FullState": "05e708e80d2d5f2398be78cec4fea2ecc23c2b67b8ff0bff32abae2a3a3ef4ac",
+    "Compact": "501573699363e86b63b8bcb1d8155faf57ef6556caec49bb901e373b20862ebf",
+    "Fixed": "656c2190d75ac519bb65116376866ebe87a73f22e0f92bb1465118f078050774",
+    "NoM1": "1e4aff5d27609d7b3956ea3f5129f3a95fb1c9bd1a8f92013a0475317860e5e3",
+    "NoM2": "68eafb15826c51ed4ade3b149d9fe1dba78d283cb4c790b9f8456c84f818f3dd",
+    "NoM3": "ad3ecfa76fe7bc9333408d095551b5226626b9503190e66ec90204d9f847954f",
+    "NoM4": "b978fb172c027163021e0307becaf6ec733f247a0e1268f31247618a2a1ff3ea"
+  },
+  "tasks": {
+    "recon-appworld-76f2c72_3-catalog": "9a48ee5255aac610012c6bafd60a62445ab3812619c701dce879a37ccac8248e",
+    "recon-appworld-76f2c72_3-gain_fanout": "99bdc6e571b7c4aaeb2c4ae12dc9b742c0fad9e539babd26f941d7eca6ad736b",
+    "recon-appworld-76f2c72_3-gain_tasks": "10e2b97652c582f8692e0c45294aa8ef484c6141a149d1b91603e9d636e00157",
+    "recon-appworld-76f2c72_3-transient": "c9d495997f267653407b6ffd41aac0affd021bdb87aab4d73f4d922a7ed28710",
+    "recon-bfcl-149-catalog": "98b9b7af9028195301aa810e2cfc5348b99a2183be1a380f980953d065a317eb",
+    "recon-bfcl-149-gain_pipeline": "3081d6e5695e485774f6e1fe36713e34688ab7ca11b7d31737ea1845117b4146",
+    "recon-bfcl-149-gain_tasks": "71f003fe75c0346a209bca07ae4c40eaa3e8f1b1045d73effd4861473dedbe4a",
+    "recon-bfcl-149-lost_ack_unkeyed": "a68d7f2d2c100d87df2d4d5c2d0fa8f2aa5f933299a2213d89051c0b6bfc167d",
+    "recon-tau2-10-catalog": "42dbc5c4c6c610837369dd97dc847f3e47e64f642c89d434459bc5a93bc9b02f",
+    "recon-tau2-10-gain_pipeline": "660a0dd6a86222cb2208a5668c6f9fa1aeb97d72a3ac681c3ad7e35797991c38",
+    "recon-tau2-10-gain_tasks": "2ccc01d3e5c7222647f39c91cf880c9b4add2d72db1d07c83a9225db23e30ec8",
+    "recon-tau2-10-transient": "a8984868e9cfb026b89581814ca18f8b31cc554a3cfc49c30fc0742f037cc663",
+    "recon-appworld-29caf6f_3-catalog": "7559b3174e872d6ca596d01ff05fb4f21686bf7e754e33c37abdb890e697d415",
+    "recon-appworld-29caf6f_3-gain_sessions": "05ad805d0588d95ee859b73bb84a2e355092240b4453420c137c670c1b102619",
+    "recon-appworld-29caf6f_3-gain_tasks": "cc43444f27b45948b3deac3be152b20757724c25a7b9250c5458bbe763d05cb9",
+    "recon-appworld-29caf6f_3-transient": "79ebb1c6b7f10af9f3b36703e1d03993dfd2d1ac897951d8186fafd898923a11",
+    "recon-bfcl-159-catalog": "a1099104f2ebaf7fdbb30a04ff2c4c2a416a837133f2d01d8a24048b2c37e758",
+    "recon-bfcl-159-gain_pipeline": "22e50c4971f8049c32fdecb68c2e41f3b2f96ed224f19a4abc8354ab7851355c",
+    "recon-bfcl-159-gain_tasks": "2079bbb14f8777335e90395377f6a934e9b362941d113d356944b4a6a7d1b282",
+    "recon-bfcl-159-lost_request_keyed": "790b0bf8bbe3a31643cfef25079ea36e6c00bac57fa6f42419c27343dbc80fba",
+    "recon-tau2-11-catalog": "687a960f37b89e09e8fcf645464e06826e5ffe6c851fe20822ac8d65f08b8679",
+    "recon-tau2-11-gain_pipeline": "84cf80222be0eba7c7ccabf0daf84907355ac4200e7e7dc163c97a7cae0033fc",
+    "recon-tau2-11-gain_tasks": "a89216f7be77ae7ea29d8ccf1b395a8f162b23113a8b3fe7240cc9ef5b2f0eda",
+    "recon-tau2-11-transient": "5f354d579d6409ed96d3d0560b0a175be91145fb2f303fe3d6655ae298394fa2",
+    "recon-appworld-287e338_1-catalog": "282c1e956433e544f28f56df65385d2ed20bc5c0b88f8e42eb5100d6902d8460",
+    "recon-appworld-287e338_1-gain_fanout": "64e907bfd18f1045e4c1db0f1d9f58baac5d93a9f678014ae381517b8324e8a0",
+    "recon-appworld-287e338_1-gain_tasks": "92f0d8f4b94c54e6737a69cf44ffb57ff8df0879a3f68e89050ec4802ccce60d",
+    "recon-appworld-cf6abd2_2-transient": "fdc01f3facbde341e372007450e97a57d579c7987420d8fd7ecebdd5675bafd6",
+    "recon-bfcl-116-catalog": "df7cad93a6f31b9352666165b3ec6f55431deae28e73aaedf84076500e8afd49",
+    "recon-bfcl-116-gain_pipeline": "8f068e8c4ff8fb9b134cdf3d9dd3482e2cc6d7bb04cc3e7f41bb33f3316de5a2",
+    "recon-bfcl-116-gain_tasks": "907b3ca1aa0067e0e599be84393b696b0407d30523984c9acfde22ce5aa7e1ac",
+    "recon-bfcl-116-lost_ack_keyed": "eb5409985710070bf96610d84641a4cf952a984febca00644f2b8f60c57e19a7",
+    "recon-tau2-12-catalog": "bd1b641ec9fe7b14ca53e8ba9463117a0e622988b8033f47530d91da41d30471",
+    "recon-tau2-12-gain_sessions": "8510f2bea6e57f26ec348c73f2f6f737ffb0eedf4eef531b44d131c15b37a139",
+    "recon-tau2-12-gain_tasks": "23c033926a59267b08e8844a56bd00c435331ed439230e170fbd6f755d495aa0",
+    "recon-tau2-14-lost_ack_keyed": "93202377d920009dc370028703ec0807c8ece2485a6839a917cf1dc3f1bab66c",
+    "recon-appworld-cf6abd2_2-catalog": "6f5db6dcf642aba6074e0e70a657d55b84236f9956f8475da31d5d198d426fd9",
+    "recon-appworld-cf6abd2_2-gain_fanout": "ef81c31f1dfa3acedb56aadd70ba17b9560400ffedd1a21ed9171720ffaba13d",
+    "recon-appworld-cf6abd2_2-gain_tasks": "dfa925d610a34f42510fe86204c71af1293d03c21cef74022ca0a500cd9beb5e",
+    "recon-appworld-7d7fbf6_1-transient": "374828eb925dc5ace8e881c22b2671ad94aec7e040f48ea725e3d53cd7c37513",
+    "recon-bfcl-157-catalog": "574681e5c08e547319f9c1d10f62d1c508916aa97f1766e076bf17120bfb6926",
+    "recon-bfcl-157-gain_sessions": "63c62b4083e0fa152cb0232f39dd5b091d46a8129cefdf872d49785bf063d33d",
+    "recon-bfcl-157-gain_tasks": "a94fc76391e843ed34fe0498742042b407e2cf5a806e19fdb7ca811cc358e663",
+    "recon-bfcl-157-transient": "c5134f26a211a6e53b3bcc322c991f775ccf11131edd41f3501a705588a7106d",
+    "recon-tau2-13-catalog": "732e92cb85966aa6cfdf0e0ca072cab0dce54100860432eb3c6b28a16fe8ae0e",
+    "recon-tau2-13-gain_sessions": "f631490fa1da33234e77a3371f3b7673bbad512f8037fef4bb56ed87334812ad",
+    "recon-tau2-13-gain_tasks": "e0ab4590b9cba7ccf44dd628fdf00e744bc1e3240e7ee4c41a27845e12e41620",
+    "recon-tau2-18-transient": "f08292d13e926fa86341d078b398f7a55cdf496f9f8f004142a8a1a846df191d",
+    "recon-appworld-7d7fbf6_1-catalog": "3eacbcebe039b0a102558ebc81ea0055ad2fca6056b684971f22d7bb5145930b",
+    "recon-appworld-7d7fbf6_1-gain_sessions": "906179686b43e64452e655fce33b20452568d48504f892e785c7efb19e680337",
+    "recon-appworld-7d7fbf6_1-gain_tasks": "c1618328c32db68e91e5a87679ec653245c67daa4797611ece0834675c3c9e71",
+    "recon-appworld-6bdbc26_1-transient": "9cf1f03c9a4977d56c98899d3a2743abf3bb08fd575995d6723a522907966768",
+    "recon-bfcl-167-catalog": "2801316b6e7802220021f33c179c660003f9ac89c9c33176b5b377a51701b34e",
+    "recon-bfcl-167-gain_sessions": "7423676f39841473a6e33557bd2c1d9f6b0a553609eff481034127fd2884f130",
+    "recon-bfcl-167-gain_tasks": "8131a08c150710be28038bb6bf33999b0a5492d573ea3579a4ec7c890cf375af",
+    "recon-bfcl-167-lost_request_keyed": "1d77e2740529abccfc15a54b55a6b0f1f19d8bf96c577d3bfebdc5846c5d8f91",
+    "recon-tau2-14-catalog": "f55129201389b0486000541a9fda239c09f938061f9509b455eb870b2a5a98f6",
+    "recon-tau2-14-gain_sessions": "c506b1849b49ff46cc0a849dc128c1dbceb97c3a4d61ab91c1b6c74bfca338c2",
+    "recon-tau2-14-gain_tasks": "b9c21d0030fca37bbeedee9cf3622917c956bea5735aa64a0a4e375914cd26b1",
+    "recon-tau2-19-lost_request_keyed": "8264d4ca26fb97ab6459c928121f812dace92619170a58903769955d560316f8",
+    "recon-appworld-6bdbc26_1-catalog": "c95dab81b78de9da800092151fc37aeec4c88c142f36ed5c2c3c60f537802a0a",
+    "recon-appworld-6bdbc26_1-gain_pipeline": "d8fdca36838f80867cecfc51082b3e38a64fbbe46ad9cdcf9e15c71d89bf88e8",
+    "recon-appworld-6bdbc26_1-gain_tasks": "8dd310901212166c27dc479d183f89c16b86699c15403d0dbf971b56f19df172",
+    "recon-appworld-383cbac_2-transient": "af4aafc2c6369c83ea57a71baf5246b4106fce18813942c251067cd139e66e55",
+    "recon-bfcl-37-catalog": "eec3f5e6e989c8d41d731669526d8a39e0525e3d52e706cebe903ada4d4a4e08",
+    "recon-bfcl-37-gain_pipeline": "24a4e9c75c1b754de64f74ff71b164420b9abaee2bbcba5adda1ead6d8182320",
+    "recon-bfcl-37-gain_tasks": "87eb0db3f4347f5c8d97e3b855f104c3fc4ffe836ad6abf3690eb73eab44b422",
+    "recon-bfcl-37-transient": "ad0b56a70a97b62992613f407636d33169a1769fed45a5db4764c9485429c36a",
+    "recon-tau2-18-catalog": "ed6cec2686d0a854ae15d127e17d698589c5870f301cd2574a90821e495cf7a0",
+    "recon-tau2-18-gain_fanout": "e17b67afdf189c5448f4ec649e28becff5cac891c055bbcbcdd774b4376bfc74",
+    "recon-tau2-18-gain_tasks": "ee85d4f5203234ebd5c987d29eb98ff4dcea501b96f7a40492d7d5295c2598f8",
+    "recon-tau2-20-lost_ack_unkeyed": "653769bc62e92277ac41c19a84e09c48e362dd3338018099d38c7c168bd91718",
+    "recon-appworld-fac291d_1-catalog": "f0466cfc567fa9a2a888802265e713e642317a53e4488b579bb7ae3d0175f655",
+    "recon-appworld-fac291d_1-gain_pipeline": "f53ab17aa791fdc3acdfcef737467f7830b5f3f98edbbf22de76a9dd7ce0b506",
+    "recon-appworld-fac291d_1-gain_tasks": "b6979af30afef24fc0a66b8f6ba5c1036735a022b96faf50efe5fc0775672af5",
+    "recon-appworld-530b157_2-transient": "df41a5a7ecd22cffa2daff29df0a0c86ac536a23f4a6e0e12a59ddaf845dfa75",
+    "recon-bfcl-162-catalog": "9c983a3f351620e16eade0a4d47904de01d0c32a5a63ee7655e276a308bca932",
+    "recon-bfcl-162-gain_fanout": "aa6a5071598fd2e5ee73cda53377417bf44ffd489fa2376f46fe335c591ff73a",
+    "recon-bfcl-162-gain_tasks": "f3a9d2eaf6d6f35c55ea5298c92cf343187122b198da64f6f8a43752f08b61e4",
+    "recon-bfcl-162-lost_ack_keyed": "d2af11cc1f34ef1ca848a4d4e091ba3694e8c092c7fb59d2925cc500916a75e9",
+    "recon-tau2-19-catalog": "e43286cf177ffcf3518c9056d049e7e8ffc6c66086d46be369ed4c6feba01559",
+    "recon-tau2-19-gain_sessions": "261447ec29754b10fc705cad776e7739d31266b4a6a907c163e98434823e5643",
+    "recon-tau2-19-gain_tasks": "5a541c9c842a6fdb353f7f170f63575534ed284acc89c43cff8694f5cf510f5a",
+    "recon-tau2-21-transient": "93f5843fbcc8d3b3b1398650db306874fd1fc199165931a703502ba89656c82b",
+    "recon-appworld-37a8675_1-catalog": "f5bd1ba80937d9cfa269f05e11078f87c6aab52260a53fb177bd7ab104fb7f41",
+    "recon-appworld-37a8675_1-gain_sessions": "ae7a968f52efc15d5b667d646786c1fdd7eb06475c1eec3a0a43138d0b0a3ca9",
+    "recon-appworld-37a8675_1-gain_tasks": "371aebad7c764950fcdf4bb8a9e56c9b38e26e8580fd85a3ad89fba2630ca9ed",
+    "recon-appworld-23cf851_2-transient": "24f7dd1532a970e8945687984c6fcd9c9a2caeda8ead51c0d5f0780e6e0e9fa2",
+    "recon-bfcl-134-catalog": "ad18bf6e79d30fad632bd3b0b083b4103b621ffec2b8791cb968391cf0ba2b7f",
+    "recon-bfcl-134-gain_sessions": "0a5f43249c4c7b8ead8c980f06a2416667c81419ae0fe9b4852efd15da361c6b",
+    "recon-bfcl-134-gain_tasks": "539832c0756b3b1d3243f714696b90d4c41052fa9c5ce262478bb9b127960033",
+    "recon-bfcl-134-transient": "a484e532cbf4d56a0dd2c8154dffc9dadb0b6fbf3f1e94ff8566e1d1924ade19",
+    "recon-tau2-20-catalog": "0f4115a4503b7b85fceb2db37537e150aaf779f5208cd62d5e2daa932646b81e",
+    "recon-tau2-20-gain_sessions": "3a044b1e4c99a91f57ca8e94fcbfb29c007170bfe6ff65da9e6b026cb3c37672",
+    "recon-tau2-20-gain_tasks": "cf61aee67ede4957f1ea1872a61748306a4d758fd5e253dff636699f773ecbca",
+    "recon-tau2-22-lost_ack_unkeyed": "88231dfb3ae89c632fbce3e902c050da217893947b63c2f429f17c71cf0be4c9"
+  },
+  "runids": {
+    "Ours": "a0842441af39b421e2e6fa8ba4659a6798fce466652b5512c2d0a28ab1c39bf3",
+    "FullCatalog": "85074fd6643a4598b193ad7e7f4946dfe6f60b5c49bcb56cd5a1b64d32313bc3",
+    "CacheOnly": "ab92e4725c9ecd8495b1c5d3396e73b46dbc19cef9de6ac390599c78659389d1",
+    "DiscloseOnly": "da3b403694483874df1b3a970663aebbbb89cef620f682aa1a9d7640c0643da8",
+    "Neither": "8f4a38c0acb885a59d24f3b4db71a3c6ffe812c0e12c04a8c79d142f9e5eb92b",
+    "FullState": "ff1036fba314029f70930e5bb6b86ca5f958532890d358f18f5fcf8bb41cbc61",
+    "Compact": "945ebd907466b555368e4204875f0fa6638e5c57d3637f8b2d859d885f453dca",
+    "Fixed": "34d90e189c9375f61327999349589f0d17b2db84dc2a10fe21237e4e3b03cb4b",
+    "NoM1": "0e6fb07fbd087e55fbd172eb46c81fab7f5f96bd1cdeb3684256875608d7770e",
+    "NoM2": "394a4c159b48588f149cd55af691b0aaf0eadcfd6e5ee347e2f43a70fd050a07",
+    "NoM3": "7c3f1cfd61bc4a384092e39c451f816c7a444d9554e699f77f3a73a92ee086a5",
+    "NoM4": "dbb5e91f1f2e3e55b0c9444860fe55dd7704ec632f1ede9809d7e02f52dd70b8"
+  },
+  "jobs": [
+    [
+      "recon-appworld-37a8675_1-catalog",
+      "Ours"
+    ],
+    [
+      "recon-tau2-18-gain_fanout",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-37a8675_1-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-11-transient",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-159-catalog",
+      "Neither"
+    ],
+    [
+      "recon-tau2-12-gain_sessions",
+      "FullState"
+    ],
+    [
+      "recon-appworld-76f2c72_3-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-tau2-18-transient",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-bfcl-159-gain_pipeline",
+      "NoM2"
+    ],
+    [
+      "recon-tau2-18-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-bfcl-134-transient",
+      "NoM4"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-gain_fanout",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-159-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-18-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-18-gain_fanout",
+      "NoM2"
+    ],
+    [
+      "recon-tau2-20-gain_sessions",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-37-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-287e338_1-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-tau2-18-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-287e338_1-gain_fanout",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-167-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-transient",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-18-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-167-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-29caf6f_3-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-14-lost_ack_keyed",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-162-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-appworld-76f2c72_3-transient",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-157-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-530b157_2-transient",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-29caf6f_3-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-appworld-29caf6f_3-gain_sessions",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-134-transient",
+      "FullState"
+    ],
+    [
+      "recon-appworld-29caf6f_3-transient",
+      "Neither"
+    ],
+    [
+      "recon-tau2-20-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-tau2-14-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-37-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-37a8675_1-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-appworld-29caf6f_3-catalog",
+      "Neither"
+    ],
+    [
+      "recon-appworld-287e338_1-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-18-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-287e338_1-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-tau2-10-gain_pipeline",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-gain_fanout",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-116-gain_pipeline",
+      "FullState"
+    ],
+    [
+      "recon-tau2-20-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-159-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-287e338_1-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-116-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-appworld-287e338_1-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-134-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-19-gain_sessions",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-29caf6f_3-catalog",
+      "Ours"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-appworld-29caf6f_3-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-tau2-18-gain_fanout",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-22-lost_ack_unkeyed",
+      "Ours"
+    ],
+    [
+      "recon-tau2-18-transient",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-116-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-19-lost_request_keyed",
+      "NoM4"
+    ],
+    [
+      "recon-bfcl-162-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-149-catalog",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-159-lost_request_keyed",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-37a8675_1-gain_sessions",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-157-gain_sessions",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-149-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-167-lost_request_keyed",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-14-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-tau2-20-lost_ack_unkeyed",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-76f2c72_3-transient",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-13-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-167-gain_sessions",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-116-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-appworld-29caf6f_3-gain_sessions",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-37-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-13-gain_sessions",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-37-gain_pipeline",
+      "FullState"
+    ],
+    [
+      "recon-tau2-12-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-gain_pipeline",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-134-transient",
+      "Ours"
+    ],
+    [
+      "recon-appworld-29caf6f_3-gain_sessions",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-149-lost_ack_unkeyed",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-157-gain_sessions",
+      "Compact"
+    ],
+    [
+      "recon-tau2-11-gain_pipeline",
+      "NoM2"
+    ],
+    [
+      "recon-tau2-14-catalog",
+      "Ours"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-transient",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-167-gain_sessions",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-11-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-162-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-tau2-11-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-157-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-383cbac_2-transient",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-116-gain_pipeline",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-11-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-transient",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-149-lost_ack_unkeyed",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-13-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-tau2-11-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-transient",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-162-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-tau2-13-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-10-transient",
+      "Neither"
+    ],
+    [
+      "recon-appworld-29caf6f_3-gain_sessions",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-159-lost_request_keyed",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-149-gain_pipeline",
+      "Compact"
+    ],
+    [
+      "recon-tau2-19-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-37a8675_1-gain_sessions",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-159-gain_pipeline",
+      "Neither"
+    ],
+    [
+      "recon-appworld-29caf6f_3-transient",
+      "FullState"
+    ],
+    [
+      "recon-tau2-20-catalog",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-149-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-149-catalog",
+      "Compact"
+    ],
+    [
+      "recon-tau2-18-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-20-lost_ack_unkeyed",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-transient",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-157-transient",
+      "NoM4"
+    ],
+    [
+      "recon-appworld-fac291d_1-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-14-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-appworld-76f2c72_3-gain_fanout",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-157-transient",
+      "Ours"
+    ],
+    [
+      "recon-tau2-12-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-catalog",
+      "Ours"
+    ],
+    [
+      "recon-tau2-13-catalog",
+      "Neither"
+    ],
+    [
+      "recon-appworld-287e338_1-gain_fanout",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-159-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-159-catalog",
+      "Compact"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-gain_sessions",
+      "Compact"
+    ],
+    [
+      "recon-appworld-530b157_2-transient",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-157-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-appworld-fac291d_1-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-12-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-159-lost_request_keyed",
+      "Ours"
+    ],
+    [
+      "recon-tau2-20-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-10-catalog",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-159-catalog",
+      "Ours"
+    ],
+    [
+      "recon-appworld-29caf6f_3-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-116-gain_pipeline",
+      "NoM2"
+    ],
+    [
+      "recon-tau2-20-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-20-gain_sessions",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-134-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-appworld-fac291d_1-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-37-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-162-lost_ack_keyed",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-appworld-37a8675_1-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-tau2-18-gain_fanout",
+      "FullState"
+    ],
+    [
+      "recon-tau2-20-gain_sessions",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-134-transient",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-11-transient",
+      "NoM4"
+    ],
+    [
+      "recon-appworld-76f2c72_3-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-appworld-383cbac_2-transient",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-157-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-162-catalog",
+      "Ours"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-transient",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-134-gain_sessions",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-76f2c72_3-catalog",
+      "Neither"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-appworld-287e338_1-catalog",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-149-lost_ack_unkeyed",
+      "NoM4"
+    ],
+    [
+      "recon-tau2-14-lost_ack_keyed",
+      "Ours"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-10-transient",
+      "FullState"
+    ],
+    [
+      "recon-tau2-18-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-29caf6f_3-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-transient",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-134-gain_sessions",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-149-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-11-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-167-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-appworld-29caf6f_3-transient",
+      "Ours"
+    ],
+    [
+      "recon-tau2-22-lost_ack_unkeyed",
+      "NoM4"
+    ],
+    [
+      "recon-bfcl-149-lost_ack_unkeyed",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-fac291d_1-gain_pipeline",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-167-lost_request_keyed",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-29caf6f_3-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-tau2-20-gain_sessions",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-37-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-383cbac_2-transient",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-159-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-149-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-tau2-12-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-134-gain_sessions",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-162-gain_fanout",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-14-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-37a8675_1-gain_sessions",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-22-lost_ack_unkeyed",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-149-lost_ack_unkeyed",
+      "Compact"
+    ],
+    [
+      "recon-tau2-10-transient",
+      "NoM4"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-transient",
+      "Ours"
+    ],
+    [
+      "recon-tau2-22-lost_ack_unkeyed",
+      "FullState"
+    ],
+    [
+      "recon-tau2-14-gain_sessions",
+      "Neither"
+    ],
+    [
+      "recon-appworld-530b157_2-transient",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-20-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-37-transient",
+      "FullState"
+    ],
+    [
+      "recon-tau2-19-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-appworld-fac291d_1-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-appworld-287e338_1-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-bfcl-149-lost_ack_unkeyed",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-116-catalog",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-157-transient",
+      "Neither"
+    ],
+    [
+      "recon-tau2-21-transient",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-fac291d_1-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-gain_pipeline",
+      "FullState"
+    ],
+    [
+      "recon-tau2-12-gain_sessions",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-116-lost_ack_keyed",
+      "Ours"
+    ],
+    [
+      "recon-appworld-76f2c72_3-transient",
+      "Ours"
+    ],
+    [
+      "recon-appworld-530b157_2-transient",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-76f2c72_3-catalog",
+      "Ours"
+    ],
+    [
+      "recon-appworld-287e338_1-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-167-lost_request_keyed",
+      "Ours"
+    ],
+    [
+      "recon-tau2-18-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-tau2-20-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-159-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-149-gain_pipeline",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-11-transient",
+      "Ours"
+    ],
+    [
+      "recon-tau2-19-catalog",
+      "Neither"
+    ],
+    [
+      "recon-appworld-23cf851_2-transient",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-159-lost_request_keyed",
+      "Neither"
+    ],
+    [
+      "recon-tau2-19-gain_sessions",
+      "Compact"
+    ],
+    [
+      "recon-appworld-fac291d_1-catalog",
+      "Neither"
+    ],
+    [
+      "recon-appworld-383cbac_2-transient",
+      "Neither"
+    ],
+    [
+      "recon-tau2-14-lost_ack_keyed",
+      "NoM4"
+    ],
+    [
+      "recon-bfcl-167-gain_sessions",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-transient",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-116-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-167-lost_request_keyed",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-37-gain_pipeline",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-14-gain_sessions",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-162-catalog",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-149-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-20-catalog",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-162-gain_fanout",
+      "Ours"
+    ],
+    [
+      "recon-appworld-383cbac_2-transient",
+      "NoM4"
+    ],
+    [
+      "recon-appworld-76f2c72_3-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-catalog",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-149-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-bfcl-167-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-76f2c72_3-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-287e338_1-gain_fanout",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-29caf6f_3-transient",
+      "NoM4"
+    ],
+    [
+      "recon-appworld-23cf851_2-transient",
+      "NoM4"
+    ],
+    [
+      "recon-appworld-530b157_2-transient",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-11-transient",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-159-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-transient",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-fac291d_1-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-tau2-10-transient",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-10-gain_pipeline",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-18-gain_fanout",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-fac291d_1-catalog",
+      "FullState"
+    ],
+    [
+      "recon-tau2-18-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-11-gain_pipeline",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-gain_sessions",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-149-catalog",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-159-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-167-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-134-gain_sessions",
+      "NoM2"
+    ],
+    [
+      "recon-tau2-19-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-gain_fanout",
+      "FullState"
+    ],
+    [
+      "recon-appworld-287e338_1-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-18-transient",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-23cf851_2-transient",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-20-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-134-gain_sessions",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-gain_fanout",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-gain_sessions",
+      "FullState"
+    ],
+    [
+      "recon-tau2-11-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-116-lost_ack_keyed",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-11-transient",
+      "Neither"
+    ],
+    [
+      "recon-tau2-14-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-23cf851_2-transient",
+      "FullState"
+    ],
+    [
+      "recon-appworld-23cf851_2-transient",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-149-gain_pipeline",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-13-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-bfcl-167-gain_sessions",
+      "FullState"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-gain_sessions",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-gain_sessions",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-29caf6f_3-transient",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-159-gain_pipeline",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-20-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-149-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-appworld-76f2c72_3-gain_fanout",
+      "Neither"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-19-catalog",
+      "Compact"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-bfcl-116-catalog",
+      "Ours"
+    ],
+    [
+      "recon-tau2-14-gain_sessions",
+      "NoM2"
+    ],
+    [
+      "recon-appworld-29caf6f_3-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-10-transient",
+      "Compact"
+    ],
+    [
+      "recon-appworld-37a8675_1-gain_sessions",
+      "Compact"
+    ],
+    [
+      "recon-appworld-29caf6f_3-gain_sessions",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-76f2c72_3-gain_fanout",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-116-lost_ack_keyed",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-162-lost_ack_keyed",
+      "Ours"
+    ],
+    [
+      "recon-tau2-20-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-37-gain_pipeline",
+      "Ours"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-10-transient",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-162-lost_ack_keyed",
+      "NoM4"
+    ],
+    [
+      "recon-tau2-11-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-bfcl-149-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-10-transient",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-bfcl-37-transient",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-159-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-162-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-gain_fanout",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-18-gain_fanout",
+      "Neither"
+    ],
+    [
+      "recon-tau2-14-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-167-lost_request_keyed",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-149-gain_pipeline",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-10-catalog",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-116-catalog",
+      "Compact"
+    ],
+    [
+      "recon-appworld-76f2c72_3-transient",
+      "NoM4"
+    ],
+    [
+      "recon-bfcl-37-catalog",
+      "FullState"
+    ],
+    [
+      "recon-tau2-20-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-287e338_1-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-157-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-116-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-appworld-383cbac_2-transient",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-11-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-tau2-11-gain_pipeline",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-20-gain_sessions",
+      "NoM2"
+    ],
+    [
+      "recon-bfcl-157-transient",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-23cf851_2-transient",
+      "Neither"
+    ],
+    [
+      "recon-tau2-18-gain_fanout",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-37-gain_pipeline",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-gain_fanout",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-14-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-37-transient",
+      "Neither"
+    ],
+    [
+      "recon-appworld-fac291d_1-catalog",
+      "Compact"
+    ],
+    [
+      "recon-tau2-19-gain_sessions",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-162-gain_fanout",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-162-lost_ack_keyed",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-157-catalog",
+      "Neither"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-gain_pipeline",
+      "Neither"
+    ],
+    [
+      "recon-tau2-22-lost_ack_unkeyed",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-21-transient",
+      "Neither"
+    ],
+    [
+      "recon-appworld-29caf6f_3-gain_sessions",
+      "NoM2"
+    ],
+    [
+      "recon-tau2-13-catalog",
+      "FullState"
+    ],
+    [
+      "recon-tau2-19-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-11-catalog",
+      "Neither"
+    ],
+    [
+      "recon-appworld-29caf6f_3-gain_sessions",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-167-catalog",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-116-catalog",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-162-catalog",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-37-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-tau2-13-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-10-catalog",
+      "Neither"
+    ],
+    [
+      "recon-tau2-18-transient",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-157-transient",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-116-lost_ack_keyed",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-37-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-tau2-20-lost_ack_unkeyed",
+      "FullState"
+    ],
+    [
+      "recon-tau2-11-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-tau2-18-transient",
+      "Neither"
+    ],
+    [
+      "recon-appworld-fac291d_1-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-37-gain_pipeline",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-18-gain_fanout",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-167-gain_sessions",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-116-gain_pipeline",
+      "Ours"
+    ],
+    [
+      "recon-appworld-37a8675_1-catalog",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-162-gain_fanout",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-37-catalog",
+      "Neither"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-116-gain_pipeline",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-21-transient",
+      "Ours"
+    ],
+    [
+      "recon-tau2-10-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-37-gain_pipeline",
+      "Neither"
+    ],
+    [
+      "recon-appworld-287e338_1-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-gain_pipeline",
+      "NoM2"
+    ],
+    [
+      "recon-tau2-11-gain_pipeline",
+      "FullState"
+    ],
+    [
+      "recon-appworld-287e338_1-catalog",
+      "Neither"
+    ],
+    [
+      "recon-appworld-37a8675_1-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-14-gain_sessions",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-159-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-159-lost_request_keyed",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-37a8675_1-gain_sessions",
+      "NoM2"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-gain_fanout",
+      "NoM2"
+    ],
+    [
+      "recon-bfcl-134-catalog",
+      "Compact"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-gain_fanout",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-149-lost_ack_unkeyed",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-13-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-157-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-37-catalog",
+      "Ours"
+    ],
+    [
+      "recon-tau2-11-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-157-gain_sessions",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-23cf851_2-transient",
+      "Compact"
+    ],
+    [
+      "recon-appworld-29caf6f_3-transient",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-gain_sessions",
+      "NoM2"
+    ],
+    [
+      "recon-appworld-fac291d_1-gain_pipeline",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-157-gain_sessions",
+      "FullState"
+    ],
+    [
+      "recon-tau2-13-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-149-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-22-lost_ack_unkeyed",
+      "Compact"
+    ],
+    [
+      "recon-appworld-287e338_1-gain_fanout",
+      "Ours"
+    ],
+    [
+      "recon-tau2-12-gain_sessions",
+      "Compact"
+    ],
+    [
+      "recon-tau2-12-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-appworld-fac291d_1-gain_pipeline",
+      "NoM2"
+    ],
+    [
+      "recon-appworld-76f2c72_3-transient",
+      "Neither"
+    ],
+    [
+      "recon-appworld-37a8675_1-gain_sessions",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-18-catalog",
+      "Neither"
+    ],
+    [
+      "recon-tau2-10-transient",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-14-gain_sessions",
+      "Ours"
+    ],
+    [
+      "recon-tau2-13-catalog",
+      "Ours"
+    ],
+    [
+      "recon-tau2-11-catalog",
+      "Compact"
+    ],
+    [
+      "recon-appworld-76f2c72_3-transient",
+      "Compact"
+    ],
+    [
+      "recon-appworld-29caf6f_3-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-287e338_1-catalog",
+      "FullState"
+    ],
+    [
+      "recon-tau2-14-gain_sessions",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-167-catalog",
+      "FullState"
+    ],
+    [
+      "recon-tau2-13-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-12-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-transient",
+      "FullState"
+    ],
+    [
+      "recon-appworld-fac291d_1-gain_pipeline",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-12-catalog",
+      "FullState"
+    ],
+    [
+      "recon-tau2-10-gain_pipeline",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-76f2c72_3-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-18-gain_fanout",
+      "Ours"
+    ],
+    [
+      "recon-tau2-12-gain_sessions",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-116-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-tau2-19-lost_request_keyed",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-159-lost_request_keyed",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-157-gain_sessions",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-transient",
+      "NoM4"
+    ],
+    [
+      "recon-tau2-13-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-167-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-134-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-116-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-116-lost_ack_keyed",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-149-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-11-catalog",
+      "FullState"
+    ],
+    [
+      "recon-tau2-14-catalog",
+      "FullState"
+    ],
+    [
+      "recon-appworld-fac291d_1-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-116-lost_ack_keyed",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-12-catalog",
+      "Neither"
+    ],
+    [
+      "recon-tau2-20-lost_ack_unkeyed",
+      "NoM4"
+    ],
+    [
+      "recon-tau2-14-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-13-gain_sessions",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-167-catalog",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-37-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-116-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-76f2c72_3-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-12-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-21-transient",
+      "FullState"
+    ],
+    [
+      "recon-tau2-20-lost_ack_unkeyed",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-530b157_2-transient",
+      "Compact"
+    ],
+    [
+      "recon-tau2-20-gain_sessions",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-157-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-10-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-tau2-20-lost_ack_unkeyed",
+      "Ours"
+    ],
+    [
+      "recon-tau2-12-gain_sessions",
+      "NoM2"
+    ],
+    [
+      "recon-tau2-19-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-transient",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-159-lost_request_keyed",
+      "NoM4"
+    ],
+    [
+      "recon-bfcl-162-gain_fanout",
+      "Neither"
+    ],
+    [
+      "recon-tau2-18-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-transient",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-catalog",
+      "Compact"
+    ],
+    [
+      "recon-tau2-19-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-162-catalog",
+      "FullState"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-catalog",
+      "FullState"
+    ],
+    [
+      "recon-appworld-287e338_1-gain_fanout",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-11-gain_pipeline",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-11-gain_pipeline",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-fac291d_1-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-catalog",
+      "Compact"
+    ],
+    [
+      "recon-tau2-19-gain_sessions",
+      "Ours"
+    ],
+    [
+      "recon-tau2-10-catalog",
+      "Compact"
+    ],
+    [
+      "recon-tau2-11-gain_pipeline",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-134-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-12-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-fac291d_1-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-21-transient",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-167-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-76f2c72_3-transient",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-bfcl-149-gain_pipeline",
+      "Neither"
+    ],
+    [
+      "recon-tau2-14-catalog",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-159-gain_pipeline",
+      "FullState"
+    ],
+    [
+      "recon-appworld-76f2c72_3-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-transient",
+      "NoM4"
+    ],
+    [
+      "recon-tau2-11-catalog",
+      "Ours"
+    ],
+    [
+      "recon-tau2-19-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-appworld-29caf6f_3-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-149-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-transient",
+      "Compact"
+    ],
+    [
+      "recon-appworld-29caf6f_3-transient",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-134-gain_sessions",
+      "Neither"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-catalog",
+      "Neither"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-appworld-37a8675_1-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-10-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-tau2-13-gain_sessions",
+      "NoM2"
+    ],
+    [
+      "recon-tau2-19-catalog",
+      "Ours"
+    ],
+    [
+      "recon-appworld-287e338_1-gain_fanout",
+      "Compact"
+    ],
+    [
+      "recon-appworld-fac291d_1-gain_pipeline",
+      "Ours"
+    ],
+    [
+      "recon-tau2-18-catalog",
+      "FullState"
+    ],
+    [
+      "recon-tau2-22-lost_ack_unkeyed",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-116-gain_pipeline",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-gain_sessions",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-14-lost_ack_keyed",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-10-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-23cf851_2-transient",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-18-transient",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-21-transient",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-transient",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-159-gain_pipeline",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-transient",
+      "Compact"
+    ],
+    [
+      "recon-appworld-37a8675_1-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-bfcl-167-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-19-lost_request_keyed",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-157-catalog",
+      "Ours"
+    ],
+    [
+      "recon-tau2-12-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-76f2c72_3-catalog",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-157-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-tau2-18-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-37-transient",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-159-lost_request_keyed",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-14-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-catalog",
+      "Ours"
+    ],
+    [
+      "recon-tau2-14-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-tau2-11-transient",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-162-lost_ack_keyed",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-134-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-116-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-134-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-20-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-bfcl-134-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-14-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-162-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-76f2c72_3-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-14-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-bfcl-134-gain_sessions",
+      "Ours"
+    ],
+    [
+      "recon-tau2-10-gain_pipeline",
+      "Neither"
+    ],
+    [
+      "recon-appworld-23cf851_2-transient",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-134-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-appworld-29caf6f_3-gain_sessions",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-37-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-tau2-19-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-tau2-19-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-bfcl-167-catalog",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-157-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-bfcl-37-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-22-lost_ack_unkeyed",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-37a8675_1-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-167-lost_request_keyed",
+      "NoM4"
+    ],
+    [
+      "recon-appworld-fac291d_1-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-10-gain_pipeline",
+      "FullState"
+    ],
+    [
+      "recon-appworld-76f2c72_3-transient",
+      "FullState"
+    ],
+    [
+      "recon-tau2-13-gain_sessions",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-157-gain_sessions",
+      "Neither"
+    ],
+    [
+      "recon-tau2-10-gain_pipeline",
+      "Ours"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-catalog",
+      "FullState"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-catalog",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-149-gain_pipeline",
+      "Ours"
+    ],
+    [
+      "recon-appworld-287e338_1-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-157-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-157-catalog",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-159-gain_pipeline",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-11-transient",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-159-gain_pipeline",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-159-catalog",
+      "FullState"
+    ],
+    [
+      "recon-tau2-18-catalog",
+      "Compact"
+    ],
+    [
+      "recon-tau2-12-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-tau2-12-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-76f2c72_3-gain_fanout",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-157-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-20-lost_ack_unkeyed",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-162-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-134-transient",
+      "Compact"
+    ],
+    [
+      "recon-tau2-10-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-76f2c72_3-gain_fanout",
+      "NoM2"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-tau2-10-gain_pipeline",
+      "NoM2"
+    ],
+    [
+      "recon-bfcl-157-gain_sessions",
+      "NoM2"
+    ],
+    [
+      "recon-tau2-19-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-18-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-tau2-19-lost_request_keyed",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-76f2c72_3-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-tau2-18-transient",
+      "FullState"
+    ],
+    [
+      "recon-tau2-14-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-287e338_1-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-catalog",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-167-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-appworld-29caf6f_3-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-167-gain_sessions",
+      "NoM2"
+    ],
+    [
+      "recon-bfcl-116-gain_pipeline",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-transient",
+      "NoM4"
+    ],
+    [
+      "recon-bfcl-162-gain_fanout",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-20-gain_sessions",
+      "FullState"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-transient",
+      "Neither"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-appworld-76f2c72_3-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-gain_pipeline",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-149-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-29caf6f_3-catalog",
+      "FullState"
+    ],
+    [
+      "recon-tau2-13-catalog",
+      "Compact"
+    ],
+    [
+      "recon-appworld-fac291d_1-catalog",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-167-lost_request_keyed",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-13-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-37a8675_1-gain_sessions",
+      "Ours"
+    ],
+    [
+      "recon-tau2-10-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-bfcl-167-gain_sessions",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-20-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-tau2-19-lost_request_keyed",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-20-lost_ack_unkeyed",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-12-gain_sessions",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-37a8675_1-catalog",
+      "Compact"
+    ],
+    [
+      "recon-appworld-76f2c72_3-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-20-gain_sessions",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-76f2c72_3-gain_fanout",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-37-transient",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-287e338_1-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-bfcl-37-transient",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-20-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-transient",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-134-gain_sessions",
+      "FullState"
+    ],
+    [
+      "recon-tau2-20-gain_sessions",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-10-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-167-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-bfcl-167-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-29caf6f_3-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-transient",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-116-lost_ack_keyed",
+      "FullState"
+    ],
+    [
+      "recon-tau2-19-lost_request_keyed",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-10-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-37-catalog",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-162-lost_ack_keyed",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-116-gain_pipeline",
+      "Neither"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-transient",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-11-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-10-transient",
+      "Ours"
+    ],
+    [
+      "recon-appworld-76f2c72_3-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-134-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-10-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-tau2-21-transient",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-149-gain_pipeline",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-19-lost_request_keyed",
+      "Compact"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-gain_sessions",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-134-transient",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-fac291d_1-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-appworld-29caf6f_3-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-fac291d_1-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-134-gain_sessions",
+      "Compact"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-catalog",
+      "Compact"
+    ],
+    [
+      "recon-appworld-76f2c72_3-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-bfcl-162-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-appworld-37a8675_1-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-14-gain_sessions",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-116-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-tau2-12-catalog",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-159-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-157-transient",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-29caf6f_3-catalog",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-134-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-167-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-tau2-19-gain_sessions",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-12-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-134-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-tau2-12-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-162-lost_ack_keyed",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-11-transient",
+      "FullState"
+    ],
+    [
+      "recon-tau2-13-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-gain_pipeline",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-134-transient",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-157-transient",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-37-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-149-lost_ack_unkeyed",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-167-lost_request_keyed",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-116-gain_pipeline",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-116-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-14-gain_sessions",
+      "Compact"
+    ],
+    [
+      "recon-tau2-20-lost_ack_unkeyed",
+      "Neither"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-transient",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-29caf6f_3-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-tau2-18-transient",
+      "NoM4"
+    ],
+    [
+      "recon-tau2-14-catalog",
+      "Neither"
+    ],
+    [
+      "recon-tau2-10-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-76f2c72_3-gain_fanout",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-37-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-gain_pipeline",
+      "Compact"
+    ],
+    [
+      "recon-appworld-287e338_1-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-116-lost_ack_keyed",
+      "NoM4"
+    ],
+    [
+      "recon-bfcl-162-gain_fanout",
+      "NoM2"
+    ],
+    [
+      "recon-bfcl-134-catalog",
+      "Neither"
+    ],
+    [
+      "recon-tau2-18-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-13-gain_sessions",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-159-gain_pipeline",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-37-gain_pipeline",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-149-catalog",
+      "FullState"
+    ],
+    [
+      "recon-appworld-29caf6f_3-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-appworld-287e338_1-gain_fanout",
+      "NoM2"
+    ],
+    [
+      "recon-bfcl-167-gain_sessions",
+      "Compact"
+    ],
+    [
+      "recon-appworld-287e338_1-gain_fanout",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-159-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-appworld-383cbac_2-transient",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-162-gain_fanout",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-20-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-116-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-19-lost_request_keyed",
+      "FullState"
+    ],
+    [
+      "recon-tau2-10-gain_pipeline",
+      "Compact"
+    ],
+    [
+      "recon-tau2-13-gain_sessions",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-167-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-tau2-10-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-162-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-134-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-10-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-18-catalog",
+      "Ours"
+    ],
+    [
+      "recon-tau2-12-gain_sessions",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-157-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-149-gain_pipeline",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-157-transient",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-159-lost_request_keyed",
+      "FullState"
+    ],
+    [
+      "recon-appworld-fac291d_1-gain_pipeline",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-37-gain_pipeline",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-37a8675_1-gain_sessions",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-22-lost_ack_unkeyed",
+      "Neither"
+    ],
+    [
+      "recon-appworld-fac291d_1-gain_pipeline",
+      "FullState"
+    ],
+    [
+      "recon-tau2-20-catalog",
+      "FullState"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-11-gain_pipeline",
+      "Ours"
+    ],
+    [
+      "recon-appworld-530b157_2-transient",
+      "Ours"
+    ],
+    [
+      "recon-appworld-37a8675_1-gain_sessions",
+      "Neither"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-76f2c72_3-transient",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-13-gain_sessions",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-gain_pipeline",
+      "Ours"
+    ],
+    [
+      "recon-tau2-21-transient",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-157-gain_sessions",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-29caf6f_3-transient",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-162-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-134-transient",
+      "CacheOnly"
+    ],
+    [
+      "recon-tau2-13-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-10-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-76f2c72_3-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-37-gain_pipeline",
+      "NoM2"
+    ],
+    [
+      "recon-tau2-14-lost_ack_keyed",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-157-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-76f2c72_3-catalog",
+      "Compact"
+    ],
+    [
+      "recon-tau2-19-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-383cbac_2-transient",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-21-transient",
+      "NoM4"
+    ],
+    [
+      "recon-appworld-29caf6f_3-gain_sessions",
+      "FullState"
+    ],
+    [
+      "recon-tau2-11-gain_pipeline",
+      "Neither"
+    ],
+    [
+      "recon-appworld-37a8675_1-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-11-transient",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-12-catalog",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-116-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-37a8675_1-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-13-gain_sessions",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-134-transient",
+      "Neither"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-14-lost_ack_keyed",
+      "FullState"
+    ],
+    [
+      "recon-tau2-20-catalog",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-157-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-37a8675_1-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-134-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-37a8675_1-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-162-gain_fanout",
+      "Compact"
+    ],
+    [
+      "recon-appworld-fac291d_1-gain_pipeline",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-162-lost_ack_keyed",
+      "Compact"
+    ],
+    [
+      "recon-tau2-14-lost_ack_keyed",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-383cbac_2-transient",
+      "Compact"
+    ],
+    [
+      "recon-tau2-12-gain_sessions",
+      "Ours"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-tau2-11-catalog",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-37-transient",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-29caf6f_3-transient",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-157-gain_sessions",
+      "Ours"
+    ],
+    [
+      "recon-tau2-19-catalog",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-167-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-transient",
+      "FullCatalog"
+    ],
+    [
+      "recon-appworld-fac291d_1-gain_pipeline",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-gain_fanout",
+      "Compact"
+    ],
+    [
+      "recon-appworld-287e338_1-gain_fanout",
+      "FullState"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-gain_tasks",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-162-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-162-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-157-transient",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-167-gain_sessions",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-37-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-159-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-37-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-appworld-6bdbc26_1-gain_pipeline",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-19-gain_sessions",
+      "FullState"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-catalog",
+      "Neither"
+    ],
+    [
+      "recon-appworld-fac291d_1-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-bfcl-116-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-149-gain_pipeline",
+      "NoM2"
+    ],
+    [
+      "recon-tau2-11-gain_tasks",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-14-lost_ack_keyed",
+      "Compact"
+    ],
+    [
+      "recon-tau2-14-lost_ack_keyed",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-159-catalog",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-gain_sessions",
+      "CacheOnly"
+    ],
+    [
+      "recon-appworld-530b157_2-transient",
+      "Neither"
+    ],
+    [
+      "recon-tau2-19-lost_request_keyed",
+      "Neither"
+    ],
+    [
+      "recon-appworld-cf6abd2_2-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-bfcl-37-transient",
+      "NoM4"
+    ],
+    [
+      "recon-bfcl-134-catalog",
+      "FullState"
+    ],
+    [
+      "recon-appworld-287e338_1-catalog",
+      "Ours"
+    ],
+    [
+      "recon-appworld-37a8675_1-catalog",
+      "FullState"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-transient",
+      "Compact"
+    ],
+    [
+      "recon-tau2-19-gain_sessions",
+      "NoM2"
+    ],
+    [
+      "recon-appworld-37a8675_1-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-116-lost_ack_keyed",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-13-gain_sessions",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-19-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-bfcl-167-lost_request_keyed",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-18-catalog",
+      "NoM1"
+    ],
+    [
+      "recon-tau2-12-gain_tasks",
+      "NoM3"
+    ],
+    [
+      "recon-tau2-12-gain_sessions",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-11-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-18-transient",
+      "Compact"
+    ],
+    [
+      "recon-tau2-19-gain_sessions",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-149-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-appworld-76f2c72_3-gain_fanout",
+      "FullState"
+    ],
+    [
+      "recon-tau2-13-catalog",
+      "Fixed"
+    ],
+    [
+      "recon-tau2-19-gain_sessions",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-transient",
+      "FullState"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-gain_tasks",
+      "CacheOnly"
+    ],
+    [
+      "recon-bfcl-149-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-162-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-appworld-76f2c72_3-gain_fanout",
+      "Ours"
+    ],
+    [
+      "recon-tau2-14-gain_sessions",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-19-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-appworld-7d7fbf6_1-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-134-catalog",
+      "FullCatalog"
+    ],
+    [
+      "recon-tau2-10-gain_pipeline",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-134-catalog",
+      "Ours"
+    ],
+    [
+      "recon-bfcl-162-lost_ack_keyed",
+      "FullCatalog"
+    ],
+    [
+      "recon-bfcl-162-gain_tasks",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-bfcl-37-transient",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-13-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-157-catalog",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-149-lost_ack_unkeyed",
+      "DiscloseOnly"
+    ],
+    [
+      "recon-tau2-10-gain_tasks",
+      "FullState"
+    ],
+    [
+      "recon-tau2-19-gain_tasks",
+      "Neither"
+    ],
+    [
+      "recon-bfcl-159-gain_pipeline",
+      "Ours"
+    ],
+    [
+      "recon-tau2-14-gain_tasks",
+      "Compact"
+    ],
+    [
+      "recon-bfcl-159-gain_tasks",
+      "Fixed"
+    ],
+    [
+      "recon-appworld-530b157_2-transient",
+      "NoM4"
+    ],
+    [
+      "recon-appworld-37a8675_1-gain_tasks",
+      "Fixed"
+    ]
+  ],
+  "vector_hash": "490d4f740005a3cad39fa37ffef1288e0714741c3848019a1c20c44b3588ee01"
+}

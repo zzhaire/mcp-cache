@@ -1,4 +1,6 @@
 # mcp-cache
+[ACL R6-J 主实验、消融代码与交接说明](docs/r6j/README.md)
+
 
 面向多步智能体的远程 MCP 通信与运行时协同优化：实验代码。
 

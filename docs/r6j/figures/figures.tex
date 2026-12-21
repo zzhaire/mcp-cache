@@ -1,0 +1,13 @@
+% Use graphicx and place both PDFs alongside the main TeX file.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{main.pdf}
+  \caption{Savings relative to seven baselines on 294 paired cases. The first two panels show the percentage reduction in remote requests and total tokens. The third shows the difference in item accuracy (R6-J minus baseline, in percentage points) under the original offline rubric. Horizontal lines show 95\% paired bootstrap intervals from 10,000 resamples of 98 source tasks stratified by dataset.}
+  \label{fig:main-costs}
+\end{figure*}
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ablation.pdf}
+  \caption{Cost composition on 96 paired cases. (a) Mean tokens per case, with savings relative to the full catalog. Reasoning tokens are separated from other output. (b) Model-initiated reads aggregated over all cases. Each starred variant had one failure before forwarding. Remote reads equal forwarded reads plus retries and exclude other MCP requests.}
+  \label{fig:ablation-costs}
+\end{figure*}
