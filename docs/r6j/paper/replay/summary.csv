@@ -1,0 +1,5 @@
+arm,reads,repeat,verified,recheck,unknown,visible,local,replay,cross_invisible,hits,forwarded,requests_during_reads,zero,rate,mean,zero_pct
+B0,5939,2193,991,360,842,13,0,978,951,0,991,5951,157,16.69,3.37,53.4
+B0-P,5887,2164,1009,337,818,10,0,999,980,0,1009,5899,153,17.14,3.43,52.04
+Full Static Cache,5754,2065,953,314,798,7,709,237,923,716,237,4980,157,16.56,3.24,53.4
+R6-J,5369,1989,872,388,729,52,99,721,797,406,466,4873,103,16.24,2.97,35.03

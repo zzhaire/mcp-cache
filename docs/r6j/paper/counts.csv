@@ -1,0 +1,5 @@
+method,tasks,remote_reads,local_replies,avoidable_reads,remote_turns,recheck_turns
+B0 · Bare,294,991,0,991,28,29
+B0-P · Prompt,294,1009,0,1009,29,29
+Full Static Cache,294,237,716,953,5,29
+MCP-Cache,294,466,406,872,29,29

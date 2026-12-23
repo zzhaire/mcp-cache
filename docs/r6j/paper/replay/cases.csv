@@ -1,0 +1,1177 @@
+arm,case,reads,repeat,verified,recheck,unknown,visible,local,replay,cross_invisible,hits,forwarded,requests_during_reads,zero
+B0,recon-appworld-0d8a4ee_3-catalog,13,0,0,0,0,0,0,0,0,0,0,13,1
+B0,recon-appworld-0d8a4ee_3-combo,32,11,3,1,7,0,0,3,3,0,3,32,0
+B0,recon-appworld-0d8a4ee_3-gain_handoff,21,3,1,0,2,0,0,1,1,0,1,21,0
+B0,recon-appworld-23cf851_2-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+B0,recon-appworld-23cf851_2-combo,19,11,8,1,2,0,0,8,8,0,8,19,0
+B0,recon-appworld-23cf851_2-gain_revisit,16,9,9,0,0,0,0,9,0,0,9,16,0
+B0,recon-appworld-287e338_1-combo,26,14,6,1,7,0,0,6,6,0,6,26,0
+B0,recon-appworld-287e338_1-gain_tasks,14,0,0,0,0,0,0,0,0,0,0,14,1
+B0,recon-appworld-287e338_1-refused_retry,8,2,0,0,2,0,0,0,0,0,0,8,1
+B0,recon-appworld-29caf6f_3-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+B0,recon-appworld-29caf6f_3-combo,21,10,3,0,7,0,0,3,3,0,3,21,0
+B0,recon-appworld-29caf6f_3-gain_handoff,9,2,0,0,2,0,0,0,0,0,0,9,1
+B0,recon-appworld-302c169_3-combo,22,13,2,1,10,0,0,2,2,0,2,22,0
+B0,recon-appworld-302c169_3-gain_tasks,12,2,0,0,2,0,0,0,0,0,0,12,1
+B0,recon-appworld-302c169_3-transient,6,0,0,0,0,0,0,0,0,0,0,7,1
+B0,recon-appworld-37a8675_1-combo,35,17,6,1,10,0,0,6,6,0,6,35,0
+B0,recon-appworld-37a8675_1-gain_tasks,12,0,0,0,0,0,0,0,0,0,0,12,1
+B0,recon-appworld-37a8675_1-refused_retry,26,7,4,0,3,0,0,4,4,0,4,26,0
+B0,recon-appworld-383cbac_2-catalog,9,0,0,0,0,0,0,0,0,0,0,9,1
+B0,recon-appworld-383cbac_2-combo,2,0,0,0,0,0,0,0,0,0,0,2,1
+B0,recon-appworld-383cbac_2-gain_sessions,16,6,6,0,0,0,0,6,6,0,6,16,0
+B0,recon-appworld-396c5a2_3-catalog,8,0,0,0,0,0,0,0,0,0,0,8,1
+B0,recon-appworld-396c5a2_3-combo,22,13,7,1,5,0,0,7,7,0,7,22,0
+B0,recon-appworld-396c5a2_3-gain_pipeline,61,39,14,0,25,0,0,14,14,0,14,61,0
+B0,recon-appworld-3c13f5a_3-combo,17,11,6,1,4,0,0,6,6,0,6,17,0
+B0,recon-appworld-3c13f5a_3-gain_tasks,15,0,0,0,0,0,0,0,0,0,0,15,1
+B0,recon-appworld-3c13f5a_3-lost_request_keyed,9,1,0,0,1,0,0,0,0,0,0,9,1
+B0,recon-appworld-4ec8de5_2-catalog,36,0,0,0,0,0,0,0,0,0,0,36,1
+B0,recon-appworld-4ec8de5_2-combo,47,15,4,0,11,0,0,4,4,0,4,47,0
+B0,recon-appworld-4ec8de5_2-gain_fanout,149,77,31,0,46,0,0,31,31,0,31,149,0
+B0,recon-appworld-530b157_2-combo,29,14,8,1,5,0,0,8,8,0,8,29,0
+B0,recon-appworld-530b157_2-gain_tasks,12,0,0,0,0,0,0,0,0,0,0,12,1
+B0,recon-appworld-530b157_2-lost_ack_keyed,12,0,0,0,0,0,0,0,0,0,0,12,1
+B0,recon-appworld-6bdbc26_1-combo,20,13,8,1,4,0,0,8,8,0,8,20,0
+B0,recon-appworld-6bdbc26_1-gain_tasks,11,0,0,0,0,0,0,0,0,0,0,11,1
+B0,recon-appworld-6bdbc26_1-transient,4,0,0,0,0,0,0,0,0,0,0,5,1
+B0,recon-appworld-76f2c72_3-combo,19,10,7,1,2,0,0,7,7,0,7,19,0
+B0,recon-appworld-76f2c72_3-gain_tasks,13,0,0,0,0,0,0,0,0,0,0,13,1
+B0,recon-appworld-76f2c72_3-transient,7,0,0,0,0,0,0,0,0,0,0,8,1
+B0,recon-appworld-7d7fbf6_1-catalog,3,0,0,0,0,0,0,0,0,0,0,3,1
+B0,recon-appworld-7d7fbf6_1-combo,30,18,11,1,6,1,0,10,10,0,11,30,0
+B0,recon-appworld-7d7fbf6_1-gain_revisit,12,5,3,0,2,0,0,3,0,0,3,12,0
+B0,recon-appworld-82e2fac_1-catalog,40,0,0,0,0,0,0,0,0,0,0,40,1
+B0,recon-appworld-82e2fac_1-combo,83,17,10,1,6,0,0,10,10,0,10,83,0
+B0,recon-appworld-82e2fac_1-gain_sessions,77,25,25,0,0,0,0,25,25,0,25,77,0
+B0,recon-appworld-ccb4494_2-catalog,6,0,0,0,0,0,0,0,0,0,0,6,1
+B0,recon-appworld-ccb4494_2-combo,18,10,2,0,8,0,0,2,2,0,2,18,0
+B0,recon-appworld-ccb4494_2-gain_pipeline,66,45,27,0,18,0,0,27,27,0,27,66,0
+B0,recon-appworld-cf6abd2_2-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+B0,recon-appworld-cf6abd2_2-gain_tasks,10,0,0,0,0,0,0,0,0,0,0,10,1
+B0,recon-appworld-cf6abd2_2-transient,5,0,0,0,0,0,0,0,0,0,0,6,1
+B0,recon-appworld-fac291d_1-combo,22,11,7,1,3,0,0,7,7,0,7,22,0
+B0,recon-appworld-fac291d_1-gain_tasks,15,0,0,0,0,0,0,0,0,0,0,15,1
+B0,recon-appworld-fac291d_1-refused_retry,13,2,2,0,0,0,0,2,2,0,2,13,0
+B0,recon-bfcl-1-combo,12,6,3,1,2,0,0,3,3,0,3,12,0
+B0,recon-bfcl-1-gain_pipeline,9,3,2,0,1,0,0,2,2,0,2,9,0
+B0,recon-bfcl-1-gain_tasks,8,1,0,0,1,0,0,0,0,0,0,8,1
+B0,recon-bfcl-101-catalog,5,2,0,0,2,0,0,0,0,0,0,5,1
+B0,recon-bfcl-101-gain_handoff,10,5,3,1,1,1,0,2,2,0,3,10,0
+B0,recon-bfcl-101-gain_tasks,7,0,0,0,0,0,0,0,0,0,0,7,1
+B0,recon-bfcl-116-catalog,4,0,0,0,0,0,0,0,0,0,0,4,1
+B0,recon-bfcl-116-combo,11,6,0,1,5,0,0,0,0,0,0,11,1
+B0,recon-bfcl-116-lost_request_keyed,6,1,0,0,1,0,0,0,0,0,0,6,1
+B0,recon-bfcl-12-catalog,4,0,0,0,0,0,0,0,0,0,0,4,1
+B0,recon-bfcl-12-combo,12,8,2,1,5,0,0,2,2,0,2,12,0
+B0,recon-bfcl-12-refused_retry,6,1,0,0,1,0,0,0,0,0,0,6,1
+B0,recon-bfcl-130-catalog,3,0,0,0,0,0,0,0,0,0,0,3,1
+B0,recon-bfcl-130-gain_tasks,8,1,0,0,1,0,0,0,0,0,0,8,1
+B0,recon-bfcl-130-lost_request_keyed,7,2,0,0,2,0,0,0,0,0,0,7,1
+B0,recon-bfcl-134-catalog,6,0,0,0,0,0,0,0,0,0,0,6,1
+B0,recon-bfcl-134-gain_revisit,13,7,4,2,1,0,0,4,0,0,4,13,0
+B0,recon-bfcl-134-transient,6,0,0,0,0,0,0,0,0,0,0,7,1
+B0,recon-bfcl-14-combo,18,6,4,1,1,0,0,4,4,0,4,18,0
+B0,recon-bfcl-14-gain_handoff,9,2,2,0,0,0,0,2,2,0,2,9,0
+B0,recon-bfcl-14-gain_tasks,11,0,0,0,0,0,0,0,0,0,0,11,1
+B0,recon-bfcl-142-catalog,4,0,0,0,0,0,0,0,0,0,0,4,1
+B0,recon-bfcl-142-gain_revisit,12,6,3,2,1,0,0,3,0,0,3,12,0
+B0,recon-bfcl-142-lost_request_keyed,10,3,2,0,1,2,0,0,0,0,2,10,0
+B0,recon-bfcl-144-gain_handoff,8,3,2,1,0,1,0,1,1,0,2,8,0
+B0,recon-bfcl-144-gain_tasks,6,0,0,0,0,0,0,0,0,0,0,6,1
+B0,recon-bfcl-144-transient,3,0,0,0,0,0,0,0,0,0,0,4,1
+B0,recon-bfcl-149-combo,21,13,4,0,9,2,0,2,2,0,4,21,0
+B0,recon-bfcl-149-gain_revisit,17,10,6,2,2,0,0,6,0,0,6,17,0
+B0,recon-bfcl-149-gain_tasks,11,1,0,0,1,0,0,0,0,0,0,11,1
+B0,recon-bfcl-152-combo,10,5,2,1,2,0,0,2,2,0,2,10,0
+B0,recon-bfcl-152-gain_sessions,38,21,21,0,0,0,0,21,21,0,21,38,0
+B0,recon-bfcl-152-gain_tasks,8,1,0,0,1,0,0,0,0,0,0,8,1
+B0,recon-bfcl-153-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+B0,recon-bfcl-153-gain_tasks,8,1,0,0,1,0,0,0,0,0,0,8,1
+B0,recon-bfcl-153-lost_ack_keyed,6,0,0,0,0,0,0,0,0,0,0,6,1
+B0,recon-bfcl-154-catalog,6,0,0,0,0,0,0,0,0,0,0,6,1
+B0,recon-bfcl-154-gain_sessions,57,29,27,0,2,0,0,27,27,0,27,57,0
+B0,recon-bfcl-154-lost_request_keyed,7,0,0,0,0,0,0,0,0,0,0,7,1
+B0,recon-bfcl-157-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+B0,recon-bfcl-157-gain_tasks,6,0,0,0,0,0,0,0,0,0,0,6,1
+B0,recon-bfcl-157-transient,3,0,0,0,0,0,0,0,0,0,0,4,1
+B0,recon-bfcl-158-catalog,6,1,0,0,1,0,0,0,0,0,0,6,1
+B0,recon-bfcl-158-combo,9,3,2,1,0,0,0,2,2,0,2,9,0
+B0,recon-bfcl-158-lost_ack_keyed,6,0,0,0,0,0,0,0,0,0,0,6,1
+B0,recon-bfcl-159-catalog,3,0,0,0,0,0,0,0,0,0,0,3,1
+B0,recon-bfcl-159-gain_pipeline,52,37,35,1,1,0,0,35,35,0,35,52,0
+B0,recon-bfcl-159-lost_request_keyed,6,1,0,0,1,0,0,0,0,0,0,6,1
+B0,recon-bfcl-16-combo,10,6,2,1,3,0,0,2,2,0,2,10,0
+B0,recon-bfcl-16-gain_revisit,8,3,2,0,1,0,0,2,0,0,2,8,0
+B0,recon-bfcl-16-gain_tasks,14,6,0,0,6,0,0,0,0,0,0,14,1
+B0,recon-bfcl-160-combo,11,4,0,1,3,0,0,0,0,0,0,11,1
+B0,recon-bfcl-160-gain_fanout,55,40,39,0,1,0,0,39,39,0,39,55,0
+B0,recon-bfcl-160-gain_tasks,11,2,0,0,2,0,0,0,0,0,0,11,1
+B0,recon-bfcl-162-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+B0,recon-bfcl-162-combo,11,5,2,1,2,0,0,2,2,0,2,11,0
+B0,recon-bfcl-162-lost_ack_keyed,8,1,0,0,1,0,0,0,0,0,0,8,1
+B0,recon-bfcl-167-combo,9,3,2,1,0,0,0,2,2,0,2,9,0
+B0,recon-bfcl-167-gain_fanout,59,41,39,1,1,0,0,39,39,0,39,59,0
+B0,recon-bfcl-167-gain_tasks,8,1,0,0,1,0,0,0,0,0,0,8,1
+B0,recon-bfcl-17-catalog,9,0,0,0,0,0,0,0,0,0,0,9,1
+B0,recon-bfcl-17-combo,16,7,4,1,2,0,0,4,4,0,4,16,0
+B0,recon-bfcl-17-lost_ack_unkeyed,5,0,0,0,0,0,0,0,0,0,0,5,1
+B0,recon-bfcl-172-catalog,2,0,0,0,0,0,0,0,0,0,0,2,1
+B0,recon-bfcl-172-gain_pipeline,50,35,35,0,0,0,0,35,35,0,35,50,0
+B0,recon-bfcl-172-gain_tasks,3,0,0,0,0,0,0,0,0,0,0,3,1
+B0,recon-bfcl-179-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+B0,recon-bfcl-179-gain_sessions,42,23,21,0,2,0,0,21,21,0,21,42,0
+B0,recon-bfcl-179-gain_tasks,6,0,0,0,0,0,0,0,0,0,0,6,1
+B0,recon-bfcl-184-catalog,9,3,0,1,2,0,0,0,0,0,0,9,1
+B0,recon-bfcl-184-combo,19,10,4,1,5,1,0,3,3,0,4,19,0
+B0,recon-bfcl-184-lost_request_unkeyed,6,2,0,0,2,0,0,0,0,0,0,6,1
+B0,recon-bfcl-192-gain_fanout,58,40,39,0,1,0,0,39,39,0,39,58,0
+B0,recon-bfcl-192-gain_tasks,8,0,0,0,0,0,0,0,0,0,0,8,1
+B0,recon-bfcl-192-lost_ack_keyed,7,0,0,0,0,0,0,0,0,0,0,7,1
+B0,recon-bfcl-194-combo,11,5,3,1,1,0,0,3,3,0,3,11,0
+B0,recon-bfcl-194-gain_pipeline,53,35,35,0,0,0,0,35,35,0,35,53,0
+B0,recon-bfcl-194-gain_tasks,6,0,0,0,0,0,0,0,0,0,0,6,1
+B0,recon-bfcl-26-catalog,7,1,0,0,1,0,0,0,0,0,0,7,1
+B0,recon-bfcl-26-combo,11,4,1,1,2,0,0,1,1,0,1,11,0
+B0,recon-bfcl-26-transient,5,1,0,0,1,0,0,0,0,0,0,5,1
+B0,recon-bfcl-32-catalog,5,1,1,0,0,1,0,0,0,0,1,5,0
+B0,recon-bfcl-32-combo,12,7,2,1,4,1,0,1,1,0,2,12,0
+B0,recon-bfcl-32-refused_retry,8,4,1,0,3,1,0,0,0,0,1,8,0
+B0,recon-bfcl-34-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+B0,recon-bfcl-34-combo,9,3,2,1,0,0,0,2,2,0,2,9,0
+B0,recon-bfcl-34-transient,5,0,0,0,0,0,0,0,0,0,0,6,1
+B0,recon-bfcl-36-combo,15,10,3,1,6,0,0,3,3,0,3,15,0
+B0,recon-bfcl-36-gain_sessions,9,5,1,0,4,0,0,1,1,0,1,9,0
+B0,recon-bfcl-36-gain_tasks,7,2,0,0,2,0,0,0,0,0,0,7,1
+B0,recon-bfcl-37-combo,11,5,2,1,2,0,0,2,2,0,2,11,0
+B0,recon-bfcl-37-gain_handoff,6,1,0,0,1,0,0,0,0,0,0,6,1
+B0,recon-bfcl-37-gain_tasks,8,0,0,0,0,0,0,0,0,0,0,8,1
+B0,recon-bfcl-41-combo,22,12,8,1,3,2,0,6,6,0,8,22,0
+B0,recon-bfcl-41-gain_fanout,16,7,6,1,0,0,0,6,6,0,6,16,0
+B0,recon-bfcl-41-gain_tasks,9,1,0,0,1,0,0,0,0,0,0,9,1
+B0,recon-bfcl-95-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+B0,recon-bfcl-95-gain_tasks,10,0,0,0,0,0,0,0,0,0,0,10,1
+B0,recon-bfcl-95-lost_request_unkeyed,10,1,0,0,1,0,0,0,0,0,0,10,1
+B0,recon-tau2-10-combo,19,12,3,5,4,0,0,3,3,0,3,19,0
+B0,recon-tau2-10-gain_pipeline,57,34,14,3,17,0,0,14,14,0,14,57,0
+B0,recon-tau2-10-gain_tasks,9,1,0,0,1,0,0,0,0,0,0,9,1
+B0,recon-tau2-11-catalog,17,1,0,0,1,0,0,0,0,0,0,17,1
+B0,recon-tau2-11-combo,19,8,2,3,3,0,0,2,2,0,2,19,0
+B0,recon-tau2-11-lost_ack_unkeyed,11,3,0,2,1,0,0,0,0,0,0,11,1
+B0,recon-tau2-12-combo,36,13,1,8,4,0,0,1,1,0,1,36,0
+B0,recon-tau2-12-gain_sessions,42,20,3,2,15,0,0,3,3,0,3,42,0
+B0,recon-tau2-12-gain_tasks,28,2,0,2,0,0,0,0,0,0,0,28,1
+B0,recon-tau2-13-catalog,18,0,0,0,0,0,0,0,0,0,0,18,1
+B0,recon-tau2-13-combo,21,7,2,2,3,0,0,2,2,0,2,21,0
+B0,recon-tau2-13-lost_request_unkeyed,10,1,0,1,0,0,0,0,0,0,0,10,1
+B0,recon-tau2-14-combo,36,9,1,4,4,0,0,1,1,0,1,36,0
+B0,recon-tau2-14-gain_fanout,62,37,20,1,16,0,0,20,20,0,20,62,0
+B0,recon-tau2-14-gain_tasks,22,1,0,1,0,0,0,0,0,0,0,22,1
+B0,recon-tau2-16-catalog,14,2,0,2,0,0,0,0,0,0,0,14,1
+B0,recon-tau2-16-combo,25,10,2,4,4,0,0,2,2,0,2,25,0
+B0,recon-tau2-16-refused_retry,21,6,1,4,1,0,0,1,1,0,1,21,0
+B0,recon-tau2-18-gain_fanout,56,32,17,2,13,0,0,17,17,0,17,56,0
+B0,recon-tau2-18-gain_tasks,8,0,0,0,0,0,0,0,0,0,0,8,1
+B0,recon-tau2-18-transient,12,3,0,3,0,0,0,0,0,0,0,13,1
+B0,recon-tau2-19-combo,23,10,2,4,4,0,0,2,2,0,2,23,0
+B0,recon-tau2-19-gain_sessions,37,15,1,1,13,0,0,1,1,0,1,37,0
+B0,recon-tau2-19-gain_tasks,18,1,0,0,1,0,0,0,0,0,0,18,1
+B0,recon-tau2-20-catalog,11,1,0,1,0,0,0,0,0,0,0,11,1
+B0,recon-tau2-20-combo,31,8,2,3,3,0,0,2,2,0,2,31,0
+B0,recon-tau2-20-lost_ack_unkeyed,15,2,0,2,0,0,0,0,0,0,0,15,1
+B0,recon-tau2-21-combo,21,8,2,3,3,0,0,2,2,0,2,21,0
+B0,recon-tau2-21-gain_pipeline,50,28,11,2,15,0,0,11,11,0,11,50,0
+B0,recon-tau2-21-gain_tasks,16,0,0,0,0,0,0,0,0,0,0,16,1
+B0,recon-tau2-22-catalog,22,4,0,3,1,0,0,0,0,0,0,22,1
+B0,recon-tau2-22-combo,20,8,2,3,3,0,0,2,2,0,2,20,0
+B0,recon-tau2-22-lost_ack_unkeyed,12,2,0,2,0,0,0,0,0,0,0,12,1
+B0,recon-tau2-23-combo,16,6,2,2,2,0,0,2,2,0,2,16,0
+B0,recon-tau2-23-gain_fanout,57,34,17,0,17,0,0,17,17,0,17,57,0
+B0,recon-tau2-23-gain_tasks,19,0,0,0,0,0,0,0,0,0,0,19,1
+B0,recon-tau2-25-catalog,15,0,0,0,0,0,0,0,0,0,0,15,1
+B0,recon-tau2-25-combo,19,8,2,2,4,0,0,2,2,0,2,19,0
+B0,recon-tau2-25-lost_request_unkeyed,18,5,0,5,0,0,0,0,0,0,0,18,1
+B0,recon-tau2-26-combo,23,9,2,3,4,0,0,2,2,0,2,23,0
+B0,recon-tau2-26-gain_sessions,39,21,4,0,17,0,0,4,4,0,4,39,0
+B0,recon-tau2-26-gain_tasks,23,2,0,1,1,0,0,0,0,0,0,23,1
+B0,recon-tau2-27-catalog,14,0,0,0,0,0,0,0,0,0,0,14,1
+B0,recon-tau2-27-combo,28,10,2,4,4,0,0,2,2,0,2,28,0
+B0,recon-tau2-27-lost_ack_unkeyed,14,2,0,1,1,0,0,0,0,0,0,14,1
+B0,recon-tau2-28-combo,16,9,3,2,4,0,0,3,3,0,3,16,0
+B0,recon-tau2-28-gain_pipeline,51,29,16,0,13,0,0,16,16,0,16,51,0
+B0,recon-tau2-28-gain_tasks,17,1,0,0,1,0,0,0,0,0,0,17,1
+B0,recon-tau2-29-catalog,17,3,0,2,1,0,0,0,0,0,0,17,1
+B0,recon-tau2-29-combo,22,8,2,2,4,0,0,2,2,0,2,22,0
+B0,recon-tau2-29-lost_request_unkeyed,14,1,0,1,0,0,0,0,0,0,0,14,1
+B0,recon-tau2-30-combo,22,9,2,4,3,0,0,2,2,0,2,22,0
+B0,recon-tau2-30-gain_fanout,53,34,19,0,15,0,0,19,19,0,19,53,0
+B0,recon-tau2-30-gain_tasks,21,3,0,2,1,0,0,0,0,0,0,21,1
+B0,recon-tau2-31-catalog,28,6,0,5,1,0,0,0,0,0,0,28,1
+B0,recon-tau2-31-combo,32,12,2,6,4,0,0,2,2,0,2,32,0
+B0,recon-tau2-31-refused_retry,16,4,1,2,1,0,0,1,1,0,1,16,0
+B0,recon-tau2-32-combo,20,7,2,2,3,0,0,2,2,0,2,20,0
+B0,recon-tau2-32-gain_sessions,53,22,4,2,16,0,0,4,4,0,4,53,0
+B0,recon-tau2-32-gain_tasks,18,2,0,2,0,0,0,0,0,0,0,18,1
+B0,recon-tau2-33-catalog,13,3,0,2,1,0,0,0,0,0,0,13,1
+B0,recon-tau2-33-gain_pipeline,49,28,12,1,15,0,0,12,12,0,12,49,0
+B0,recon-tau2-33-gain_tasks,15,0,0,0,0,0,0,0,0,0,0,15,1
+B0,recon-tau2-34-catalog,12,3,0,2,1,0,0,0,0,0,0,12,1
+B0,recon-tau2-34-combo,28,12,3,4,5,0,0,3,3,0,3,28,0
+B0,recon-tau2-34-lost_ack_unkeyed,19,2,0,2,0,0,0,0,0,0,0,19,1
+B0,recon-tau2-35-combo,18,7,2,3,2,0,0,2,2,0,2,18,0
+B0,recon-tau2-35-gain_pipeline,48,30,15,0,15,0,0,15,15,0,15,48,0
+B0,recon-tau2-35-gain_tasks,15,3,0,1,2,0,0,0,0,0,0,15,1
+B0,recon-tau2-36-catalog,17,2,0,1,1,0,0,0,0,0,0,17,1
+B0,recon-tau2-36-gain_sessions,37,18,5,0,13,0,0,5,5,0,5,37,0
+B0,recon-tau2-36-transient,6,0,0,0,0,0,0,0,0,0,0,7,1
+B0,recon-tau2-37-catalog,11,1,0,1,0,0,0,0,0,0,0,11,1
+B0,recon-tau2-37-combo,26,9,2,3,4,0,0,2,2,0,2,26,0
+B0,recon-tau2-37-lost_request_unkeyed,11,2,0,2,0,0,0,0,0,0,0,11,1
+B0,recon-tau2-38-combo,23,10,2,4,4,0,0,2,2,0,2,23,0
+B0,recon-tau2-38-gain_fanout,56,34,15,4,15,0,0,15,15,0,15,56,0
+B0,recon-tau2-38-gain_tasks,19,3,0,3,0,0,0,0,0,0,0,19,1
+B0,recon-tau2-39-catalog,18,3,0,3,0,0,0,0,0,0,0,18,1
+B0,recon-tau2-39-combo,28,10,2,5,3,0,0,2,2,0,2,28,0
+B0,recon-tau2-39-lost_ack_unkeyed,18,5,0,5,0,0,0,0,0,0,0,18,1
+B0,recon-tau2-40-combo,20,9,2,4,3,0,0,2,2,0,2,20,0
+B0,recon-tau2-40-gain_sessions,44,21,8,1,12,0,0,8,8,0,8,44,0
+B0,recon-tau2-40-gain_tasks,13,1,0,1,0,0,0,0,0,0,0,13,1
+B0,recon-tau2-41-catalog,12,1,0,0,1,0,0,0,0,0,0,12,1
+B0,recon-tau2-41-gain_tasks,16,1,0,0,1,0,0,0,0,0,0,16,1
+B0,recon-tau2-41-transient,6,0,0,0,0,0,0,0,0,0,0,7,1
+B0,recon-tau2-42-catalog,21,5,0,5,0,0,0,0,0,0,0,21,1
+B0,recon-tau2-42-combo,32,9,2,5,2,0,0,2,2,0,2,32,0
+B0,recon-tau2-42-lost_request_unkeyed,18,6,0,5,1,0,0,0,0,0,0,18,1
+B0,recon-tau2-43-combo,16,6,2,1,3,0,0,2,2,0,2,16,0
+B0,recon-tau2-43-gain_fanout,53,35,22,0,13,0,0,22,22,0,22,53,0
+B0,recon-tau2-43-gain_tasks,13,1,0,0,1,0,0,0,0,0,0,13,1
+B0,recon-tau2-44-catalog,25,2,0,1,1,0,0,0,0,0,0,25,1
+B0,recon-tau2-44-combo,35,10,2,5,3,0,0,2,2,0,2,35,0
+B0,recon-tau2-44-lost_ack_keyed,18,3,0,3,0,0,0,0,0,0,0,18,1
+B0,recon-tau2-45-combo,18,5,2,1,2,0,0,2,2,0,2,18,0
+B0,recon-tau2-45-gain_pipeline,63,33,15,2,16,0,0,15,15,0,15,63,0
+B0,recon-tau2-45-gain_tasks,16,0,0,0,0,0,0,0,0,0,0,16,1
+B0,recon-tau2-46-catalog,21,1,0,1,0,0,0,0,0,0,0,21,1
+B0,recon-tau2-46-combo,21,8,2,3,3,0,0,2,2,0,2,21,0
+B0,recon-tau2-46-refused_retry,13,2,1,0,1,0,0,1,1,0,1,13,0
+B0,recon-tau2-47-combo,21,8,2,3,3,0,0,2,2,0,2,21,0
+B0,recon-tau2-47-gain_pipeline,44,28,13,1,14,0,0,13,13,0,13,44,0
+B0,recon-tau2-47-gain_tasks,15,1,0,1,0,0,0,0,0,0,0,15,1
+B0,recon-tau2-48-catalog,23,2,0,2,0,0,0,0,0,0,0,23,1
+B0,recon-tau2-48-combo,28,7,0,4,3,0,0,0,0,0,0,28,1
+B0,recon-tau2-48-lost_ack_keyed,19,3,0,3,0,0,0,0,0,0,0,19,1
+B0,recon-tau2-49-combo,29,13,2,8,3,0,0,2,2,0,2,29,0
+B0,recon-tau2-49-gain_fanout,68,42,20,8,14,0,0,20,20,0,20,68,0
+B0,recon-tau2-49-gain_tasks,18,2,0,2,0,0,0,0,0,0,0,18,1
+B0,recon-tau2-50-gain_pipeline,48,28,14,1,13,0,0,14,14,0,14,48,0
+B0,recon-tau2-50-gain_tasks,12,1,0,1,0,0,0,0,0,0,0,12,1
+B0,recon-tau2-50-transient,11,3,0,3,0,0,0,0,0,0,0,12,1
+B0,recon-tau2-51-catalog,13,1,0,1,0,0,0,0,0,0,0,13,1
+B0,recon-tau2-51-combo,19,8,2,3,3,0,0,2,2,0,2,19,0
+B0,recon-tau2-51-lost_ack_unkeyed,11,0,0,0,0,0,0,0,0,0,0,11,1
+B0,recon-tau2-52-combo,22,10,2,5,3,0,0,2,2,0,2,22,0
+B0,recon-tau2-52-gain_sessions,38,19,5,1,13,0,0,5,5,0,5,38,0
+B0,recon-tau2-52-gain_tasks,13,1,0,1,0,0,0,0,0,0,0,13,1
+B0,recon-tau2-53-catalog,14,1,0,1,0,0,0,0,0,0,0,14,1
+B0,recon-tau2-53-combo,20,8,2,4,2,0,0,2,2,0,2,20,0
+B0,recon-tau2-53-refused_retry,14,4,1,2,1,0,0,1,1,0,1,14,0
+B0,recon-tau2-54-combo,18,7,2,2,3,0,0,2,2,0,2,18,0
+B0,recon-tau2-54-gain_sessions,52,18,2,2,14,0,0,2,2,0,2,52,0
+B0,recon-tau2-54-gain_tasks,23,3,0,3,0,0,0,0,0,0,0,23,1
+B0,recon-tau2-55-catalog,22,6,0,5,1,0,0,0,0,0,0,22,1
+B0,recon-tau2-55-combo,23,10,2,4,4,0,0,2,2,0,2,23,0
+B0,recon-tau2-55-lost_request_keyed,17,3,0,3,0,0,0,0,0,0,0,17,1
+B0,recon-tau2-56-combo,24,8,1,4,3,0,0,1,1,0,1,24,0
+B0,recon-tau2-56-gain_pipeline,55,31,13,3,15,0,0,13,13,0,13,55,0
+B0,recon-tau2-56-gain_tasks,21,3,0,3,0,0,0,0,0,0,0,21,1
+B0,recon-tau2-57-catalog,21,2,0,2,0,0,0,0,0,0,0,21,1
+B0,recon-tau2-57-combo,29,13,2,7,4,0,0,2,2,0,2,29,0
+B0,recon-tau2-57-refused_retry,18,5,1,3,1,0,0,1,1,0,1,18,0
+B0,recon-tau2-58-combo,21,9,2,4,3,0,0,2,2,0,2,21,0
+B0,recon-tau2-58-gain_fanout,57,36,21,2,13,0,0,21,21,0,21,57,0
+B0,recon-tau2-58-gain_tasks,24,2,0,2,0,0,0,0,0,0,0,24,1
+B0,recon-tau2-59-catalog,26,2,0,2,0,0,0,0,0,0,0,26,1
+B0,recon-tau2-59-combo,25,8,2,2,4,0,0,2,2,0,2,25,0
+B0,recon-tau2-59-lost_request_unkeyed,18,1,0,1,0,0,0,0,0,0,0,18,1
+B0-P,recon-appworld-0d8a4ee_3-catalog,20,0,0,0,0,0,0,0,0,0,0,20,1
+B0-P,recon-appworld-0d8a4ee_3-combo,30,11,6,1,4,0,0,6,6,0,6,30,0
+B0-P,recon-appworld-0d8a4ee_3-gain_handoff,19,3,1,0,2,0,0,1,1,0,1,19,0
+B0-P,recon-appworld-23cf851_2-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+B0-P,recon-appworld-23cf851_2-combo,19,11,8,1,2,0,0,8,8,0,8,19,0
+B0-P,recon-appworld-23cf851_2-gain_revisit,14,7,2,0,5,0,0,2,0,0,2,14,0
+B0-P,recon-appworld-287e338_1-combo,25,16,9,1,6,0,0,9,9,0,9,25,0
+B0-P,recon-appworld-287e338_1-gain_tasks,12,0,0,0,0,0,0,0,0,0,0,12,1
+B0-P,recon-appworld-287e338_1-refused_retry,9,4,2,0,2,0,0,2,2,0,2,9,0
+B0-P,recon-appworld-29caf6f_3-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+B0-P,recon-appworld-29caf6f_3-combo,22,10,4,1,5,0,0,4,4,0,4,22,0
+B0-P,recon-appworld-29caf6f_3-gain_handoff,9,2,0,0,2,0,0,0,0,0,0,9,1
+B0-P,recon-appworld-302c169_3-combo,19,10,6,0,4,0,0,6,6,0,6,19,0
+B0-P,recon-appworld-302c169_3-gain_tasks,8,0,0,0,0,0,0,0,0,0,0,8,1
+B0-P,recon-appworld-302c169_3-transient,5,0,0,0,0,0,0,0,0,0,0,6,1
+B0-P,recon-appworld-37a8675_1-combo,25,13,7,1,5,0,0,7,7,0,7,25,0
+B0-P,recon-appworld-37a8675_1-gain_tasks,12,0,0,0,0,0,0,0,0,0,0,12,1
+B0-P,recon-appworld-37a8675_1-refused_retry,21,5,2,0,3,0,0,2,2,0,2,21,0
+B0-P,recon-appworld-383cbac_2-catalog,11,0,0,0,0,0,0,0,0,0,0,11,1
+B0-P,recon-appworld-383cbac_2-combo,20,12,9,1,2,0,0,9,9,0,9,20,0
+B0-P,recon-appworld-383cbac_2-gain_sessions,15,6,4,0,2,0,0,4,4,0,4,15,0
+B0-P,recon-appworld-396c5a2_3-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+B0-P,recon-appworld-396c5a2_3-combo,17,11,5,1,5,0,0,5,5,0,5,17,0
+B0-P,recon-appworld-396c5a2_3-gain_pipeline,55,34,16,0,18,0,0,16,16,0,16,55,0
+B0-P,recon-appworld-3c13f5a_3-combo,18,11,6,1,4,0,0,6,6,0,6,18,0
+B0-P,recon-appworld-3c13f5a_3-gain_tasks,14,0,0,0,0,0,0,0,0,0,0,14,1
+B0-P,recon-appworld-3c13f5a_3-lost_request_keyed,10,1,0,0,1,0,0,0,0,0,0,10,1
+B0-P,recon-appworld-4ec8de5_2-catalog,102,0,0,0,0,0,0,0,0,0,0,102,1
+B0-P,recon-appworld-4ec8de5_2-combo,64,14,8,1,5,0,0,8,8,0,8,64,0
+B0-P,recon-appworld-4ec8de5_2-gain_fanout,147,76,54,0,22,0,0,54,54,0,54,147,0
+B0-P,recon-appworld-530b157_2-combo,26,12,7,1,4,0,0,7,7,0,7,26,0
+B0-P,recon-appworld-530b157_2-gain_tasks,13,0,0,0,0,0,0,0,0,0,0,13,1
+B0-P,recon-appworld-530b157_2-lost_ack_keyed,12,2,0,0,2,0,0,0,0,0,0,12,1
+B0-P,recon-appworld-6bdbc26_1-combo,20,13,6,1,6,0,0,6,6,0,6,20,0
+B0-P,recon-appworld-6bdbc26_1-gain_tasks,12,0,0,0,0,0,0,0,0,0,0,12,1
+B0-P,recon-appworld-6bdbc26_1-transient,4,0,0,0,0,0,0,0,0,0,0,5,1
+B0-P,recon-appworld-76f2c72_3-combo,19,10,7,1,2,0,0,7,7,0,7,19,0
+B0-P,recon-appworld-76f2c72_3-gain_tasks,13,0,0,0,0,0,0,0,0,0,0,13,1
+B0-P,recon-appworld-76f2c72_3-transient,7,0,0,0,0,0,0,0,0,0,0,8,1
+B0-P,recon-appworld-7d7fbf6_1-catalog,4,0,0,0,0,0,0,0,0,0,0,4,1
+B0-P,recon-appworld-7d7fbf6_1-combo,27,14,8,1,5,0,0,8,8,0,8,27,0
+B0-P,recon-appworld-7d7fbf6_1-gain_revisit,12,6,4,0,2,1,0,3,0,0,4,12,0
+B0-P,recon-appworld-82e2fac_1-catalog,40,0,0,0,0,0,0,0,0,0,0,40,1
+B0-P,recon-appworld-82e2fac_1-combo,0,0,0,0,0,0,0,0,0,0,0,0,1
+B0-P,recon-appworld-82e2fac_1-gain_sessions,104,27,27,0,0,0,0,27,27,0,27,104,0
+B0-P,recon-appworld-ccb4494_2-catalog,6,0,0,0,0,0,0,0,0,0,0,6,1
+B0-P,recon-appworld-ccb4494_2-combo,21,13,6,1,6,0,0,6,6,0,6,21,0
+B0-P,recon-appworld-ccb4494_2-gain_pipeline,67,46,28,0,18,0,0,28,28,0,28,67,0
+B0-P,recon-appworld-cf6abd2_2-catalog,4,0,0,0,0,0,0,0,0,0,0,4,1
+B0-P,recon-appworld-cf6abd2_2-gain_tasks,11,1,0,0,1,0,0,0,0,0,0,11,1
+B0-P,recon-appworld-cf6abd2_2-transient,5,0,0,0,0,0,0,0,0,0,0,6,1
+B0-P,recon-appworld-fac291d_1-combo,25,12,5,1,6,0,0,5,5,0,5,25,0
+B0-P,recon-appworld-fac291d_1-gain_tasks,12,0,0,0,0,0,0,0,0,0,0,12,1
+B0-P,recon-appworld-fac291d_1-refused_retry,17,5,2,0,3,0,0,2,2,0,2,17,0
+B0-P,recon-bfcl-1-combo,19,11,4,1,6,0,0,4,4,0,4,19,0
+B0-P,recon-bfcl-1-gain_pipeline,9,5,3,0,2,1,0,2,2,0,3,9,0
+B0-P,recon-bfcl-1-gain_tasks,8,1,0,0,1,0,0,0,0,0,0,8,1
+B0-P,recon-bfcl-101-catalog,4,0,0,0,0,0,0,0,0,0,0,4,1
+B0-P,recon-bfcl-101-gain_handoff,8,3,2,0,1,0,0,2,2,0,2,8,0
+B0-P,recon-bfcl-101-gain_tasks,9,0,0,0,0,0,0,0,0,0,0,9,1
+B0-P,recon-bfcl-116-catalog,4,0,0,0,0,0,0,0,0,0,0,4,1
+B0-P,recon-bfcl-116-combo,10,6,1,1,4,0,0,1,1,0,1,10,0
+B0-P,recon-bfcl-116-lost_request_keyed,7,1,0,0,1,0,0,0,0,0,0,7,1
+B0-P,recon-bfcl-12-catalog,6,2,0,0,2,0,0,0,0,0,0,6,1
+B0-P,recon-bfcl-12-combo,8,5,2,1,2,0,0,2,2,0,2,8,0
+B0-P,recon-bfcl-12-refused_retry,8,4,2,0,2,0,0,2,2,0,2,8,0
+B0-P,recon-bfcl-130-catalog,3,0,0,0,0,0,0,0,0,0,0,3,1
+B0-P,recon-bfcl-130-gain_tasks,5,0,0,0,0,0,0,0,0,0,0,5,1
+B0-P,recon-bfcl-130-lost_request_keyed,10,5,3,0,2,3,0,0,0,0,3,10,0
+B0-P,recon-bfcl-134-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+B0-P,recon-bfcl-134-gain_revisit,12,5,3,1,1,0,0,3,0,0,3,12,0
+B0-P,recon-bfcl-134-transient,6,0,0,0,0,0,0,0,0,0,0,7,1
+B0-P,recon-bfcl-14-combo,18,8,4,1,3,0,0,4,4,0,4,18,0
+B0-P,recon-bfcl-14-gain_handoff,11,3,2,0,1,0,0,2,2,0,2,11,0
+B0-P,recon-bfcl-14-gain_tasks,10,1,0,0,1,0,0,0,0,0,0,10,1
+B0-P,recon-bfcl-142-catalog,3,0,0,0,0,0,0,0,0,0,0,3,1
+B0-P,recon-bfcl-142-gain_revisit,12,7,2,1,4,0,0,2,0,0,2,12,0
+B0-P,recon-bfcl-142-lost_request_keyed,9,2,0,0,2,0,0,0,0,0,0,9,1
+B0-P,recon-bfcl-144-gain_handoff,7,2,1,1,0,0,0,1,1,0,1,7,0
+B0-P,recon-bfcl-144-gain_tasks,6,0,0,0,0,0,0,0,0,0,0,6,1
+B0-P,recon-bfcl-144-transient,3,0,0,0,0,0,0,0,0,0,0,4,1
+B0-P,recon-bfcl-149-combo,18,11,0,0,11,0,0,0,0,0,0,18,1
+B0-P,recon-bfcl-149-gain_revisit,19,11,4,2,5,0,0,4,0,0,4,19,0
+B0-P,recon-bfcl-149-gain_tasks,10,1,0,0,1,0,0,0,0,0,0,10,1
+B0-P,recon-bfcl-152-combo,9,4,1,2,1,0,0,1,1,0,1,9,0
+B0-P,recon-bfcl-152-gain_sessions,36,21,21,0,0,0,0,21,21,0,21,36,0
+B0-P,recon-bfcl-152-gain_tasks,10,2,0,0,2,0,0,0,0,0,0,10,1
+B0-P,recon-bfcl-153-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+B0-P,recon-bfcl-153-gain_tasks,6,0,0,0,0,0,0,0,0,0,0,6,1
+B0-P,recon-bfcl-153-lost_ack_keyed,6,0,0,0,0,0,0,0,0,0,0,6,1
+B0-P,recon-bfcl-154-catalog,9,0,0,0,0,0,0,0,0,0,0,9,1
+B0-P,recon-bfcl-154-gain_sessions,52,27,26,0,1,0,0,26,26,0,26,52,0
+B0-P,recon-bfcl-154-lost_request_keyed,8,1,0,0,1,0,0,0,0,0,0,8,1
+B0-P,recon-bfcl-157-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+B0-P,recon-bfcl-157-gain_tasks,7,1,0,0,1,0,0,0,0,0,0,7,1
+B0-P,recon-bfcl-157-transient,7,0,0,0,0,0,0,0,0,0,0,8,1
+B0-P,recon-bfcl-158-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+B0-P,recon-bfcl-158-combo,10,4,2,1,1,0,0,2,2,0,2,10,0
+B0-P,recon-bfcl-158-lost_ack_keyed,6,0,0,0,0,0,0,0,0,0,0,6,1
+B0-P,recon-bfcl-159-catalog,3,0,0,0,0,0,0,0,0,0,0,3,1
+B0-P,recon-bfcl-159-gain_pipeline,51,36,34,0,2,0,0,34,34,0,34,51,0
+B0-P,recon-bfcl-159-lost_request_keyed,4,0,0,0,0,0,0,0,0,0,0,4,1
+B0-P,recon-bfcl-16-combo,12,8,4,1,3,1,0,3,3,0,4,12,0
+B0-P,recon-bfcl-16-gain_revisit,17,12,5,0,7,0,0,5,0,0,5,17,0
+B0-P,recon-bfcl-16-gain_tasks,7,1,0,0,1,0,0,0,0,0,0,7,1
+B0-P,recon-bfcl-160-combo,9,5,2,1,2,0,0,2,2,0,2,9,0
+B0-P,recon-bfcl-160-gain_fanout,57,39,38,0,1,0,0,38,38,0,38,57,0
+B0-P,recon-bfcl-160-gain_tasks,10,1,0,0,1,0,0,0,0,0,0,10,1
+B0-P,recon-bfcl-162-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+B0-P,recon-bfcl-162-combo,12,5,2,1,2,0,0,2,2,0,2,12,0
+B0-P,recon-bfcl-162-lost_ack_keyed,8,0,0,0,0,0,0,0,0,0,0,8,1
+B0-P,recon-bfcl-167-combo,11,4,3,1,0,0,0,3,3,0,3,11,0
+B0-P,recon-bfcl-167-gain_fanout,59,40,39,0,1,0,0,39,39,0,39,59,0
+B0-P,recon-bfcl-167-gain_tasks,8,0,0,0,0,0,0,0,0,0,0,8,1
+B0-P,recon-bfcl-17-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+B0-P,recon-bfcl-17-combo,16,8,5,1,2,0,0,5,5,0,5,16,0
+B0-P,recon-bfcl-17-lost_ack_unkeyed,6,1,0,0,1,0,0,0,0,0,0,6,1
+B0-P,recon-bfcl-172-catalog,1,0,0,0,0,0,0,0,0,0,0,1,1
+B0-P,recon-bfcl-172-gain_pipeline,51,36,35,1,0,0,0,35,35,0,35,51,0
+B0-P,recon-bfcl-172-gain_tasks,6,0,0,0,0,0,0,0,0,0,0,6,1
+B0-P,recon-bfcl-179-catalog,8,0,0,0,0,0,0,0,0,0,0,8,1
+B0-P,recon-bfcl-179-gain_sessions,42,22,19,0,3,0,0,19,19,0,19,42,0
+B0-P,recon-bfcl-179-gain_tasks,10,1,0,0,1,0,0,0,0,0,0,10,1
+B0-P,recon-bfcl-184-catalog,8,3,0,1,2,0,0,0,0,0,0,8,1
+B0-P,recon-bfcl-184-combo,15,6,3,1,2,0,0,3,3,0,3,15,0
+B0-P,recon-bfcl-184-lost_request_unkeyed,10,4,1,0,3,1,0,0,0,0,1,10,0
+B0-P,recon-bfcl-192-gain_fanout,57,40,39,0,1,0,0,39,39,0,39,57,0
+B0-P,recon-bfcl-192-gain_tasks,9,1,0,0,1,0,0,0,0,0,0,9,1
+B0-P,recon-bfcl-192-lost_ack_keyed,7,0,0,0,0,0,0,0,0,0,0,7,1
+B0-P,recon-bfcl-194-combo,13,5,2,1,2,0,0,2,2,0,2,13,0
+B0-P,recon-bfcl-194-gain_pipeline,55,36,35,0,1,0,0,35,35,0,35,55,0
+B0-P,recon-bfcl-194-gain_tasks,11,3,1,0,2,1,0,0,0,0,1,11,0
+B0-P,recon-bfcl-26-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+B0-P,recon-bfcl-26-combo,11,5,2,1,2,0,0,2,2,0,2,11,0
+B0-P,recon-bfcl-26-transient,5,1,0,0,1,0,0,0,0,0,0,5,1
+B0-P,recon-bfcl-32-catalog,7,1,1,0,0,1,0,0,0,0,1,7,0
+B0-P,recon-bfcl-32-combo,10,5,1,1,3,0,0,1,1,0,1,10,0
+B0-P,recon-bfcl-32-refused_retry,7,2,0,0,2,0,0,0,0,0,0,7,1
+B0-P,recon-bfcl-34-catalog,6,0,0,0,0,0,0,0,0,0,0,6,1
+B0-P,recon-bfcl-34-combo,9,4,3,1,0,0,0,3,3,0,3,9,0
+B0-P,recon-bfcl-34-transient,2,0,0,0,0,0,0,0,0,0,0,3,1
+B0-P,recon-bfcl-36-combo,10,7,3,1,3,0,0,3,3,0,3,10,0
+B0-P,recon-bfcl-36-gain_sessions,10,5,2,0,3,0,0,2,2,0,2,10,0
+B0-P,recon-bfcl-36-gain_tasks,6,2,0,0,2,0,0,0,0,0,0,6,1
+B0-P,recon-bfcl-37-combo,10,5,3,1,1,0,0,3,3,0,3,10,0
+B0-P,recon-bfcl-37-gain_handoff,9,1,1,0,0,0,0,1,1,0,1,9,0
+B0-P,recon-bfcl-37-gain_tasks,6,0,0,0,0,0,0,0,0,0,0,6,1
+B0-P,recon-bfcl-41-combo,20,10,6,1,3,1,0,5,5,0,6,20,0
+B0-P,recon-bfcl-41-gain_fanout,15,7,6,0,1,0,0,6,6,0,6,15,0
+B0-P,recon-bfcl-41-gain_tasks,9,1,0,0,1,0,0,0,0,0,0,9,1
+B0-P,recon-bfcl-95-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+B0-P,recon-bfcl-95-gain_tasks,12,0,0,0,0,0,0,0,0,0,0,12,1
+B0-P,recon-bfcl-95-lost_request_unkeyed,9,2,0,0,2,0,0,0,0,0,0,9,1
+B0-P,recon-tau2-10-combo,17,8,2,3,3,0,0,2,2,0,2,17,0
+B0-P,recon-tau2-10-gain_pipeline,47,28,15,1,12,0,0,15,15,0,15,47,0
+B0-P,recon-tau2-10-gain_tasks,14,2,0,2,0,0,0,0,0,0,0,14,1
+B0-P,recon-tau2-11-catalog,14,2,0,1,1,0,0,0,0,0,0,14,1
+B0-P,recon-tau2-11-combo,20,9,2,4,3,0,0,2,2,0,2,20,0
+B0-P,recon-tau2-11-lost_ack_unkeyed,14,1,0,1,0,0,0,0,0,0,0,14,1
+B0-P,recon-tau2-12-combo,22,9,2,4,3,0,0,2,2,0,2,22,0
+B0-P,recon-tau2-12-gain_sessions,42,20,3,2,15,0,0,3,3,0,3,42,0
+B0-P,recon-tau2-12-gain_tasks,16,1,0,1,0,0,0,0,0,0,0,16,1
+B0-P,recon-tau2-13-catalog,14,1,0,0,1,0,0,0,0,0,0,14,1
+B0-P,recon-tau2-13-combo,22,9,2,3,4,0,0,2,2,0,2,22,0
+B0-P,recon-tau2-13-lost_request_unkeyed,17,1,0,1,0,0,0,0,0,0,0,17,1
+B0-P,recon-tau2-14-combo,23,8,2,3,3,0,0,2,2,0,2,23,0
+B0-P,recon-tau2-14-gain_fanout,61,36,20,1,15,0,0,20,20,0,20,61,0
+B0-P,recon-tau2-14-gain_tasks,17,1,0,1,0,0,0,0,0,0,0,17,1
+B0-P,recon-tau2-16-catalog,19,3,0,3,0,0,0,0,0,0,0,19,1
+B0-P,recon-tau2-16-combo,26,11,2,6,3,0,0,2,2,0,2,26,0
+B0-P,recon-tau2-16-refused_retry,21,5,1,3,1,0,0,1,1,0,1,21,0
+B0-P,recon-tau2-18-gain_fanout,55,33,19,0,14,0,0,19,19,0,19,55,0
+B0-P,recon-tau2-18-gain_tasks,16,0,0,0,0,0,0,0,0,0,0,16,1
+B0-P,recon-tau2-18-transient,5,0,0,0,0,0,0,0,0,0,0,6,1
+B0-P,recon-tau2-19-combo,21,7,2,3,2,0,0,2,2,0,2,21,0
+B0-P,recon-tau2-19-gain_sessions,38,16,2,1,13,0,0,2,2,0,2,38,0
+B0-P,recon-tau2-19-gain_tasks,24,2,0,1,1,0,0,0,0,0,0,24,1
+B0-P,recon-tau2-20-catalog,14,1,0,1,0,0,0,0,0,0,0,14,1
+B0-P,recon-tau2-20-combo,22,10,3,3,4,0,0,3,3,0,3,22,0
+B0-P,recon-tau2-20-lost_ack_unkeyed,12,1,0,1,0,0,0,0,0,0,0,12,1
+B0-P,recon-tau2-21-combo,17,8,2,3,3,0,0,2,2,0,2,17,0
+B0-P,recon-tau2-21-gain_pipeline,45,26,12,0,14,0,0,12,12,0,12,45,0
+B0-P,recon-tau2-21-gain_tasks,22,1,0,0,1,0,0,0,0,0,0,22,1
+B0-P,recon-tau2-22-catalog,11,1,0,1,0,0,0,0,0,0,0,11,1
+B0-P,recon-tau2-22-combo,33,12,2,5,5,0,0,2,2,0,2,33,0
+B0-P,recon-tau2-22-lost_ack_unkeyed,15,2,0,1,1,0,0,0,0,0,0,15,1
+B0-P,recon-tau2-23-combo,20,6,1,2,3,0,0,1,1,0,1,20,0
+B0-P,recon-tau2-23-gain_fanout,63,37,23,0,14,0,0,23,23,0,23,63,0
+B0-P,recon-tau2-23-gain_tasks,15,1,0,0,1,0,0,0,0,0,0,15,1
+B0-P,recon-tau2-25-catalog,15,1,0,0,1,0,0,0,0,0,0,15,1
+B0-P,recon-tau2-25-combo,20,8,1,3,4,0,0,1,1,0,1,20,0
+B0-P,recon-tau2-25-lost_request_unkeyed,13,2,0,2,0,0,0,0,0,0,0,13,1
+B0-P,recon-tau2-26-combo,24,9,2,3,4,0,0,2,2,0,2,24,0
+B0-P,recon-tau2-26-gain_sessions,50,21,3,5,13,0,0,3,3,0,3,50,0
+B0-P,recon-tau2-26-gain_tasks,19,3,0,2,1,0,0,0,0,0,0,19,1
+B0-P,recon-tau2-27-catalog,15,2,0,1,1,0,0,0,0,0,0,15,1
+B0-P,recon-tau2-27-combo,16,5,1,1,3,0,0,1,1,0,1,16,0
+B0-P,recon-tau2-27-lost_ack_unkeyed,15,3,0,3,0,0,0,0,0,0,0,15,1
+B0-P,recon-tau2-28-combo,15,7,2,2,3,0,0,2,2,0,2,15,0
+B0-P,recon-tau2-28-gain_pipeline,49,31,18,0,13,0,0,18,18,0,18,49,0
+B0-P,recon-tau2-28-gain_tasks,17,1,0,0,1,0,0,0,0,0,0,17,1
+B0-P,recon-tau2-29-catalog,20,2,0,2,0,0,0,0,0,0,0,20,1
+B0-P,recon-tau2-29-combo,25,10,2,3,5,0,0,2,2,0,2,25,0
+B0-P,recon-tau2-29-lost_request_unkeyed,18,3,0,3,0,0,0,0,0,0,0,18,1
+B0-P,recon-tau2-30-combo,22,8,1,2,5,0,0,1,1,0,1,22,0
+B0-P,recon-tau2-30-gain_fanout,57,36,19,1,16,0,0,19,19,0,19,57,0
+B0-P,recon-tau2-30-gain_tasks,15,1,0,1,0,0,0,0,0,0,0,15,1
+B0-P,recon-tau2-31-catalog,18,3,0,3,0,0,0,0,0,0,0,18,1
+B0-P,recon-tau2-31-combo,28,12,2,6,4,0,0,2,2,0,2,28,0
+B0-P,recon-tau2-31-refused_retry,18,3,0,2,1,0,0,0,0,0,0,18,1
+B0-P,recon-tau2-32-combo,28,10,2,4,4,0,0,2,2,0,2,28,0
+B0-P,recon-tau2-32-gain_sessions,45,19,3,3,13,0,0,3,3,0,3,45,0
+B0-P,recon-tau2-32-gain_tasks,29,1,0,1,0,0,0,0,0,0,0,29,1
+B0-P,recon-tau2-33-catalog,19,5,0,4,1,0,0,0,0,0,0,19,1
+B0-P,recon-tau2-33-gain_pipeline,47,28,15,2,11,0,0,15,15,0,15,47,0
+B0-P,recon-tau2-33-gain_tasks,16,1,0,1,0,0,0,0,0,0,0,16,1
+B0-P,recon-tau2-34-catalog,16,1,0,1,0,0,0,0,0,0,0,16,1
+B0-P,recon-tau2-34-combo,20,8,1,3,4,0,0,1,1,0,1,20,0
+B0-P,recon-tau2-34-lost_ack_unkeyed,15,4,0,4,0,0,0,0,0,0,0,15,1
+B0-P,recon-tau2-35-combo,21,8,2,3,3,0,0,2,2,0,2,21,0
+B0-P,recon-tau2-35-gain_pipeline,47,29,12,2,15,0,0,12,12,0,12,47,0
+B0-P,recon-tau2-35-gain_tasks,20,1,0,0,1,0,0,0,0,0,0,20,1
+B0-P,recon-tau2-36-catalog,13,0,0,0,0,0,0,0,0,0,0,13,1
+B0-P,recon-tau2-36-gain_sessions,36,16,4,0,12,0,0,4,4,0,4,36,0
+B0-P,recon-tau2-36-transient,4,0,0,0,0,0,0,0,0,0,0,5,1
+B0-P,recon-tau2-37-catalog,21,3,0,2,1,0,0,0,0,0,0,21,1
+B0-P,recon-tau2-37-combo,18,7,2,2,3,0,0,2,2,0,2,18,0
+B0-P,recon-tau2-37-lost_request_unkeyed,10,1,0,1,0,0,0,0,0,0,0,10,1
+B0-P,recon-tau2-38-combo,22,9,1,4,4,0,0,1,1,0,1,22,0
+B0-P,recon-tau2-38-gain_fanout,59,37,17,2,18,0,0,17,17,0,17,59,0
+B0-P,recon-tau2-38-gain_tasks,16,1,0,1,0,0,0,0,0,0,0,16,1
+B0-P,recon-tau2-39-catalog,16,2,0,2,0,0,0,0,0,0,0,16,1
+B0-P,recon-tau2-39-combo,24,9,2,3,4,0,0,2,2,0,2,24,0
+B0-P,recon-tau2-39-lost_ack_unkeyed,20,3,0,3,0,0,0,0,0,0,0,20,1
+B0-P,recon-tau2-40-combo,22,9,3,3,3,0,0,3,3,0,3,22,0
+B0-P,recon-tau2-40-gain_sessions,39,17,6,1,10,0,0,6,6,0,6,39,0
+B0-P,recon-tau2-40-gain_tasks,16,1,0,1,0,0,0,0,0,0,0,16,1
+B0-P,recon-tau2-41-catalog,11,1,0,0,1,0,0,0,0,0,0,11,1
+B0-P,recon-tau2-41-gain_tasks,8,0,0,0,0,0,0,0,0,0,0,8,1
+B0-P,recon-tau2-41-transient,14,0,0,0,0,0,0,0,0,0,0,15,1
+B0-P,recon-tau2-42-catalog,15,3,0,3,0,0,0,0,0,0,0,15,1
+B0-P,recon-tau2-42-combo,26,11,2,5,4,0,0,2,2,0,2,26,0
+B0-P,recon-tau2-42-lost_request_unkeyed,14,4,0,3,1,0,0,0,0,0,0,14,1
+B0-P,recon-tau2-43-combo,16,8,2,2,4,0,0,2,2,0,2,16,0
+B0-P,recon-tau2-43-gain_fanout,50,32,16,0,16,0,0,16,16,0,16,50,0
+B0-P,recon-tau2-43-gain_tasks,13,1,0,0,1,0,0,0,0,0,0,13,1
+B0-P,recon-tau2-44-catalog,19,2,0,2,0,0,0,0,0,0,0,19,1
+B0-P,recon-tau2-44-combo,27,11,1,6,4,0,0,1,1,0,1,27,0
+B0-P,recon-tau2-44-lost_ack_keyed,22,2,0,2,0,0,0,0,0,0,0,22,1
+B0-P,recon-tau2-45-combo,24,11,2,5,4,0,0,2,2,0,2,24,0
+B0-P,recon-tau2-45-gain_pipeline,60,34,15,2,17,0,0,15,15,0,15,60,0
+B0-P,recon-tau2-45-gain_tasks,18,2,0,2,0,0,0,0,0,0,0,18,1
+B0-P,recon-tau2-46-catalog,20,4,0,3,1,0,0,0,0,0,0,20,1
+B0-P,recon-tau2-46-combo,22,7,1,3,3,0,0,1,1,0,1,22,0
+B0-P,recon-tau2-46-refused_retry,17,4,1,2,1,0,0,1,1,0,1,17,0
+B0-P,recon-tau2-47-combo,19,8,1,3,4,0,0,1,1,0,1,19,0
+B0-P,recon-tau2-47-gain_pipeline,49,31,12,1,18,0,0,12,12,0,12,49,0
+B0-P,recon-tau2-47-gain_tasks,20,0,0,0,0,0,0,0,0,0,0,20,1
+B0-P,recon-tau2-48-catalog,25,3,0,2,1,0,0,0,0,0,0,25,1
+B0-P,recon-tau2-48-combo,27,7,2,2,3,0,0,2,2,0,2,27,0
+B0-P,recon-tau2-48-lost_ack_keyed,16,3,0,3,0,0,0,0,0,0,0,16,1
+B0-P,recon-tau2-49-combo,38,13,2,8,3,0,0,2,2,0,2,38,0
+B0-P,recon-tau2-49-gain_fanout,57,33,17,2,14,0,0,17,17,0,17,57,0
+B0-P,recon-tau2-49-gain_tasks,22,5,0,4,1,0,0,0,0,0,0,22,1
+B0-P,recon-tau2-50-gain_pipeline,47,32,15,2,15,0,0,15,15,0,15,47,0
+B0-P,recon-tau2-50-gain_tasks,13,0,0,0,0,0,0,0,0,0,0,13,1
+B0-P,recon-tau2-50-transient,7,0,0,0,0,0,0,0,0,0,0,8,1
+B0-P,recon-tau2-51-catalog,13,2,0,1,1,0,0,0,0,0,0,13,1
+B0-P,recon-tau2-51-combo,21,9,2,4,3,0,0,2,2,0,2,21,0
+B0-P,recon-tau2-51-lost_ack_unkeyed,10,1,0,1,0,0,0,0,0,0,0,10,1
+B0-P,recon-tau2-52-combo,22,10,2,5,3,0,0,2,2,0,2,22,0
+B0-P,recon-tau2-52-gain_sessions,47,22,5,3,14,0,0,5,5,0,5,47,0
+B0-P,recon-tau2-52-gain_tasks,8,0,0,0,0,0,0,0,0,0,0,8,1
+B0-P,recon-tau2-53-catalog,13,1,0,0,1,0,0,0,0,0,0,13,1
+B0-P,recon-tau2-53-combo,21,7,2,2,3,0,0,2,2,0,2,21,0
+B0-P,recon-tau2-53-refused_retry,16,2,1,0,1,0,0,1,1,0,1,16,0
+B0-P,recon-tau2-54-combo,17,7,1,1,5,0,0,1,1,0,1,17,0
+B0-P,recon-tau2-54-gain_sessions,42,21,3,3,15,0,0,3,3,0,3,42,0
+B0-P,recon-tau2-54-gain_tasks,24,4,0,4,0,0,0,0,0,0,0,24,1
+B0-P,recon-tau2-55-catalog,23,2,0,2,0,0,0,0,0,0,0,23,1
+B0-P,recon-tau2-55-combo,23,8,1,4,3,0,0,1,1,0,1,23,0
+B0-P,recon-tau2-55-lost_request_keyed,18,4,0,4,0,0,0,0,0,0,0,18,1
+B0-P,recon-tau2-56-combo,28,12,1,4,7,0,0,1,1,0,1,28,0
+B0-P,recon-tau2-56-gain_pipeline,60,35,12,5,18,0,0,12,12,0,12,60,0
+B0-P,recon-tau2-56-gain_tasks,17,2,0,2,0,0,0,0,0,0,0,17,1
+B0-P,recon-tau2-57-catalog,19,4,0,4,0,0,0,0,0,0,0,19,1
+B0-P,recon-tau2-57-combo,26,12,2,7,3,0,0,2,2,0,2,26,0
+B0-P,recon-tau2-57-refused_retry,19,5,0,4,1,0,0,0,0,0,0,19,1
+B0-P,recon-tau2-58-combo,27,9,2,3,4,0,0,2,2,0,2,27,0
+B0-P,recon-tau2-58-gain_fanout,56,34,20,1,13,0,0,20,20,0,20,56,0
+B0-P,recon-tau2-58-gain_tasks,19,0,0,0,0,0,0,0,0,0,0,19,1
+B0-P,recon-tau2-59-catalog,17,0,0,0,0,0,0,0,0,0,0,17,1
+B0-P,recon-tau2-59-combo,23,8,1,0,7,0,0,1,1,0,1,23,0
+B0-P,recon-tau2-59-lost_request_unkeyed,14,4,0,4,0,0,0,0,0,0,0,14,1
+Full Static Cache,recon-appworld-0d8a4ee_3-catalog,14,0,0,0,0,0,0,0,0,0,0,14,1
+Full Static Cache,recon-appworld-0d8a4ee_3-combo,28,12,3,1,8,0,3,0,3,3,0,23,0
+Full Static Cache,recon-appworld-0d8a4ee_3-gain_handoff,18,3,1,0,2,0,1,0,1,1,0,17,0
+Full Static Cache,recon-appworld-23cf851_2-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+Full Static Cache,recon-appworld-23cf851_2-combo,17,11,8,1,2,0,7,1,8,7,1,8,0
+Full Static Cache,recon-appworld-23cf851_2-gain_revisit,10,3,3,0,0,0,2,1,0,2,1,8,0
+Full Static Cache,recon-appworld-287e338_1-combo,24,14,6,0,8,0,6,0,6,6,0,16,0
+Full Static Cache,recon-appworld-287e338_1-gain_tasks,13,0,0,0,0,0,0,0,0,0,0,13,1
+Full Static Cache,recon-appworld-287e338_1-refused_retry,11,4,4,0,0,0,4,0,4,4,0,7,0
+Full Static Cache,recon-appworld-29caf6f_3-catalog,6,0,0,0,0,0,0,0,0,0,0,6,1
+Full Static Cache,recon-appworld-29caf6f_3-combo,21,12,3,1,8,0,2,1,3,2,1,13,0
+Full Static Cache,recon-appworld-29caf6f_3-gain_handoff,9,2,0,0,2,0,0,0,0,0,0,7,1
+Full Static Cache,recon-appworld-302c169_3-combo,20,11,6,1,4,0,4,2,6,4,2,11,0
+Full Static Cache,recon-appworld-302c169_3-gain_tasks,10,2,0,0,2,0,0,0,0,0,0,10,1
+Full Static Cache,recon-appworld-302c169_3-transient,6,2,0,0,2,0,0,0,0,0,0,7,1
+Full Static Cache,recon-appworld-37a8675_1-combo,25,16,9,1,6,0,5,4,9,5,4,15,0
+Full Static Cache,recon-appworld-37a8675_1-gain_tasks,14,1,1,0,0,1,0,0,0,1,0,13,0
+Full Static Cache,recon-appworld-37a8675_1-refused_retry,18,7,4,0,3,0,2,2,4,2,2,14,0
+Full Static Cache,recon-appworld-383cbac_2-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+Full Static Cache,recon-appworld-383cbac_2-combo,21,10,6,1,3,0,6,0,6,6,0,12,0
+Full Static Cache,recon-appworld-383cbac_2-gain_sessions,14,6,6,0,0,0,5,1,6,5,1,9,0
+Full Static Cache,recon-appworld-396c5a2_3-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+Full Static Cache,recon-appworld-396c5a2_3-combo,18,11,5,1,5,0,5,0,5,5,0,9,0
+Full Static Cache,recon-appworld-396c5a2_3-gain_pipeline,60,39,23,0,16,0,20,3,23,20,3,35,0
+Full Static Cache,recon-appworld-3c13f5a_3-combo,19,11,6,1,4,0,5,1,6,5,1,10,0
+Full Static Cache,recon-appworld-3c13f5a_3-gain_tasks,14,0,0,0,0,0,0,0,0,0,0,14,1
+Full Static Cache,recon-appworld-3c13f5a_3-lost_request_keyed,11,0,0,0,0,0,0,0,0,0,0,11,1
+Full Static Cache,recon-appworld-4ec8de5_2-catalog,51,0,0,0,0,0,0,0,0,0,0,51,1
+Full Static Cache,recon-appworld-4ec8de5_2-combo,31,14,8,1,5,0,7,1,8,7,1,22,0
+Full Static Cache,recon-appworld-4ec8de5_2-gain_fanout,122,77,32,0,45,0,14,18,32,14,18,106,0
+Full Static Cache,recon-appworld-530b157_2-combo,32,13,7,1,5,0,5,2,7,5,2,23,0
+Full Static Cache,recon-appworld-530b157_2-gain_tasks,13,0,0,0,0,0,0,0,0,0,0,13,1
+Full Static Cache,recon-appworld-530b157_2-lost_ack_keyed,11,1,0,0,1,0,0,0,0,0,0,11,1
+Full Static Cache,recon-appworld-6bdbc26_1-combo,22,14,8,1,5,0,6,2,8,6,2,14,0
+Full Static Cache,recon-appworld-6bdbc26_1-gain_tasks,11,0,0,0,0,0,0,0,0,0,0,11,1
+Full Static Cache,recon-appworld-6bdbc26_1-transient,4,0,0,0,0,0,0,0,0,0,0,5,1
+Full Static Cache,recon-appworld-76f2c72_3-combo,17,9,6,1,2,0,6,0,6,6,0,8,0
+Full Static Cache,recon-appworld-76f2c72_3-gain_tasks,13,0,0,0,0,0,0,0,0,0,0,13,1
+Full Static Cache,recon-appworld-76f2c72_3-transient,7,0,0,0,0,0,0,0,0,0,0,8,1
+Full Static Cache,recon-appworld-7d7fbf6_1-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+Full Static Cache,recon-appworld-7d7fbf6_1-combo,22,12,7,1,4,0,6,1,7,6,1,11,0
+Full Static Cache,recon-appworld-7d7fbf6_1-gain_revisit,10,4,3,0,1,0,3,0,0,3,0,6,0
+Full Static Cache,recon-appworld-82e2fac_1-catalog,72,0,0,0,0,0,0,0,0,0,0,72,1
+Full Static Cache,recon-appworld-82e2fac_1-combo,57,14,5,1,8,0,5,0,5,5,0,50,0
+Full Static Cache,recon-appworld-82e2fac_1-gain_sessions,112,27,10,0,17,0,10,0,10,10,0,102,0
+Full Static Cache,recon-appworld-ccb4494_2-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+Full Static Cache,recon-appworld-ccb4494_2-combo,20,11,5,1,5,0,5,0,5,5,0,13,0
+Full Static Cache,recon-appworld-ccb4494_2-gain_pipeline,42,21,3,0,18,0,3,0,3,3,0,37,0
+Full Static Cache,recon-appworld-cf6abd2_2-catalog,4,0,0,0,0,0,0,0,0,0,0,4,1
+Full Static Cache,recon-appworld-cf6abd2_2-gain_tasks,11,1,1,0,0,1,0,0,0,1,0,10,0
+Full Static Cache,recon-appworld-cf6abd2_2-transient,4,0,0,0,0,0,0,0,0,0,0,5,1
+Full Static Cache,recon-appworld-fac291d_1-combo,23,12,7,1,4,0,7,0,7,7,0,14,0
+Full Static Cache,recon-appworld-fac291d_1-gain_tasks,21,0,0,0,0,0,0,0,0,0,0,21,1
+Full Static Cache,recon-appworld-fac291d_1-refused_retry,8,2,0,0,2,0,0,0,0,0,0,8,1
+Full Static Cache,recon-bfcl-1-combo,12,5,2,1,2,0,0,2,2,0,2,11,0
+Full Static Cache,recon-bfcl-1-gain_pipeline,10,5,3,0,2,0,2,1,3,2,1,8,0
+Full Static Cache,recon-bfcl-1-gain_tasks,7,1,0,0,1,0,0,0,0,0,0,7,1
+Full Static Cache,recon-bfcl-101-catalog,3,0,0,0,0,0,0,0,0,0,0,3,1
+Full Static Cache,recon-bfcl-101-gain_handoff,9,2,1,0,1,0,1,0,1,1,0,8,0
+Full Static Cache,recon-bfcl-101-gain_tasks,7,0,0,0,0,0,0,0,0,0,0,7,1
+Full Static Cache,recon-bfcl-116-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+Full Static Cache,recon-bfcl-116-combo,10,6,0,1,5,0,0,0,0,0,0,9,1
+Full Static Cache,recon-bfcl-116-lost_request_keyed,4,0,0,0,0,0,0,0,0,0,0,4,1
+Full Static Cache,recon-bfcl-12-catalog,4,0,0,0,0,0,0,0,0,0,0,4,1
+Full Static Cache,recon-bfcl-12-combo,10,5,2,1,2,0,1,1,2,1,1,8,0
+Full Static Cache,recon-bfcl-12-refused_retry,10,5,2,0,3,0,0,2,2,0,2,10,0
+Full Static Cache,recon-bfcl-130-catalog,4,1,0,0,1,0,0,0,0,0,0,4,1
+Full Static Cache,recon-bfcl-130-gain_tasks,5,0,0,0,0,0,0,0,0,0,0,5,1
+Full Static Cache,recon-bfcl-130-lost_request_keyed,3,0,0,0,0,0,0,0,0,0,0,3,1
+Full Static Cache,recon-bfcl-134-catalog,6,0,0,0,0,0,0,0,0,0,0,6,1
+Full Static Cache,recon-bfcl-134-gain_revisit,15,8,4,3,1,0,3,1,0,3,1,12,0
+Full Static Cache,recon-bfcl-134-transient,6,0,0,0,0,0,0,0,0,0,0,7,1
+Full Static Cache,recon-bfcl-14-combo,20,9,5,2,2,0,2,3,5,2,3,16,0
+Full Static Cache,recon-bfcl-14-gain_handoff,9,2,2,0,0,0,2,0,2,2,0,7,0
+Full Static Cache,recon-bfcl-14-gain_tasks,8,0,0,0,0,0,0,0,0,0,0,8,1
+Full Static Cache,recon-bfcl-142-catalog,3,0,0,0,0,0,0,0,0,0,0,3,1
+Full Static Cache,recon-bfcl-142-gain_revisit,12,7,2,2,3,0,1,1,0,1,1,11,0
+Full Static Cache,recon-bfcl-142-lost_request_keyed,5,1,0,0,1,0,0,0,0,0,0,5,1
+Full Static Cache,recon-bfcl-144-gain_handoff,7,2,1,1,0,0,1,0,1,1,0,6,0
+Full Static Cache,recon-bfcl-144-gain_tasks,6,0,0,0,0,0,0,0,0,0,0,6,1
+Full Static Cache,recon-bfcl-144-transient,3,0,0,0,0,0,0,0,0,0,0,4,1
+Full Static Cache,recon-bfcl-149-combo,18,12,2,0,10,0,2,0,2,2,0,16,0
+Full Static Cache,recon-bfcl-149-gain_revisit,16,10,6,2,2,0,4,2,0,4,2,12,0
+Full Static Cache,recon-bfcl-149-gain_tasks,11,1,0,0,1,0,0,0,0,0,0,11,1
+Full Static Cache,recon-bfcl-152-combo,13,7,3,2,2,1,1,1,2,2,1,10,0
+Full Static Cache,recon-bfcl-152-gain_sessions,38,21,21,0,0,0,21,0,21,21,0,17,0
+Full Static Cache,recon-bfcl-152-gain_tasks,6,0,0,0,0,0,0,0,0,0,0,6,1
+Full Static Cache,recon-bfcl-153-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+Full Static Cache,recon-bfcl-153-gain_tasks,6,0,0,0,0,0,0,0,0,0,0,8,1
+Full Static Cache,recon-bfcl-153-lost_ack_keyed,5,0,0,0,0,0,0,0,0,0,0,5,1
+Full Static Cache,recon-bfcl-154-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+Full Static Cache,recon-bfcl-154-gain_sessions,54,26,24,0,2,0,19,5,24,19,5,35,0
+Full Static Cache,recon-bfcl-154-lost_request_keyed,10,0,0,0,0,0,0,0,0,0,0,10,1
+Full Static Cache,recon-bfcl-157-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+Full Static Cache,recon-bfcl-157-gain_tasks,27,0,0,0,0,0,0,0,0,0,0,29,1
+Full Static Cache,recon-bfcl-157-transient,4,0,0,0,0,0,0,0,0,0,0,5,1
+Full Static Cache,recon-bfcl-158-catalog,8,1,0,0,1,0,0,0,0,0,0,8,1
+Full Static Cache,recon-bfcl-158-combo,10,3,0,2,1,0,0,0,0,0,0,8,1
+Full Static Cache,recon-bfcl-158-lost_ack_keyed,5,0,0,0,0,0,0,0,0,0,0,5,1
+Full Static Cache,recon-bfcl-159-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+Full Static Cache,recon-bfcl-159-gain_pipeline,52,37,35,1,1,0,35,0,35,35,0,17,0
+Full Static Cache,recon-bfcl-159-lost_request_keyed,3,0,0,0,0,0,0,0,0,0,0,3,1
+Full Static Cache,recon-bfcl-16-combo,11,6,2,1,3,0,0,2,2,0,2,10,0
+Full Static Cache,recon-bfcl-16-gain_revisit,13,7,5,0,2,0,3,2,0,3,2,10,0
+Full Static Cache,recon-bfcl-16-gain_tasks,13,6,0,0,6,0,0,0,0,0,0,13,1
+Full Static Cache,recon-bfcl-160-combo,16,7,1,1,5,0,1,0,1,1,0,14,0
+Full Static Cache,recon-bfcl-160-gain_fanout,58,41,39,0,2,0,39,0,39,39,0,19,0
+Full Static Cache,recon-bfcl-160-gain_tasks,8,0,0,0,0,0,0,0,0,0,0,8,1
+Full Static Cache,recon-bfcl-162-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+Full Static Cache,recon-bfcl-162-combo,11,5,2,1,2,0,2,0,2,2,0,8,0
+Full Static Cache,recon-bfcl-162-lost_ack_keyed,6,0,0,0,0,0,0,0,0,0,0,6,1
+Full Static Cache,recon-bfcl-167-combo,12,5,3,1,1,0,1,2,3,1,2,10,0
+Full Static Cache,recon-bfcl-167-gain_fanout,63,43,40,1,2,0,40,0,40,40,0,23,0
+Full Static Cache,recon-bfcl-167-gain_tasks,10,0,0,0,0,0,0,0,0,0,0,14,1
+Full Static Cache,recon-bfcl-17-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+Full Static Cache,recon-bfcl-17-combo,16,7,5,1,1,0,1,4,5,1,4,15,0
+Full Static Cache,recon-bfcl-17-lost_ack_unkeyed,8,1,0,0,1,0,0,0,0,0,0,8,1
+Full Static Cache,recon-bfcl-172-catalog,1,0,0,0,0,0,0,0,0,0,0,1,1
+Full Static Cache,recon-bfcl-172-gain_pipeline,50,35,35,0,0,0,35,0,35,35,0,15,0
+Full Static Cache,recon-bfcl-172-gain_tasks,3,0,0,0,0,0,0,0,0,0,0,3,1
+Full Static Cache,recon-bfcl-179-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+Full Static Cache,recon-bfcl-179-gain_sessions,38,21,20,0,1,0,20,0,20,20,0,18,0
+Full Static Cache,recon-bfcl-179-gain_tasks,9,0,0,0,0,0,0,0,0,0,0,13,1
+Full Static Cache,recon-bfcl-184-catalog,6,2,0,0,2,0,0,0,0,0,0,6,1
+Full Static Cache,recon-bfcl-184-combo,14,7,4,1,2,0,2,2,4,2,2,11,0
+Full Static Cache,recon-bfcl-184-lost_request_unkeyed,6,2,0,0,2,0,0,0,0,0,0,6,1
+Full Static Cache,recon-bfcl-192-gain_fanout,59,40,39,0,1,0,39,0,39,39,0,20,0
+Full Static Cache,recon-bfcl-192-gain_tasks,7,0,0,0,0,0,0,0,0,0,0,9,1
+Full Static Cache,recon-bfcl-192-lost_ack_keyed,6,0,0,0,0,0,0,0,0,0,0,6,1
+Full Static Cache,recon-bfcl-194-combo,11,4,3,1,0,0,1,2,3,1,2,9,0
+Full Static Cache,recon-bfcl-194-gain_pipeline,54,37,35,1,1,0,35,0,35,35,0,19,0
+Full Static Cache,recon-bfcl-194-gain_tasks,8,0,0,0,0,0,0,0,0,0,0,12,1
+Full Static Cache,recon-bfcl-26-catalog,5,1,0,0,1,0,0,0,0,0,0,5,1
+Full Static Cache,recon-bfcl-26-combo,7,3,1,1,1,0,0,1,1,0,1,6,0
+Full Static Cache,recon-bfcl-26-transient,5,1,0,0,1,0,0,0,0,0,0,5,1
+Full Static Cache,recon-bfcl-32-catalog,6,2,2,0,0,2,0,0,0,2,0,4,0
+Full Static Cache,recon-bfcl-32-combo,11,6,2,1,3,1,1,0,1,2,0,8,0
+Full Static Cache,recon-bfcl-32-refused_retry,6,2,1,0,1,1,0,0,0,1,0,5,0
+Full Static Cache,recon-bfcl-34-catalog,6,0,0,0,0,0,0,0,0,0,0,6,1
+Full Static Cache,recon-bfcl-34-combo,11,3,2,1,0,0,1,1,2,1,1,9,0
+Full Static Cache,recon-bfcl-34-transient,4,0,0,0,0,0,0,0,0,0,0,5,1
+Full Static Cache,recon-bfcl-36-combo,9,5,0,1,4,0,0,0,0,0,0,8,1
+Full Static Cache,recon-bfcl-36-gain_sessions,10,6,2,0,4,0,2,0,2,2,0,8,0
+Full Static Cache,recon-bfcl-36-gain_tasks,8,3,0,0,3,0,0,0,0,0,0,8,1
+Full Static Cache,recon-bfcl-37-combo,9,4,2,1,1,0,1,1,2,1,1,7,0
+Full Static Cache,recon-bfcl-37-gain_handoff,8,1,0,0,1,0,0,0,0,0,0,8,1
+Full Static Cache,recon-bfcl-37-gain_tasks,9,0,0,0,0,0,0,0,0,0,0,9,1
+Full Static Cache,recon-bfcl-41-combo,18,8,4,2,2,0,2,2,4,2,2,15,0
+Full Static Cache,recon-bfcl-41-gain_fanout,17,9,7,2,0,0,4,3,7,4,3,13,0
+Full Static Cache,recon-bfcl-41-gain_tasks,10,1,0,0,1,0,0,0,0,0,0,10,1
+Full Static Cache,recon-bfcl-95-catalog,8,0,0,0,0,0,0,0,0,0,0,8,1
+Full Static Cache,recon-bfcl-95-gain_tasks,10,0,0,0,0,0,0,0,0,0,0,10,1
+Full Static Cache,recon-bfcl-95-lost_request_unkeyed,9,1,0,0,1,0,0,0,0,0,0,9,1
+Full Static Cache,recon-tau2-10-combo,23,10,2,5,3,0,0,2,2,0,2,23,0
+Full Static Cache,recon-tau2-10-gain_pipeline,49,31,16,2,13,0,10,6,16,10,6,39,0
+Full Static Cache,recon-tau2-10-gain_tasks,11,1,0,1,0,0,0,0,0,0,0,11,1
+Full Static Cache,recon-tau2-11-catalog,13,0,0,0,0,0,0,0,0,0,0,13,1
+Full Static Cache,recon-tau2-11-combo,18,10,3,3,4,0,1,2,3,1,2,17,0
+Full Static Cache,recon-tau2-11-lost_ack_unkeyed,19,0,0,0,0,0,0,0,0,0,0,19,1
+Full Static Cache,recon-tau2-12-combo,31,9,3,3,3,0,1,2,3,1,2,30,0
+Full Static Cache,recon-tau2-12-gain_sessions,50,22,5,3,14,0,4,1,5,4,1,45,0
+Full Static Cache,recon-tau2-12-gain_tasks,20,1,0,1,0,0,0,0,0,0,0,22,1
+Full Static Cache,recon-tau2-13-catalog,12,2,0,1,1,0,0,0,0,0,0,12,1
+Full Static Cache,recon-tau2-13-combo,32,11,2,4,5,0,0,2,2,0,2,32,0
+Full Static Cache,recon-tau2-13-lost_request_unkeyed,12,1,0,1,0,0,0,0,0,0,0,12,1
+Full Static Cache,recon-tau2-14-combo,23,10,2,4,4,0,0,2,2,0,2,23,0
+Full Static Cache,recon-tau2-14-gain_fanout,57,35,18,1,16,0,13,5,18,13,5,44,0
+Full Static Cache,recon-tau2-14-gain_tasks,17,1,0,1,0,0,0,0,0,0,0,17,1
+Full Static Cache,recon-tau2-16-catalog,13,0,0,0,0,0,0,0,0,0,0,13,1
+Full Static Cache,recon-tau2-16-combo,29,11,2,5,4,0,0,2,2,0,2,29,0
+Full Static Cache,recon-tau2-16-refused_retry,17,4,0,3,1,0,0,0,0,0,0,17,1
+Full Static Cache,recon-tau2-18-gain_fanout,52,33,23,0,10,0,14,9,23,14,9,38,0
+Full Static Cache,recon-tau2-18-gain_tasks,15,2,0,2,0,0,0,0,0,0,0,17,1
+Full Static Cache,recon-tau2-18-transient,5,0,0,0,0,0,0,0,0,0,0,6,1
+Full Static Cache,recon-tau2-19-combo,34,10,2,3,5,0,0,2,2,0,2,34,0
+Full Static Cache,recon-tau2-19-gain_sessions,42,18,3,1,14,0,3,0,3,3,0,39,0
+Full Static Cache,recon-tau2-19-gain_tasks,21,1,0,1,0,0,0,0,0,0,0,21,1
+Full Static Cache,recon-tau2-20-catalog,11,1,0,1,0,0,0,0,0,0,0,11,1
+Full Static Cache,recon-tau2-20-combo,22,8,2,3,3,0,1,1,2,1,1,21,0
+Full Static Cache,recon-tau2-20-lost_ack_unkeyed,12,2,0,1,1,0,0,0,0,0,0,12,1
+Full Static Cache,recon-tau2-21-combo,25,7,2,2,3,0,0,2,2,0,2,24,0
+Full Static Cache,recon-tau2-21-gain_pipeline,43,27,14,0,13,0,10,4,14,10,4,33,0
+Full Static Cache,recon-tau2-21-gain_tasks,14,0,0,0,0,0,0,0,0,0,0,14,1
+Full Static Cache,recon-tau2-22-catalog,10,1,0,1,0,0,0,0,0,0,0,10,1
+Full Static Cache,recon-tau2-22-combo,20,10,3,3,4,0,1,2,3,1,2,19,0
+Full Static Cache,recon-tau2-22-lost_ack_unkeyed,13,3,0,2,1,0,0,0,0,0,0,13,1
+Full Static Cache,recon-tau2-23-combo,27,8,2,2,4,0,0,2,2,0,2,27,0
+Full Static Cache,recon-tau2-23-gain_fanout,57,31,15,1,15,0,12,3,15,12,3,45,0
+Full Static Cache,recon-tau2-23-gain_tasks,20,0,0,0,0,0,0,0,0,0,0,22,1
+Full Static Cache,recon-tau2-25-catalog,11,0,0,0,0,0,0,0,0,0,0,11,1
+Full Static Cache,recon-tau2-25-combo,28,9,2,3,4,0,0,2,2,0,2,28,0
+Full Static Cache,recon-tau2-25-lost_request_unkeyed,16,3,0,3,0,0,0,0,0,0,0,16,1
+Full Static Cache,recon-tau2-26-combo,22,7,2,3,2,0,0,2,2,0,2,22,0
+Full Static Cache,recon-tau2-26-gain_sessions,39,17,2,1,14,0,2,0,2,2,0,37,0
+Full Static Cache,recon-tau2-26-gain_tasks,17,1,0,1,0,0,0,0,0,0,0,17,1
+Full Static Cache,recon-tau2-27-catalog,15,2,0,1,1,0,0,0,0,0,0,15,1
+Full Static Cache,recon-tau2-27-combo,20,7,2,2,3,0,1,1,2,1,1,19,0
+Full Static Cache,recon-tau2-27-lost_ack_unkeyed,16,2,0,2,0,0,0,0,0,0,0,16,1
+Full Static Cache,recon-tau2-28-combo,18,8,2,2,4,0,1,1,2,1,1,17,0
+Full Static Cache,recon-tau2-28-gain_pipeline,48,31,18,0,13,0,12,6,18,12,6,36,0
+Full Static Cache,recon-tau2-28-gain_tasks,9,0,0,0,0,0,0,0,0,0,0,9,1
+Full Static Cache,recon-tau2-29-catalog,16,2,0,1,1,0,0,0,0,0,0,16,1
+Full Static Cache,recon-tau2-29-combo,21,9,2,3,4,0,0,2,2,0,2,21,0
+Full Static Cache,recon-tau2-29-lost_request_unkeyed,13,1,0,1,0,0,0,0,0,0,0,13,1
+Full Static Cache,recon-tau2-30-combo,15,6,0,2,4,0,0,0,0,0,0,15,1
+Full Static Cache,recon-tau2-30-gain_fanout,58,40,23,1,16,0,16,7,23,16,7,42,0
+Full Static Cache,recon-tau2-30-gain_tasks,13,0,0,0,0,0,0,0,0,0,0,13,1
+Full Static Cache,recon-tau2-31-catalog,27,5,0,4,1,0,0,0,0,0,0,27,1
+Full Static Cache,recon-tau2-31-combo,34,13,1,8,4,0,0,1,1,0,1,34,0
+Full Static Cache,recon-tau2-31-refused_retry,20,6,1,4,1,0,0,1,1,0,1,20,0
+Full Static Cache,recon-tau2-32-combo,22,8,2,2,4,0,0,2,2,0,2,22,0
+Full Static Cache,recon-tau2-32-gain_sessions,42,18,3,1,14,0,3,0,3,3,0,39,0
+Full Static Cache,recon-tau2-32-gain_tasks,18,1,0,1,0,0,0,0,0,0,0,18,1
+Full Static Cache,recon-tau2-33-catalog,17,3,0,3,0,0,0,0,0,0,0,17,1
+Full Static Cache,recon-tau2-33-gain_pipeline,46,28,13,1,14,0,10,3,13,10,3,36,0
+Full Static Cache,recon-tau2-33-gain_tasks,9,1,0,1,0,0,0,0,0,0,0,9,1
+Full Static Cache,recon-tau2-34-catalog,14,0,0,0,0,0,0,0,0,0,0,14,1
+Full Static Cache,recon-tau2-34-combo,20,7,2,3,2,0,0,2,2,0,2,19,0
+Full Static Cache,recon-tau2-34-lost_ack_unkeyed,18,1,0,0,1,0,0,0,0,0,0,18,1
+Full Static Cache,recon-tau2-35-combo,23,8,2,2,4,0,0,2,2,0,2,22,0
+Full Static Cache,recon-tau2-35-gain_pipeline,44,26,11,0,15,0,8,3,11,8,3,36,0
+Full Static Cache,recon-tau2-35-gain_tasks,16,0,0,0,0,0,0,0,0,0,0,16,1
+Full Static Cache,recon-tau2-36-catalog,10,0,0,0,0,0,0,0,0,0,0,10,1
+Full Static Cache,recon-tau2-36-gain_sessions,37,17,7,0,10,0,7,0,7,7,0,30,0
+Full Static Cache,recon-tau2-36-transient,8,0,0,0,0,0,0,0,0,0,0,9,1
+Full Static Cache,recon-tau2-37-catalog,13,1,0,0,1,0,0,0,0,0,0,13,1
+Full Static Cache,recon-tau2-37-combo,24,10,2,4,4,0,0,2,2,0,2,24,0
+Full Static Cache,recon-tau2-37-lost_request_unkeyed,14,2,0,2,0,0,0,0,0,0,0,14,1
+Full Static Cache,recon-tau2-38-combo,27,10,3,4,3,0,1,2,3,1,2,26,0
+Full Static Cache,recon-tau2-38-gain_fanout,65,35,16,2,17,0,11,5,16,11,5,54,0
+Full Static Cache,recon-tau2-38-gain_tasks,26,2,0,2,0,0,0,0,0,0,0,26,1
+Full Static Cache,recon-tau2-39-catalog,27,4,0,3,1,0,0,0,0,0,0,27,1
+Full Static Cache,recon-tau2-39-combo,25,9,2,4,3,0,0,2,2,0,2,24,0
+Full Static Cache,recon-tau2-39-lost_ack_unkeyed,16,1,0,1,0,0,0,0,0,0,0,16,1
+Full Static Cache,recon-tau2-40-combo,19,8,3,2,3,0,1,2,3,1,2,18,0
+Full Static Cache,recon-tau2-40-gain_sessions,45,17,6,2,9,0,6,0,6,6,0,39,0
+Full Static Cache,recon-tau2-40-gain_tasks,18,1,0,1,0,0,0,0,0,0,0,20,1
+Full Static Cache,recon-tau2-41-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+Full Static Cache,recon-tau2-41-gain_tasks,14,0,0,0,0,0,0,0,0,0,0,14,1
+Full Static Cache,recon-tau2-41-transient,8,0,0,0,0,0,0,0,0,0,0,9,1
+Full Static Cache,recon-tau2-42-catalog,13,2,0,1,1,0,0,0,0,0,0,13,1
+Full Static Cache,recon-tau2-42-combo,32,8,1,4,3,0,0,1,1,0,1,32,0
+Full Static Cache,recon-tau2-42-lost_request_unkeyed,17,5,0,5,0,0,0,0,0,0,0,17,1
+Full Static Cache,recon-tau2-43-combo,15,6,1,2,3,0,0,1,1,0,1,15,0
+Full Static Cache,recon-tau2-43-gain_fanout,52,34,24,0,10,0,16,8,24,16,8,36,0
+Full Static Cache,recon-tau2-43-gain_tasks,13,0,0,0,0,0,0,0,0,0,0,13,1
+Full Static Cache,recon-tau2-44-catalog,19,3,0,3,0,0,0,0,0,0,0,19,1
+Full Static Cache,recon-tau2-44-combo,23,9,2,3,4,0,0,2,2,0,2,22,0
+Full Static Cache,recon-tau2-44-lost_ack_keyed,20,2,0,2,0,0,0,0,0,0,0,20,1
+Full Static Cache,recon-tau2-45-combo,26,12,2,6,4,0,0,2,2,0,2,25,0
+Full Static Cache,recon-tau2-45-gain_pipeline,5,0,0,0,0,0,0,0,0,0,0,5,1
+Full Static Cache,recon-tau2-45-gain_tasks,18,2,0,2,0,0,0,0,0,0,0,18,1
+Full Static Cache,recon-tau2-46-catalog,13,1,0,1,0,0,0,0,0,0,0,13,1
+Full Static Cache,recon-tau2-46-combo,28,8,1,4,3,0,0,1,1,0,1,28,0
+Full Static Cache,recon-tau2-46-refused_retry,17,3,1,1,1,0,0,1,1,0,1,17,0
+Full Static Cache,recon-tau2-47-combo,21,8,2,2,4,0,0,2,2,0,2,21,0
+Full Static Cache,recon-tau2-47-gain_pipeline,49,30,15,0,15,0,12,3,15,12,3,37,0
+Full Static Cache,recon-tau2-47-gain_tasks,14,0,0,0,0,0,0,0,0,0,0,16,1
+Full Static Cache,recon-tau2-48-catalog,14,2,0,2,0,0,0,0,0,0,0,14,1
+Full Static Cache,recon-tau2-48-combo,20,8,2,3,3,0,0,2,2,0,2,19,0
+Full Static Cache,recon-tau2-48-lost_ack_keyed,18,2,0,2,0,0,0,0,0,0,0,18,1
+Full Static Cache,recon-tau2-49-combo,26,11,2,5,4,0,0,2,2,0,2,26,0
+Full Static Cache,recon-tau2-49-gain_fanout,56,35,18,2,15,0,14,4,18,14,4,42,0
+Full Static Cache,recon-tau2-49-gain_tasks,20,1,0,1,0,0,0,0,0,0,0,20,1
+Full Static Cache,recon-tau2-50-gain_pipeline,47,31,16,1,14,0,12,4,16,12,4,35,0
+Full Static Cache,recon-tau2-50-gain_tasks,19,1,0,1,0,0,0,0,0,0,0,19,1
+Full Static Cache,recon-tau2-50-transient,11,2,0,2,0,0,0,0,0,0,0,12,1
+Full Static Cache,recon-tau2-51-catalog,14,2,0,2,0,0,0,0,0,0,0,14,1
+Full Static Cache,recon-tau2-51-combo,18,6,2,2,2,0,0,2,2,0,2,18,0
+Full Static Cache,recon-tau2-51-lost_ack_unkeyed,8,0,0,0,0,0,0,0,0,0,0,8,1
+Full Static Cache,recon-tau2-52-combo,22,9,2,4,3,0,0,2,2,0,2,21,0
+Full Static Cache,recon-tau2-52-gain_sessions,35,15,1,1,13,0,1,0,1,1,0,34,0
+Full Static Cache,recon-tau2-52-gain_tasks,17,2,0,2,0,0,0,0,0,0,0,17,1
+Full Static Cache,recon-tau2-53-catalog,18,1,0,0,1,0,0,0,0,0,0,18,1
+Full Static Cache,recon-tau2-53-combo,16,7,1,2,4,0,0,1,1,0,1,16,0
+Full Static Cache,recon-tau2-53-refused_retry,17,2,1,0,1,0,0,1,1,0,1,17,0
+Full Static Cache,recon-tau2-54-combo,23,9,1,4,4,0,0,1,1,0,1,23,0
+Full Static Cache,recon-tau2-54-gain_sessions,45,22,4,3,15,0,4,0,4,4,0,41,0
+Full Static Cache,recon-tau2-54-gain_tasks,21,3,0,3,0,0,0,0,0,0,0,21,1
+Full Static Cache,recon-tau2-55-catalog,20,4,0,2,2,0,0,0,0,0,0,20,1
+Full Static Cache,recon-tau2-55-combo,29,7,1,3,3,0,0,1,1,0,1,29,0
+Full Static Cache,recon-tau2-55-lost_request_keyed,14,2,0,2,0,0,0,0,0,0,0,14,1
+Full Static Cache,recon-tau2-56-combo,29,12,2,7,3,0,0,2,2,0,2,29,0
+Full Static Cache,recon-tau2-56-gain_pipeline,54,33,15,2,16,0,8,7,15,8,7,46,0
+Full Static Cache,recon-tau2-56-gain_tasks,31,3,0,3,0,0,0,0,0,0,0,31,1
+Full Static Cache,recon-tau2-57-catalog,17,3,0,3,0,0,0,0,0,0,0,17,1
+Full Static Cache,recon-tau2-57-combo,25,12,2,6,4,0,1,1,2,1,1,24,0
+Full Static Cache,recon-tau2-57-refused_retry,22,5,1,3,1,0,0,1,1,0,1,22,0
+Full Static Cache,recon-tau2-58-combo,21,9,2,3,4,0,0,2,2,0,2,21,0
+Full Static Cache,recon-tau2-58-gain_fanout,58,34,17,1,16,0,13,4,17,13,4,45,0
+Full Static Cache,recon-tau2-58-gain_tasks,19,1,0,1,0,0,0,0,0,0,0,19,1
+Full Static Cache,recon-tau2-59-catalog,13,1,0,0,1,0,0,0,0,0,0,13,1
+Full Static Cache,recon-tau2-59-combo,24,6,1,1,4,0,0,1,1,0,1,24,0
+Full Static Cache,recon-tau2-59-lost_request_unkeyed,16,3,0,3,0,0,0,0,0,0,0,16,1
+R6-J,recon-appworld-0d8a4ee_3-catalog,17,0,0,0,0,0,0,0,0,0,0,17,1
+R6-J,recon-appworld-0d8a4ee_3-combo,32,10,6,1,3,1,2,3,5,2,4,29,0
+R6-J,recon-appworld-0d8a4ee_3-gain_handoff,20,3,0,0,3,0,0,0,0,0,0,20,1
+R6-J,recon-appworld-23cf851_2-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+R6-J,recon-appworld-23cf851_2-combo,18,7,1,1,5,0,1,0,1,1,0,17,0
+R6-J,recon-appworld-23cf851_2-gain_revisit,7,3,3,0,0,0,0,3,0,0,3,7,0
+R6-J,recon-appworld-287e338_1-combo,18,9,3,0,6,0,0,3,3,0,3,18,0
+R6-J,recon-appworld-287e338_1-gain_tasks,10,4,2,0,2,0,0,2,2,0,2,10,0
+R6-J,recon-appworld-287e338_1-refused_retry,12,2,0,0,2,0,0,0,0,0,0,12,1
+R6-J,recon-appworld-29caf6f_3-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+R6-J,recon-appworld-29caf6f_3-combo,22,13,6,1,6,0,2,4,6,2,4,20,0
+R6-J,recon-appworld-29caf6f_3-gain_handoff,7,0,0,0,0,0,0,0,0,0,0,7,1
+R6-J,recon-appworld-302c169_3-combo,21,8,4,1,3,0,2,2,4,2,2,18,0
+R6-J,recon-appworld-302c169_3-gain_tasks,8,3,2,0,1,0,1,1,2,1,1,6,0
+R6-J,recon-appworld-302c169_3-transient,4,0,0,0,0,0,0,0,0,0,0,5,1
+R6-J,recon-appworld-37a8675_1-combo,32,16,3,1,12,1,0,2,2,0,3,31,0
+R6-J,recon-appworld-37a8675_1-gain_tasks,15,3,1,0,2,0,0,1,1,0,1,14,0
+R6-J,recon-appworld-37a8675_1-refused_retry,12,3,1,0,2,0,0,1,1,0,1,12,0
+R6-J,recon-appworld-383cbac_2-catalog,10,0,0,0,0,0,0,0,0,0,0,10,1
+R6-J,recon-appworld-383cbac_2-combo,23,12,2,1,9,1,0,1,1,0,2,23,0
+R6-J,recon-appworld-383cbac_2-gain_sessions,18,5,2,0,3,0,1,1,2,1,1,17,0
+R6-J,recon-appworld-396c5a2_3-catalog,9,0,0,0,0,0,0,0,0,0,0,9,1
+R6-J,recon-appworld-396c5a2_3-combo,18,9,3,0,6,1,1,1,2,2,1,14,0
+R6-J,recon-appworld-396c5a2_3-gain_pipeline,36,17,3,0,14,0,0,3,3,0,3,35,0
+R6-J,recon-appworld-3c13f5a_3-combo,25,11,3,1,7,1,0,2,2,0,3,24,0
+R6-J,recon-appworld-3c13f5a_3-gain_tasks,16,3,1,0,2,0,0,1,1,0,1,17,0
+R6-J,recon-appworld-3c13f5a_3-lost_request_keyed,13,0,0,0,0,0,0,0,0,0,0,13,1
+R6-J,recon-appworld-4ec8de5_2-catalog,19,0,0,0,0,0,0,0,0,0,0,19,1
+R6-J,recon-appworld-4ec8de5_2-combo,50,11,3,0,8,2,0,1,1,2,1,47,0
+R6-J,recon-appworld-4ec8de5_2-gain_fanout,102,50,27,0,23,0,25,2,27,25,2,77,0
+R6-J,recon-appworld-530b157_2-combo,37,13,4,1,8,0,1,3,4,1,3,36,0
+R6-J,recon-appworld-530b157_2-gain_tasks,11,2,1,0,1,0,0,1,1,0,1,11,0
+R6-J,recon-appworld-530b157_2-lost_ack_keyed,15,1,0,0,1,0,0,0,0,0,0,15,1
+R6-J,recon-appworld-6bdbc26_1-combo,19,10,3,0,7,1,0,2,2,1,2,17,0
+R6-J,recon-appworld-6bdbc26_1-gain_tasks,9,3,1,0,2,0,0,1,1,0,1,9,0
+R6-J,recon-appworld-6bdbc26_1-transient,4,0,0,0,0,0,0,0,0,0,0,5,1
+R6-J,recon-appworld-76f2c72_3-combo,14,6,3,1,2,0,3,0,3,3,0,11,0
+R6-J,recon-appworld-76f2c72_3-gain_tasks,9,1,1,0,0,0,0,1,1,0,1,9,0
+R6-J,recon-appworld-76f2c72_3-transient,7,0,0,0,0,0,0,0,0,0,0,8,1
+R6-J,recon-appworld-7d7fbf6_1-catalog,4,0,0,0,0,0,0,0,0,0,0,4,1
+R6-J,recon-appworld-7d7fbf6_1-combo,22,11,8,1,2,2,0,6,6,0,8,22,0
+R6-J,recon-appworld-7d7fbf6_1-gain_revisit,11,3,2,0,1,0,1,1,0,1,1,9,0
+R6-J,recon-appworld-82e2fac_1-catalog,40,0,0,0,0,0,0,0,0,0,0,40,1
+R6-J,recon-appworld-82e2fac_1-combo,52,10,5,0,5,2,1,2,3,3,2,49,0
+R6-J,recon-appworld-82e2fac_1-gain_sessions,68,17,0,0,17,0,0,0,0,0,0,52,1
+R6-J,recon-appworld-ccb4494_2-catalog,8,0,0,0,0,0,0,0,0,0,0,8,1
+R6-J,recon-appworld-ccb4494_2-combo,12,3,1,1,1,0,0,1,1,0,1,12,0
+R6-J,recon-appworld-ccb4494_2-gain_pipeline,44,22,0,0,22,0,0,0,0,0,0,41,1
+R6-J,recon-appworld-cf6abd2_2-catalog,4,0,0,0,0,0,0,0,0,0,0,4,1
+R6-J,recon-appworld-cf6abd2_2-gain_tasks,6,1,0,0,1,0,0,0,0,0,0,5,1
+R6-J,recon-appworld-cf6abd2_2-transient,4,0,0,0,0,0,0,0,0,0,0,5,1
+R6-J,recon-appworld-fac291d_1-combo,17,8,2,1,5,0,1,1,2,1,1,15,0
+R6-J,recon-appworld-fac291d_1-gain_tasks,11,4,2,0,2,0,1,1,2,1,1,10,0
+R6-J,recon-appworld-fac291d_1-refused_retry,13,0,0,0,0,0,0,0,0,0,0,13,1
+R6-J,recon-bfcl-1-combo,34,15,7,1,7,4,0,3,3,3,4,31,0
+R6-J,recon-bfcl-1-gain_pipeline,11,6,4,0,2,1,0,3,3,0,4,11,0
+R6-J,recon-bfcl-1-gain_tasks,7,3,1,0,2,0,0,1,1,0,1,7,0
+R6-J,recon-bfcl-101-catalog,3,0,0,0,0,0,0,0,0,0,0,3,1
+R6-J,recon-bfcl-101-gain_handoff,8,4,2,1,1,0,0,2,2,0,2,8,0
+R6-J,recon-bfcl-101-gain_tasks,10,4,3,0,1,0,0,3,3,0,3,10,0
+R6-J,recon-bfcl-116-catalog,4,0,0,0,0,0,0,0,0,0,0,4,1
+R6-J,recon-bfcl-116-combo,11,6,4,1,1,0,0,4,4,1,3,10,0
+R6-J,recon-bfcl-116-lost_request_keyed,4,0,0,0,0,0,0,0,0,0,0,4,1
+R6-J,recon-bfcl-12-catalog,3,0,0,0,0,0,0,0,0,0,0,3,1
+R6-J,recon-bfcl-12-combo,15,10,7,1,2,0,0,7,7,0,7,15,0
+R6-J,recon-bfcl-12-refused_retry,8,4,2,0,2,0,0,2,2,0,2,8,0
+R6-J,recon-bfcl-130-catalog,4,1,0,0,1,0,0,0,0,0,0,4,1
+R6-J,recon-bfcl-130-gain_tasks,5,2,1,0,1,0,0,1,1,0,1,5,0
+R6-J,recon-bfcl-130-lost_request_keyed,4,1,0,0,1,0,0,0,0,0,0,4,1
+R6-J,recon-bfcl-134-catalog,6,0,0,0,0,0,0,0,0,0,0,6,1
+R6-J,recon-bfcl-134-gain_revisit,13,7,4,2,1,0,0,4,0,0,4,13,0
+R6-J,recon-bfcl-134-transient,6,0,0,0,0,0,0,0,0,0,0,7,1
+R6-J,recon-bfcl-14-combo,21,10,8,1,1,3,0,5,5,1,7,20,0
+R6-J,recon-bfcl-14-gain_handoff,9,2,2,0,0,0,0,2,2,0,2,9,0
+R6-J,recon-bfcl-14-gain_tasks,9,3,2,1,0,0,0,2,2,0,2,9,0
+R6-J,recon-bfcl-142-catalog,5,1,0,0,1,0,0,0,0,0,0,5,1
+R6-J,recon-bfcl-142-gain_revisit,11,7,3,3,1,0,0,3,0,0,3,11,0
+R6-J,recon-bfcl-142-lost_request_keyed,5,1,0,0,1,0,0,0,0,0,0,5,1
+R6-J,recon-bfcl-144-gain_handoff,6,2,1,1,0,0,0,1,1,0,1,6,0
+R6-J,recon-bfcl-144-gain_tasks,6,2,1,1,0,0,0,1,1,0,1,6,0
+R6-J,recon-bfcl-144-transient,3,0,0,0,0,0,0,0,0,0,0,4,1
+R6-J,recon-bfcl-149-combo,22,13,3,0,10,2,0,1,1,0,3,22,0
+R6-J,recon-bfcl-149-gain_revisit,17,10,6,2,2,0,0,6,0,0,6,17,0
+R6-J,recon-bfcl-149-gain_tasks,14,7,2,2,3,0,0,2,2,0,2,14,0
+R6-J,recon-bfcl-152-combo,12,5,2,1,2,0,0,2,2,0,2,12,0
+R6-J,recon-bfcl-152-gain_sessions,38,21,21,0,0,0,0,21,21,19,2,19,0
+R6-J,recon-bfcl-152-gain_tasks,7,1,1,0,0,0,0,1,1,0,1,7,0
+R6-J,recon-bfcl-153-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+R6-J,recon-bfcl-153-gain_tasks,6,1,1,0,0,0,0,1,1,0,1,6,0
+R6-J,recon-bfcl-153-lost_ack_keyed,5,0,0,0,0,0,0,0,0,0,0,5,1
+R6-J,recon-bfcl-154-catalog,6,0,0,0,0,0,0,0,0,0,0,6,1
+R6-J,recon-bfcl-154-gain_sessions,47,23,22,0,1,0,0,22,22,19,3,28,0
+R6-J,recon-bfcl-154-lost_request_keyed,10,0,0,0,0,0,0,0,0,0,0,10,1
+R6-J,recon-bfcl-157-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+R6-J,recon-bfcl-157-gain_tasks,6,1,1,0,0,0,0,1,1,0,1,6,0
+R6-J,recon-bfcl-157-transient,3,0,0,0,0,0,0,0,0,0,0,4,1
+R6-J,recon-bfcl-158-catalog,4,0,0,0,0,0,0,0,0,0,0,4,1
+R6-J,recon-bfcl-158-combo,22,4,3,1,0,0,1,2,3,1,2,21,0
+R6-J,recon-bfcl-158-lost_ack_keyed,5,0,0,0,0,0,0,0,0,0,0,5,1
+R6-J,recon-bfcl-159-catalog,3,0,0,0,0,0,0,0,0,0,0,3,1
+R6-J,recon-bfcl-159-gain_pipeline,51,36,36,0,0,1,0,35,35,33,3,18,0
+R6-J,recon-bfcl-159-lost_request_keyed,3,0,0,0,0,0,0,0,0,0,0,3,1
+R6-J,recon-bfcl-16-combo,21,14,6,1,7,2,0,4,4,0,6,21,0
+R6-J,recon-bfcl-16-gain_revisit,13,8,5,0,3,0,0,5,0,0,5,13,0
+R6-J,recon-bfcl-16-gain_tasks,9,5,1,0,4,0,0,1,1,0,1,9,0
+R6-J,recon-bfcl-160-combo,11,5,2,1,2,0,0,2,2,0,2,11,0
+R6-J,recon-bfcl-160-gain_fanout,54,40,39,0,1,0,0,39,39,35,4,18,0
+R6-J,recon-bfcl-160-gain_tasks,6,2,2,0,0,0,0,2,2,0,2,6,0
+R6-J,recon-bfcl-162-catalog,7,0,0,0,0,0,0,0,0,0,0,7,1
+R6-J,recon-bfcl-162-combo,13,6,2,1,3,0,0,2,2,0,2,13,0
+R6-J,recon-bfcl-162-lost_ack_keyed,6,0,0,0,0,0,0,0,0,0,0,6,1
+R6-J,recon-bfcl-167-combo,14,5,4,1,0,0,0,4,4,0,4,14,0
+R6-J,recon-bfcl-167-gain_fanout,57,40,39,0,1,0,0,39,39,35,4,21,0
+R6-J,recon-bfcl-167-gain_tasks,9,1,1,0,0,0,0,1,1,0,1,9,0
+R6-J,recon-bfcl-17-catalog,11,3,0,0,3,0,0,0,0,0,0,11,1
+R6-J,recon-bfcl-17-combo,21,12,7,1,4,2,0,5,5,0,7,21,0
+R6-J,recon-bfcl-17-lost_ack_unkeyed,12,4,1,0,3,1,0,0,0,0,1,12,0
+R6-J,recon-bfcl-172-catalog,4,0,0,0,0,0,0,0,0,0,0,4,1
+R6-J,recon-bfcl-172-gain_pipeline,49,35,35,0,0,0,0,35,35,31,4,18,0
+R6-J,recon-bfcl-172-gain_tasks,3,2,2,0,0,0,0,2,2,0,2,3,0
+R6-J,recon-bfcl-179-catalog,7,1,0,0,1,0,0,0,0,0,0,7,1
+R6-J,recon-bfcl-179-gain_sessions,37,21,21,0,0,0,0,21,21,19,2,18,0
+R6-J,recon-bfcl-179-gain_tasks,7,2,1,0,1,0,0,1,1,0,1,7,0
+R6-J,recon-bfcl-184-catalog,6,2,0,0,2,0,0,0,0,0,0,6,1
+R6-J,recon-bfcl-184-combo,15,9,5,1,3,2,0,3,3,0,5,15,0
+R6-J,recon-bfcl-184-lost_request_unkeyed,9,3,2,0,1,2,0,0,0,1,1,8,0
+R6-J,recon-bfcl-192-gain_fanout,57,40,39,0,1,0,0,39,39,35,4,22,0
+R6-J,recon-bfcl-192-gain_tasks,6,1,1,0,0,0,0,1,1,0,1,6,0
+R6-J,recon-bfcl-192-lost_ack_keyed,6,0,0,0,0,0,0,0,0,0,0,6,1
+R6-J,recon-bfcl-194-combo,12,7,4,1,2,1,0,3,3,0,4,12,0
+R6-J,recon-bfcl-194-gain_pipeline,53,36,35,0,1,0,0,35,35,31,4,22,0
+R6-J,recon-bfcl-194-gain_tasks,5,1,1,0,0,0,0,1,1,0,1,5,0
+R6-J,recon-bfcl-26-catalog,4,1,0,0,1,0,0,0,0,0,0,4,1
+R6-J,recon-bfcl-26-combo,12,6,3,1,2,1,0,2,2,0,3,12,0
+R6-J,recon-bfcl-26-transient,5,1,0,0,1,0,0,0,0,0,0,5,1
+R6-J,recon-bfcl-32-catalog,5,1,0,0,1,0,0,0,0,0,0,4,1
+R6-J,recon-bfcl-32-combo,10,5,2,1,2,1,0,1,1,0,2,10,0
+R6-J,recon-bfcl-32-refused_retry,6,2,0,0,2,0,0,0,0,0,0,6,1
+R6-J,recon-bfcl-34-catalog,5,0,0,0,0,0,0,0,0,0,0,5,1
+R6-J,recon-bfcl-34-combo,13,5,4,1,0,1,0,3,3,0,4,13,0
+R6-J,recon-bfcl-34-transient,5,0,0,0,0,0,0,0,0,0,0,6,1
+R6-J,recon-bfcl-36-combo,14,11,7,1,3,2,0,5,5,0,7,14,0
+R6-J,recon-bfcl-36-gain_sessions,10,5,3,0,2,1,0,2,2,0,3,10,0
+R6-J,recon-bfcl-36-gain_tasks,7,2,1,0,1,0,0,1,1,0,1,7,0
+R6-J,recon-bfcl-37-combo,14,6,3,1,2,1,0,2,2,0,3,14,0
+R6-J,recon-bfcl-37-gain_handoff,11,3,2,0,1,2,0,0,0,0,2,11,0
+R6-J,recon-bfcl-37-gain_tasks,9,3,2,0,1,1,0,1,1,0,2,9,0
+R6-J,recon-bfcl-41-combo,19,11,8,1,2,3,0,5,5,0,8,19,0
+R6-J,recon-bfcl-41-gain_fanout,13,6,6,0,0,0,0,6,6,0,6,13,0
+R6-J,recon-bfcl-41-gain_tasks,9,2,2,0,0,0,0,2,2,0,2,9,0
+R6-J,recon-bfcl-95-catalog,8,0,0,0,0,0,0,0,0,0,0,8,1
+R6-J,recon-bfcl-95-gain_tasks,12,2,2,0,0,0,0,2,2,0,2,12,0
+R6-J,recon-bfcl-95-lost_request_unkeyed,12,3,2,0,1,2,0,0,0,0,2,12,0
+R6-J,recon-tau2-10-combo,20,12,4,4,4,0,0,4,4,0,4,20,0
+R6-J,recon-tau2-10-gain_pipeline,28,10,4,1,5,0,0,4,4,2,2,24,0
+R6-J,recon-tau2-10-gain_tasks,14,4,1,2,1,0,0,1,1,0,1,14,0
+R6-J,recon-tau2-11-catalog,16,2,0,1,1,0,0,0,0,0,0,16,1
+R6-J,recon-tau2-11-combo,27,9,4,2,3,0,0,4,4,0,4,27,0
+R6-J,recon-tau2-11-lost_ack_unkeyed,15,1,0,0,1,0,0,0,0,0,0,15,1
+R6-J,recon-tau2-12-combo,29,12,3,6,3,0,0,3,3,0,3,29,0
+R6-J,recon-tau2-12-gain_sessions,30,11,3,3,5,0,1,2,3,2,1,25,0
+R6-J,recon-tau2-12-gain_tasks,20,7,1,4,2,0,0,1,1,0,1,20,0
+R6-J,recon-tau2-13-catalog,11,1,0,0,1,0,0,0,0,0,0,11,1
+R6-J,recon-tau2-13-combo,25,11,4,2,5,0,0,4,4,0,4,25,0
+R6-J,recon-tau2-13-lost_request_unkeyed,17,4,0,3,1,0,0,0,0,0,0,17,1
+R6-J,recon-tau2-14-combo,28,11,3,4,4,0,0,3,3,0,3,28,0
+R6-J,recon-tau2-14-gain_fanout,34,14,6,2,6,0,4,2,6,4,2,29,0
+R6-J,recon-tau2-14-gain_tasks,17,4,1,1,2,0,0,1,1,0,1,17,0
+R6-J,recon-tau2-16-catalog,17,2,0,1,1,0,0,0,0,0,0,17,1
+R6-J,recon-tau2-16-combo,28,11,2,5,4,0,0,2,2,0,2,28,0
+R6-J,recon-tau2-16-refused_retry,23,7,2,3,2,0,0,2,2,0,2,23,0
+R6-J,recon-tau2-18-gain_fanout,26,11,7,0,4,0,5,2,7,5,2,20,0
+R6-J,recon-tau2-18-gain_tasks,9,2,1,0,1,0,0,1,1,0,1,9,0
+R6-J,recon-tau2-18-transient,3,0,0,0,0,0,0,0,0,0,0,4,1
+R6-J,recon-tau2-19-combo,24,12,4,4,4,0,0,4,4,0,4,24,0
+R6-J,recon-tau2-19-gain_sessions,30,10,1,2,7,1,0,0,0,0,1,28,0
+R6-J,recon-tau2-19-gain_tasks,19,5,1,1,3,0,0,1,1,0,1,19,0
+R6-J,recon-tau2-20-catalog,11,2,0,1,1,0,0,0,0,0,0,11,1
+R6-J,recon-tau2-20-combo,22,12,5,4,3,0,0,5,5,1,4,21,0
+R6-J,recon-tau2-20-lost_ack_unkeyed,14,2,0,2,0,0,0,0,0,0,0,14,1
+R6-J,recon-tau2-21-combo,26,12,2,6,4,0,0,2,2,0,2,26,0
+R6-J,recon-tau2-21-gain_pipeline,34,12,4,1,7,0,0,4,4,2,2,29,0
+R6-J,recon-tau2-21-gain_tasks,21,7,1,3,3,0,0,1,1,0,1,21,0
+R6-J,recon-tau2-22-catalog,11,1,0,1,0,0,0,0,0,0,0,11,1
+R6-J,recon-tau2-22-combo,24,11,5,3,3,0,0,5,5,0,5,24,0
+R6-J,recon-tau2-22-lost_ack_unkeyed,13,2,0,1,1,0,0,0,0,0,0,13,1
+R6-J,recon-tau2-23-combo,21,8,4,2,2,0,0,4,4,0,4,21,0
+R6-J,recon-tau2-23-gain_fanout,37,15,6,3,6,0,4,2,6,4,2,30,0
+R6-J,recon-tau2-23-gain_tasks,17,4,1,1,2,0,0,1,1,0,1,17,0
+R6-J,recon-tau2-25-catalog,20,4,0,3,1,0,0,0,0,0,0,20,1
+R6-J,recon-tau2-25-combo,24,12,3,4,5,0,0,3,3,1,2,23,0
+R6-J,recon-tau2-25-lost_request_unkeyed,20,6,0,5,1,0,0,0,0,0,0,20,1
+R6-J,recon-tau2-26-combo,27,11,4,3,4,0,0,4,4,1,3,26,0
+R6-J,recon-tau2-26-gain_sessions,44,15,4,2,9,0,1,3,4,3,1,38,0
+R6-J,recon-tau2-26-gain_tasks,21,6,1,3,2,0,0,1,1,0,1,21,0
+R6-J,recon-tau2-27-catalog,16,1,0,1,0,0,0,0,0,0,0,16,1
+R6-J,recon-tau2-27-combo,21,10,3,3,4,0,0,3,3,1,2,20,0
+R6-J,recon-tau2-27-lost_ack_unkeyed,17,3,0,2,1,0,0,0,0,0,0,17,1
+R6-J,recon-tau2-28-combo,21,11,4,2,5,0,0,4,4,0,4,21,0
+R6-J,recon-tau2-28-gain_pipeline,26,8,2,0,6,0,0,2,2,0,2,23,0
+R6-J,recon-tau2-28-gain_tasks,8,2,1,0,1,0,0,1,1,0,1,8,0
+R6-J,recon-tau2-29-catalog,12,2,0,1,1,0,0,0,0,0,0,12,1
+R6-J,recon-tau2-29-combo,24,11,4,2,5,0,0,4,4,0,4,24,0
+R6-J,recon-tau2-29-lost_request_unkeyed,11,2,0,2,0,0,0,0,0,0,0,11,1
+R6-J,recon-tau2-30-combo,22,11,3,3,5,0,0,3,3,1,2,21,0
+R6-J,recon-tau2-30-gain_fanout,33,14,6,2,6,0,4,2,6,4,2,28,0
+R6-J,recon-tau2-30-gain_tasks,13,3,1,1,1,0,0,1,1,0,1,13,0
+R6-J,recon-tau2-31-catalog,21,6,0,5,1,0,0,0,0,0,0,21,1
+R6-J,recon-tau2-31-combo,34,17,4,9,4,0,0,4,4,0,4,34,0
+R6-J,recon-tau2-31-refused_retry,24,8,2,4,2,0,0,2,2,0,2,24,0
+R6-J,recon-tau2-32-combo,29,13,4,3,6,0,0,4,4,0,4,28,0
+R6-J,recon-tau2-32-gain_sessions,28,10,3,1,6,0,0,3,3,2,1,24,0
+R6-J,recon-tau2-32-gain_tasks,16,2,1,0,1,0,0,1,1,0,1,16,0
+R6-J,recon-tau2-33-catalog,12,3,0,2,1,0,0,0,0,0,0,14,1
+R6-J,recon-tau2-33-gain_pipeline,40,22,7,3,12,2,3,2,5,5,2,30,0
+R6-J,recon-tau2-33-gain_tasks,15,4,1,1,2,0,0,1,1,0,1,15,0
+R6-J,recon-tau2-34-catalog,12,2,0,2,0,0,0,0,0,0,0,12,1
+R6-J,recon-tau2-34-combo,24,10,3,4,3,0,0,3,3,1,2,23,0
+R6-J,recon-tau2-34-lost_ack_unkeyed,14,2,0,2,0,0,0,0,0,0,0,14,1
+R6-J,recon-tau2-35-combo,26,12,4,2,6,0,0,4,4,1,3,25,0
+R6-J,recon-tau2-35-gain_pipeline,33,11,5,0,6,0,3,2,5,3,2,29,0
+R6-J,recon-tau2-35-gain_tasks,18,4,1,0,3,0,0,1,1,0,1,18,0
+R6-J,recon-tau2-36-catalog,7,1,0,0,1,0,0,0,0,0,0,7,1
+R6-J,recon-tau2-36-gain_sessions,34,15,5,0,10,0,2,3,5,4,1,23,0
+R6-J,recon-tau2-36-transient,4,0,0,0,0,0,0,0,0,0,0,5,1
+R6-J,recon-tau2-37-catalog,15,1,0,1,0,0,0,0,0,0,0,15,1
+R6-J,recon-tau2-37-combo,26,13,3,5,5,0,0,3,3,1,2,25,0
+R6-J,recon-tau2-37-lost_request_unkeyed,14,3,0,2,1,0,0,0,0,0,0,14,1
+R6-J,recon-tau2-38-combo,29,13,3,5,5,0,0,3,3,0,3,29,0
+R6-J,recon-tau2-38-gain_fanout,38,14,6,2,6,0,4,2,6,4,2,33,0
+R6-J,recon-tau2-38-gain_tasks,25,6,1,2,3,0,0,1,1,0,1,25,0
+R6-J,recon-tau2-39-catalog,22,5,0,5,0,0,0,0,0,0,0,22,1
+R6-J,recon-tau2-39-combo,27,12,3,5,4,0,0,3,3,1,2,26,0
+R6-J,recon-tau2-39-lost_ack_unkeyed,18,7,0,6,1,0,0,0,0,0,0,18,1
+R6-J,recon-tau2-40-combo,25,10,4,3,3,0,0,4,4,0,4,25,0
+R6-J,recon-tau2-40-gain_sessions,26,4,0,1,3,0,0,0,0,0,0,26,1
+R6-J,recon-tau2-40-gain_tasks,15,3,1,2,0,0,0,1,1,0,1,15,0
+R6-J,recon-tau2-41-catalog,11,0,0,0,0,0,0,0,0,0,0,11,1
+R6-J,recon-tau2-41-gain_tasks,9,2,1,0,1,0,0,1,1,0,1,9,0
+R6-J,recon-tau2-41-transient,5,0,0,0,0,0,0,0,0,0,0,6,1
+R6-J,recon-tau2-42-catalog,15,4,0,3,1,0,0,0,0,0,0,15,1
+R6-J,recon-tau2-42-combo,27,14,5,6,3,0,0,5,5,1,4,26,0
+R6-J,recon-tau2-42-lost_request_unkeyed,15,4,0,4,0,0,0,0,0,0,0,15,1
+R6-J,recon-tau2-43-combo,18,12,6,2,4,1,0,5,5,2,4,16,0
+R6-J,recon-tau2-43-gain_fanout,35,15,7,0,8,0,5,2,7,5,2,28,0
+R6-J,recon-tau2-43-gain_tasks,8,2,1,0,1,0,0,1,1,0,1,8,0
+R6-J,recon-tau2-44-catalog,17,5,0,4,1,0,0,0,0,0,0,17,1
+R6-J,recon-tau2-44-combo,28,14,4,4,6,0,0,4,4,1,3,27,0
+R6-J,recon-tau2-44-lost_ack_keyed,15,2,0,1,1,0,0,0,0,0,0,15,1
+R6-J,recon-tau2-45-combo,21,10,4,2,4,0,0,4,4,1,3,20,0
+R6-J,recon-tau2-45-gain_pipeline,36,17,8,1,8,0,3,5,8,6,2,26,0
+R6-J,recon-tau2-45-gain_tasks,22,6,1,3,2,0,0,1,1,0,1,22,0
+R6-J,recon-tau2-46-catalog,17,1,0,1,0,0,0,0,0,0,0,17,1
+R6-J,recon-tau2-46-combo,25,12,4,3,5,0,0,4,4,0,4,25,0
+R6-J,recon-tau2-46-refused_retry,16,5,2,2,1,0,0,2,2,0,2,16,0
+R6-J,recon-tau2-47-combo,18,8,4,2,2,0,0,4,4,1,3,17,0
+R6-J,recon-tau2-47-gain_pipeline,34,17,8,2,7,0,3,5,8,6,2,25,0
+R6-J,recon-tau2-47-gain_tasks,19,5,1,2,2,0,0,1,1,0,1,19,0
+R6-J,recon-tau2-48-catalog,16,2,0,2,0,0,0,0,0,0,0,16,1
+R6-J,recon-tau2-48-combo,31,14,4,5,5,0,0,4,4,1,3,30,0
+R6-J,recon-tau2-48-lost_ack_keyed,18,3,0,3,0,0,0,0,0,0,0,18,1
+R6-J,recon-tau2-49-combo,30,17,4,7,6,0,0,4,4,0,4,30,0
+R6-J,recon-tau2-49-gain_fanout,44,18,6,4,8,0,4,2,6,4,2,37,0
+R6-J,recon-tau2-49-gain_tasks,26,10,1,7,2,0,0,1,1,0,1,26,0
+R6-J,recon-tau2-50-gain_pipeline,35,18,5,3,10,0,3,2,5,3,2,29,0
+R6-J,recon-tau2-50-gain_tasks,15,5,1,2,2,0,0,1,1,0,1,15,0
+R6-J,recon-tau2-50-transient,8,1,0,1,0,0,0,0,0,0,0,9,1
+R6-J,recon-tau2-51-catalog,16,5,0,4,1,0,0,0,0,0,0,16,1
+R6-J,recon-tau2-51-combo,18,7,3,2,2,0,0,3,3,0,3,18,0
+R6-J,recon-tau2-51-lost_ack_unkeyed,13,3,0,2,1,0,0,0,0,0,0,13,1
+R6-J,recon-tau2-52-combo,23,11,4,3,4,0,0,4,4,0,4,23,0
+R6-J,recon-tau2-52-gain_sessions,33,14,3,1,10,0,2,1,3,2,1,24,0
+R6-J,recon-tau2-52-gain_tasks,14,4,1,1,2,0,0,1,1,0,1,14,0
+R6-J,recon-tau2-53-catalog,14,1,0,0,1,0,0,0,0,0,0,14,1
+R6-J,recon-tau2-53-combo,24,11,4,3,4,0,0,4,4,0,4,24,0
+R6-J,recon-tau2-53-refused_retry,15,2,1,0,1,0,0,1,1,0,1,15,0
+R6-J,recon-tau2-54-combo,31,14,4,6,4,0,0,4,4,0,4,31,0
+R6-J,recon-tau2-54-gain_sessions,36,12,3,3,6,0,0,3,3,2,1,32,0
+R6-J,recon-tau2-54-gain_tasks,19,5,1,1,3,0,0,1,1,0,1,19,0
+R6-J,recon-tau2-55-catalog,16,4,0,4,0,0,0,0,0,0,0,16,1
+R6-J,recon-tau2-55-combo,28,12,3,5,4,0,0,3,3,0,3,28,0
+R6-J,recon-tau2-55-lost_request_keyed,13,2,0,2,0,0,0,0,0,0,0,13,1
+R6-J,recon-tau2-56-combo,26,13,4,5,4,0,0,4,4,0,4,26,0
+R6-J,recon-tau2-56-gain_pipeline,33,12,3,3,6,0,0,3,3,1,2,30,0
+R6-J,recon-tau2-56-gain_tasks,22,6,1,3,2,0,0,1,1,0,1,22,0
+R6-J,recon-tau2-57-catalog,21,4,0,4,0,0,0,0,0,0,0,21,1
+R6-J,recon-tau2-57-combo,31,15,4,5,6,0,0,4,4,0,4,30,0
+R6-J,recon-tau2-57-refused_retry,20,7,2,4,1,0,0,2,2,0,2,20,0
+R6-J,recon-tau2-58-combo,28,11,5,3,3,0,0,5,5,0,5,28,0
+R6-J,recon-tau2-58-gain_fanout,44,15,6,2,7,0,4,2,6,4,2,37,0
+R6-J,recon-tau2-58-gain_tasks,19,5,1,1,3,0,0,1,1,0,1,19,0
+R6-J,recon-tau2-59-catalog,14,2,0,2,0,0,0,0,0,0,0,14,1
+R6-J,recon-tau2-59-combo,24,11,4,2,5,0,0,4,4,0,4,24,0
+R6-J,recon-tau2-59-lost_request_unkeyed,16,2,0,2,0,0,0,0,0,0,0,16,1
