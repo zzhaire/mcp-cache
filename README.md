@@ -1,42 +1,60 @@
-# mcp-cache
+# MCP-Cache
 
-面向多步智能体的远程 MCP 通信与运行时协同优化：实验代码。
+MCP-Cache uses client-side task state to reduce inference tokens and remote MCP requests. Before the model decides, the client selects tools and prior evidence. After a tool call, it checks whether it can answer locally. A write can invalidate earlier reads. The model and remote server stay unchanged.
 
-这个仓库目前包含两部分：
+This repository contains the experimental implementation, the evaluation scripts, and the counters behind the paper. It is a research system for isolated benchmark environments. In particular, a session check can miss a silent revocation later in the same turn.
 
-- **可控的 MCP 实验服务器（lab）**：`exp_core/lab/`、`exp_core/adapters/server.py`。一个可以注入故障、外部变化、登录失效和目录变更的 MCP 服务器，带每个工具的契约（读写类别、新鲜度分级、读写的资源、是否支持操作键）。说明见 `docs/lab-server.md`，极端场景见 `docs/lab-stress-cases.md`。
-- **M1–M4 缓存调度器**：`exp_core/scheduler.py`、`exp_core/scheduler_policy.py`、`ours/`，参数在 `configs/scheduler-presets.json` 和 `ours/scheduler.schema.json`。`default` 预设与设计稿一致。说明见 `docs/m1-m4-scheduler.md`。
+## Reproduce the results
 
-- **case 的构造代码**：`data/lab_long.py`（长任务、双智能体）、`data/lab_gain.py`（回访、多步查询、三智能体交接、对照）、`data/lab_par.py`（几个智能体同时工作）、`data/recon/`（把三个公开数据集接到实验服务器后面，并叠加 14 类场景）。
+From the repository root, these commands require only Python 3.11 or later. They read local counters, verify file integrity, and make no model calls.
 
-其余代码（`exp_core/runner.py`、`exp_core/matrix.py` 等）是驱动一次运行和汇总结果所需的框架。
-
-## 当前进度
-
-最新的结果和已知缺陷见 [docs/report-brief.md](docs/report-brief.md)。要点：
-
-- 发到服务器的请求稳定减少三到六成。
-- 决策前把什么交给模型，有几条发布规则：
-  - `default` 预设是设计稿 4.3 的规则，只交本轮读过的结果。它只省请求。
-  - `publish_replacements` 预设只交仍然有效、但模型眼前没有的结果。在有可以直接回答的轮次的任务上，模型调用轮数少两到三成。这条规则还没有写进设计稿。
-  - `publish_focused` 预设在上一条的基础上只交当前问题提到的结果，并且用新的一段替换旧的一段。它去掉了上一条在并行多智能体下多花令牌的问题。
-  - `unified` 预设是一条用于所有场景的规则：只交和当前问题有关的结果、放在对话末尾、Host 提前重读问题涉及的失效值、换任务时只留登录和不变的数据。八条 case 上轮数都少两到三成，代价是多发一些请求。
-- 真实模型只跑过 35 条 case、一个模型，结论还很初步。
-
-## 运行
-
-```bash
-python -m venv .venv && .venv/bin/pip install -r requirements.txt
-cp configs/environment.example.json configs/environment.local.json   # 按本机路径修改
-./run lab-check                    # 不调用模型的机制检查
-./run lab-check --suite all --server   # 同时走真实 MCP 服务器并核对
-./run long-build && ./run gain-build && ./run par-build   # 生成长任务、四条新 case 和并行 case
-./run recon-build bfcl             # 生成公开数据集的重构 case（需要原数据集）
-./run recon-check bfcl             # 对重构 case 做机制检查
-python -m unittest discover -s tests
+```sh
+python3 report.py
+python3 report.py --json > results.json
+python3 -m unittest discover -s tests
 ```
 
-## 没有包含的内容
+The main experiment covers three variants of each of 98 tasks from AppWorld, BFCL and the Telecom domain of τ²-Bench. The table shows totals across 294 cases. Accuracy pools individual scored items after supplementary review.
 
-- 取自或派生自 BFCL、τ²-bench、AppWorld 的任务数据。相关代码在 `data/recon/` 和 `exp_core/lab/domains/`，需要自行获取原数据集后用 `./run recon-build` 生成；依赖这些数据的测试在没有数据时会失败或跳过。
-- 运行结果和本机配置。
+| Method | Input + output tokens | Remote requests | Correct items | Accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| B0 (no cache) | 67,731,362 | 10,263 | 3,559 / 3,607 | 98.67% |
+| Full Static Cache | 68,394,985 | 7,667 | 3,496 / 3,607 | 96.92% |
+| MCP-Cache (Ours) | 48,759,109 | 7,282 | 3,583 / 3,607 | 99.33% |
+
+Relative to B0, MCP-Cache used **28.01% fewer tokens** and sent **29.05% fewer remote requests** on the augmented workload. The effect depended on reuse opportunities. Across the initial 30 unaugmented tasks, token usage fell by 1.45% and remote requests increased by 15.46%. See [evaluation details](docs/evidence.md) for sample overlap, scoring, confidence intervals, and post hoc analyses.
+
+The ablation report labels the paper's No State Disclosure configuration as such. It uses the same model input as B0 and keeps the execution backend. The extra compact-catalog control uses a different input. See the [method identifiers](docs/rerun.md#method-identifiers) for the original CSV and JSON keys.
+
+## Run a local experiment
+
+Use a POSIX environment with Git and Python 3.11. The following commands require no API key, benchmark downloads or model weights. The replay starts a local MCP server and supplies scripted calls in place of model inference.
+
+```sh
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python experiments/run.py main --code-only
+python experiments/run.py ablation --code-only
+python experiments/run.py stress
+python experiments/intervals.py > intervals.csv
+python experiments/replay.py --arm Ours
+python experiments/replay.py --arm 'Full Static Cache'
+```
+
+The replay checks both branches of each pair against the recorded decisions. Expect **42/50** pairs for Ours and **10/50** for Full Static Cache. Use `--pairs 1` to exercise one pair. A faithful replay can include failed pairs. A mismatch with the archived branch outcomes raises an error.
+
+For fresh model inference, see the [rerun guide](docs/rerun.md). Only the explicit `--run` option in the experiment launcher enables paid inference. Generalization across external providers and the unaugmented-task experiments are available for offline analysis only.
+
+## Code map
+
+| Component | Entry point |
+| --- | --- |
+| Interaction loop and model accounting | [runner](runtime/exp_core/runner.py), [usage](runtime/exp_core/model.py) |
+| Tool selection and state disclosure | [catalog](runtime/ours/catalog_render.py), [read evidence](runtime/ours/intent_cache.py), [operation hints](runtime/ours/publication.py) |
+| Interception and state updates | [access](runtime/exp_core/access.py), [scheduler](runtime/exp_core/scheduler.py) |
+| Baselines and benchmark variants | [adapters](runtime/related_work/), [task construction](runtime/data/recon/) |
+| Exact runtime selection | [launcher](experiments/run.py), [policies](experiments/runtime.py), [locks](experiments/lock.json) |
+| Evaluation | [item scoring](experiments/grade.py), [bootstrap](experiments/intervals.py), [offline report](report.py) |
+
+The runtime tree preserves the original code fingerprint, which covers every Python module in four packages, including inactive helpers. One snapshot and four small patches reconstruct all five source versions. The launcher applies patches in temporary directories. Use the commands above for the paper settings. Older profiles in the frozen runtime have different defaults.

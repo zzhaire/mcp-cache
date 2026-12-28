@@ -1,0 +1,6 @@
+# Reconstruct external tasks and enable uncached embedding/reranker inference.
+-r requirements.txt
+bfcl-eval==2026.3.23
+sentence-transformers==6.3.0
+torch==2.15.0
+transformers==5.27.0

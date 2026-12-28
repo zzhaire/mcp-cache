@@ -1,0 +1,46 @@
+--- a/exp_core/runner.py
++++ b/exp_core/runner.py
+@@ -684,9 +684,6 @@
+             of a parallel group can be interleaved."""
+             nonlocal lab_step, lab_catalog_version, tools, grounding_corrections
+             renderer = None
+-            if lab and method == "ours" and disclosure_mode == "full":
+-                from ours.catalog_render import Catalog
+-                renderer = Catalog(question[0]["content"],arm_policy.get("e2_catalog","adaptive"))
+             shown_writes = set()  # one speaker and one user turn per play()
+             own = bool(compact or agents)
+             speaker = agents[turn_index] if agents else None
+@@ -834,12 +831,11 @@
+                     + (decision_note(step, last_successful_reads)
+                        if turn_receipts and lab_options["reuse_hint"] else "") +
+                     "Messages with role 'runtime' come from the host, not from "
+-                    "the user. The latest runtime message replaces previous ones. "
+-                    "Perform the requested actions. Match prior results by entity and arguments. "
+-                    "Request only missing fields, changes after writes, or explicit refreshes. "
+-                    "Keep user-specified argument values distinct from host sessions. "
+-                    "After a refusal, resolve the stated cause before retrying. "
+-                    + RELAY_NOTE +
++                    "the user: the latest one replaces all earlier ones. Read results listed "
++                    "there are current for the published state; use their values instead of "
++                    "calling again when they answer the question, and call the tool when a "
++                    "value you need is not included. Still perform every action the user "
++                    "requested. " + RELAY_NOTE +
+                     "Mark done after completing this user turn. " + tool_section
+                     + protocol + "\nConversation:\n")
+                 block = ""
+@@ -1142,6 +1138,15 @@
+                     row["publish_completed_writes_count"] += len(done_elsewhere)
+                     row["publish_empty_state_events"] += bool(empty_state)
+                 context = preamble + json.dumps(messages + tail)
++                # Checks executed before each decision, without recording private inputs.
++                assert renderer is None and not tail and not block and not published
++                assert not lab_options["reuse_hint"] and not arm_policy["publish_operations"]
++                assert not arm_policy["publish_read_results"] and not arm_policy["disabled_modules"]
++                assert all(m.get("role") != "runtime" for m in messages)
++                assert tool_section == "Available tools:\n" + json.dumps(tools)
++                assert all(s not in preamble for s in ("Host sessions held:", "Request only missing fields", "catalog_expand(group:string)", "Labels: read/write and @app"))
++                assert context == preamble + json.dumps(messages)
++                row["b0_input_checks"] = row.get("b0_input_checks", 0) + 1
+                 observation_context = None
+                 if read_observation:
+                     observation_context = read_observation.decision(

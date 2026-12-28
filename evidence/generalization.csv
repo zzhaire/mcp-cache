@@ -1,0 +1,451 @@
+group,harness,model,source,source_id,case,arm,inputs,outputs,total,remote,correct,asked
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,cf6abd2_2,recon-appworld-cf6abd2_2-catalog,B0-P,58056,670,58726,8,1,1
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_149,recon-bfcl-149-combo,B0-P,249423,7835,257258,45,11,11
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy],recon-tau2-41-transient,B0-P,152949,9333,162282,23,0,1
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,3c13f5a_3,recon-appworld-3c13f5a_3-gain_tasks,B0-P,282686,3231,285917,26,2,2
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_130,recon-bfcl-130-gain_tasks,B0-P,88938,2167,91105,19,3,3
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-58-gain_tasks,B0-P,184318,6220,190538,33,4,4
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,29caf6f_3,recon-appworld-29caf6f_3-combo,B0-P,322159,6772,328931,42,5,5
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_184,recon-bfcl-184-catalog,B0-P,207161,3217,210378,22,2,2
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy],recon-tau2-28-combo,B0-P,328292,7045,335337,36,10,10
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,7d7fbf6_1,recon-appworld-7d7fbf6_1-gain_revisit,B0-P,121548,5467,127015,23,4,4
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_162,recon-bfcl-162-lost_ack_keyed,B0-P,152574,6640,159214,21,2,2
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-30-combo,B0-P,284463,6882,291345,46,10,10
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,530b157_2,recon-appworld-530b157_2-lost_ack_keyed,B0-P,228193,22919,251112,21,1,1
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_160,recon-bfcl-160-gain_tasks,B0-P,129522,8413,137935,25,4,4
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-34-lost_ack_unkeyed,B0-P,320135,7361,327496,26,3,3
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,23cf851_2,recon-appworld-23cf851_2-combo,B0-P,322755,4723,327478,37,5,5
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_144,recon-bfcl-144-gain_handoff,B0-P,91839,1477,93316,15,7,7
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard],recon-tau2-46-refused_retry,B0-P,194313,5243,199556,31,1,1
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,ccb4494_2,recon-appworld-ccb4494_2-combo,B0-P,424811,4321,429132,43,7,7
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_142,recon-bfcl-142-lost_request_keyed,B0-P,94292,5334,99626,21,2,2
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None],recon-tau2-55-combo,B0-P,349161,9790,358951,47,10,10
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,37a8675_1,recon-appworld-37a8675_1-combo,B0-P,545819,11101,556920,50,5,5
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_37,recon-bfcl-37-combo,B0-P,192165,6595,198760,34,5,5
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-37-combo,B0-P,350806,9340,360146,42,10,10
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,4ec8de5_2,recon-appworld-4ec8de5_2-catalog,B0-P,422173,43851,466024,109,3,3
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_154,recon-bfcl-154-gain_sessions,B0-P,176895,7727,184622,65,51,51
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None],recon-tau2-43-combo,B0-P,229184,4489,233673,35,10,10
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,287e338_1,recon-appworld-287e338_1-gain_tasks,B0-P,193420,2316,195736,21,5,5
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_36,recon-bfcl-36-gain_tasks,B0-P,117214,3912,121126,21,2,2
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None],recon-tau2-52-gain_sessions,B0-P,273250,8304,281554,60,53,53
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,cf6abd2_2,recon-appworld-cf6abd2_2-catalog,Full Static Cache,67068,1108,68176,9,1,1
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_149,recon-bfcl-149-combo,Full Static Cache,247988,6486,254474,30,11,11
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy],recon-tau2-41-transient,Full Static Cache,62594,1129,63723,13,0,1
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,3c13f5a_3,recon-appworld-3c13f5a_3-gain_tasks,Full Static Cache,242046,2827,244873,25,2,2
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_130,recon-bfcl-130-gain_tasks,Full Static Cache,90278,1864,92142,19,3,3
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-58-gain_tasks,Full Static Cache,182241,7552,189793,34,4,4
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,29caf6f_3,recon-appworld-29caf6f_3-combo,Full Static Cache,303113,10089,313202,22,5,5
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_184,recon-bfcl-184-catalog,Full Static Cache,193842,5379,199221,14,2,2
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy],recon-tau2-28-combo,Full Static Cache,236935,6772,243707,25,10,10
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,7d7fbf6_1,recon-appworld-7d7fbf6_1-gain_revisit,Full Static Cache,107057,3205,110262,16,4,4
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_162,recon-bfcl-162-lost_ack_keyed,Full Static Cache,126960,3823,130783,13,2,2
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-30-combo,Full Static Cache,294929,8812,303741,27,10,10
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,530b157_2,recon-appworld-530b157_2-lost_ack_keyed,Full Static Cache,144193,10730,154923,17,1,1
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_160,recon-bfcl-160-gain_tasks,Full Static Cache,136515,16054,152569,21,4,4
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-34-lost_ack_unkeyed,Full Static Cache,166570,5400,171970,28,3,3
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,23cf851_2,recon-appworld-23cf851_2-combo,Full Static Cache,296268,3849,300117,14,5,5
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_144,recon-bfcl-144-gain_handoff,Full Static Cache,91815,1751,93566,8,7,7
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard],recon-tau2-46-refused_retry,Full Static Cache,271453,6347,277800,26,1,1
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,ccb4494_2,recon-appworld-ccb4494_2-combo,Full Static Cache,454318,7092,461410,27,7,7
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_142,recon-bfcl-142-lost_request_keyed,Full Static Cache,68981,1685,70666,12,2,2
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None],recon-tau2-55-combo,Full Static Cache,290238,7811,298049,43,10,10
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,37a8675_1,recon-appworld-37a8675_1-combo,Full Static Cache,540841,8009,548850,27,5,5
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_37,recon-bfcl-37-combo,Full Static Cache,191909,6809,198718,17,5,5
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-37-combo,Full Static Cache,393700,8151,401851,37,10,10
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,4ec8de5_2,recon-appworld-4ec8de5_2-catalog,Full Static Cache,290886,24889,315775,54,3,3
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_154,recon-bfcl-154-gain_sessions,Full Static Cache,185147,8858,194005,40,51,51
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None],recon-tau2-43-combo,Full Static Cache,278000,6960,284960,24,10,10
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,287e338_1,recon-appworld-287e338_1-gain_tasks,Full Static Cache,153406,1701,155107,19,5,5
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_36,recon-bfcl-36-gain_tasks,Full Static Cache,115387,2552,117939,19,2,2
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None],recon-tau2-52-gain_sessions,Full Static Cache,310080,7673,317753,42,53,53
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,cf6abd2_2,recon-appworld-cf6abd2_2-catalog,Ours,31263,1057,32320,9,1,1
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_149,recon-bfcl-149-combo,Ours,149358,8788,158146,33,11,11
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy],recon-tau2-41-transient,Ours,60776,1463,62239,10,0,1
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,3c13f5a_3,recon-appworld-3c13f5a_3-gain_tasks,Ours,151452,4001,155453,26,2,2
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_130,recon-bfcl-130-gain_tasks,Ours,55518,1562,57080,10,3,3
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-58-gain_tasks,Ours,260657,10838,271495,27,4,4
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,29caf6f_3,recon-appworld-29caf6f_3-combo,Ours,157397,15035,172432,32,5,5
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_184,recon-bfcl-184-catalog,Ours,101579,3215,104794,14,2,2
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy],recon-tau2-28-combo,Ours,178438,10622,189060,30,10,10
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,7d7fbf6_1,recon-appworld-7d7fbf6_1-gain_revisit,Ours,75056,11628,86684,15,4,4
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_162,recon-bfcl-162-lost_ack_keyed,Ours,80205,3328,83533,13,2,2
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-30-combo,Ours,250440,12728,263168,32,10,10
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,530b157_2,recon-appworld-530b157_2-lost_ack_keyed,Ours,119955,22352,142307,21,1,1
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_160,recon-bfcl-160-gain_tasks,Ours,60825,11365,72190,12,4,4
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-34-lost_ack_unkeyed,Ours,196974,12036,209010,23,3,3
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,23cf851_2,recon-appworld-23cf851_2-combo,Ours,175093,7086,182179,28,5,5
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_144,recon-bfcl-144-gain_handoff,Ours,50157,1869,52026,8,7,7
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard],recon-tau2-46-refused_retry,Ours,168103,9111,177214,24,1,1
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,ccb4494_2,recon-appworld-ccb4494_2-combo,Ours,113673,5086,118759,22,7,7
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_142,recon-bfcl-142-lost_request_keyed,Ours,56470,1440,57910,11,2,2
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None],recon-tau2-55-combo,Ours,327388,14304,341692,40,10,10
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,37a8675_1,recon-appworld-37a8675_1-combo,Ours,248865,18180,267045,45,5,5
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_37,recon-bfcl-37-combo,Ours,119497,6539,126036,23,5,5
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-37-combo,Ours,210816,12487,223303,38,10,10
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,4ec8de5_2,recon-appworld-4ec8de5_2-catalog,Ours,140484,9840,150324,27,3,3
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_154,recon-bfcl-154-gain_sessions,Ours,106752,8977,115729,33,51,51
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None],recon-tau2-43-combo,Ours,179969,9061,189030,24,10,10
+C1,OpenCode,DeepSeek-V4.1-Flash,appworld,287e338_1,recon-appworld-287e338_1-gain_tasks,Ours,56583,1900,58483,14,5,5
+C1,OpenCode,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_36,recon-bfcl-36-gain_tasks,Ours,85955,3374,89329,17,2,2
+C1,OpenCode,DeepSeek-V4.1-Flash,tau2,[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None],recon-tau2-52-gain_sessions,Ours,286122,11007,297129,32,53,53
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,cf6abd2_2,recon-appworld-cf6abd2_2-catalog,B0-P,71211,2043,73254,10,1,1
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_149,recon-bfcl-149-combo,B0-P,239076,11040,250116,47,11,11
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy],recon-tau2-41-transient,B0-P,208020,5264,213284,19,0,1
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,3c13f5a_3,recon-appworld-3c13f5a_3-gain_tasks,B0-P,272655,3341,275996,31,2,2
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_130,recon-bfcl-130-gain_tasks,B0-P,89681,3671,93352,22,3,3
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-58-gain_tasks,B0-P,123437,5302,128739,31,4,4
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,29caf6f_3,recon-appworld-29caf6f_3-combo,B0-P,338973,10387,349360,48,5,5
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_184,recon-bfcl-184-catalog,B0-P,224750,9286,234036,21,2,2
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy],recon-tau2-28-combo,B0-P,286058,9488,295546,35,10,10
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,7d7fbf6_1,recon-appworld-7d7fbf6_1-gain_revisit,B0-P,99787,5511,105298,25,4,4
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_162,recon-bfcl-162-lost_ack_keyed,B0-P,144668,6655,151323,21,2,2
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-30-combo,B0-P,378891,12672,391563,46,10,10
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,530b157_2,recon-appworld-530b157_2-lost_ack_keyed,B0-P,213183,15711,228894,24,1,1
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_160,recon-bfcl-160-gain_tasks,B0-P,110221,13043,123264,25,4,4
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-34-lost_ack_unkeyed,B0-P,236393,8036,244429,26,3,3
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,23cf851_2,recon-appworld-23cf851_2-combo,B0-P,352080,10231,362311,40,5,5
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_144,recon-bfcl-144-gain_handoff,B0-P,85254,3465,88719,17,7,7
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard],recon-tau2-46-refused_retry,B0-P,283819,8330,292149,28,1,1
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,ccb4494_2,recon-appworld-ccb4494_2-combo,B0-P,471988,8995,480983,50,7,7
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_142,recon-bfcl-142-lost_request_keyed,B0-P,100855,6247,107102,20,2,2
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None],recon-tau2-55-combo,B0-P,334954,12780,347734,45,10,10
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,37a8675_1,recon-appworld-37a8675_1-combo,B0-P,546084,16366,562450,55,5,5
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_37,recon-bfcl-37-combo,B0-P,182274,10405,192679,33,5,5
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-37-combo,B0-P,288579,11195,299774,47,10,10
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,4ec8de5_2,recon-appworld-4ec8de5_2-catalog,B0-P,415384,26985,442369,74,3,3
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_154,recon-bfcl-154-gain_sessions,B0-P,188210,11979,200189,73,51,51
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None],recon-tau2-43-combo,B0-P,261128,10141,271269,32,10,10
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,287e338_1,recon-appworld-287e338_1-gain_tasks,B0-P,264810,5742,270552,27,5,5
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_36,recon-bfcl-36-gain_tasks,B0-P,175821,7346,183167,30,2,2
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None],recon-tau2-52-gain_sessions,B0-P,336943,13522,350465,48,53,53
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,cf6abd2_2,recon-appworld-cf6abd2_2-catalog,Full Static Cache,71818,2189,74007,10,1,1
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_149,recon-bfcl-149-combo,Full Static Cache,232016,9742,241758,30,11,11
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy],recon-tau2-41-transient,Full Static Cache,70517,2631,73148,9,0,1
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,3c13f5a_3,recon-appworld-3c13f5a_3-gain_tasks,Full Static Cache,276731,4237,280968,29,2,2
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_130,recon-bfcl-130-gain_tasks,Full Static Cache,71210,7691,78901,15,3,3
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-58-gain_tasks,Full Static Cache,294785,8962,303747,29,3,4
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,29caf6f_3,recon-appworld-29caf6f_3-combo,Full Static Cache,354185,11269,365454,36,5,5
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_184,recon-bfcl-184-catalog,Full Static Cache,180504,5814,186318,14,2,2
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy],recon-tau2-28-combo,Full Static Cache,308131,10960,319091,24,10,10
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,7d7fbf6_1,recon-appworld-7d7fbf6_1-gain_revisit,Full Static Cache,99490,4832,104322,15,4,4
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_162,recon-bfcl-162-lost_ack_keyed,Full Static Cache,122144,5693,127837,14,2,2
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-30-combo,Full Static Cache,402714,13654,416368,37,10,10
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,530b157_2,recon-appworld-530b157_2-lost_ack_keyed,Full Static Cache,192958,28065,221023,23,1,1
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_160,recon-bfcl-160-gain_tasks,Full Static Cache,135116,16218,151334,25,4,4
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-34-lost_ack_unkeyed,Full Static Cache,356086,7902,363988,25,3,3
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,23cf851_2,recon-appworld-23cf851_2-combo,Full Static Cache,336431,9662,346093,23,5,5
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_144,recon-bfcl-144-gain_handoff,Full Static Cache,90728,2699,93427,9,7,7
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard],recon-tau2-46-refused_retry,Full Static Cache,256780,10380,267160,25,1,1
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,ccb4494_2,recon-appworld-ccb4494_2-combo,Full Static Cache,490526,21816,512342,40,7,7
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_142,recon-bfcl-142-lost_request_keyed,Full Static Cache,62985,3237,66222,11,2,2
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None],recon-tau2-55-combo,Full Static Cache,320187,12929,333116,43,10,10
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,37a8675_1,recon-appworld-37a8675_1-combo,Full Static Cache,684865,72468,757333,52,5,5
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_37,recon-bfcl-37-combo,Full Static Cache,185661,11444,197105,22,5,5
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-37-combo,Full Static Cache,397398,13286,410684,31,10,10
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,4ec8de5_2,recon-appworld-4ec8de5_2-catalog,Full Static Cache,467735,37298,505033,33,3,3
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_154,recon-bfcl-154-gain_sessions,Full Static Cache,179432,14062,193494,36,51,51
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None],recon-tau2-43-combo,Full Static Cache,281559,9827,291386,21,10,10
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,287e338_1,recon-appworld-287e338_1-gain_tasks,Full Static Cache,251477,4467,255944,27,5,5
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_36,recon-bfcl-36-gain_tasks,Full Static Cache,163345,13691,177036,32,2,2
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None],recon-tau2-52-gain_sessions,Full Static Cache,372661,11803,384464,43,53,53
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,cf6abd2_2,recon-appworld-cf6abd2_2-catalog,Ours,31035,1858,32893,9,1,1
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_149,recon-bfcl-149-combo,Ours,127952,19100,147052,31,11,11
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy],recon-tau2-41-transient,Ours,125172,5383,130555,19,0,1
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,3c13f5a_3,recon-appworld-3c13f5a_3-gain_tasks,Ours,90460,4186,94646,20,2,2
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_130,recon-bfcl-130-gain_tasks,Ours,49857,3211,53068,10,3,3
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-58-gain_tasks,Ours,184466,10800,195266,32,4,4
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,29caf6f_3,recon-appworld-29caf6f_3-combo,Ours,160820,25859,186679,33,5,5
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_184,recon-bfcl-184-catalog,Ours,83252,7045,90297,13,2,2
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy],recon-tau2-28-combo,Ours,141137,36252,177389,26,10,10
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,7d7fbf6_1,recon-appworld-7d7fbf6_1-gain_revisit,Ours,75193,10565,85758,25,4,4
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_162,recon-bfcl-162-lost_ack_keyed,Ours,80459,7769,88228,13,2,2
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-30-combo,Ours,311281,23445,334726,34,10,10
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,530b157_2,recon-appworld-530b157_2-lost_ack_keyed,Ours,164867,60488,225355,28,1,1
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_160,recon-bfcl-160-gain_tasks,Ours,62058,12132,74190,16,4,4
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-34-lost_ack_unkeyed,Ours,280286,15597,295883,23,3,3
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,23cf851_2,recon-appworld-23cf851_2-combo,Ours,208769,14298,223067,34,5,5
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_144,recon-bfcl-144-gain_handoff,Ours,46797,2663,49460,9,7,7
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard],recon-tau2-46-refused_retry,Ours,167406,9723,177129,28,1,1
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,ccb4494_2,recon-appworld-ccb4494_2-combo,Ours,165141,11543,176684,29,7,7
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_142,recon-bfcl-142-lost_request_keyed,Ours,48842,2104,50946,11,2,2
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None],recon-tau2-55-combo,Ours,282172,19271,301443,39,10,10
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,37a8675_1,recon-appworld-37a8675_1-combo,Ours,222201,20880,243081,46,5,5
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_37,recon-bfcl-37-combo,Ours,87016,34283,121299,18,5,5
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-37-combo,Ours,231389,17077,248466,50,10,10
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,4ec8de5_2,recon-appworld-4ec8de5_2-catalog,Ours,272217,31414,303631,61,3,3
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_154,recon-bfcl-154-gain_sessions,Ours,107237,14087,121324,34,51,51
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None],recon-tau2-43-combo,Ours,201299,18714,220013,25,10,10
+C2,Claude Code,DeepSeek-V4.1-Flash,appworld,287e338_1,recon-appworld-287e338_1-gain_tasks,Ours,66562,2962,69524,15,5,5
+C2,Claude Code,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_36,recon-bfcl-36-gain_tasks,Ours,78401,8002,86403,19,2,2
+C2,Claude Code,DeepSeek-V4.1-Flash,tau2,[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None],recon-tau2-52-gain_sessions,Ours,277736,20834,298570,29,53,53
+C3,Codex,DeepSeek-V4.1-Flash,appworld,cf6abd2_2,recon-appworld-cf6abd2_2-catalog,B0-P,91245,1264,92509,10,1,1
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_149,recon-bfcl-149-combo,B0-P,386694,15633,402327,49,11,11
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy],recon-tau2-41-transient,B0-P,260433,6993,267426,17,0,1
+C3,Codex,DeepSeek-V4.1-Flash,appworld,3c13f5a_3,recon-appworld-3c13f5a_3-gain_tasks,B0-P,327614,2839,330453,28,2,2
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_130,recon-bfcl-130-gain_tasks,B0-P,166764,3012,169776,22,3,3
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-58-gain_tasks,B0-P,328127,14602,342729,28,4,4
+C3,Codex,DeepSeek-V4.1-Flash,appworld,29caf6f_3,recon-appworld-29caf6f_3-combo,B0-P,419073,10137,429210,45,5,5
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_184,recon-bfcl-184-catalog,B0-P,304069,8390,312459,23,2,2
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy],recon-tau2-28-combo,B0-P,407919,11642,419561,38,10,10
+C3,Codex,DeepSeek-V4.1-Flash,appworld,7d7fbf6_1,recon-appworld-7d7fbf6_1-gain_revisit,B0-P,183171,4347,187518,26,4,4
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_162,recon-bfcl-162-lost_ack_keyed,B0-P,207333,6203,213536,21,2,2
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-30-combo,B0-P,557971,14407,572378,46,10,10
+C3,Codex,DeepSeek-V4.1-Flash,appworld,530b157_2,recon-appworld-530b157_2-lost_ack_keyed,B0-P,371242,85344,456586,30,1,1
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_160,recon-bfcl-160-gain_tasks,B0-P,160196,10776,170972,23,4,4
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-34-lost_ack_unkeyed,B0-P,400033,11502,411535,24,3,3
+C3,Codex,DeepSeek-V4.1-Flash,appworld,23cf851_2,recon-appworld-23cf851_2-combo,B0-P,522384,10072,532456,44,5,5
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_144,recon-bfcl-144-gain_handoff,B0-P,133183,2739,135922,16,7,7
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard],recon-tau2-46-refused_retry,B0-P,352851,13891,366742,25,1,1
+C3,Codex,DeepSeek-V4.1-Flash,appworld,ccb4494_2,recon-appworld-ccb4494_2-combo,B0-P,569688,7968,577656,46,7,7
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_142,recon-bfcl-142-lost_request_keyed,B0-P,171708,6924,178632,22,2,2
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None],recon-tau2-55-combo,B0-P,588551,21241,609792,47,10,10
+C3,Codex,DeepSeek-V4.1-Flash,appworld,37a8675_1,recon-appworld-37a8675_1-combo,B0-P,812895,40496,853391,70,5,5
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_37,recon-bfcl-37-combo,B0-P,264323,9096,273419,32,5,5
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-37-combo,B0-P,453683,18646,472329,43,10,10
+C3,Codex,DeepSeek-V4.1-Flash,appworld,4ec8de5_2,recon-appworld-4ec8de5_2-catalog,B0-P,424532,52478,477010,60,3,3
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_154,recon-bfcl-154-gain_sessions,B0-P,262466,15200,277666,68,51,51
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None],recon-tau2-43-combo,B0-P,409598,10711,420309,36,10,10
+C3,Codex,DeepSeek-V4.1-Flash,appworld,287e338_1,recon-appworld-287e338_1-gain_tasks,B0-P,289378,4002,293380,26,5,5
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_36,recon-bfcl-36-gain_tasks,B0-P,206127,3217,209344,25,2,2
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None],recon-tau2-52-gain_sessions,B0-P,447967,11398,459365,54,53,53
+C3,Codex,DeepSeek-V4.1-Flash,appworld,cf6abd2_2,recon-appworld-cf6abd2_2-catalog,Full Static Cache,102224,1557,103781,10,1,1
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_149,recon-bfcl-149-combo,Full Static Cache,398648,10366,409014,40,11,11
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy],recon-tau2-41-transient,Full Static Cache,315073,24080,339153,20,0,1
+C3,Codex,DeepSeek-V4.1-Flash,appworld,3c13f5a_3,recon-appworld-3c13f5a_3-gain_tasks,Full Static Cache,393982,5085,399067,29,2,2
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_130,recon-bfcl-130-gain_tasks,Full Static Cache,172835,5975,178810,25,3,3
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-58-gain_tasks,Full Static Cache,242434,8479,250913,38,4,4
+C3,Codex,DeepSeek-V4.1-Flash,appworld,29caf6f_3,recon-appworld-29caf6f_3-combo,Full Static Cache,568773,41693,610466,47,5,5
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_184,recon-bfcl-184-catalog,Full Static Cache,240417,5269,245686,13,2,2
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy],recon-tau2-28-combo,Full Static Cache,390928,19511,410439,22,10,10
+C3,Codex,DeepSeek-V4.1-Flash,appworld,7d7fbf6_1,recon-appworld-7d7fbf6_1-gain_revisit,Full Static Cache,145622,4107,149729,15,4,4
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_162,recon-bfcl-162-lost_ack_keyed,Full Static Cache,191650,8725,200375,15,2,2
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-30-combo,Full Static Cache,560670,15281,575951,33,10,10
+C3,Codex,DeepSeek-V4.1-Flash,appworld,530b157_2,recon-appworld-530b157_2-lost_ack_keyed,Full Static Cache,299663,65858,365521,22,1,1
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_160,recon-bfcl-160-gain_tasks,Full Static Cache,309881,42318,352199,44,2,4
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-34-lost_ack_unkeyed,Full Static Cache,345752,10099,355851,21,3,3
+C3,Codex,DeepSeek-V4.1-Flash,appworld,23cf851_2,recon-appworld-23cf851_2-combo,Full Static Cache,442619,6881,449500,20,5,5
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_144,recon-bfcl-144-gain_handoff,Full Static Cache,142697,2978,145675,9,7,7
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard],recon-tau2-46-refused_retry,Full Static Cache,378073,12758,390831,25,1,1
+C3,Codex,DeepSeek-V4.1-Flash,appworld,ccb4494_2,recon-appworld-ccb4494_2-combo,Full Static Cache,603999,11866,615865,39,7,7
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_142,recon-bfcl-142-lost_request_keyed,Full Static Cache,104752,2001,106753,10,2,2
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None],recon-tau2-55-combo,Full Static Cache,601367,15579,616946,37,10,10
+C3,Codex,DeepSeek-V4.1-Flash,appworld,37a8675_1,recon-appworld-37a8675_1-combo,Full Static Cache,831881,21125,853006,41,5,5
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_37,recon-bfcl-37-combo,Full Static Cache,341054,13441,354495,25,5,5
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-37-combo,Full Static Cache,457608,15611,473219,36,10,10
+C3,Codex,DeepSeek-V4.1-Flash,appworld,4ec8de5_2,recon-appworld-4ec8de5_2-catalog,Full Static Cache,382936,32383,415319,54,3,3
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_154,recon-bfcl-154-gain_sessions,Full Static Cache,278303,12941,291244,40,51,51
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None],recon-tau2-43-combo,Full Static Cache,361947,11058,373005,22,10,10
+C3,Codex,DeepSeek-V4.1-Flash,appworld,287e338_1,recon-appworld-287e338_1-gain_tasks,Full Static Cache,220286,2142,222428,20,5,5
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_36,recon-bfcl-36-gain_tasks,Full Static Cache,163406,3439,166845,21,2,2
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None],recon-tau2-52-gain_sessions,Full Static Cache,382318,25197,407515,47,53,53
+C3,Codex,DeepSeek-V4.1-Flash,appworld,cf6abd2_2,recon-appworld-cf6abd2_2-catalog,Ours,76847,1847,78694,12,1,1
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_149,recon-bfcl-149-combo,Ours,257401,16338,273739,32,11,11
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy],recon-tau2-41-transient,Ours,91840,4271,96111,9,0,1
+C3,Codex,DeepSeek-V4.1-Flash,appworld,3c13f5a_3,recon-appworld-3c13f5a_3-gain_tasks,Ours,251208,13166,264374,30,2,2
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_130,recon-bfcl-130-gain_tasks,Ours,106460,2671,109131,10,3,3
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-58-gain_tasks,Ours,302372,15968,318340,22,4,4
+C3,Codex,DeepSeek-V4.1-Flash,appworld,29caf6f_3,recon-appworld-29caf6f_3-combo,Ours,347387,26727,374114,42,5,5
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_184,recon-bfcl-184-catalog,Ours,154077,7045,161122,13,2,2
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy],recon-tau2-28-combo,Ours,342671,38263,380934,27,10,10
+C3,Codex,DeepSeek-V4.1-Flash,appworld,7d7fbf6_1,recon-appworld-7d7fbf6_1-gain_revisit,Ours,163361,12572,175933,28,4,4
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_162,recon-bfcl-162-lost_ack_keyed,Ours,146528,11089,157617,14,2,2
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-30-combo,Ours,483326,22113,505439,37,10,10
+C3,Codex,DeepSeek-V4.1-Flash,appworld,530b157_2,recon-appworld-530b157_2-lost_ack_keyed,Ours,118759,57500,176259,19,1,1
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_160,recon-bfcl-160-gain_tasks,Ours,118593,34609,153202,16,4,4
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-34-lost_ack_unkeyed,Ours,206553,20642,227195,28,3,3
+C3,Codex,DeepSeek-V4.1-Flash,appworld,23cf851_2,recon-appworld-23cf851_2-combo,Ours,385351,29877,415228,40,5,5
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_144,recon-bfcl-144-gain_handoff,Ours,94754,2704,97458,11,7,7
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard],recon-tau2-46-refused_retry,Ours,369133,30033,399166,28,1,1
+C3,Codex,DeepSeek-V4.1-Flash,appworld,ccb4494_2,recon-appworld-ccb4494_2-combo,Ours,362585,13110,375695,40,7,7
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_142,recon-bfcl-142-lost_request_keyed,Ours,97558,2285,99843,11,2,2
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None],recon-tau2-55-combo,Ours,509047,46790,555837,39,10,10
+C3,Codex,DeepSeek-V4.1-Flash,appworld,37a8675_1,recon-appworld-37a8675_1-combo,Ours,583442,131944,715386,70,5,5
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_37,recon-bfcl-37-combo,Ours,228085,16272,244357,25,5,5
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-37-combo,Ours,348558,26936,375494,38,10,10
+C3,Codex,DeepSeek-V4.1-Flash,appworld,4ec8de5_2,recon-appworld-4ec8de5_2-catalog,Ours,282031,45937,327968,43,3,3
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_154,recon-bfcl-154-gain_sessions,Ours,192924,21385,214309,35,51,51
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None],recon-tau2-43-combo,Ours,270613,27293,297906,22,10,10
+C3,Codex,DeepSeek-V4.1-Flash,appworld,287e338_1,recon-appworld-287e338_1-gain_tasks,Ours,170498,6279,176777,22,5,5
+C3,Codex,DeepSeek-V4.1-Flash,bfcl,multi_turn_base_36,recon-bfcl-36-gain_tasks,Ours,182618,8119,190737,23,2,2
+C3,Codex,DeepSeek-V4.1-Flash,tau2,[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None],recon-tau2-52-gain_sessions,Ours,368611,22987,391598,30,53,53
+C4,Codex,GPT-6-Astra,appworld,cf6abd2_2,recon-appworld-cf6abd2_2-catalog,B0-P,169744,541,170285,9,1,1
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_149,recon-bfcl-149-combo,B0-P,599147,1927,601074,41,11,11
+C4,Codex,GPT-6-Astra,tau2,[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy],recon-tau2-41-transient,B0-P,382819,968,383787,17,0,1
+C4,Codex,GPT-6-Astra,appworld,3c13f5a_3,recon-appworld-3c13f5a_3-gain_tasks,B0-P,408936,921,409857,22,2,2
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_130,recon-bfcl-130-gain_tasks,B0-P,200134,732,200866,14,3,3
+C4,Codex,GPT-6-Astra,tau2,[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-58-gain_tasks,B0-P,476997,1198,478195,25,4,4
+C4,Codex,GPT-6-Astra,appworld,29caf6f_3,recon-appworld-29caf6f_3-combo,B0-P,640111,1473,641584,36,5,5
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_184,recon-bfcl-184-catalog,B0-P,393552,1179,394731,19,2,2
+C4,Codex,GPT-6-Astra,tau2,[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy],recon-tau2-28-combo,B0-P,633674,1895,635569,33,10,10
+C4,Codex,GPT-6-Astra,appworld,7d7fbf6_1,recon-appworld-7d7fbf6_1-gain_revisit,B0-P,327506,1218,328724,22,4,4
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_162,recon-bfcl-162-lost_ack_keyed,B0-P,346207,1364,347571,20,2,2
+C4,Codex,GPT-6-Astra,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-30-combo,B0-P,707826,2116,709942,36,10,10
+C4,Codex,GPT-6-Astra,appworld,530b157_2,recon-appworld-530b157_2-lost_ack_keyed,B0-P,316643,686,317329,15,1,1
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_160,recon-bfcl-160-gain_tasks,B0-P,279366,1079,280445,20,4,4
+C4,Codex,GPT-6-Astra,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-34-lost_ack_unkeyed,B0-P,401035,1027,402062,17,3,3
+C4,Codex,GPT-6-Astra,appworld,23cf851_2,recon-appworld-23cf851_2-combo,B0-P,732038,1889,733927,36,5,5
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_144,recon-bfcl-144-gain_handoff,B0-P,241263,775,242038,14,7,7
+C4,Codex,GPT-6-Astra,tau2,[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard],recon-tau2-46-refused_retry,B0-P,502079,1399,503478,23,1,1
+C4,Codex,GPT-6-Astra,appworld,ccb4494_2,recon-appworld-ccb4494_2-combo,B0-P,812510,1751,814261,41,7,7
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_142,recon-bfcl-142-lost_request_keyed,B0-P,270620,987,271607,17,2,2
+C4,Codex,GPT-6-Astra,tau2,[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None],recon-tau2-55-combo,B0-P,664180,2129,666309,34,10,10
+C4,Codex,GPT-6-Astra,appworld,37a8675_1,recon-appworld-37a8675_1-combo,B0-P,996868,2531,999399,47,5,5
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_37,recon-bfcl-37-combo,B0-P,486529,1393,487922,30,5,5
+C4,Codex,GPT-6-Astra,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-37-combo,B0-P,715447,2149,717596,36,10,10
+C4,Codex,GPT-6-Astra,appworld,4ec8de5_2,recon-appworld-4ec8de5_2-catalog,B0-P,481344,882,482226,17,3,3
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_154,recon-bfcl-154-gain_sessions,B0-P,353966,2937,356903,59,51,51
+C4,Codex,GPT-6-Astra,tau2,[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None],recon-tau2-43-combo,B0-P,609452,1932,611384,32,10,10
+C4,Codex,GPT-6-Astra,appworld,287e338_1,recon-appworld-287e338_1-gain_tasks,B0-P,418973,843,419816,21,5,5
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_36,recon-bfcl-36-gain_tasks,B0-P,319215,746,319961,19,2,2
+C4,Codex,GPT-6-Astra,tau2,[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None],recon-tau2-52-gain_sessions,B0-P,698317,2528,700845,44,53,53
+C4,Codex,GPT-6-Astra,appworld,cf6abd2_2,recon-appworld-cf6abd2_2-catalog,Full Static Cache,169750,493,170243,9,1,1
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_149,recon-bfcl-149-combo,Full Static Cache,580292,1929,582221,21,11,11
+C4,Codex,GPT-6-Astra,tau2,[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy],recon-tau2-41-transient,Full Static Cache,383107,948,384055,17,0,1
+C4,Codex,GPT-6-Astra,appworld,3c13f5a_3,recon-appworld-3c13f5a_3-gain_tasks,Full Static Cache,358199,836,359035,22,2,2
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_130,recon-bfcl-130-gain_tasks,Full Static Cache,216134,850,216984,11,3,3
+C4,Codex,GPT-6-Astra,tau2,[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-58-gain_tasks,Full Static Cache,501709,1345,503054,26,4,4
+C4,Codex,GPT-6-Astra,appworld,29caf6f_3,recon-appworld-29caf6f_3-combo,Full Static Cache,602844,1493,604337,18,5,5
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_184,recon-bfcl-184-catalog,Full Static Cache,393115,1155,394270,13,2,2
+C4,Codex,GPT-6-Astra,tau2,[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy],recon-tau2-28-combo,Full Static Cache,632932,1937,634869,19,10,10
+C4,Codex,GPT-6-Astra,appworld,7d7fbf6_1,recon-appworld-7d7fbf6_1-gain_revisit,Full Static Cache,256094,938,257032,13,4,4
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_162,recon-bfcl-162-lost_ack_keyed,Full Static Cache,305035,1098,306133,13,2,2
+C4,Codex,GPT-6-Astra,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-30-combo,Full Static Cache,733556,2149,735705,23,10,10
+C4,Codex,GPT-6-Astra,appworld,530b157_2,recon-appworld-530b157_2-lost_ack_keyed,Full Static Cache,266059,644,266703,13,1,1
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_160,recon-bfcl-160-gain_tasks,Full Static Cache,279470,1075,280545,18,4,4
+C4,Codex,GPT-6-Astra,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-34-lost_ack_unkeyed,Full Static Cache,400491,961,401452,16,3,3
+C4,Codex,GPT-6-Astra,appworld,23cf851_2,recon-appworld-23cf851_2-combo,Full Static Cache,751959,1764,753723,18,5,5
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_144,recon-bfcl-144-gain_handoff,Full Static Cache,240904,689,241593,7,7,7
+C4,Codex,GPT-6-Astra,tau2,[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard],recon-tau2-46-refused_retry,Full Static Cache,475724,1320,477044,19,1,1
+C4,Codex,GPT-6-Astra,appworld,ccb4494_2,recon-appworld-ccb4494_2-combo,Full Static Cache,812440,1809,814249,23,7,7
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_142,recon-bfcl-142-lost_request_keyed,Full Static Cache,204100,689,204789,9,2,2
+C4,Codex,GPT-6-Astra,tau2,[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None],recon-tau2-55-combo,Full Static Cache,675247,2042,677289,22,10,10
+C4,Codex,GPT-6-Astra,appworld,37a8675_1,recon-appworld-37a8675_1-combo,Full Static Cache,1047768,2578,1050346,31,5,5
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_37,recon-bfcl-37-combo,Full Static Cache,503752,1333,505085,17,5,5
+C4,Codex,GPT-6-Astra,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-37-combo,Full Static Cache,732746,1978,734724,23,10,10
+C4,Codex,GPT-6-Astra,appworld,4ec8de5_2,recon-appworld-4ec8de5_2-catalog,Full Static Cache,444326,854,445180,14,3,3
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_154,recon-bfcl-154-gain_sessions,Full Static Cache,372669,3075,375744,26,51,51
+C4,Codex,GPT-6-Astra,tau2,[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None],recon-tau2-43-combo,Full Static Cache,608930,2039,610969,18,10,10
+C4,Codex,GPT-6-Astra,appworld,287e338_1,recon-appworld-287e338_1-gain_tasks,Full Static Cache,418989,1039,420028,21,5,5
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_36,recon-bfcl-36-gain_tasks,Full Static Cache,319677,764,320441,17,2,2
+C4,Codex,GPT-6-Astra,tau2,[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None],recon-tau2-52-gain_sessions,Full Static Cache,697337,2425,699762,39,53,53
+C4,Codex,GPT-6-Astra,appworld,cf6abd2_2,recon-appworld-cf6abd2_2-catalog,Ours,133848,532,134380,9,1,1
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_149,recon-bfcl-149-combo,Ours,473755,1832,475587,24,11,11
+C4,Codex,GPT-6-Astra,tau2,[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy],recon-tau2-41-transient,Ours,121995,417,122412,7,0,1
+C4,Codex,GPT-6-Astra,appworld,3c13f5a_3,recon-appworld-3c13f5a_3-gain_tasks,Ours,180114,775,180889,15,2,2
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_130,recon-bfcl-130-gain_tasks,Ours,155494,538,156032,6,3,3
+C4,Codex,GPT-6-Astra,tau2,[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-58-gain_tasks,Ours,466065,1375,467440,22,4,4
+C4,Codex,GPT-6-Astra,appworld,29caf6f_3,recon-appworld-29caf6f_3-combo,Ours,356217,1205,357422,20,5,5
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_184,recon-bfcl-184-catalog,Ours,294174,1106,295280,13,2,2
+C4,Codex,GPT-6-Astra,tau2,[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy],recon-tau2-28-combo,Ours,466876,1798,468674,19,10,10
+C4,Codex,GPT-6-Astra,appworld,7d7fbf6_1,recon-appworld-7d7fbf6_1-gain_revisit,Ours,206700,852,207552,13,4,4
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_162,recon-bfcl-162-lost_ack_keyed,Ours,263003,1116,264119,13,2,2
+C4,Codex,GPT-6-Astra,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-30-combo,Ours,638897,2523,641420,24,10,10
+C4,Codex,GPT-6-Astra,appworld,530b157_2,recon-appworld-530b157_2-lost_ack_keyed,Ours,181100,576,181676,12,1,1
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_160,recon-bfcl-160-gain_tasks,Ours,192552,776,193328,11,4,4
+C4,Codex,GPT-6-Astra,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-34-lost_ack_unkeyed,Ours,363959,1115,365074,15,3,3
+C4,Codex,GPT-6-Astra,appworld,23cf851_2,recon-appworld-23cf851_2-combo,Ours,469730,1587,471317,20,5,5
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_144,recon-bfcl-144-gain_handoff,Ours,202131,692,202823,8,7,7
+C4,Codex,GPT-6-Astra,tau2,[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard],recon-tau2-46-refused_retry,Ours,473584,1647,475231,19,1,1
+C4,Codex,GPT-6-Astra,appworld,ccb4494_2,recon-appworld-ccb4494_2-combo,Ours,336282,1102,337384,21,7,7
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_142,recon-bfcl-142-lost_request_keyed,Ours,158810,604,159414,7,2,2
+C4,Codex,GPT-6-Astra,tau2,[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None],recon-tau2-55-combo,Ours,591555,2051,593606,23,10,10
+C4,Codex,GPT-6-Astra,appworld,37a8675_1,recon-appworld-37a8675_1-combo,Ours,719146,3433,722579,52,5,5
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_37,recon-bfcl-37-combo,Ours,331397,1138,332535,15,5,5
+C4,Codex,GPT-6-Astra,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-37-combo,Ours,599099,1923,601022,25,10,10
+C4,Codex,GPT-6-Astra,appworld,4ec8de5_2,recon-appworld-4ec8de5_2-catalog,Ours,255828,1002,256830,26,3,3
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_154,recon-bfcl-154-gain_sessions,Ours,289662,2897,292559,29,51,51
+C4,Codex,GPT-6-Astra,tau2,[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None],recon-tau2-43-combo,Ours,458848,1704,460552,19,10,10
+C4,Codex,GPT-6-Astra,appworld,287e338_1,recon-appworld-287e338_1-gain_tasks,Ours,192569,698,193267,14,5,5
+C4,Codex,GPT-6-Astra,bfcl,multi_turn_base_36,recon-bfcl-36-gain_tasks,Ours,246038,671,246709,14,2,2
+C4,Codex,GPT-6-Astra,tau2,[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None],recon-tau2-52-gain_sessions,Ours,635300,2444,637744,29,53,53
+C5,Codex,Qwen3.7-Plus,appworld,cf6abd2_2,recon-appworld-cf6abd2_2-catalog,B0-P,102819,990,103809,10,1,1
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_149,recon-bfcl-149-combo,B0-P,371781,5477,377258,48,11,11
+C5,Codex,Qwen3.7-Plus,tau2,[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy],recon-tau2-41-transient,B0-P,245735,2305,248040,16,0,1
+C5,Codex,Qwen3.7-Plus,appworld,3c13f5a_3,recon-appworld-3c13f5a_3-gain_tasks,B0-P,319897,2524,322421,27,2,2
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_130,recon-bfcl-130-gain_tasks,B0-P,142705,2257,144962,19,3,3
+C5,Codex,Qwen3.7-Plus,tau2,[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-58-gain_tasks,B0-P,376017,4796,380813,37,4,4
+C5,Codex,Qwen3.7-Plus,appworld,29caf6f_3,recon-appworld-29caf6f_3-combo,B0-P,442725,6403,449128,43,5,5
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_184,recon-bfcl-184-catalog,B0-P,267622,3880,271502,21,2,2
+C5,Codex,Qwen3.7-Plus,tau2,[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy],recon-tau2-28-combo,B0-P,431182,6071,437253,38,10,10
+C5,Codex,Qwen3.7-Plus,appworld,7d7fbf6_1,recon-appworld-7d7fbf6_1-gain_revisit,B0-P,128695,2375,131070,18,4,4
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_162,recon-bfcl-162-lost_ack_keyed,B0-P,194201,4148,198349,21,2,2
+C5,Codex,Qwen3.7-Plus,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-30-combo,B0-P,394763,6291,401054,42,10,10
+C5,Codex,Qwen3.7-Plus,appworld,530b157_2,recon-appworld-530b157_2-lost_ack_keyed,B0-P,233415,3247,236662,19,1,1
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_160,recon-bfcl-160-gain_tasks,B0-P,206501,5496,211997,24,4,4
+C5,Codex,Qwen3.7-Plus,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-34-lost_ack_unkeyed,B0-P,332578,4113,336691,24,3,3
+C5,Codex,Qwen3.7-Plus,appworld,23cf851_2,recon-appworld-23cf851_2-combo,B0-P,446354,4558,450912,41,5,5
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_144,recon-bfcl-144-gain_handoff,B0-P,132537,1857,134394,18,7,7
+C5,Codex,Qwen3.7-Plus,tau2,[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard],recon-tau2-46-refused_retry,B0-P,389575,5263,394838,27,1,1
+C5,Codex,Qwen3.7-Plus,appworld,ccb4494_2,recon-appworld-ccb4494_2-combo,B0-P,554230,8237,562467,50,7,7
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_142,recon-bfcl-142-lost_request_keyed,B0-P,141638,2770,144408,19,2,2
+C5,Codex,Qwen3.7-Plus,tau2,[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None],recon-tau2-55-combo,B0-P,579379,6570,585949,45,10,10
+C5,Codex,Qwen3.7-Plus,appworld,37a8675_1,recon-appworld-37a8675_1-combo,B0-P,499786,4672,504458,38,5,5
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_37,recon-bfcl-37-combo,B0-P,324019,6184,330203,41,5,5
+C5,Codex,Qwen3.7-Plus,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-37-combo,B0-P,456568,8501,465069,43,10,10
+C5,Codex,Qwen3.7-Plus,appworld,4ec8de5_2,recon-appworld-4ec8de5_2-catalog,B0-P,408435,18483,426918,56,3,3
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_154,recon-bfcl-154-gain_sessions,B0-P,273023,8478,281501,75,51,51
+C5,Codex,Qwen3.7-Plus,tau2,[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None],recon-tau2-43-combo,B0-P,358656,5632,364288,38,10,10
+C5,Codex,Qwen3.7-Plus,appworld,287e338_1,recon-appworld-287e338_1-gain_tasks,B0-P,183264,1599,184863,17,5,5
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_36,recon-bfcl-36-gain_tasks,B0-P,232548,4307,236855,23,2,2
+C5,Codex,Qwen3.7-Plus,tau2,[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None],recon-tau2-52-gain_sessions,B0-P,499655,7775,507430,54,53,53
+C5,Codex,Qwen3.7-Plus,appworld,cf6abd2_2,recon-appworld-cf6abd2_2-catalog,Full Static Cache,78159,1252,79411,8,1,1
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_149,recon-bfcl-149-combo,Full Static Cache,355837,5947,361784,26,11,11
+C5,Codex,Qwen3.7-Plus,tau2,[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy],recon-tau2-41-transient,Full Static Cache,272034,3113,275147,23,0,1
+C5,Codex,Qwen3.7-Plus,appworld,3c13f5a_3,recon-appworld-3c13f5a_3-gain_tasks,Full Static Cache,365609,2940,368549,29,2,2
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_130,recon-bfcl-130-gain_tasks,Full Static Cache,124195,1596,125791,15,3,3
+C5,Codex,Qwen3.7-Plus,tau2,[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-58-gain_tasks,Full Static Cache,394329,5065,399394,31,4,4
+C5,Codex,Qwen3.7-Plus,appworld,29caf6f_3,recon-appworld-29caf6f_3-combo,Full Static Cache,378981,5078,384059,21,5,5
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_184,recon-bfcl-184-catalog,Full Static Cache,268073,3671,271744,15,2,2
+C5,Codex,Qwen3.7-Plus,tau2,[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy],recon-tau2-28-combo,Full Static Cache,436455,7462,443917,29,10,10
+C5,Codex,Qwen3.7-Plus,appworld,7d7fbf6_1,recon-appworld-7d7fbf6_1-gain_revisit,Full Static Cache,133929,2086,136015,15,4,4
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_162,recon-bfcl-162-lost_ack_keyed,Full Static Cache,215590,5270,220860,15,2,2
+C5,Codex,Qwen3.7-Plus,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-30-combo,Full Static Cache,482310,6644,488954,27,10,10
+C5,Codex,Qwen3.7-Plus,appworld,530b157_2,recon-appworld-530b157_2-lost_ack_keyed,Full Static Cache,166971,2663,169634,14,1,1
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_160,recon-bfcl-160-gain_tasks,Full Static Cache,190222,4722,194944,29,4,4
+C5,Codex,Qwen3.7-Plus,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-34-lost_ack_unkeyed,Full Static Cache,347619,4663,352282,25,3,3
+C5,Codex,Qwen3.7-Plus,appworld,23cf851_2,recon-appworld-23cf851_2-combo,Full Static Cache,395322,4468,399790,19,5,5
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_144,recon-bfcl-144-gain_handoff,Full Static Cache,142673,2053,144726,10,7,7
+C5,Codex,Qwen3.7-Plus,tau2,[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard],recon-tau2-46-refused_retry,Full Static Cache,376999,4089,381088,22,1,1
+C5,Codex,Qwen3.7-Plus,appworld,ccb4494_2,recon-appworld-ccb4494_2-combo,Full Static Cache,608385,9006,617391,36,7,7
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_142,recon-bfcl-142-lost_request_keyed,Full Static Cache,122455,1943,124398,12,2,2
+C5,Codex,Qwen3.7-Plus,tau2,[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None],recon-tau2-55-combo,Full Static Cache,589665,7671,597336,34,10,10
+C5,Codex,Qwen3.7-Plus,appworld,37a8675_1,recon-appworld-37a8675_1-combo,Full Static Cache,574085,7609,581694,30,5,5
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_37,recon-bfcl-37-combo,Full Static Cache,303729,5936,309665,20,5,5
+C5,Codex,Qwen3.7-Plus,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-37-combo,Full Static Cache,493674,7584,501258,33,10,10
+C5,Codex,Qwen3.7-Plus,appworld,4ec8de5_2,recon-appworld-4ec8de5_2-catalog,Full Static Cache,316845,21537,338382,52,3,3
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_154,recon-bfcl-154-gain_sessions,Full Static Cache,258177,7884,266061,44,51,51
+C5,Codex,Qwen3.7-Plus,tau2,[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None],recon-tau2-43-combo,Full Static Cache,391142,5819,396961,26,10,10
+C5,Codex,Qwen3.7-Plus,appworld,287e338_1,recon-appworld-287e338_1-gain_tasks,Full Static Cache,170062,2134,172196,17,2,5
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_36,recon-bfcl-36-gain_tasks,Full Static Cache,235936,6958,242894,31,2,2
+C5,Codex,Qwen3.7-Plus,tau2,[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None],recon-tau2-52-gain_sessions,Full Static Cache,379442,7032,386474,47,53,53
+C5,Codex,Qwen3.7-Plus,appworld,cf6abd2_2,recon-appworld-cf6abd2_2-catalog,Ours,66162,1346,67508,10,1,1
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_149,recon-bfcl-149-combo,Ours,328496,7958,336454,34,11,11
+C5,Codex,Qwen3.7-Plus,tau2,[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy],recon-tau2-41-transient,Ours,205027,2202,207229,21,0,1
+C5,Codex,Qwen3.7-Plus,appworld,3c13f5a_3,recon-appworld-3c13f5a_3-gain_tasks,Ours,363669,6356,370025,45,2,2
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_130,recon-bfcl-130-gain_tasks,Ours,124822,2162,126984,10,3,3
+C5,Codex,Qwen3.7-Plus,tau2,[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-58-gain_tasks,Ours,359374,4923,364297,26,4,4
+C5,Codex,Qwen3.7-Plus,appworld,29caf6f_3,recon-appworld-29caf6f_3-combo,Ours,229232,5444,234676,26,5,5
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_184,recon-bfcl-184-catalog,Ours,192005,4433,196438,18,2,2
+C5,Codex,Qwen3.7-Plus,tau2,[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy],recon-tau2-28-combo,Ours,335106,7161,342267,32,10,10
+C5,Codex,Qwen3.7-Plus,appworld,7d7fbf6_1,recon-appworld-7d7fbf6_1-gain_revisit,Ours,105420,2331,107751,15,4,4
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_162,recon-bfcl-162-lost_ack_keyed,Ours,164812,5543,170355,16,2,2
+C5,Codex,Qwen3.7-Plus,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-30-combo,Ours,340970,7023,347993,39,10,10
+C5,Codex,Qwen3.7-Plus,appworld,530b157_2,recon-appworld-530b157_2-lost_ack_keyed,Ours,104141,3487,107628,13,1,1
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_160,recon-bfcl-160-gain_tasks,Ours,132170,4144,136314,18,4,4
+C5,Codex,Qwen3.7-Plus,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy],recon-tau2-34-lost_ack_unkeyed,Ours,320732,5555,326287,23,3,3
+C5,Codex,Qwen3.7-Plus,appworld,23cf851_2,recon-appworld-23cf851_2-combo,Ours,270436,6104,276540,18,5,5
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_144,recon-bfcl-144-gain_handoff,Ours,95284,1733,97017,12,7,7
+C5,Codex,Qwen3.7-Plus,tau2,[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard],recon-tau2-46-refused_retry,Ours,364208,6915,371123,26,1,1
+C5,Codex,Qwen3.7-Plus,appworld,ccb4494_2,recon-appworld-ccb4494_2-combo,Ours,365920,6562,372482,46,7,7
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_142,recon-bfcl-142-lost_request_keyed,Ours,90566,1582,92148,11,2,2
+C5,Codex,Qwen3.7-Plus,tau2,[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None],recon-tau2-55-combo,Ours,520688,8915,529603,38,10,10
+C5,Codex,Qwen3.7-Plus,appworld,37a8675_1,recon-appworld-37a8675_1-combo,Ours,417276,8757,426033,49,5,5
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_37,recon-bfcl-37-combo,Ours,195106,4908,200014,17,5,5
+C5,Codex,Qwen3.7-Plus,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None],recon-tau2-37-combo,Ours,423594,8070,431664,36,10,10
+C5,Codex,Qwen3.7-Plus,appworld,4ec8de5_2,recon-appworld-4ec8de5_2-catalog,Ours,217212,19445,236657,71,3,3
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_154,recon-bfcl-154-gain_sessions,Ours,226292,10647,236939,44,51,51
+C5,Codex,Qwen3.7-Plus,tau2,[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None],recon-tau2-43-combo,Ours,315311,6824,322135,32,10,10
+C5,Codex,Qwen3.7-Plus,appworld,287e338_1,recon-appworld-287e338_1-gain_tasks,Ours,179439,5668,185107,20,5,5
+C5,Codex,Qwen3.7-Plus,bfcl,multi_turn_base_36,recon-bfcl-36-gain_tasks,Ours,167431,5311,172742,21,2,2
+C5,Codex,Qwen3.7-Plus,tau2,[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None],recon-tau2-52-gain_sessions,Ours,379989,8059,388048,43,53,53
