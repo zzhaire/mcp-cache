@@ -1,0 +1,19 @@
+% Source: ACL27/Experiment/results/e58-bfcl09-sensitivity/summary.csv
+% Row: post_hoc_bfcl09_sensitivity. Passes use native task checks.
+\begin{table}[!ht]
+\centering
+\renewcommand{\tablename}{Table}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Metric & B0 & Ours & Savings \\
+\midrule
+Total tokens & 3,566,227 & 3,196,299 & 10.37\% \\
+Remote requests & 631 & 539 & 14.58\% \\
+Task pass rate & 66.67\% & 66.67\% & \textemdash \\
+\bottomrule
+\end{tabular*}
+\caption{Results on 30 unaugmented tasks selected post hoc based on run completion and task outcomes.}
+\label{tab:original-sensitivity}
+\end{table}

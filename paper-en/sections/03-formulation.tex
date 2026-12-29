@@ -1,0 +1,130 @@
+% !TEX root = ../main.tex
+\section{System Model and Problem Formulation}
+\label{sec:model-zh}
+
+In multi-turn interactions, the model can answer directly or invoke tools. We characterize how these decisions affect inference and remote access costs in terms of task state and the conditions for reusing read results.
+
+\subsection{Tasks and Shared State}
+\label{sec:objects-zh}
+
+A multi-turn task $\tau$ consists of a sequence of user queries, each initiating a new turn. At each decision step $t$ within a turn, the model either answers the current query $q_t$ directly or generates one or more tool calls.
+
+\begin{definition}[Shared task state]
+We index model decisions and tool calls as events in execution order. The shared task state immediately before event $e$ is
+\begin{equation}
+ S_e=(C_e,R_e,A_e,L_e),
+\label{eq:state-zh}
+\end{equation}
+where $C_e$ stores the tool catalog and its version (M1), $R_e$ contains read records (M2), $A_e$ maintains identity, permissions, and session state (M3), and $L_e$ records the request fingerprint, execution status, and result for each operation ID (M4). The shared task state can retain tool results beyond the model's current context.
+\end{definition}
+
+\subsection{When Can a Read Result Be Reused?}
+\label{sec:gate-zh}
+
+For a query $q_t$, the set of read records in $R_e$ eligible for reuse is
+\begin{equation}
+\begin{aligned}
+\mathcal E(S_e,q_t)=\{r\in R_e\mid
+ &P_e(r)\land F_e(r)\\
+ &\land V_e(r)\land U_e(r,q_t)\}.
+\end{aligned}
+\label{eq:gate-zh}
+\end{equation}
+$P_e(r)$ holds if the principal and permissions match $A_e$ and the required session has been confirmed in the current scheduling round. $F_e(r)$ holds if the record is within all applicable time and step limits. $V_e(r)$ requires the version of each dependency to match the latest version known to the client. $U_e(r,q_t)$ holds if both the tool's freshness requirements and the user requirements identified by the client permit reuse. Tool contracts and client adapters specify whether a tool reads or writes, how quickly its results can change, and which resources it depends on.
+
+\subsection{Multi-Turn Interaction}
+\label{sec:interaction-zh}
+
+\begin{algorithm}[!t]
+\caption{MCP-Cache Interaction Loop}
+\label{alg:loop-zh}
+\small
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\algrenewcommand\algorithmicindent{1em}
+\algrenewcommand\alglinenumber[1]{\scriptsize #1}
+\newcommand{\loopEq}[1]{\hyperref[#1]{Eq.~\ref*{#1}}}
+\begin{algorithmic}[1]
+\setlength{\itemsep}{1pt}
+\Require Query $q$, history $H$, state $S$, step limit $K$.
+\Ensure Answer or budget status, updated state $S$.\smallskip
+\State $Z \gets [\,]$ \Comment{Calls and results this turn}
+\For{$t=1,\ldots,K$}
+  \State $S\gets\Call{Prepare}{S,q,t}$
+  \smallskip\Statex \hspace{\algorithmicindent}\textbf{\textit{Stage 1. State disclosure}}
+  \State $(\mathcal T_t,D_t,J_t)\gets\pi_{\mathrm{pre}}(q,H,Z,S)$ \Comment{\loopEq{eq:pre-zh}}
+  \State $(y,\mathcal A)\gets\mathrm{LLM}(q,H,Z,\mathcal T_t,D_t,J_t)$
+  \State $(d,H)\gets\Call{Review}{y,\mathcal A,Z,H}$
+  \If{$d$} \Comment{Accepted answer, no calls}
+    \State \Return $(y,S)$
+  \EndIf
+  \ForAll{$a\in\mathcal A$ in order}
+    \smallskip\Statex \hspace{2em}\textbf{\textit{Stage 2. Request interception}}
+    \If{\Call{CanReuse}{$a,S,q$}} \Comment{For reads, \loopEq{eq:read-zh}}
+      \State $o\gets\Call{LocalResult}{a,S}$
+    \Else
+      \State $o\gets\Call{ExecuteWithChecks}{a,S}$
+    \EndIf
+    \smallskip\Statex \hspace{2em}\textbf{\textit{Stage 3. State update}}
+    \State $S\gets\Call{Update}{S,a,o}$ \Comment{\loopEq{eq:post-zh}}
+    \State $Z\gets\Call{Append}{Z,(a,o)}$
+  \EndFor
+\EndFor
+\State \Return $(\textsc{BudgetExhausted},S)$
+\end{algorithmic}
+\end{algorithm}
+
+The agent applies Eq.~\eqref{eq:gate-zh} to select read evidence before a model decision and checks record validity again upon receiving a call.
+
+\paragraph{State disclosure.}
+Before decision $t$, the agent advances the scheduling step and refreshes the state. Let $e_t$ index this decision event, $H_t$ denote the history visible at this step, and $Z_t$ contain the calls and results so far in the current turn. The state disclosure policy $\pi_{\mathrm{pre}}$ selects the inputs to the model according to
+\begin{equation}
+ (\mathcal T_t,D_t,J_t)=\pi_{\mathrm{pre}}(q_t,H_t,Z_t,S_{e_t}).
+\label{eq:pre-zh}
+\end{equation}
+Here, $\mathcal T_t$, $D_t$, and $J_t$ denote the tool view, read evidence, and operation notes, respectively, with $D_t\subseteq\mathcal E(S_{e_t},q_t)$. When the model signals completion without issuing a call, the agent checks the answer. If the answer passes, the turn ends. Otherwise, the agent adds corrective feedback to the history and requests another decision.
+
+\paragraph{Request interception.}
+When the model issues calls, the agent checks each one before forwarding it. For a read call $a_e$ that may be served locally, the cache hit condition is
+\begin{equation}
+ \mathrm{Hit}_e(a_e)\Leftrightarrow
+ \exists r\in\mathcal E(S_e,q_t):\, k(r)=k(a_e).
+\label{eq:read-zh}
+\end{equation}
+The request key $k(\cdot)$ consists of the scope, tool name, and normalized arguments. A valid record can yield a hit even if the agent did not disclose it to the model. On a hit, the agent returns the result locally. On a miss, it consults the authorization state and operation log to decide whether to contact the remote server.
+
+For a write, the agent looks up the operation ID in $L_e$. It reuses the original receipt only if the fingerprint and authorization match and the original operation is confirmed to have succeeded.
+
+\paragraph{State update.}
+The agent processes the calls in each batch sequentially. For a call event $e$, let $o_e$ denote the outcome of processing $a_e$. The agent updates the state according to
+\begin{equation}
+ S_{e+1}=\mathrm{Update}(S_e,a_e,o_e).
+\label{eq:post-zh}
+\end{equation}
+The agent stores cacheable results from the remote server in $R_{e+1}$ and records the status of writes in $L_{e+1}$. After a successful write, it updates the local versions of the affected resources, invalidating records that depend on earlier versions. Subsequent calls use the updated state. The model receives the results of the entire batch and continues making decisions until the turn ends or it reaches the step limit $K$ (Algorithm~\ref{alg:loop-zh}).
+
+\subsection{Cost Model and Objective}
+\label{sec:cost-zh}
+
+A local hit can avoid a remote read, but generating the call and processing its result still require inference. We measure inference and remote access costs by the total number of tokens and the number of remote MCP requests per task, respectively.
+
+\paragraph{Task costs.}
+For a policy $\pi$ and a task $\tau$, let $\mathcal M_\tau^\pi$ and $\mathcal N_\tau^\pi$ index model requests and remote requests, respectively. The two costs are
+\begin{equation}
+\begin{aligned}
+ T_\pi(\tau)&=\sum_{m\in\mathcal M_\tau^\pi}(I_m+O_m),\\
+ N_\pi(\tau)&=|\mathcal N_\tau^\pi|.
+\end{aligned}
+\label{eq:cost-zh}
+\end{equation}
+$I_m$ and $O_m$ count input and output tokens for request $m$, including cached input tokens and reasoning tokens. Each retry contributes separately to the total. $\mathcal N_\tau^\pi$ includes only requests that pass the HTTP status check and return a response that can be parsed as JSON. We count catalog retrieval, authentication, application reads and writes, verification, and retries. We exclude protocol initialization, experimental controls, and offline auditing.
+
+\paragraph{Objective.}
+Let $\Pi_{\mathrm{adm}}$ denote the ideal set of policies that meet the requirements for task quality, authorization, mandatory verification, and write semantics. Under a common task distribution, the expected cost vector of policy $\pi$ is
+\begin{equation}
+ \mathbf{C}(\pi)=
+ \left(\mathbb E_\tau[T_\pi(\tau)],\,
+       \mathbb E_\tau[N_\pi(\tau)]\right).
+\label{eq:objective-zh}
+\end{equation}
+Our objective is to reduce both expected costs while holding model parameters and server interfaces fixed. In practice, the policy determines eligibility for reuse from the state observable to the client. We evaluate empirically how well it satisfies the constraints.

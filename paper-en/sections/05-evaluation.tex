@@ -1,0 +1,93 @@
+% !TeX root = ../main.tex
+\section{Experiments and Analysis}\label{sec:evaluation}
+
+\noindent\textbf{RQ1 (Effectiveness).} Can we reduce token usage and remote requests while maintaining answer accuracy?
+
+\noindent\textbf{RQ2 (Mechanisms).} How do state disclosure, request interception, and state update each affect costs and accuracy?
+
+\noindent\textbf{RQ3 (Generalization and robustness).} Do the savings persist across agent harnesses and models, repeated runs, and changes in state or workload?
+
+\subsection{Experimental Setup}
+
+\noindent\textbf{Task construction.} To study both reuse of prior results and necessary remote checks, we selected 98 original tasks from AppWorld, BFCL, and $\tau^2$-Bench (Telecom)~\citep{appworld,bfcl,tau2bench}. For each task, we constructed three variants by changing follow-up instructions or events in the environment. Of the 294 cases in the main experiment, 124 had been used for targeted checks during development (Appendix~\ref{app:sensitivity}).
+
+\noindent\textbf{Environment.} We ran the main experiment and ablations in a reconstructed MCP environment with OpenCode 1.19.6 and DeepSeek-V4.1-Flash (C1). We reset the environment and cache before each run and checked the tool catalog on every turn. All methods had the same decision step limit for a given case. We used Qwen3-Embedding-0.6B for dense retrieval~\citep{embedding}.
+
+\noindent\textbf{Baselines.} B0 uses no cache. B0-P adds only a prompt encouraging the model to reuse available information. We adapted catalog caching from the OpenAI Agents SDK, tool retrieval from MCP Gateway, complete answer caching from Merchant et al., and tool-level caching from Hierarchical Caching. Full Static Cache stores the same four types of state (M1--M4) as Ours. It does not proactively disclose state and applies fixed reuse rules after the model issues a call. Appendix~\ref{sec:server} reports the server-side caching comparison.
+
+\noindent\textbf{Metrics.} Following Eq.~\eqref{eq:cost-zh}, we report mean token usage and remote request counts per case and compute savings from aggregate totals. We count only model input and output tokens. Accuracy is the fraction of scoring items answered correctly. When an answer does not match the reference directly, we replay the tool call trace offline to determine whether the answers are equivalent.
+
+\subsection{Main Results}\label{sec:main-results}
+
+\noindent Across 294 augmented cases, Ours has lower mean token usage and fewer remote requests per case than all seven baselines (\hyperref[fig:9]{Figure~\ref*{fig:9}(a)}). Relative to B0, Ours reduces total token usage by \textbf{28.01\%} and remote requests by \textbf{29.05\%}. The savings come from shorter inputs. On average, Ours uses 67,165 fewer input tokens and generates 2,634 more output tokens per case.
+
+\noindent\textbf{Fewer remote requests need not imply fewer tokens.} Full Static Cache sends the fewest remote requests among the seven baselines. Compared with B0, it reduces remote requests by 25.29\% but increases total token usage by 0.98\%. Relative to Full Static Cache, Ours further reduces remote requests by \textbf{5.02\%} and uses \textbf{28.71\%} fewer tokens.
+
+\noindent Of 3,607 scoring items, Ours answers 3,583 correctly (\textbf{99.33\%}) and B0 answers 3,559 correctly (98.67\%). Ours answers every item correctly in 275 cases, compared with 259 for B0.
+
+\input{exhibits/fig-abl}
+
+\subsection{Ablation Study}\label{sec:ablation}
+
+\noindent We compare Ours with B0 and four ablations on 96 cases (Figure~\ref{fig:abl}). We restore the full tool catalog in one variant and restore B0's model input while retaining the cache in another. The two remaining variants disable local responses to reads and post-write invalidation, respectively.
+
+\noindent\textbf{Filtering the tool catalog accounts for most of the token savings.} Full Tool Catalog and No State Disclosure increase total token usage by 42.43\% and 52.76\%, respectively. In a supplementary ablation, keeping the filtered catalog but withholding both read evidence and operation notes changes total token usage by less than 0.1\%.
+
+\noindent\textbf{Disclosure reduces read calls, and local responses reduce remote requests.} Withholding only read evidence while retaining operation notes increases the number of reads initiated by the model from 1,290 to 1,511. Remote requests increase only from 1,707 to 1,708. The No Read Interception variant increases remote requests by \textbf{11.78\%} while still answering all items correctly in 87/96 cases.
+
+\noindent\textbf{Post-write invalidation helps prevent stale results from being reused.} Disabling it leads to 24 stale results across nine cases. Item-level accuracy falls by 3.85 percentage points, while remote requests decrease by 2.87\%.
+
+\subsection{Repeated Requests and Required Checks}\label{sec:trace}
+
+\noindent Replaying the traces of all 294 cases shows that the number of avoidable reads sent to the server falls from 991 for B0 to 466 for Ours, a reduction of \textbf{52.98\%} (Figure~\ref{fig:11}). Even after excluding catalog requests, Ours sends 19.34\% fewer remote requests than B0.
+
+\noindent\textbf{More cache hits need not reduce the total number of requests.} Full Static Cache forwards only 237 avoidable reads, but the model initiates 5,754 reads in total, compared with 5,369 for Ours. After accounting for interception and retries, Ours sends 385 fewer remote requests. Of these, 95 are reads and 290 are other operations such as login.
+
+\input{exhibits/fig-11}
+
+\noindent\textbf{A local hit cannot replace a required check.} We separately examine 29 turns in which the user requests a recheck using the same template. Ours successfully verifies the target with the specified tool in \textbf{26 turns}. Full Static Cache succeeds in only \textbf{4 turns}. In 20 turns it returns only cached results, and in the remaining 5 it does not use the specified tool to query the target.
+
+\subsection{Generalization}
+
+\noindent We use the same 30 cases for both comparisons. We hold DeepSeek-V4.1-Flash fixed when varying the agent harness (C1--C3) and Codex fixed when varying the model (C3--C5, Figure~\ref{fig:generalization}).
+
+\input{exhibits/fig-generalization}
+
+\noindent In each of the five settings, Ours and B0-P both answer 238/239 items correctly. Relative to B0-P, Ours reduces total token usage by 20.8\%--38.5\% and remote requests by 16.3\%--33.8\%.
+
+\noindent Compared with Full Static Cache, Ours saves 20.1\%--39.5\% of tokens. Qwen3.7-Plus (C5) is the only setting in which Ours sends more remote requests, an increase of 9.9\%. In this setting, the model issues 98 more tool calls, but the mean input per inference is 27.7\% smaller.
+
+\noindent In C5, the accuracy gap between Ours and Full Static Cache is 1.26 percentage points and stems from a single task. A bootstrap sample can omit this task or include it multiple times, resulting in a wide 95\% confidence interval (0 to 4.65 percentage points).
+
+\input{exhibits/fig-stability}
+% Queue both floats before the column break so the wide stress plot opens p. 8.
+\input{exhibits/fig-pairs}
+\input{exhibits/fig-12}
+
+\subsection{Run-to-Run Stability and State Changes}\label{sec:robust}
+
+\begingroup
+\noindent\textbf{Repeated runs.} Under C1, we ran Ours and B0 ten times each on the same 20 cases (Figure~\ref{fig:stability}). Ours reduces both token usage and remote requests in \textbf{138 of 200} paired runs. In 15 cases, Ours reduces both costs on average across runs. In four of these, it does so on every run. Each method answers every item correctly on all ten runs for 14 cases.
+
+\noindent\textbf{State changes.} We held the sequence of tool calls fixed and replayed 50 pairs of queries. Within each pair, we kept the target fixed and varied only the recheck requirement, cache freshness, authorization state, or whether a transfer involved the target account (Figure~\ref{fig:pairs}).
+
+\noindent One query in each pair calls for reuse of the correct cached result. The other requires a remote check or denial of unauthorized access. A method passes a pair only if it handles both queries correctly. Ours passes \textbf{42/50} pairs and Full Static Cache passes \textbf{10/50}. Excluding the 13 pairs constructed around the freshness thresholds of Ours leaves 29/37 and 10/37, respectively (Appendix~\ref{sec:protocol}).
+\par\endgroup
+
+\subsection{Stress Tests}\label{sec:stress}
+
+\noindent Under C1, we varied four factors over ten levels each (Figure~\ref{fig:12}). We measured costs during execution as we varied the number of tools, the fraction of query targets repeated across turns, and the number of turns. For network latency, we replayed tool call sequences and excluded model generation time.
+
+\noindent\textbf{Tokens and remote requests.} As we expanded the catalog from 20 to 320 tools by adding irrelevant tools, token savings relative to B0 rose from 16.5\% to 85.8\%, while remote request savings remained near 47\%. As the fraction of repeated targets rose from 0\% to 80\%, remote request savings rose from 20.0\% to 72.4\%. At a fixed repetition rate, both savings rates remained relatively stable as the interaction grew from 3 to 12 turns. Both methods answered all 2,475 items correctly across the 84 cases.
+
+\noindent Even when no target recurred across turns, the catalog still contained 80 tools. Ours used 60.77\% fewer tokens, primarily because the model received less input. Both methods queried the targets 75 times. The 21 remote requests saved came from catalog retrieval (12), login (8), and account listing (1).
+
+\noindent\textbf{Replay time.} With no added network latency, local processing made Ours 0.64 seconds slower per case on average than B0. With an additional 40 ms of round-trip latency per request, replay times were similar. At 300 ms, Ours was 4.10 seconds faster per case on average.
+
+\subsection{Unaugmented Tasks}\label{sec:original}
+
+\noindent Under C1, we evaluated 30 unaugmented tasks through their native interfaces (Table~\ref{tab:original-sensitivity}). Ours and B0 both achieved a task pass rate of 66.67\%. Relative to B0, Ours used 10.37\% fewer tokens and sent 14.58\% fewer remote requests.
+
+\input{exhibits/tab-original-sensitivity}
+
+\noindent To investigate why the reduction in remote requests was smaller on the original tasks, we compared nine original $\tau^2$-Bench tasks with their 27 augmented variants. Under B0, the fraction of reads with a previously used request key was 10.28\% on the original tasks and 33.91\% on the augmented variants. This pattern is consistent with the stress tests in Section~\ref{sec:stress}. Fewer opportunities for reuse leave less room to reduce remote requests.
