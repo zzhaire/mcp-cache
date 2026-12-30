@@ -1,60 +1,51 @@
 # MCP-Cache
 
-MCP-Cache uses client-side task state to reduce inference tokens and remote MCP requests. Before the model decides, the client selects tools and prior evidence. After a tool call, it checks whether it can answer locally. A write can invalidate earlier reads. The model and remote server stay unchanged.
+[English manuscript](https://github.com/zzhaire/mcp-cache/blob/paper-en/full.pdf) · [中文稿](https://github.com/zzhaire/mcp-cache/blob/paper-zh/full.pdf) · [Experiments](https://github.com/zzhaire/mcp-cache/tree/experiment) · [Reproduction guide](https://github.com/zzhaire/mcp-cache/blob/experiment/docs/rerun.md)
 
-This repository contains the experimental implementation, the evaluation scripts, and the counters behind the paper. It is a research system for isolated benchmark environments. In particular, a session check can miss a silent revocation later in the same turn.
+MCP-Cache is a client-side research system for language agents that use remote tools through the Model Context Protocol (MCP). It reduces model input and repeated remote requests without changing the model or the MCP server.
 
-## Reproduce the results
+## How it works
 
-From the repository root, these commands require only Python 3.11 or later. They read local counters, verify file integrity, and make no model calls.
+Consider a shopper who asks for a price the assistant has already retrieved. The assistant can show the previous quote to the model before it decides what to do. If the model still requests the price, the client can serve an eligible result locally. A request for a fresh price requires another check.
+
+![MCP-Cache interaction loop with state disclosure, request interception, and state updates](assets/loop.png)
+
+1. **State disclosure.** The client selects relevant tool definitions, previous results and operation notes for the next model decision.
+2. **Request interception.** The client checks read eligibility against the full cache. For writes, it distinguishes internal retries from new operations using the operation log.
+3. **State update.** After each call, the client records the outcome and invalidates reads that depend on changed resources.
+
+## Main results
+
+The main experiment used OpenCode and DeepSeek-V4.1-Flash on 294 augmented cases derived from 98 tasks across AppWorld, BFCL and τ²-Bench Telecom. Counts below are totals. Accuracy is measured over 3,607 scored items.
+
+| Method | Input + output tokens | Remote requests | Item accuracy |
+| --- | ---: | ---: | ---: |
+| No cache (B0) | 67,731,362 | 10,263 | 98.67% |
+| Full Static Cache | 68,394,985 | 7,667 | 96.92% |
+| MCP-Cache | 48,759,109 | 7,282 | 99.33% |
+
+On this workload, MCP-Cache used **28.01% fewer tokens** and sent **29.05% fewer remote requests** than B0. Savings vary with the workload and model. The client can miss changes that the server does not report, including a session revocation within a turn. See [measurement definitions, sample selection and limitations](https://github.com/zzhaire/mcp-cache/blob/experiment/docs/evidence.md).
+
+## Repository guide
+
+| Branch | Contents |
+| --- | --- |
+| [main](https://github.com/zzhaire/mcp-cache/tree/main) | Project overview and links |
+| [experiment](https://github.com/zzhaire/mcp-cache/tree/experiment) | Runtime, baselines, evaluation scripts, archived counters and tests |
+| [paper-zh](https://github.com/zzhaire/mcp-cache/tree/paper-zh) | 中文稿、LaTeX 源码、图表和 PDF |
+| [paper-en](https://github.com/zzhaire/mcp-cache/tree/paper-en) | English draft, Chinese appendices, LaTeX sources, figures and PDFs |
+
+Each manuscript branch contains a self-contained LaTeX project. Open `full.pdf` for reading or `main.pdf` for review with line numbers.
+
+## Recompute the results offline
+
+Use Python 3.11 or later to verify the archived counters and reproduce the aggregate results. These commands make no model calls.
 
 ```sh
+git clone --branch experiment --single-branch https://github.com/zzhaire/mcp-cache.git mcp-cache-experiment
+cd mcp-cache-experiment
 python3 report.py
-python3 report.py --json > results.json
 python3 -m unittest discover -s tests
 ```
 
-The main experiment covers three variants of each of 98 tasks from AppWorld, BFCL and the Telecom domain of τ²-Bench. The table shows totals across 294 cases. Accuracy pools individual scored items after supplementary review.
-
-| Method | Input + output tokens | Remote requests | Correct items | Accuracy |
-| --- | ---: | ---: | ---: | ---: |
-| B0 (no cache) | 67,731,362 | 10,263 | 3,559 / 3,607 | 98.67% |
-| Full Static Cache | 68,394,985 | 7,667 | 3,496 / 3,607 | 96.92% |
-| MCP-Cache (Ours) | 48,759,109 | 7,282 | 3,583 / 3,607 | 99.33% |
-
-Relative to B0, MCP-Cache used **28.01% fewer tokens** and sent **29.05% fewer remote requests** on the augmented workload. The effect depended on reuse opportunities. Across the initial 30 unaugmented tasks, token usage fell by 1.45% and remote requests increased by 15.46%. See [evaluation details](docs/evidence.md) for sample overlap, scoring, confidence intervals, and post hoc analyses.
-
-The ablation report labels the paper's No State Disclosure configuration as such. It uses the same model input as B0 and keeps the execution backend. The extra compact-catalog control uses a different input. See the [method identifiers](docs/rerun.md#method-identifiers) for the original CSV and JSON keys.
-
-## Run a local experiment
-
-Use a POSIX environment with Git and Python 3.11. The following commands require no API key, benchmark downloads or model weights. The replay starts a local MCP server and supplies scripted calls in place of model inference.
-
-```sh
-python3.11 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-python experiments/run.py main --code-only
-python experiments/run.py ablation --code-only
-python experiments/run.py stress
-python experiments/intervals.py > intervals.csv
-python experiments/replay.py --arm Ours
-python experiments/replay.py --arm 'Full Static Cache'
-```
-
-The replay checks both branches of each pair against the recorded decisions. Expect **42/50** pairs for Ours and **10/50** for Full Static Cache. Use `--pairs 1` to exercise one pair. A faithful replay can include failed pairs. A mismatch with the archived branch outcomes raises an error.
-
-For fresh model inference, see the [rerun guide](docs/rerun.md). Only the explicit `--run` option in the experiment launcher enables paid inference. Generalization across external providers and the unaugmented-task experiments are available for offline analysis only.
-
-## Code map
-
-| Component | Entry point |
-| --- | --- |
-| Interaction loop and model accounting | [runner](runtime/exp_core/runner.py), [usage](runtime/exp_core/model.py) |
-| Tool selection and state disclosure | [catalog](runtime/ours/catalog_render.py), [read evidence](runtime/ours/intent_cache.py), [operation hints](runtime/ours/publication.py) |
-| Interception and state updates | [access](runtime/exp_core/access.py), [scheduler](runtime/exp_core/scheduler.py) |
-| Baselines and benchmark variants | [adapters](runtime/related_work/), [task construction](runtime/data/recon/) |
-| Exact runtime selection | [launcher](experiments/run.py), [policies](experiments/runtime.py), [locks](experiments/lock.json) |
-| Evaluation | [item scoring](experiments/grade.py), [bootstrap](experiments/intervals.py), [offline report](report.py) |
-
-The runtime tree preserves the original code fingerprint, which covers every Python module in four packages, including inactive helpers. One snapshot and four small patches reconstruct all five source versions. The launcher applies patches in temporary directories. Use the commands above for the paper settings. Older profiles in the frozen runtime have different defaults.
+For local MCP replays and fresh benchmark runs, see the [experiment README](https://github.com/zzhaire/mcp-cache/blob/experiment/README.md).

@@ -1,6 +1,0 @@
-# Offline bootstrap, paired MCP replay and runtime validation on Python 3.11
-jsonschema==4.26.0
-mcp==1.30.0
-numpy==1.26.4
-rank-bm25==0.2.2
-requests==2.34.2

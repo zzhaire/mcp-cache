@@ -1,8 +1,0 @@
-* text=auto eol=lf
-*.npz binary
-# Preserve the historical source bytes used by the runner fingerprint.
-runtime/** -text
-experiments/*.json -text
-evidence/*.csv -text
-# A blank context line in a unified patch starts with a required space.
-experiments/patches/*.patch -text whitespace=-blank-at-eol
