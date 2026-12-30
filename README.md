@@ -1,6 +1,6 @@
 # MCP-Cache
 
-[English manuscript](https://github.com/zzhaire/mcp-cache/blob/paper-en/full.pdf) · [中文稿](https://github.com/zzhaire/mcp-cache/blob/paper-zh/full.pdf) · [Experiments](https://github.com/zzhaire/mcp-cache/tree/experiment) · [Reproduction guide](https://github.com/zzhaire/mcp-cache/blob/experiment/docs/rerun.md)
+[English manuscript](https://github.com/zzhaire/mcp-cache/blob/paper-en/full.pdf) · [Experiments](https://github.com/zzhaire/mcp-cache/tree/experiment) · [Reproduction guide](https://github.com/zzhaire/mcp-cache/blob/experiment/docs/rerun.md)
 
 MCP-Cache is a client-side research system for language agents that use remote tools through the Model Context Protocol (MCP). It reduces model input and repeated remote requests without changing the model or the MCP server.
 
@@ -32,10 +32,9 @@ On this workload, MCP-Cache used **28.01% fewer tokens** and sent **29.05% fewer
 | --- | --- |
 | [main](https://github.com/zzhaire/mcp-cache/tree/main) | Project overview and links |
 | [experiment](https://github.com/zzhaire/mcp-cache/tree/experiment) | Runtime, baselines, evaluation scripts, archived counters and tests |
-| [paper-zh](https://github.com/zzhaire/mcp-cache/tree/paper-zh) | 中文稿、LaTeX 源码、图表和 PDF |
 | [paper-en](https://github.com/zzhaire/mcp-cache/tree/paper-en) | English draft, Chinese appendices, LaTeX sources, figures and PDFs |
 
-Each manuscript branch contains a self-contained LaTeX project. Open `full.pdf` for reading or `main.pdf` for review with line numbers.
+The `paper-en` branch contains a self-contained LaTeX project. Open `full.pdf` for reading or `main.pdf` for review with line numbers.
 
 ## Recompute the results offline
 
