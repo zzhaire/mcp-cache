@@ -8,7 +8,7 @@
 \subsection{Overview}
 \label{sec:overview-zh}
 
-To balance inference and remote access costs, MCP-Cache maintains task state across interactions, selectively exposes relevant information to guide model decisions, and intercepts redundant requests that the model still issues. As illustrated in Figure~\ref{fig:loop-zh}, MCP-Cache operates within the agent's interaction loop on the client side without modifying the model or the MCP server. Three mechanisms---state disclosure, request interception, and state update---operate on the shared task state (M1--M4). Section~\ref{sec:evaluation} evaluates the overall effectiveness of MCP-Cache and the contribution of each mechanism.
+To balance inference and remote access costs, MCP-Cache maintains task state across interactions, selectively exposes relevant information to guide model decisions, and intercepts redundant requests that the model still issues. As illustrated in Figure~\ref{fig:loop-zh}, MCP-Cache operates within the agent's interaction loop on the client side without modifying the model or the MCP server. MCP-Cache uses tool definitions and client-side tool metadata to determine read/write behavior, freshness classes, and resource dependencies. Three mechanisms---state disclosure, request interception, and state update---operate on the shared task state (M1--M4). Section~\ref{sec:evaluation} evaluates the overall effectiveness of MCP-Cache and the contribution of each mechanism.
 
 \subsection{State Disclosure}
 \label{sec:pre-zh}
@@ -49,8 +49,8 @@ Each new write receives a distinct operation ID, while internal retries retain t
 \subsection{State Update}
 \label{sec:update-zh}
 
-After each tool call, the agent updates the task state according to Eq.~\eqref{eq:post-zh}. It refreshes M1 when the tool catalog changes and revokes the previous authorization in M3 when the user's identity changes or the session becomes invalid. M2 stores read results, expiration limits, and dependency versions. Volatile results are never reused across calls, and local hits do not extend record lifetimes.
+After each tool call, the agent updates the task state according to Eq.~\eqref{eq:post-zh}. It refreshes M1 when the tool catalog changes and revokes the previous authorization in M3 when the user's identity changes or the session becomes invalid. M2 stores read results, expiration limits, and dependency versions. The agent does not reuse read results across calls if the tool metadata omits the freshness class or marks the results as volatile. Local hits do not extend record lifetimes.
 
-The agent records write outcomes in M4. After a successful write or an explicit, non-retryable rejection unrelated to authentication, it increments the local versions of affected resources, invalidating reads that depend on earlier versions. If the scope or outcome of a write is unknown, the agent invalidates all cached reads for that application.
+The agent records write outcomes in M4. After a successful write or an explicit, non-retryable rejection unrelated to authentication, it increments the local versions of affected resources, invalidating reads that depend on earlier versions. If the metadata omits the affected resources or the write outcome is unknown, the agent invalidates all cached reads for that application.
 
 Appendix~\ref{app:case} uses a price query to illustrate how the three mechanisms jointly reduce inference and remote access costs.
