@@ -1,0 +1,56 @@
+% !TEX root = ../main.tex
+% Translated from Section 4 of revision 618 of draft B.
+% Queue the wide design figure for the top of the next page.
+\input{exhibits/fig-loop}
+\section{MCP-Cache}
+\label{sec:mcp-zh}
+
+\subsection{Overview}
+\label{sec:overview-zh}
+
+To balance inference and remote access costs, MCP-Cache maintains task state across interactions, selectively exposes relevant information to guide model decisions, and intercepts redundant requests that the model still issues. As illustrated in Figure~\ref{fig:loop-zh}, MCP-Cache operates within the agent's interaction loop on the client side without modifying the model or the MCP server. Three mechanisms---state disclosure, request interception, and state update---operate on the shared task state (M1--M4). Section~\ref{sec:evaluation} evaluates the overall effectiveness of MCP-Cache and the contribution of each mechanism.
+
+\subsection{State Disclosure}
+\label{sec:pre-zh}
+
+The agent selectively discloses task state to help the model decide whether to call a tool and, if so, which one. The tool view $\mathcal T_t$ in Eq.~\eqref{eq:pre-zh} has its own budget (Appendix~\ref{app:implementation}). The agent allocates the shared budget for $D_t$ and $J_t$ first to summaries of completed writes, then to read evidence, and finally to notes on failed or pending operations. Credentials are never disclosed.
+
+\paragraph{Tool view.}
+To build $\mathcal T_t$ from M1 (Figure~\ref{fig:loop-zh}), we follow MCP Gateway~\citep{r4} and combine dense and BM25~\citep{bm25} rankings via reciprocal rank fusion~\citep{rrf}. We favor tools that require identifiers returned earlier in the turn.
+\begin{equation}
+\begin{aligned}
+s_t(u)={}&\frac{1}{20+r_d(u)}
+          +\frac{\mathbf{1}[b(u)>0]}{20+r_b(u)}\\
+         &+0.035\,\mathbf{1}[\mathcal K(u)\cap G_t\ne\varnothing].
+\end{aligned}
+\label{eq:tool-rank-zh}
+\end{equation}
+Here, $r_d$ and $r_b$ denote ranks by cosine similarity and BM25 score $b$, respectively (1 is best). $\mathcal K(u)$ contains the required argument names of tool $u$, and $G_t$ the top-level field names ending in \texttt{\_id} returned by successful calls this turn.
+
+The agent adjusts the number of top-ranked tools based on retrieval confidence and tool failures in the current turn, then adds related tools. It retains full definitions for authentication tools, restricted tools, and tools whose calls have failed. Other tools default to compact signatures. The model can expand hidden groups on demand. The first call to a hidden tool returns only its definition.
+
+\paragraph{Read evidence.}
+If the agent detects a recheck request at the start of a turn, it clears M2 and withholds read evidence for that turn. Otherwise, it filters the M2 records eligible under Eq.~\eqref{eq:gate-zh}, excluding private or sensitive records, reads already requested this turn, and results already visible in context. It selects $D_t$ by matching argument values, tool names, and field names against the query.
+
+\paragraph{Operation notes.}
+To avoid redundant writes, the agent uses M4 to summarize writes completed in other execution contexts for the same subtask. These notes ($J_t$) also report errors for failed operations and prompt the model to verify pending outcomes before retrying.
+
+\subsection{Request Interception}
+\label{sec:post-zh}
+
+\paragraph{Reads.}
+For cacheable reads, the agent searches the full M2 cache using Eq.~\eqref{eq:read-zh}, including records not previously disclosed to the model. On a hit, it returns the cached result without a remote request. Protected records additionally require server confirmation of the session in the current scheduling round.
+
+\paragraph{Writes.}
+Each new write receives a distinct operation ID, while internal retries retain the original ID. The agent consults the operation log $L_e$ (M4) in Eq.~\eqref{eq:state-zh} and reuses a successful receipt only when the operation ID, request fingerprint, and authorization match. For potentially redundant writes within a turn, it defers execution once and alerts the model, allowing resubmission. If the outcome is unknown, the agent retries automatically only with idempotency support. Otherwise, it verifies the outcome during recovery.
+
+\input{exhibits/fig-9}
+
+\subsection{State Update}
+\label{sec:update-zh}
+
+After each tool call, the agent updates the task state according to Eq.~\eqref{eq:post-zh}. It refreshes M1 when the tool catalog changes and revokes the previous authorization in M3 when the user's identity changes or the session becomes invalid. M2 stores read results, expiration limits, and dependency versions. Volatile results are never reused across calls, and local hits do not extend record lifetimes.
+
+The agent records write outcomes in M4. After a successful write or an explicit, non-retryable rejection unrelated to authentication, it increments the local versions of affected resources, invalidating reads that depend on earlier versions. If the scope or outcome of a write is unknown, the agent invalidates all cached reads for that application.
+
+Appendix~\ref{app:case} uses a price query to illustrate how the three mechanisms jointly reduce inference and remote access costs.

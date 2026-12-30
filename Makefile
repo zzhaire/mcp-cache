@@ -1,15 +1,7 @@
-PYTHON ?= python3
-.PHONY: report test preflight replay intervals
-report:
-	$(PYTHON) report.py
-test:
-	$(PYTHON) -m unittest discover -s tests
-preflight:
-	$(PYTHON) experiments/run.py main --code-only
-	$(PYTHON) experiments/run.py ablation --code-only
-	$(PYTHON) experiments/run.py stress
-replay:
-	$(PYTHON) experiments/replay.py --arm 'Full Static Cache'
-	$(PYTHON) experiments/replay.py --arm Ours
-intervals:
-	@$(PYTHON) experiments/intervals.py
+.PHONY: all main full review clean
+FLAGS = -xelatex -synctex=1 -interaction=nonstopmode -file-line-error -halt-on-error
+all: main
+main full review:
+	latexmk $(FLAGS) $@.tex
+clean:
+	latexmk -c main.tex full.tex review.tex

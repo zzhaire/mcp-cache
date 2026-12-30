@@ -1,2 +1,0 @@
-appworld==0.1.3.post1
-pydantic==1.10.27

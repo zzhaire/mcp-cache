@@ -1,0 +1,131 @@
+% !TeX root = ../main.tex
+\clearpage
+\section{FastMCP 服务端缓存对照}\label{sec:server}
+
+服务端缓存能否同时减少后端执行和客户端的远程请求？为区分这两类开销，我们分别统计到达 MCP 服务端的请求数和后端实际执行的次数。
+
+我们从三个数据集各取两道开发任务，每题构造三个变体，在 C1 下配对运行这 18 例。两组均使用 B0-P 的提示，关闭客户端缓存。实验组在模拟服务端实现 FastMCP 4.2.9 的响应缓存机制~\citep{r6}。缓存按调用身份隔离，成功的工具调用结果保留 3,600 秒，工具目录保留 300 秒。每例开始前清空缓存。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/server-cache.pdf}
+  \caption{Remote requests across 18 paired pilot cases. Each request either reaches the backend or is served from the server cache.}
+  \label{fig:server-cache}
+\end{figure}
+
+\noindent\textbf{后端执行与远程请求。}如 \mbox{Figure~\ref{fig:server-cache}} 所示，服务端缓存组的 846 次请求中，229 次命中工具结果，48 次命中工具目录。其余 569 次由后端执行，较 B0-P 的 675 次减少了 15.70\%。两组的调用序列由模型分别生成，请求总数的差异不能直接归因于缓存。这 277 次缓存命中均省去了后端执行，但每次仍需一次网络往返。
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Dataset & Requests & Executions & Hits & Stale \\
+\midrule
+AppWorld & 221 & 171 & 50 & 0 \\
+BFCL & 212 & 151 & 61 & 7 \\
+$\tau^2$-Bench & 413 & 247 & 166 & 74 \\
+\midrule
+Total & 846 & 569 & 277 & 81 \\
+\bottomrule
+\end{tabular*}
+\caption{Server cache by dataset. \emph{Stale} counts responses that contain outdated values.}
+\label{tab:server-cache}
+\end{table}
+
+\noindent\textbf{返回结果的时效。}即使缓存尚未到期，底层数据也可能已经变化。对照请求时的服务端状态，我们发现服务端缓存组有 81 次返回了旧值，其中 74 次来自 $\tau^2$-Bench（Table~\ref{tab:server-cache}）。同一任务可能多次收到旧值，模型也可能随后纠正答案，因此这些次数不能直接换算为任务失败率。
+
+一次运行因超时未能记录完整用量，我们按相同配置重跑该例，采用重跑的完整轨迹。另有两例达到步数上限，均计入统计。
+
+\section{实验协议与补充分析}\label{sec:protocol}
+\subsection{主实验与消融的用例构造}\label{app:data}
+
+我们在模拟 MCP 环境中重建原任务的工具接口与参考调用序列，再改变后续指令或环境事件。以白衬衫为例，用户要求复述刚才的报价时，可直接使用历史结果。如果用户要求重新查价，则须访问远端。
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Main} & \multicolumn{2}{c}{Ablation} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Dataset & Tasks & Cases & Tasks & Cases & Shared \\
+\midrule
+AppWorld & 18 & 54 & 11 & 32 & 12 \\
+BFCL & 33 & 99 & 8 & 32 & 14 \\
+$\tau^2$-Bench & 47 & 141 & 10 & 32 & 15 \\
+\midrule
+Total & 98 & 294 & 29 & 96 & 41 \\
+\bottomrule
+\end{tabular*}
+\caption{Original tasks and derived cases. Shared cases have the same task and variant in both experiments.}
+\label{tab:case-sets}
+\end{table}
+
+\noindent\textbf{主实验。}每题选三个变体，优先纳入一个组合场景，其余名额优先分给样本较少的场景。运行前排除两道缺少工单编号和归属信息的 BFCL 原题及其六个变体。最终包含组合场景 79 例，目录变化、历史结果复用和会话内后续任务各 54 例，临时故障或通信失败 53 例。其中 8 例仅有一轮。97 例保留完整历史，191 例按执行上下文分别保留历史，6 例仅保留问答。
+
+\noindent\textbf{消融实验。}为平衡来源和场景，我们排除组合场景，在每个数据集的其余四类场景中各选 8 道原题，每题取一个变体。同一原题可用于不同场景。所有配置均关闭预读，运行相同的 96 例。B0 沿用与主实验重合的 41 例记录，其余 55 例单独运行（Table~\ref{tab:case-sets}）。
+
+\subsection{执行预算与方法配置}\label{app:implementation}
+
+\noindent\textbf{执行预算。}若参考解中最长的一轮为 $s$ 步，则每轮决策上限为 $\max(16,\min(52,3s+4))$ 步。读取记录最多保留 600 秒，慢变记录另限 24 个调度步，达到任一上限即失效。
+
+\noindent\textbf{工具视图。}Ours 默认初选 24 个工具。仅当查询不超过 16 个词项、稠密检索与 BM25 的首选工具相同、该工具的 BM25 得分为正且余弦相似度大于 0.45、本轮应用工具调用均未失败时，初选窗口才减半至 12。后续补入的关联工具不计入该上限。
+
+\noindent\textbf{证据与提示。}读取证据 $D_t$ 与操作提示 $J_t$ 共享 8,192 字节的预算，$D_t$ 至多含 24 条记录。若候选记录与可见历史中同一请求键下最近一次成功读取的结果指纹相同，则跳过披露。集合查询还根据量词和标识字段筛选记录。已完成写操作的摘要仅含工具名、脱敏参数、执行状态和距今轮数。
+
+\noindent\textbf{对照方法。}我们在同一环境中适配各方法的核心机制。OpenAI Agents SDK 在目录版本或认证状态变化时刷新目录。MCP Gateway 融合稠密检索和 BM25 排序，选取前 15 项并补入前置工具。Merchant 等人的方法按相似度和时效复用整轮答案。Hierarchical Caching 仅启用工具级缓存和依赖失效。Full Static Cache 不主动披露状态，慢变结果缓存 60 秒，易变结果不缓存，写入后使同一应用的读取缓存失效。
+
+\subsection{指标计算与轨迹回放}\label{app:scoring}
+
+\noindent\textbf{开销。}式~\eqref{eq:cost-zh} 中，输入 Token 数 $I_m$ 包含命中缓存的输入 Token，输出 Token 数 $O_m$ 包含推理 Token。模型每次重试均单独计入开销。对于工具目录获取、鉴权、应用读写及核验请求，仅在响应通过 HTTP 状态检查且包含有效 JSON 时，才将该次请求计入远程请求总数。重试请求按相同标准逐次统计。协议初始化、实验控制和离线审计均不计入开销。
+
+以 $C$ 表示累计 Token 或远程请求数。节省率为 $1-C_{\mathrm{Ours}}/C_{\mathrm{base}}$，消融报告相对增幅 $C_{\mathrm{variant}}/C_{\mathrm{Ours}}-1$。主实验和泛化实验按来源分层，以原题及其全部变体为单位，配对重采样 10,000 次估计 95\% 置信区间。
+
+\noindent\textbf{正确率。}我们逐项比对模型答案与参考答案。对未直接匹配的项，离线回放用例的执行轨迹，依据工具返回结果判断答案是否等价。正确率为答对的评分项占比。主实验中 23 例无独立答案项，按任务成败各计一项。缺失结构化答案计零，保留开销。泛化实验按最终回复或成功提交的答案计分。
+
+\noindent\textbf{可避免的读取。}按式~\eqref{eq:read-zh} 在同一任务内匹配请求，排除失败、同批调用、明确重查、版本变化和过期记录。仅当历史结果完整且与当次返回和服务端真值均一致时，才判为可避免。真值仅用于离线回放。
+
+\subsection{补充实验与误差分析}\label{app:extra}
+
+\noindent\textbf{披露与拦截。}仅移除读取证据后，模型多发起 221 次读取，本地命中增加 204 次。计入重试后，远程读取增加 16 次，远程请求合计仅增加一次。再移除操作提示，远程请求增至 1,787 次。
+
+关闭本地替答后，少答对的 94 项中有 93 项来自一例因缺少参数而中断的任务。配对排除该例，正确率差从 7.69 缩至 0.09 个百分点。关闭写后失效时，9 例返回旧值 24 次。若同时统计 52 次过期引用，共涉及 13 例。
+
+\noindent\textbf{泛化实验设置。}每个数据集选取 10 道原题，每题取一个变体。五种配置均在同一批 30 例上比较 B0-P、Full Static Cache 和 Ours。C1--C3 固定 DeepSeek-V4.1-Flash，依次使用 OpenCode、Claude Code 和 Codex。C4 和 C5 沿用 C3 的 Codex，分别将模型换为 GPT-6-Astra 和 Qwen3.7-Plus。C1 复用主实验记录，C3 仅运行一组，供两项比较共用。各框架保留原有系统提示和用量统计方式，用量缺失时按原配置重跑。
+
+\noindent\textbf{状态变化。}13 对重查测试中，Ours 有 3 对在复述时仍查询远端，5 对未按要求重查，二者重叠 2 对。时效测试分别跨越 600 秒（9 对）或 24 个调度步（4 对）。授权测试对身份切换、登出、重新登录、会话到期、轮首撤权和同轮静默撤权各测余额与流水。两组均只在同轮静默撤权的两对中失败。写后测试分别检查转出方余额、转入方余额及流水，各 4 对。
+
+\noindent\textbf{压力测试。}汇率、余额和商品类别查询均设 80 个工具、5 轮、每轮 5 个对象，每次改变一个因素。跨轮重复率为此前已查对象占全部查询项的比例，基准为 40\%。时延实验回放基准轨迹。
+
+\subsection{样本选择与评分说明}\label{app:sensitivity}
+
+\noindent\textbf{评分方式。}查看部分回答后，我们统一了各方法的等价判定标准。主实验中，两道音乐题的判分会影响 Ours 与 B0 的正确率排序。C5 中，若不计仅在先前提交中答对的三项，Ours 与 Full Static Cache 得分相同。
+
+\noindent\textbf{开发样本重合。}开发阶段使用过 124 个变体。排除这些变体涉及的全部原题后，剩余 40 道原题的 120 例中，Ours 相对 B0 仍节省 17.39\% 的 Token 和 25.24\% 的远程请求。
+
+\noindent\textbf{重复运行。}我们从 AppWorld、BFCL 和 $\tau^2$-Bench 分别选取 6、7、7 例，其中两例在检查运行记录后因追问重复或指令与参考状态冲突而替换。在 C1 下，B0 和 Ours 对每例各独立运行 10 次，按运行序号配对。Figure~\ref{fig:stability} 按用例报告 Token 节省率、远程请求节省率及两组正确率的均值与样本标准差。全部 200 对均计入统计，4 对中缺失的答案计零分。
+
+\noindent\textbf{原始任务。}我们从 AppWorld、BFCL 和 $\tau^2$-Bench 各选取 10 道未经增广的原题，共 30 题。
+
+\clearpage
+\section{案例分析：白衬衫查价}\label{app:case}
+
+沿用 Figure~\ref{fig:shirt} 中的白衬衫查价任务。第一轮，Agent 通过 MCP 查询白衬衫（商品编号 S42）的价格，得到 79 元的报价，并按式~\eqref{eq:post-zh} 将报价、有效期和依赖资源的版本号写入 M2。
+
+第二轮，用户再次询问这件衬衫的价格。假设模型可见的历史中仅保留了商品编号，用户未要求重新核价，且两轮之间价格未变。Figure~\ref{fig:example-zh} 对比了报价的有效性和披露预算如何影响第二轮的执行路径。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{figures/running-example-v7-main-agent.pdf}
+\caption{Three paths for the second price query. Check marks indicate calls avoided relative to path C.}
+\label{fig:example-zh}
+\end{figure}
+
+\noindent\textbf{A. 主动披露。}报价仍可复用，Agent 将其选入读取证据 $D_t$。模型据此直接回答“79 元”，无需发起工具调用。
+
+\noindent\textbf{B. 本地命中。}报价仍可复用，但披露预算不足以容纳该记录。模型发起查价调用后，Agent 按式~\eqref{eq:read-zh} 在 M2 中找到匹配记录，在本地返回 79 元。模型随后根据工具结果作答。
+
+\noindent\textbf{C. 远程读取。}报价已过期，既不能披露，也不能用于本地替答。Agent 将模型发起的查价请求转发至 MCP 服务端，收到最新报价后更新 M2，并将结果返回给模型作答。
+
+\noindent\textbf{开销对比。}第二轮中，路径 C 需要两次模型推理和一次远程读取。路径 B 省去了远程读取，但模型仍需生成调用并处理结果，因此推理次数不变。路径 A 只需一次推理即可作答，也无需访问远端。按式~\eqref{eq:cost-zh} 计算 Token 开销时，路径 A 还需计入向模型披露报价所增加的输入 Token。

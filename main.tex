@@ -1,0 +1,42 @@
+% !TeX program = latexmk
+\documentclass[11pt]{article}
+\usepackage{algorithm,algpseudocode}
+\input{citation-style}
+\usepackage{fontspec}
+% Enable Chinese typesetting only in the working appendix.
+\usepackage{xeCJK}
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\AtBeginDocument{\makexeCJKinactive}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont[Scale=MatchLowercase]{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{amsmath,amssymb,booktabs,graphicx,tabularx,ragged2e,placeins,adjustbox}
+\usepackage{amsthm}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\usepackage{microtype}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\renewcommand{\abstractname}{Abstract}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
+\setlength{\emergencystretch}{2em}
+\title{MCP-Cache: Reducing Inference and Remote Access Costs\\for Tool-Using Language Agents with Shared Task State}
+\author{Anonymous ACL submission}
+\begin{document}
+\maketitle
+\input{sections/abstract}
+\input{sections/01-introduction}
+\input{sections/02-related}
+\input{sections/03-formulation}
+\input{sections/04-design}
+\input{sections/05-evaluation}
+\input{sections/06-conclusion}
+\input{sections/limitations}
+\bibliography{references}
+\appendix
+\makexeCJKactive
+\input{sections/appendix}
+\end{document}
