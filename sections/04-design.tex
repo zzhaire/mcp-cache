@@ -39,7 +39,7 @@ To avoid redundant writes, the agent uses M4 to summarize writes completed in ot
 \label{sec:post-zh}
 
 \paragraph{Reads.}
-For cacheable reads, the agent searches the full M2 cache using Eq.~\eqref{eq:read-zh}, including records not previously disclosed to the model. On a hit, it returns the cached result without a remote request. Protected records additionally require server confirmation of the session in the current scheduling round.
+For cacheable reads, the agent searches the full M2 cache using Eq.~\eqref{eq:read-zh}, including records not previously disclosed to the model. On a hit, it returns the cached result without a remote request. Protected records also require server confirmation of the session in the current scheduling round.
 
 \paragraph{Writes.}
 Each new write receives a distinct operation ID, while internal retries retain the original ID. The agent consults the operation log $L_e$ (M4) in Eq.~\eqref{eq:state-zh} and reuses a successful receipt only when the operation ID, request fingerprint, and authorization match. For potentially redundant writes within a turn, it defers execution once and alerts the model, allowing resubmission. If the outcome is unknown, the agent retries automatically only with idempotency support. Otherwise, it verifies the outcome during recovery.

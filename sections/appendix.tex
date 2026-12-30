@@ -68,6 +68,8 @@ Total & 98 & 294 & 29 & 96 & 41 \\
 
 \subsection{执行预算与方法配置}\label{app:implementation}
 
+\noindent\textbf{Environment.} The main experiment and ablations used configuration C1 with OpenCode 1.19.6 and DeepSeek-V4.1-Flash. The reconstructed environment provided all methods with the same complete tool metadata, including read/write behavior, freshness classes, read dependencies, and resources affected by writes. We reset the environment and cache before each run and checked the tool catalog on every turn. All methods had the same decision step limit for a given case. We used Qwen3-Embedding-0.6B for dense retrieval~\citep{embedding}.
+
 \noindent\textbf{执行预算。}若参考解中最长的一轮为 $s$ 步，则每轮决策上限为 $\max(16,\min(52,3s+4))$ 步。读取记录最多保留 600 秒，慢变记录另限 24 个调度步，达到任一上限即失效。
 
 \noindent\textbf{工具视图。}Ours 默认初选 24 个工具。仅当查询不超过 16 个词项、稠密检索与 BM25 的首选工具相同、该工具的 BM25 得分为正且余弦相似度大于 0.45、本轮应用工具调用均未失败时，初选窗口才减半至 12。后续补入的关联工具不计入该上限。
@@ -82,9 +84,13 @@ Total & 98 & 294 & 29 & 96 & 41 \\
 
 以 $C$ 表示累计 Token 或远程请求数。节省率为 $1-C_{\mathrm{Ours}}/C_{\mathrm{base}}$，消融报告相对增幅 $C_{\mathrm{variant}}/C_{\mathrm{Ours}}-1$。主实验和泛化实验按来源分层，以原题及其全部变体为单位，配对重采样 10,000 次估计 95\% 置信区间。
 
+\noindent\textbf{价格估算。}引言中的年度开销估算假设每次冗余调用包含 4,000 个未缓存的输入 Token 和 200 个输出 Token。\mbox{Figure~\ref{fig:intro-costs}(a)} 中的输入价格按未缓存费率计算，iFinD 价格按 2026 年 11 月的汇率折算为美元~\citep{fedExchusNov}。
+
 \noindent\textbf{正确率。}我们逐项比对模型答案与参考答案。对未直接匹配的项，离线回放用例的执行轨迹，依据工具返回结果判断答案是否等价。正确率为答对的评分项占比。主实验中 23 例无独立答案项，按任务成败各计一项。缺失结构化答案计零，保留开销。泛化实验按最终回复或成功提交的答案计分。
 
 \noindent\textbf{可避免的读取。}按式~\eqref{eq:read-zh} 在同一任务内匹配请求，排除失败、同批调用、明确重查、版本变化和过期记录。仅当历史结果完整且与当次返回和服务端真值均一致时，才判为可避免。真值仅用于离线回放。
+
+\noindent\textbf{明确重查。}回放时，仅当本轮成功的远端读取返回了目标值，或提供了可直接计算该值的完整数据，才计为完成核验。判定不要求工具名称与参考轨迹一致。例如，查询已联系人数时，可直接统计本轮远端返回的完整消息记录中的不同收件人。
 
 \subsection{补充实验与误差分析}\label{app:extra}
 
@@ -94,19 +100,53 @@ Total & 98 & 294 & 29 & 96 & 41 \\
 
 \noindent\textbf{泛化实验设置。}每个数据集选取 10 道原题，每题取一个变体。五种配置均在同一批 30 例上比较 B0-P、Full Static Cache 和 Ours。C1--C3 固定 DeepSeek-V4.1-Flash，依次使用 OpenCode、Claude Code 和 Codex。C4 和 C5 沿用 C3 的 Codex，分别将模型换为 GPT-6-Astra 和 Qwen3.7-Plus。C1 复用主实验记录，C3 仅运行一组，供两项比较共用。各框架保留原有系统提示和用量统计方式，用量缺失时按原配置重跑。
 
-\noindent\textbf{状态变化。}13 对重查测试中，Ours 有 3 对在复述时仍查询远端，5 对未按要求重查，二者重叠 2 对。时效测试分别跨越 600 秒（9 对）或 24 个调度步（4 对）。授权测试对身份切换、登出、重新登录、会话到期、轮首撤权和同轮静默撤权各测余额与流水。两组均只在同轮静默撤权的两对中失败。写后测试分别检查转出方余额、转入方余额及流水，各 4 对。
+\noindent\textbf{压力测试。}前三项测试分别查询汇率、余额和商品类别。基准配置为 80 个工具、5 轮、每轮 5 个对象，跨轮重复率为此前已查对象占全部查询项的比例，基准为 40\%。每次仅改变一个因素。
 
-\noindent\textbf{压力测试。}汇率、余额和商品类别查询均设 80 个工具、5 轮、每轮 5 个对象，每次改变一个因素。跨轮重复率为此前已查对象占全部查询项的比例，基准为 40\%。时延实验回放基准轨迹。
+相似工具测试沿用基准配置，查询零售客户在分行用美元购买外币现钞的汇率、国内刷卡可用余额和网站含税会员单价。我们将 0、15、30、45 或 60 个其他指标的工具替换为同一指标在不同条件下的查询工具，例如用门店会员价干扰网站会员价。每档每种方法对三个场景各运行一次。离线重建 75 轮首次决策的工具视图时，目标工具有 38 次排名第一，始终位于前三。
 
 \subsection{样本选择与评分说明}\label{app:sensitivity}
 
 \noindent\textbf{评分方式。}查看部分回答后，我们统一了各方法的等价判定标准。主实验中，两道音乐题的判分会影响 Ours 与 B0 的正确率排序。C5 中，若不计仅在先前提交中答对的三项，Ours 与 Full Static Cache 得分相同。
 
-\noindent\textbf{开发样本重合。}开发阶段使用过 124 个变体。排除这些变体涉及的全部原题后，剩余 40 道原题的 120 例中，Ours 相对 B0 仍节省 17.39\% 的 Token 和 25.24\% 的远程请求。
+\noindent\textbf{开发样本重合。}开发阶段使用了 124 个变体。我们先排除这些变体对应的原题及其全部变体，保留 40 道原题的 120 例。再排除冒烟和消融实验涉及的原题，剩余 27 道原题的 81 例。两个子集上，Ours 的两类开销均低于 B0（Table~\ref{tab:dev-overlap}）。
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Tasks & Cases & Tokens & Requests & $\Delta$ Acc. \\
+\midrule
+98 & 294 & 28.01\% & 29.05\% & +0.67 \\
+40 & 120 & 17.39\% & 25.24\% & +0.15 \\
+27 & 81 & 18.59\% & 23.56\% & +0.11 \\
+\bottomrule
+\end{tabular*}
+\caption{Savings and item-level accuracy differences (pp) relative to B0 as overlapping tasks are excluded.}
+\label{tab:dev-overlap}
+\end{table}
+
+\subsection{运行稳定性与状态变化}\label{app:stability-pairs}
 
 \noindent\textbf{重复运行。}我们从 AppWorld、BFCL 和 $\tau^2$-Bench 分别选取 6、7、7 例，其中两例在检查运行记录后因追问重复或指令与参考状态冲突而替换。在 C1 下，B0 和 Ours 对每例各独立运行 10 次，按运行序号配对。Figure~\ref{fig:stability} 按用例报告 Token 节省率、远程请求节省率及两组正确率的均值与样本标准差。全部 200 对均计入统计，4 对中缺失的答案计零分。
 
-\noindent\textbf{原始任务。}我们从 AppWorld、BFCL 和 $\tau^2$-Bench 各选取 10 道未经增广的原题，共 30 题。
+\input{exhibits/fig-stability}
+
+在 20 个用例中，有 4 个用例在 10 次运行中每次都同时降低了两类开销。
+
+\noindent\textbf{状态变化。}Figure~\ref{fig:pairs} 按条件报告通过的查询对数。13 对重查测试中，Ours 有 3 对在复述时仍查询远端，5 对未按要求重查，二者重叠 2 对。时效测试分别跨越 600 秒（9 对）或 24 个调度步（4 对）。授权测试对身份切换、登出、重新登录、会话到期、轮首撤权和同轮静默撤权各测余额与流水。两组均只在同轮静默撤权的两对中失败。写后测试分别检查转出方余额、转入方余额及流水，各 4 对。
+
+\input{exhibits/fig-pairs}
+
+\FloatBarrier
+
+\subsection{未经增广的原始任务}\label{sec:original}
+
+\noindent\textbf{原始任务。}我们从 AppWorld、BFCL 和 $\tau^2$-Bench 各选取 10 道未经增广的原题，共 30 题。我们在 C1 下通过原生接口运行这些任务（Table~\ref{tab:original-sensitivity}）。Ours 与 B0 的任务通过率均为 66.67\%。相较 B0，Ours 的 Token 消耗和远程请求分别减少了 10.37\% 和 14.58\%。
+
+\input{exhibits/tab-original-sensitivity}
+
+为探究原始任务上远程请求的节省幅度为何较小，我们进一步比较了 9 道 $\tau^2$-Bench 原题及其 27 个增广变体。B0 在原题上的同键重复读取率为 10.28\%，低于增广变体的 33.91\%。这一趋势与第~\ref{sec:stress}~节的压力测试结果一致，即复用机会越少，远程请求的节省空间越小。
 
 \clearpage
 \section{案例分析：白衬衫查价}\label{app:case}
@@ -129,3 +169,28 @@ Total & 98 & 294 & 29 & 96 & 41 \\
 \noindent\textbf{C. 远程读取。}报价已过期，既不能披露，也不能用于本地替答。Agent 将模型发起的查价请求转发至 MCP 服务端，收到最新报价后更新 M2，并将结果返回给模型作答。
 
 \noindent\textbf{开销对比。}第二轮中，路径 C 需要两次模型推理和一次远程读取。路径 B 省去了远程读取，但模型仍需生成调用并处理结果，因此推理次数不变。路径 A 只需一次推理即可作答，也无需访问远端。按式~\eqref{eq:cost-zh} 计算 Token 开销时，路径 A 还需计入向模型披露报价所增加的输入 Token。
+
+\newpage
+\section{精简工具目录与静态缓存是否足够？}\label{app:static-view}
+
+为检验完整系统在精简工具目录后还能节省多少开销，我们将 Ours 的工具筛选与按需展开机制接入 Full Static Cache，得到 Static + View。该对照保留静态缓存的复用规则和提示词，不向模型主动提供读取证据或操作提示。三组均关闭预读。
+
+我们沿用第~\ref{sec:generalization}~节的 30 个用例，每个数据集各 10 例。在 C1 下，每种方法对每例运行一次。Full Static Cache 与 Ours 沿用已有运行记录，Static + View 在固定用例和配置后单独运行。三组采用相同的逐项评分规则。
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Method & Total tokens & \shortstack{Remote\\requests} & \shortstack{Correct\\items} \\
+\midrule
+Full Static Cache & 6,730,125 & 722 & 238/239 \\
+Static + View & 4,805,232 & 736 & 238/239 \\
+Ours & 4,506,099 & 693 & 238/239 \\
+\bottomrule
+\end{tabular*}
+\caption{Paired comparison on 30 cases under C1. Counts are totals across cases.}
+\label{tab:static-view}
+\end{table}
+
+与 Full Static Cache 相比，Static + View 的总 Token 减少 28.60\%，远程请求增加 14 次。与 Static + View 相比，Ours 少消耗 299,133 个 Token（6.23\%），少发出 43 次远程请求（5.84\%）。两项节省率的 95\% 配对重采样区间分别为 [$-4.29$\%, 15.08\%] 和 [$-1.23$\%, 12.09\%]。两个区间均包含零，现有样本尚不足以确认完整系统的平均增量收益为正。

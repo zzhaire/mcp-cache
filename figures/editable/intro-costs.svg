@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="218.267717pt" height="139pt" viewBox="0 0 218.267717 139" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-30T20:35:35.632432</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 139
+L 218.267717 139
+L 218.267717 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 0 13.5
+L 218.267717 13.5
+L 218.267717 25.5
+L 0 25.5
+z
+" clip-path="url(#pfeec04dbed)" style="fill: #eaf1f5"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 132 64.8
+L 138.4 64.8
+L 138.4 71.2
+L 132 71.2
+z
+" clip-path="url(#pfeec04dbed)" style="fill: #1f6286"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 55 76.5
+L 69.3695 76.5
+L 69.3695 83.5
+L 55 83.5
+z
+" clip-path="url(#pfeec04dbed)" style="fill: #1f6286"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 69.3695 76.5
+L 141.1155 76.5
+L 141.1155 83.5
+L 69.3695 83.5
+z
+" clip-path="url(#pfeec04dbed)" style="fill: #c5e3e4"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 55 88
+L 69.6305 88
+L 69.6305 95
+L 55 95
+z
+" clip-path="url(#pfeec04dbed)" style="fill: #1f6286"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 69.6305 88
+L 140.3615 88
+L 140.3615 95
+L 69.6305 95
+z
+" clip-path="url(#pfeec04dbed)" style="fill: #c5e3e4"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 132 105.8
+L 138.4 105.8
+L 138.4 112.2
+L 132 112.2
+z
+" clip-path="url(#pfeec04dbed)" style="fill: #1f6286"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 55 117.5
+L 119.597976 117.5
+L 119.597976 124.5
+L 55 124.5
+z
+" clip-path="url(#pfeec04dbed)" style="fill: #1f6286"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 119.597976 117.5
+L 140.785159 117.5
+L 140.785159 124.5
+L 119.597976 124.5
+z
+" clip-path="url(#pfeec04dbed)" style="fill: #c5e3e4"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 55 129
+L 119.723136 129
+L 119.723136 136
+L 55 136
+z
+" clip-path="url(#pfeec04dbed)" style="fill: #1f6286"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 119.723136 129
+L 140.972761 129
+L 140.972761 136
+L 119.723136 136
+z
+" clip-path="url(#pfeec04dbed)" style="fill: #c5e3e4"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 0 13
+L 218.267717 13
+" clip-path="url(#pfeec04dbed)" style="fill: none; stroke: #132f47; stroke-width: 0.75"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 123 13
+L 123 58
+" clip-path="url(#pfeec04dbed)" style="fill: none; stroke: #a6becc; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 0 36.4
+L 218.267717 36.4
+" clip-path="url(#pfeec04dbed)" style="fill: none; stroke: #cfdce3; stroke-width: 0.4"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 0 47.2
+L 218.267717 47.2
+" clip-path="url(#pfeec04dbed)" style="fill: none; stroke: #cfdce3; stroke-width: 0.4"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 0 58
+L 218.267717 58
+" clip-path="url(#pfeec04dbed)" style="fill: none; stroke: #132f47; stroke-width: 0.75"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 0 99
+L 218.267717 99
+" clip-path="url(#pfeec04dbed)" style="fill: none; stroke: #a6becc; stroke-width: 0.55"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #132f47" x="0.6" y="7.78077" transform="rotate(-0 0.6 7.78077)">(a)  Model and API prices</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #132f47" x="1.5" y="21.340918" transform="rotate(-0 1.5 21.340918)">USD / 1M tokens</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #132f47" x="95" y="21.366797" transform="rotate(-0 95 21.366797)">In</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #132f47" x="119" y="21.366797" transform="rotate(-0 119 21.366797)">Out</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #132f47" x="127" y="21.340918" transform="rotate(-0 127 21.340918)">MCP API</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #132f47" x="217.267717" y="21.315039" transform="rotate(-0 217.267717 21.315039)">USD / call</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 7.25px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #132f47" x="1.5" y="32.876221" transform="rotate(-0 1.5 32.876221)">DeepSeek V4.1 Flash*</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7.55px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #132f47" x="95" y="32.953857" transform="rotate(-0 95 32.953857)">0.30</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 7.55px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #132f47" x="119" y="32.953857" transform="rotate(-0 119 32.953857)">1.20</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7.25px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #132f47" x="127" y="32.876221" transform="rotate(-0 127 32.876221)">iFinD stocks</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7.55px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #132f47" x="217.267717" y="32.953857" transform="rotate(-0 217.267717 32.953857)">0.15</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7.25px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #132f47" x="1.5" y="43.676221" transform="rotate(-0 1.5 43.676221)">Claude Fable 5.2</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7.55px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #132f47" x="95" y="43.753857" transform="rotate(-0 95 43.753857)">8.00</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7.55px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #132f47" x="119" y="43.753857" transform="rotate(-0 119 43.753857)">40.00</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7.25px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #132f47" x="127" y="43.67615" transform="rotate(-0 127 43.67615)">Due diligence</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7.55px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #132f47" x="217.267717" y="43.753857" transform="rotate(-0 217.267717 43.753857)">2.00</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7.25px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #132f47" x="1.5" y="54.476221" transform="rotate(-0 1.5 54.476221)">GPT-6 Astra</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7.55px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #132f47" x="95" y="54.553857" transform="rotate(-0 95 54.553857)">10.00</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7.55px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #132f47" x="119" y="54.553857" transform="rotate(-0 119 54.553857)">50.00</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7.25px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #132f47" x="127" y="54.476221" transform="rotate(-0 127 54.476221)">Vendor search</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7.55px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #132f47" x="217.267717" y="54.553857" transform="rotate(-0 217.267717 54.553857)">4.50</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #132f47" x="0.6" y="70.25138" transform="rotate(-0 0.6 70.25138)">(b)  Read requests</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f6286" x="141" y="69.966797" transform="rotate(-0 141 69.966797)">Avoidable</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #132f47" x="217.267717" y="70.018555" transform="rotate(-0 217.267717 70.018555)">Total</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 7.7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #132f47" x="0.8" y="81.992676" transform="rotate(-0 0.8 81.992676)">No prompt</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1f6286" x="177" y="82.147949" transform="rotate(-0 177 82.147949)">16.69%</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #132f47" x="217.267717" y="82.044434" transform="rotate(-0 217.267717 82.044434)">5,939</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 7.7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #132f47" x="0.8" y="93.492676" transform="rotate(-0 0.8 93.492676)">Reuse prompt</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1f6286" x="177" y="93.647949" transform="rotate(-0 177 93.647949)">17.14%</text>
+   </g>
+   <g id="text_30">
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #132f47" x="217.267717" y="93.544434" transform="rotate(-0 217.267717 93.544434)">5,887</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #132f47" x="0.6" y="111.25138" transform="rotate(-0 0.6 111.25138)">(c)  Tool definition tokens</text>
+   </g>
+   <g id="text_32">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f6286" x="141" y="110.966797" transform="rotate(-0 141 110.966797)">Not called</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #132f47" x="217.267717" y="111.018555" transform="rotate(-0 217.267717 111.018555)">Total</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 7.7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #132f47" x="0.8" y="122.992676" transform="rotate(-0 0.8 122.992676)">No prompt</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1f6286" x="177" y="123.147949" transform="rotate(-0 177 123.147949)">75.30%</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #132f47" x="217.267717" y="123.044434" transform="rotate(-0 217.267717 123.044434)">31.55M</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 7.7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #132f47" x="0.8" y="134.492676" transform="rotate(-0 0.8 134.492676)">Reuse prompt</text>
+   </g>
+   <g id="text_38">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1f6286" x="177" y="134.647949" transform="rotate(-0 177 134.647949)">75.28%</text>
+   </g>
+   <g id="text_39">
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #132f47" x="217.267717" y="134.544434" transform="rotate(-0 217.267717 134.544434)">31.62M</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfeec04dbed">
+   <rect x="0" y="0" width="218.267717" height="139"/>
+  </clipPath>
+ </defs>
+</svg>
