@@ -1,6 +1,6 @@
 # MCP-Cache · English manuscript
 
-[Reading copy](full.pdf) · [Review copy with line numbers](main.pdf) · [中文版](https://github.com/zzhaire/mcp-cache/tree/paper-zh) · [Experiments](https://github.com/zzhaire/mcp-cache/tree/experiment)
+[Reading copy](full.pdf) · [Review copy with line numbers](main.pdf) · [Experiments](https://github.com/zzhaire/mcp-cache/tree/experiment)
 
 This working draft has an English main text and Chinese appendices. Appendix C walks through the price query in Figure 2. The draft is intended for internal review.
 
