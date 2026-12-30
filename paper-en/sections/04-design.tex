@@ -8,7 +8,7 @@
 \subsection{Overview}
 \label{sec:overview-zh}
 
-As shown in Figure~\ref{fig:loop-zh}, the agent constructs the model input from M1, M2, and M4 subject to the authorization and session constraints in M3. It then decides for each call whether to reuse a read result or a write receipt. The agent updates the state after each call and returns the results once the entire batch is complete.
+To balance inference and remote access costs, MCP-Cache maintains task state across interactions, selectively exposes relevant information to guide model decisions, and intercepts redundant requests that the model still issues. As illustrated in Figure~\ref{fig:loop-zh}, MCP-Cache operates within the agent's interaction loop on the client side without modifying the model or the MCP server. Three mechanisms---state disclosure, request interception, and state update---operate on the shared task state (M1--M4). Section~\ref{sec:evaluation} evaluates the overall effectiveness of MCP-Cache and the contribution of each mechanism.
 
 \subsection{State Disclosure}
 \label{sec:pre-zh}
@@ -62,7 +62,7 @@ For an explicit rejection that is unrelated to authentication and does not permi
 % Main experiment (R6-J): reads expire after 600 seconds. Slowly changing records also expire after 24 scheduling steps, whichever limit is reached first.
 Calls in the same batch share a scheduling step number. The agent refreshes M1 when the catalog changes and revokes the previous authorization in M3 when the identity changes or the session becomes invalid. M2 stores the result, insertion time, step number, and dependency versions. All read records have a time limit. Records for slowly changing data also have a step limit. The agent never reuses volatile results across calls. A local hit does not extend a record's lifetime.
 
-When updating the state under Eq.~\eqref{eq:post-zh}, the agent records write outcomes in M4. It updates the local versions of affected resources after a successful write or an explicit rejection of the kind described above. If the scope of the write or its outcome is unknown, the agent invalidates all read records for that application.
+When updating the state under Eq.~\eqref{eq:post-zh}, the agent records write outcomes in M4. After a successful write or an explicit rejection of the kind described above, the agent updates the local versions of affected resources, thereby invalidating records that depend on earlier versions. If the scope of the write or its outcome is unknown, the agent invalidates all read records for that application.
 
 \paragraph{Case study.}
 Figure~\ref{fig:example-zh} illustrates three ways to answer a query about the price of the white shirt. Suppose the visible history contains only the product ID S42, the earlier quote is absent, and the price remains at 79 yuan throughout. In A, the model answers directly from the quote disclosed before its decision. In B, the quote does not fit in the disclosure budget. The model issues a price query, and the agent returns the quote locally. In C, the quote has expired, so the agent retrieves the price from the remote server. Compared with path C, path B saves one remote read but still requires two inference steps. Path A also avoids the tool call and the second inference step in path B.

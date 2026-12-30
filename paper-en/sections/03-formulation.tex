@@ -30,7 +30,7 @@ For a query $q_t$, the set of read records in $R_e$ eligible for reuse is
 \end{aligned}
 \label{eq:gate-zh}
 \end{equation}
-$P_e(r)$ holds if the principal and permissions match $A_e$ and the required session has been confirmed in the current scheduling round. $F_e(r)$ holds if the record is within all applicable time and step limits. $V_e(r)$ requires the version of each dependency to match the latest version known to the client. $U_e(r,q_t)$ holds if both the tool's freshness requirements and the user requirements identified by the client permit reuse. Tool contracts and client adapters specify whether a tool reads or writes, how quickly its results can change, and which resources it depends on.
+$P_e(r)$ checks the principal and permissions against $A_e$ and verifies that any required session was confirmed in the current scheduling round. $F_e(r)$ enforces applicable time and step limits. $V_e(r)$ checks each dependency against the latest version known to the client. $U_e(r,q_t)$ requires reuse to satisfy the tool's freshness constraints and the user requirements identified by the client.
 
 \subsection{Multi-Turn Interaction}
 \label{sec:interaction-zh}
@@ -74,7 +74,7 @@ $P_e(r)$ holds if the principal and permissions match $A_e$ and the required ses
 \end{algorithmic}
 \end{algorithm}
 
-The agent applies Eq.~\eqref{eq:gate-zh} to select read evidence before a model decision and checks record validity again upon receiving a call.
+The agent applies Eq.~\eqref{eq:gate-zh} to select read evidence before a model decision and checks record validity again upon receiving a call. Algorithm~\ref{alg:loop-zh} illustrates how state disclosure, request interception, and state update interact within each turn.
 
 \paragraph{State disclosure.}
 Before decision $t$, the agent advances the scheduling step and refreshes the state. Let $e_t$ index this decision event, $H_t$ denote the history visible at this step, and $Z_t$ contain the calls and results so far in the current turn. The state disclosure policy $\pi_{\mathrm{pre}}$ selects the inputs to the model according to
@@ -82,34 +82,32 @@ Before decision $t$, the agent advances the scheduling step and refreshes the st
  (\mathcal T_t,D_t,J_t)=\pi_{\mathrm{pre}}(q_t,H_t,Z_t,S_{e_t}).
 \label{eq:pre-zh}
 \end{equation}
-Here, $\mathcal T_t$, $D_t$, and $J_t$ denote the tool view, read evidence, and operation notes, respectively, with $D_t\subseteq\mathcal E(S_{e_t},q_t)$. When the model signals completion without issuing a call, the agent checks the answer. If the answer passes, the turn ends. Otherwise, the agent adds corrective feedback to the history and requests another decision.
+Here, $\mathcal T_t$, $D_t$, and $J_t$ denote the tool view, read evidence, and operation notes, respectively, with $D_t\subseteq\mathcal E(S_{e_t},q_t)$. If the model issues no tool calls, the agent checks its answer and provides corrective feedback if needed.
 
 \paragraph{Request interception.}
-When the model issues calls, the agent checks each one before forwarding it. For a read call $a_e$ that may be served locally, the cache hit condition is
+For reads, a cacheable call $a_e$ yields a cache hit when its request key matches that of an eligible record.
 \begin{equation}
  \mathrm{Hit}_e(a_e)\Leftrightarrow
  \exists r\in\mathcal E(S_e,q_t):\, k(r)=k(a_e).
 \label{eq:read-zh}
 \end{equation}
-The request key $k(\cdot)$ consists of the scope, tool name, and normalized arguments. A valid record can yield a hit even if the agent did not disclose it to the model. On a hit, the agent returns the result locally. On a miss, it consults the authorization state and operation log to decide whether to contact the remote server.
+The request key $k(\cdot)$ comprises the scope, tool name, and normalized arguments. On a hit, the agent returns the cached result without forwarding the read request to the MCP server, even if the record was not previously disclosed to the model.
 
-For a write, the agent looks up the operation ID in $L_e$. It reuses the original receipt only if the fingerprint and authorization match and the original operation is confirmed to have succeeded.
+For writes, the agent looks up the operation ID in $L_e$ to determine whether a prior receipt can be reused.
 
 \paragraph{State update.}
-The agent processes the calls in each batch sequentially. For a call event $e$, let $o_e$ denote the outcome of processing $a_e$. The agent updates the state according to
+The agent processes calls within each batch sequentially. Let $o_e$ denote the outcome of call $a_e$. The task state $S_e$ defined in Eq.~\eqref{eq:state-zh} is updated according to
 \begin{equation}
  S_{e+1}=\mathrm{Update}(S_e,a_e,o_e).
 \label{eq:post-zh}
 \end{equation}
-The agent stores cacheable results from the remote server in $R_{e+1}$ and records the status of writes in $L_{e+1}$. After a successful write, it updates the local versions of the affected resources, invalidating records that depend on earlier versions. Subsequent calls use the updated state. The model receives the results of the entire batch and continues making decisions until the turn ends or it reaches the step limit $K$ (Algorithm~\ref{alg:loop-zh}).
+Subsequent calls use the updated state. The agent returns the full batch of results to the model, and the interaction continues until the turn ends or the decision step limit $K$ is reached (Algorithm~\ref{alg:loop-zh}).
 
 \subsection{Cost Model and Objective}
 \label{sec:cost-zh}
 
-A local hit can avoid a remote read, but generating the call and processing its result still require inference. We measure inference and remote access costs by the total number of tokens and the number of remote MCP requests per task, respectively.
-
 \paragraph{Task costs.}
-For a policy $\pi$ and a task $\tau$, let $\mathcal M_\tau^\pi$ and $\mathcal N_\tau^\pi$ index model requests and remote requests, respectively. The two costs are
+For a task $\tau$ and a policy $\pi$, let $\mathcal M_\tau^\pi$ index model requests and $\mathcal N_\tau^\pi$ index remote MCP requests. We measure inference cost by total token usage and remote access cost by the number of remote requests.
 \begin{equation}
 \begin{aligned}
  T_\pi(\tau)&=\sum_{m\in\mathcal M_\tau^\pi}(I_m+O_m),\\
@@ -117,14 +115,14 @@ For a policy $\pi$ and a task $\tau$, let $\mathcal M_\tau^\pi$ and $\mathcal N_
 \end{aligned}
 \label{eq:cost-zh}
 \end{equation}
-$I_m$ and $O_m$ count input and output tokens for request $m$, including cached input tokens and reasoning tokens. Each retry contributes separately to the total. $\mathcal N_\tau^\pi$ includes only requests that pass the HTTP status check and return a response that can be parsed as JSON. We count catalog retrieval, authentication, application reads and writes, verification, and retries. We exclude protocol initialization, experimental controls, and offline auditing.
+Here, $I_m$ and $O_m$ denote the input and output token counts for model request $m$, respectively.
 
 \paragraph{Objective.}
-Let $\Pi_{\mathrm{adm}}$ denote the ideal set of policies that meet the requirements for task quality, authorization, mandatory verification, and write semantics. Under a common task distribution, the expected cost vector of policy $\pi$ is
+A local cache hit avoids a remote read, but the model still incurs the cost of generating the call and processing its result. Disclosing relevant task state in advance adds input tokens but may allow the model to answer without issuing the call. To capture this trade-off, we define the expected cost vector of policy $\pi$ under a common task distribution as
 \begin{equation}
  \mathbf{C}(\pi)=
  \left(\mathbb E_\tau[T_\pi(\tau)],\,
        \mathbb E_\tau[N_\pi(\tau)]\right).
 \label{eq:objective-zh}
 \end{equation}
-Our objective is to reduce both expected costs while holding model parameters and server interfaces fixed. In practice, the policy determines eligibility for reuse from the state observable to the client. We evaluate empirically how well it satisfies the constraints.
+With model parameters and server interfaces held fixed, our objective is to reduce both expected costs while maintaining task quality and respecting authorization requirements, mandatory verification, and write semantics.

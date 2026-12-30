@@ -74,7 +74,9 @@ We adapted the core mechanisms of each method to the same environment. The OpenA
 
 \subsection{Metrics and Trace Replay}\label{app:scoring}
 
-\noindent\textbf{Costs.} Let $C$ denote the total number of tokens or remote requests. We compute savings as $1-C_{\mathrm{Ours}}/C_{\mathrm{base}}$ and report relative increases in the ablations as $C_{\mathrm{variant}}/C_{\mathrm{Ours}}-1$. For the main and generalization experiments, we estimate 95\% confidence intervals from 10,000 paired bootstrap samples stratified by dataset. Each sampling unit comprises one original task and all its variants.
+\noindent\textbf{Costs.} In Eq.~\eqref{eq:cost-zh}, $I_m$ includes cached input tokens and $O_m$ includes reasoning tokens. We count each model retry separately. For catalog retrieval, authentication, application reads and writes, and verification, we count each remote request, including retries, only if the response passes the HTTP status check and contains valid JSON. We exclude protocol initialization, experimental controls, and offline auditing.
+
+Let $C$ denote the total number of tokens or remote requests. We compute savings as $1-C_{\mathrm{Ours}}/C_{\mathrm{base}}$ and report relative increases in the ablations as $C_{\mathrm{variant}}/C_{\mathrm{Ours}}-1$. For the main and generalization experiments, we estimate 95\% confidence intervals from 10,000 paired bootstrap samples stratified by dataset. Each sampling unit comprises one original task and all its variants.
 
 \noindent\textbf{Accuracy.} We compare the model's answer with the reference item by item. For items without a direct match, we replay the execution trace offline and use the tool results to determine whether the answers are equivalent. Accuracy is the fraction of items answered correctly. In the main experiment, 23 cases lack separate answer items. We count each as one item scored by task success or failure. A missing structured answer receives zero credit, and we retain the costs incurred. In the generalization experiments, we score the final response or a successfully submitted answer.
 
