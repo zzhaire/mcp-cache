@@ -82,7 +82,7 @@ Before decision $t$, the agent advances the scheduling step and refreshes the st
  (\mathcal T_t,D_t,J_t)=\pi_{\mathrm{pre}}(q_t,H_t,Z_t,S_{e_t}).
 \label{eq:pre-zh}
 \end{equation}
-Here, $\mathcal T_t$, $D_t$, and $J_t$ denote the tool view, read evidence, and operation notes, respectively, with $D_t\subseteq\mathcal E(S_{e_t},q_t)$. If the model issues no tool calls, the agent checks its answer and provides corrective feedback if needed.
+Here, $\mathcal T_t$, $D_t$, and $J_t$ denote the tool view, read evidence, and operation notes, respectively, with $D_t\subseteq\mathcal E(S_{e_t},q_t)$. If the model answers directly, the agent uses the execution log and interaction protocol to determine whether corrective feedback is needed. If no correction is needed, the turn ends.
 
 \paragraph{Request interception.}
 For reads, a cacheable call $a_e$ yields a cache hit when its request key matches that of an eligible record.
